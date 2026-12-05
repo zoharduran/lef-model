@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מנוע הליבה ומהירות הסיבוב של כוכבי הלכת — האנציקלופדיה של מודל LEF</title>
+<meta name="author" content="זוהר דוראן"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:right}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:0 6px 6px 0}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:0 6px 6px 0}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:right;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:right;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:right;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:right;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:right!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+
+
+
+
+
+
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:left;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta name="description" content="ערך ג-4.1.07 באנציקלופדיה של מודל LEF: כל כוכבי הלכת התחילו מהר; מנוע הליבה נבנה בכחצי מיליארד שנה ואחר כך דועך — מן הקור או מן ההתייבשות. בענקים החום הפנימי ומהירות הסיבוב באותו סדר: צדק, שבתאי, נפטון, אורנוס.">
+<link rel="canonical" href="https://lef-model.com/enc_coreengine_he.html"><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-right:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-right:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style></head>
+<body><nav class="top" dir="rtl"><div class="in"><a class="home" href="index-he.html">THE LEF MODEL</a><span><a href="encyclopedia-he.html">האנציקלופדיה</a> · <a href="encyclopedia-toc-he.html">תוכן העניינים</a> · <span dir="ltr">ג-4.1.07</span> · <a href="LEF_enc_coreengine_HE.pdf">PDF</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · עץ התעלומות · מערכת השמש · מי ילד ירחים</p>
+<h1>מנוע הליבה ומהירות הסיבוב של כוכבי הלכת: אז והיום</h1>
+<p>ערך תעלומה · ג-4.1.07 · הרעיון: זוהר דוראן (נובמבר–דצמבר 2026) · מבוסס על ההחלטות של 3.11, 4.12 ו-5.12</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">מיקום בעץ</span>
+<p style="margin:0">מודל LEF ← עץ התעלומות ← 4. מערכת השמש ← 4.1 מי ילד ירחים ← מנוע הליבה ומהירות הסיבוב · בסיפור (מקבילה בכדור הארץ): <a href="enc_story_he.html#c6">א-06</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>מה זה</h2>
+<p>לכל כוכב לכת מהירות סיבוב משלו: צדק מסתובב פעם בפחות מעשר שעות, נוגה פעם ב-243 ימים. במודל LEF כל הכוכבים התחילו מהר, והסיבוב של כל אחד נקבע ומאט לפי מנוע הליבה שלו: ליבה חמה ופעילה מחזיקה את הסיבוב, וליבה שמתקררת או מתייבשת הופכת למנוע חלש. "בוא ננתק כרגע בין יציאת ירחים" (זוהר, 5.12.2026) — הערך עוסק במהירות הסיבוב של הכוכב העגול, לפני אגס, ולא בלידת ירחים.</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>מה נמדד</h2>
+<ul>
+<li><strong>אורך היממה היום (NASA):</strong> חמה 1,408 שעות; נוגה 5,833 שעות, בכיוון הפוך; כדור הארץ 23.93; מאדים 24.62; צדק 9.93 (9:55:30, לפי פליטות הרדיו של השדה המגנטי); שבתאי 10.56 (10:33:38, לפי גלים בטבעות, נתוני קסיני — Mankovich et al. 2019); אורנוס 17.24; נפטון 16.11.</li>
+<li>החום שיוצא מבפנים, לכל מטר רבוע (וויאג'ר — Pearl &amp; Conrath 1991): צדק 5.44 וואט; שבתאי 2.01; נפטון 0.43; אורנוס 0.04, ואולי אפס. אור השמש שהכוכב בולע מחושב לפי המרחק שלו ומופחת, כך שהמספר הוא החום הפנימי בלבד. בכדור הארץ נמדד בקידוחים כ-0.09.</li>
+<li><strong>השדה המגנטי, סימן לליבה נוזלית ופעילה:</strong> חזק בצדק, בשבתאי ובכדור הארץ; קיים באורנוס ובנפטון; חלש מאוד בחמה (כ-1% מכדור הארץ); אין בנוגה; למאדים אין שדה כללי, אבל הסלעים העתיקים שלו מעידים שהיה לו שדה לפני כ-4 מיליארד שנה ויותר.</li>
+<li><strong>תנע הירחים במסלול, ביחס לתנע הסיבוב של הכוכב:</strong> כדור הארץ 492%; נפטון 2.1% (טריטון מקיף בכיוון הפוך); שבתאי 1.4%; אורנוס 1.1%; צדק 1.0%; מאדים 0.0001%; לחמה ולנוגה אין ירחים (חישוב מנתוני NASA).</li>
+<li><strong>מעטפת הגז:</strong> בצדק ובשבתאי יותר מ-85% מן המסה; באורנוס ובנפטון כ-10%–20% בלבד — רוב הכוכב קרח וסלע.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>המדע המקובל</h2>
+<ul>
+<li><strong>הסיבוב של כוכב לכת נקבע בזמן היווצרותו:</strong> הגז והגופים שנאספו הביאו איתם תנע. השדה המגנטי של כוכב צעיר נקשר לדיסקה שסביבו ובלם אותו (Batygin 2018). אחר כך הסיבוב כמעט לא משתנה, אלא מגאות.</li>
+<li>התנע נשמר כל עוד אין כוח חיצוני; חלק פנימי של הגוף אינו יכול לבדו לשנות את התנע של הגוף כולו.</li>
+<li>ענק גז שמתקרר מתכווץ — וכוכב שמתכווץ מסתובב מהר יותר, כמו מחליקה שמקרבת ידיים.</li>
+<li>חמה ונוגה הואטו בגאות השמש; התנע עבר למסלול שלהן סביב השמש.</li>
+<li>הקשר בין החום הפנימי של הענקים לבין מהירות הסיבוב שלהם אינו מוסבר; הם נחשבים שני דברים נפרדים.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>מודל LEF</h2>
+<ul>
+<li>הליבה היא המנוע שקובע את מהירות הסיבוב, לא ההתכווצות של המעטפת: "מה שקבענו בעבר שמה שקובע את המהירות היא הליבה עצמה" (זוהר, 5.12.2026).</li>
+<li><strong>כל כוכב מתחיל מהר:</strong> "לכוכבים של אז הייתה נטיה להסתובב מהר" (זוהר). הסחרוריות — כל אחת עם ליבונת קטנה — התאחדו, וגם הסיבוב התאחד (ראו ערך <a href="enc_spinrate_he.html">ב-1.11</a>).</li>
+<li><strong>המנוע נבנה ואחר כך דועך:</strong> "בוא נאמר בערך חצי מיליארד שנה… המנוע נבנה… ואני לא מדבר רק על כדור הארץ אני מדבר על כל כוכבי הלכת" (זוהר, 5.12.2026).</li>
+<li><strong>מה מחליש את המנוע:</strong> "או שהליבה התייבשה מהחום של השמש או שהליבה התקררה מהקור" (זוהר, 5.12.2026). קור הוא המצב שנשאר בלי אנרגיה: "קור זה דבר קיים ללא אנרגיה חום הוא אנרגיה האנרגיה הזו יכולה לדעוך" (זוהר, 5.12.2026).</li>
+<li><strong>הסדר בענקים:</strong> צדק "עטוף בשמיכת פוך ובמרחק מצויין משמש — לא קר מידי ולא חם מידי — הליבה שלו התקררה הכי פחות"; שבתאי "קצת רחוק יותר… אבל גם הוא מעט מוגן"; "אורנוס ונפטון האטו כי הליבה התקררה" (זוהר, 5.12.2026).</li>
+<li><strong>דרישה פתוחה:</strong> כשהמנוע נחלש והכוכב מאט — לאן הולך התנע. נדיפים שבורחים לוקחים חלק ממנו.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>המנגנון במילים</h2>
+<h3>1. מנוע שנבנה</h3>
+<p>בהתחלה אין ליבה: הברזל מפוזר בכוכב, והמנוע חלש. במשך כחצי מיליארד שנה הברזל שוקע, הליבה נבנית והמנוע מתחזק. ההתמיינות עצמה מאיצה מעט את הסיבוב — המסה מתקרבת לציר, כמו הבלרינה שמקרבת ידיים. מנוע חזק אינו בולם: הוא מחזיק את הסיבוב מול הבלמים.</p>
+<h3>2. מנוע שדועך</h3>
+<p>אחרי שנבנה, המנוע נחלש ככל שהליבה מאבדת את החום שלה — מתקררת מן הקור, או מתייבשת מחום השמש. כל כוכב בקצב שלו: לפי המרחק מן השמש, לפי ההגנה (עובי מעטפת הגז) ולפי ההתייבשות. כשהמנוע נחלש — הכוכב מאט; כשהליבה קופאת לגמרי — המנוע נעצר.</p>
+<h3>3. הכוכבים לפי המרחק מן השמש</h3>
+<div class="tw"><table class="lab"><tr><th>כוכב</th><th>אז</th><th>מה קרה לליבה</th><th>סימן מדוד היום</th><th>היום</th></tr><tr><td>חמה</td><td>מהירה; לא ידוע בכמה — הייתה בגודל של בערך כדור הארץ (ראו ערך <a href="enc_mercury_he.html">ג-4.1.08</a>)</td><td>התייבשה מוקדם מחום השמש; המנוע כמעט כבה</td><td>שדה מגנטי חלש מאוד</td><td>1,408 שעות</td></tr><tr><td>נוגה</td><td>מהירה; לא ידוע בכמה</td><td>התייבשה מוקדם מחום השמש; המנוע כבה</td><td>אין שדה מגנטי</td><td>5,833 שעות, בכיוון הפוך</td></tr><tr><td>כדור הארץ</td><td>5.5 שעות (ראו ערך <a href="enc_spinrate_he.html">ב-1.11</a>)</td><td>הליבה עדיין חמה; הבלם העיקרי — הירח</td><td>שדה מגנטי חזק; חום פנימי כ-0.09 וואט/מ"ר</td><td>23.93 שעות</td></tr><tr><td>מאדים</td><td><bdi dir="ltr">7–9</bdi> שעות (ראו ערך <a href="enc_myoung_he.html">ג-3.1.02</a>)</td><td>מנוע קצר חיים — הליבה קפאה זמן קצר אחרי שנבנתה</td><td>שדה מגנטי כללי היה לו רק לפני כ-4 מיליארד שנה ויותר</td><td>24.62 שעות</td></tr><tr><td>צדק</td><td><bdi dir="ltr">6.5–9.6</bdi> שעות</td><td>הכי מוגן — "שמיכת פוך" ומרחק טוב; התקרר הכי מעט</td><td>חום פנימי 5.44 וואט/מ"ר; השדה המגנטי החזק ביותר</td><td>9.93 שעות</td></tr><tr><td>שבתאי</td><td><bdi dir="ltr">6.0–10.5</bdi> שעות</td><td>מוגן, קצת יותר רחוק; התקרר מעט</td><td>חום פנימי 2.01</td><td>10.56 שעות</td></tr><tr><td>אורנוס</td><td><bdi dir="ltr">6.7–13</bdi> שעות</td><td>רחוק מן השמש — הליבה התקררה מן הקור, הכי הרבה; מעטפת הגז דקה</td><td>חום פנימי 0.04 (אולי אפס)</td><td>17.24 שעות</td></tr><tr><td>נפטון</td><td><bdi dir="ltr">5.9–8.6</bdi> שעות</td><td>רחוק מן השמש — הליבה התקררה מן הקור; מעטפת הגז דקה</td><td>חום פנימי 0.43</td><td>16.11 שעות</td></tr></table></div>
+<figure class="fig figpage" style="break-before:page;break-after:page;page-break-before:always;page-break-after:always"><img src="imgs/lef_g2_then_now.png" alt="" style="width:100%;height:auto;display:block"><figcaption>איור: מהירות הסיבוב של כוכבי הלכת, לפי המרחק מן השמש — אז (אדום: מספרי המודל לכדור הארץ ולמאדים, וטווחים לענקים) והיום (כחול: מדידה, NASA). סקלה לוגריתמית.</figcaption></figure>
+<p>בענקים "אז" הוא טווח בין שתי הערכות — שליש ממהירות הפירוק (המכנה המשותף של כדור הארץ ומאדים במודל), והחום שנפלט מול אנרגיית הסיבוב — מוגבל למהיר מן היום.</p>
+<h3>4. הענקים: החום והמהירות באותו סדר</h3>
+<p>הסדר נקבע במודל לפני שנבדקה המדידה: צדק &gt; שבתאי &gt; נפטון &gt; אורנוס. המדידה: החום הפנימי 5.44 &gt; 2.01 &gt; 0.43 &gt; 0.04 וואט/מ"ר, והיממה 9.9 &lt; 10.6 &lt; 16.1 &lt; 17.2 שעות. גם לכל קילוגרם של כוכב: 1 : 0.86 : 0.18 : 0.02. ככל שהליבה חמה יותר — הכוכב מהיר יותר. אורנוס ונפטון כמעט באותו גודל, ונפטון החם יותר גם מהיר יותר.</p>
+<figure class="fig figpage" style="break-before:page;break-after:page;page-break-before:always;page-break-after:always"><img src="imgs/lef_g1_giants_heat_spin.png" alt="" style="width:100%;height:auto;display:block"><figcaption>איור: ארבעת הענקים — החום הפנימי שיוצא מן הכוכב מול אורך היממה. ככל שהליבה חמה יותר, הכוכב מהיר יותר. חום פנימי: Pearl &amp; Conrath 1991 (וויאג'ר); יממה: NASA, Mankovich 2019. הקו האפור באורנוס — טווח השגיאה.</figcaption></figure>
+<h3>5. הירחים כמעט לא האטו את הכוכבים</h3>
+<p>כשמחזירים לכל כוכב את התנע שהירחים שלו מחזיקים, לפי המבנה של היום: כדור הארץ היה מסתובב היום פעם ב-4 שעות; צדק — 9.83 שעות במקום 9.93; שבתאי — 10.42 במקום 10.56; אורנוס — 17.06 במקום 17.24; מאדים — ללא שינוי. רק אצל כדור הארץ הירח הוא בלם ראשי; אצל כל השאר ההאטה באה מן המנוע.</p>
+<figure class="fig figpage" style="break-before:page;break-after:page;page-break-before:always;page-break-after:always"><img src="imgs/lef_g5_moons_momentum.png" alt="" style="width:100%;height:auto;display:block"><figcaption>איור: תנע הירחים במסלול, כאחוז מתנע הסיבוב של הכוכב. רק אצל כדור הארץ הירח מחזיק יותר תנע מן הכוכב (492%); אצל הענקים 1%–2%, ואצל מאדים 0.0001%. נפטון: טריטון מקיף בכיוון הפוך.</figcaption></figure>
+<h3>6. חמה ונוגה</h3>
+<p>"חמה ונוגה התייבשו מזמן" (זוהר, 5.12.2026). אצלן המנוע כבה מוקדם; החום המעט שיוצא מהן היום הוא שארית. הן האיטיות מכולן, וגאות השמש המשיכה להאט אותן (ראו ערך <a href="enc_mervenus_he.html">ג-4.1.01</a>).</p>
+</section>
+<section>
+<span class="lab">06 · RAW · THE AUTHOR'S WORDS</span>
+<h2>חומר גולמי של הכותב</h2>
+<p>כל מה שזוהר אמר על מהירות הסיבוב של כוכבי הלכת ועל מנוע הליבה, מילה במילה, לפי סדר הזמן.</p>
+<ul>
+<li><strong>3.11.2026 [סיבוב]:</strong> תכניס עמודה של שעות היום ואנחנו צריכים ליצור עמודה של מהירות סיבוב של אז לפי פרמטרים של מסה גודל תגיד אתה איך קובעים לפי המודל מהירות של כוכב צריך להיות מכנה משותף לכדור הארץ ולמאדים לשאר הכוכבים ואז להלביש על מהירות הסיבוב אז והיום את הטבלה המדהימה שעשית עכשיו</li>
+<li><strong>4.12.2026 [סיבוב]:</strong> לגבי מאיפה בא הסיבוב המהיר בהתחלה התשובה היא מנוע ליבה חמה ופעילה הסחרוריות כל אחת הייתה להן ליבונת קטנה שסובבה אותן כאשר התאחדו גם מהירות הסיבוב התאחדה</li>
+<li><strong>4.12.2026 [סיבוב]:</strong> גם ירח מאט וגם ליבה שקופאת מאטה יותר נכון היא לא מאטה היא הופכת להיות מנוע חלש עד שנעצר כשהליבה קופאת לחלוטין, התמיינות מאיצה היא לא גורם להאטה היא לא שחקן במהירות</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> יש לי הרגשה שאתה טועה בגדול לגבי הגזיים האלה אתה מדדת צפיפות חיצונית הצפיפות הפנימית שונה מהותית</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> אורנוס ונפטון גם הם גזיים?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> אז בוא ננתק כרגע בין יציאת ירחים למה שאנחנו מודדים עכשיו מהירות ההנחה שלנו כדור עגול לפני שהתעוות לאגס שם אני רוצה לדעת מהירויות של כל הכוכבים תעשה טבלה שוב של אז ועמודה הבאה היום</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> יש לך תנע של כולם שלפי זה אתה יכול לחשב?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> אז תנע לא עובד, מה כן עובד צפיפות?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> לפי היום האם כתוב איפה שהוא שארבעת אחרונים הם האטו לפי התקררות הליבה ? ההנחה הראשונית שכל בכוכבים או שהליבה התייבשה מהחום של השמש או שהליבה התקררה מהקור ורק הענקים הליבה התקררה פחות בעוד שצדק עטוף בשמיכת פוך ובמרחק מצויין משמש לא קר מידי ולא חם מידי הליבה שלו התקררה הכי פחות , שבתאי קצת רחוק יותר מהשמש לכן כן הליבה התקררה קצת אבל גם הוא מעט מוגן אורנוס ונפטון האטו כי הליבה התקררה כל זה במשך 4.5 מיליארד שנה</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> אתה לא צודק אני דיברתי על התקררות הליבה זה שהוא מתכווץ אם מתכווץ זה לא משפיע כמו התקררות ליבה כי מה שקבענו בעבר שמה שקובע את המהירות היא הליבה עצמה</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> מי אמר לך שהוא פולט הכי הרבה חום ,</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> ונלקח בחשבון המרחק מהשמש וחולשת הקרינה מהשמש ככל שמתרחקים?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> לא צריך חום אים אני אומר מתקרר אזה הוא פחות חם מבחינת הפילוסופיה שלי קור זה דבר קיים ללא אנרגיה חום הוא אנרגיה האנרגיה הזו יכולה לדעוך להיעלם קור לא נעלם ללא תוספת אנרגיה ללא אנרגיה הקור קיים</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> למה לא לפי סדר המרחק קלודדדד</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> אז התיאוריה שלי נכונה לא ידעתי את המדידות האלה</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> למה רק 4 כולם הסתדרו</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> למה אתה חושב שצדק לא הסתובב יותר מהר למה אתה לא חושב שהוא התקרר אני מבין שליבתו חזקה אבל היא הייתה יותר חזקה?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> אולי לפי מהירות הפליטה אתה יכול לחשב בוא נניח שהפליטה היא אותה פליטה במשך 4.5 מיליארד שנה מה החישוב מראה</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> או אתה אומר ככל שחוזרים בזמן הפליטה הייתה חזקה יותר וזה נכון בוא נחשוב כמה והאם זה שונה ברמת המסה האם מסה גדולה משחררת או פולטת אחרת יחסית לא בכמות אלא יחסי</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> חמה ונוגה התייבשו מזמן</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> תגיד כשאנחנו אומרים היום האם אתה יכול לנקות לי את הירחים ולהגיד לי באיזה מהירות הם היו מסתובבים היום ללא ירחים לכלכוכבי הלכת</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> כל הירחים קטנים בכוכבים אחרים?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> לקחת בחשבון שההתמיינו והיווצרות מנוע לוקח קצת זמן ?</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> בוא נאמר בערךחצ מיליארד שנה בין 4.5 ל5 המנוע נבנה</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> ואני לא מדב ררק על כדור הארץ אני מדבר על כל כוכבי הלכת</li>
+<li><strong>5.12.2026 [סיבוב]:</strong> לגבי אורנוס ונפטון תוסיף את הסיבה התקרר</li>
+</ul>
+</section>
+<section>
+<span class="lab">07 · LINKS</span>
+<h2>קישורים</h2>
+<ul>
+<li><strong>מושגים קשורים:</strong> <a href="enc_spinrate_he.html">ב-1.11 · מהירות הסיבוב של כדור הארץ הצעיר והאטתה</a> · <a href="enc_sorting_he.html">ב-1.10 · התמיינות</a> · <a href="enc_onemech_he.html">ב-1.08 · כבידה וסיבוב נולדים עם המסה</a> · <a href="enc_mervenus_he.html">ג-4.1.01 · מרקורי ונוגה</a> · <a href="enc_giantsinner_he.html">ג-4.1.02 · הענקים והגוף הפנימי</a> · <a href="enc_waterline_he.html">ג-4.1.05 · כמה מים ברחו דרך הקו</a> · <a href="enc_mercury_he.html">ג-4.1.08 · חמה: ענקית שהתאדתה</a>.</li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>מקורות</h2>
+<h3>מאמרי מודל LEF</h3>
+<ul></ul>
+<h3>ספרות ונתונים מבחוץ</h3>
+<ol dir="ltr" style="text-align:left;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Pearl, J. C., & Conrath, B. J. (1991). The albedo, effective temperature, and energy balance of Neptune, as determined from Voyager data. Journal of Geophysical Research, 96(S01), 18921–18930. <a href="https://doi.org/10.1029/91JA01087" rel="noopener">doi.org/10.1029/91JA01087</a></li><li>Mankovich, C., Marley, M. S., Fortney, J. J., & Movshovitz, N. (2019). Cassini ring seismology as a probe of Saturn's interior. I. Rigid rotation. The Astrophysical Journal, 871, 1. <a href="https://doi.org/10.3847/1538-4357/aaf798" rel="noopener">doi.org/10.3847/1538-4357/aaf798</a></li><li>Batygin, K. (2018). On the terminal rotation rates of giant planets. The Astronomical Journal, 155, 178. <a href="https://doi.org/10.3847/1538-3881/aab54e" rel="noopener">doi.org/10.3847/1538-3881/aab54e</a></li></ol>
+<p style="font-size:14px;color:#5b6676">חישובים שמסומנים "חישוב" עם תאריך נעשו לצורך הערך, על בסיס הנתונים והמקורות שלמעלה.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script src="lefpeek.js" defer></script>
+</body>
+</html>
