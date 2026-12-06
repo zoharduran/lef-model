@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הבסיס הרחב: התמיכה המכנית ונקודת הניתוק — האנציקלופדיה של מודל LEF</title>
+<meta name="author" content="זוהר דוראן"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:right}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:0 6px 6px 0}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:0 6px 6px 0}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:right;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:right;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:right;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:right;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:right!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+
+
+
+
+
+
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:left;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta name="description" content="ערך ג-1.3.49 באנציקלופדיה של מודל LEF: הגוף על קצה האגס היה בתוך גבול רוש — הגאות הייתה אמורה לפרק אותו. מה שהחזיק אותו הוא בסיס רחב, 6,000 ק&quot;מ, שהצטמצם ל-3,000, כמו טיפה צמיגה שתלויה על קצה מזרק. ברגע שמרכז המסה הגיע לקו — הבסיס הרפה.">
+<link rel="canonical" href="https://lef-model.com/enc_broadbase_he.html"><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-right:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-right:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="rtl"><div class="in"><a class="home" href="index-he.html">THE LEF MODEL</a><span><a href="encyclopedia-he.html">האנציקלופדיה</a> · <a href="encyclopedia-toc-he.html">תוכן העניינים</a> · <span dir="ltr">ג-1.3.49</span> · <a href="LEF_enc_broadbase_HE.pdf">PDF</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · עץ התעלומות · הירח · המכתשים · הקטבים</p>
+<h1>הבסיס הרחב: מה החזיק את הגוף בתוך גבול רוש</h1>
+<p>ערך · ג-1.3.49 · הרעיון: זוהר דוראן (ספטמבר–דצמבר 2026) · מבוסס על מאמרים 3, 7 ו-13</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">מיקום בעץ</span>
+<p style="margin:0">מודל LEF ← עץ התעלומות ← 1. הירח ← 1.3 המכתשים ← הבסיס הרחב: התמיכה המכנית ונקודת הניתוק · בסיפור: <a href="enc_story_he.html#c9">א-09</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>מה זה</h2>
+<p>כשהגוף ישב על קצה האגס, הוא היה קרוב מאוד לכדור הארץ — בתוך גבול רוש, המרחק שבו הגאות חזקה מן הכבידה העצמית של גוף נוזלי ויכולה לפרק אותו. אז למה הוא לא התפרק? לפי מאמר 7, כי הוא לא היה נוזל חופשי: הוא היה מעוגן על בסיס רחב — בהתחלה 6,000 ק"מ, ואחר כך 3,000. הבסיס נשא את ההפרש בין מה שהגאות דרשה לבין מה שהכבידה של הגוף יכלה לתת. כמו טיפה צמיגה שתלויה על קצה מזרק: היא שומרת על הצורה שלה כל עוד הפתח מחזיק אותה. כשמרכז המסה הגיע לקו הקורוטציה, הבסיס הרפה, והגוף השתחרר — ומאז הקליפה הקשיחה שלו נשאה את העומס לבדה.</p>
+<ul>
+<li><strong>מונח — גבול רוש:</strong> המרחק שבתוכו הגאות של גוף גדול יכולה לפרק גוף קטן שאין לו חוזק (ראו ערך <a href="enc_roche_he.html">ב-2.05</a>).</li>
+<li><strong>מונח — מדד העומס (k):</strong> כמה חזקה הגאות על הגוף ביחס לכבידה שלו. מעל 0.09 — נוזל חופשי היה מתפרק.</li>
+</ul>
+<p>הערך עוסק בשאלות: למה הגוף לא התפרק בתוך גבול רוש; איך הבסיס השתנה; ומה קרה ברגע הניתוק.</p>
+<p>הערך אינו עוסק בגבול רוש עצמו (ראו ערך <a href="enc_roche_he.html">ב-2.05</a>), במעבר מן החיבור למסלול (ראו ערך <a href="enc_linetoorbit_he.html">ב-2.09</a>), בכבידה כמנוע (ראו ערך <a href="enc_gravengine_he.html">ג-1.3.48</a>) ובמה שנע ומה שלא (ראו ערך <a href="enc_whatmoves_he.html">ב-3.13</a>).</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>מה נמדד</h2>
+<ul>
+<li>גבול רוש הנוזלי לירח סביב כדור הארץ של היום — כ-18,000 ק"מ; הקשיח — כ-9,500 ק"מ (תלוי בצפיפות).</li>
+<li>שביט Shoemaker–Levy 9 התפרק ב-1992 כשעבר קרוב לצדק, בתוך גבול רוש, ל-21 חלקים.</li>
+<li>ירחים קטנים קרובים מאוד לכוכביהם — למשל Pan ו-Atlas של שבתאי — שורדים בתוך גבול רוש הנוזלי, כי יש להם חוזק.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>המדע המקובל</h2>
+<ul>
+<li>גוף נוזלי חופשי בתוך גבול רוש מתפרק. גוף מוצק, עם חוזק, יכול לשרוד בתוכו.</li>
+<li>במודל ההתנגשות, הירח נבנה מחוץ לגבול רוש, מחומר שהיה בתוכו והתפזר החוצה.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>מודל LEF</h2>
+<ul>
+<li><strong>העומס היה גבוה מסף הנוזל:</strong> לאורך כל ההיפרדות, העומס הגאותי על הגוף היה גבוה מן הסף של נוזל חופשי (0.09). בשיא — כשהגוף נעשה גוף משלו בגבול רוש הקשיח (12,994 ק"מ) — הוא הגיע ל-0.67, פי שבעה מן הסף (מאמר 7).</li>
+<li><strong>הבסיס החזיק:</strong> הגוף ניצל מקריעה כי היה מעוגן על בסיס קשיח ברוחב 6,000 ק"מ — "כמו טיפת נוזל צמיגה התלויה על קצהו של מזרק" (מאמר 7).</li>
+<li><strong>הבסיס מצטמצם:</strong> "קוטר הבסיס שלה 6,000 ק"מ; אזור הניתוק… כ-3,000 ק"מ" (זוהר, 13.9.2026). "הבסיס מתכנס… ויוצר את התפר… עד שמגיע ל-3,000" (זוהר, 17.9.2026). הגוף שמר על יציבות כי העומס צנח בחדות עם המרחק — בחזקה שלישית (מאמר 7).</li>
+<li><strong>הבסיס מחזיק אחרי שהכוחות "שחררו":</strong> "הבסיס מחזיק את הגוף לאחר שהגוף כבר בעצם השתחרר מבחינת כבידה וגאות" (זוהר, 22.9.2026).</li>
+<li><strong>הניתוק:</strong> "באיזשהו שלב נקודת החיבור לא עמדה בלחץ ב-3,000, ונוצר הפיקוק החוצה, מחוץ לקורוטציה, עם חוט קצר של כבידה שמחבר ביניהם" (זוהר, 1.10.2026).</li>
+<li><strong>כדור על עמוד:</strong> "זה כמו כדור רגל על עמוד עם כיפה, כאשר הוא מעוך על הכיפה" (זוהר, 9.10.2026).</li>
+<li><strong>אחרי השחרור — הקליפה:</strong> הגוף משתחרר עמוק בתוך גבול הנוזל (כ-23,200 ק"מ בצפיפות השחרור). מכאן הקליפה החיצונית, שהתקשתה, נושאת לבדה את העומס (מאמר 7).</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>המנגנון במילים</h2>
+<h3>1. מסה בקצה</h3>
+<p>חומר מצטבר בקצה האגס, כ-9,000 ק"מ ממרכז כדור הארץ. הבסיס רחב — 6,000 ק"מ.</p>
+<h3>2. גוף משלו</h3>
+<p>המסה נעשית גוף בפני עצמו, פחוס. העומס הגאותי עליו בשיא — פי שבעה ממה שנוזל חופשי היה עומד בו. הבסיס הרחב מחזיק.</p>
+<h3>3. הבסיס מצטמצם</h3>
+<p>הגוף נפחס ונדחף החוצה על הקצה. הבסיס מצטמצם ל-3,000 ק"מ. הגאות נחלשת מהר עם המרחק, והגוף נשאר יציב.</p>
+<h3>4. הקו</h3>
+<p>מרכז המסה מגיע לקו הקורוטציה, כ-16,400 ק"מ. הבסיס מרפה לגמרי. הגוף נקרע כ-210 ק"מ מעבר לקו.</p>
+<h3>5. לבד</h3>
+<p>עכשיו אין בסיס. הקליפה הקשיחה נושאת את העומס, עד שהגוף מתרחק מעבר לגבול הנוזל.</p>
+</section>
+<section>
+<span class="lab">06 · TABLE</span>
+<h2>טבלה: העומס הגאותי ורוחב הבסיס לפי המרחק</h2>
+<div class="tw"><table class="lab"><tr><th>מרחק</th><th>שלב</th><th>צפיפות</th><th>עומס גאותי (k)</th><th>רוחב הבסיס</th></tr><tr><td>8,991 ק"מ</td><td>מסה שהתאספה בקצה האגס</td><td>1,300 ק"ג/מ"ק</td><td>2.01</td><td>6,000 ק"מ</td></tr><tr><td>12,994 ק"מ</td><td>גוף משלו, פחוס (גבול רוש הקשיח)</td><td>1,300 ק"ג/מ"ק</td><td>0.67 — שיא</td><td>6,000 ק"מ</td></tr><tr><td>כ-14,100 ק"מ</td><td>הצד הרחוק חוצה את הקו</td><td>כ-1,500 ק"ג/מ"ק</td><td>0.45</td><td>כ-4,000 ק"מ</td></tr><tr><td>עד 16,400 ק"מ</td><td>שיא הפחיסות</td><td>כ-1,700 ק"ג/מ"ק</td><td>פחות מ-0.30</td><td>3,000 ק"מ</td></tr><tr><td>16,400 ק"מ</td><td>מרכז המסה על הקו</td><td>כ-1,700 ק"ג/מ"ק</td><td>0.26</td><td>מרפה ברגע השחרור</td></tr><tr><td>כ-23,200 ק"מ</td><td>גבול הנוזל בצפיפות השחרור</td><td>כ-1,700 ק"ג/מ"ק</td><td>0.09</td><td>— (הקליפה מחזיקה)</td></tr></table></div>
+<p>הטבלה נקראת מלמעלה למטה: ככל שהגוף מתרחק, העומס הגאותי יורד, והבסיס מצטמצם. סף הנוזל, 0.09, מושג רק הרבה אחרי השחרור — עד אז, הבסיס ואחר כך הקליפה מחזיקים (מאמר 7).</p>
+</section>
+<section>
+<span class="lab">07 · CONSIDERED AND REJECTED</span>
+<h2>מה חשבנו ושללנו — ולמה</h2>
+<ul>
+<li><strong>"הגוף היה נוזל חופשי בתוך גבול רוש" — נשלל:</strong> הוא היה מתפרק; הבסיס הרחב והקליפה החזיקו אותו (מאמר 7).</li>
+<li><strong>"צינור צר החזיק את הגוף" — נשלל:</strong> רק בסיס רחב, חם ומסיבי יכול לשאת את העומס (מאמר 3; ראו ערך ב-2.10).</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · PREDICTIONS · OPEN</span>
+<h2>מה המודל צופה ומה פתוח</h2>
+<ul>
+<li>באזור המגע של הצד הקרוב יימצאו עדויות לבסיס שנקרע — קרום דק, חם, וחומר שנמשך.</li>
+<li><strong>פתוח:</strong> חישוב מלא של המאמצים בבסיס, בגוף ובקליפה לאורך כל הדרך (מאמר 14, נושאים 12, 13, 18).</li>
+</ul>
+</section>
+<section id="raw">
+<span class="lab">09 · RAW · THE AUTHOR'S WORDS</span>
+<h2>חומר גולמי של הכותב</h2>
+<details class="rawq"><summary>לפתיחת דברי זוהר — 6 ציטוטים, מילה במילה</summary>
+<p>כל מה שזוהר אמר על הבסיס, המגע והניתוק, מילה במילה, לפי נושא — מן הייצוא המלא של השיחות (<bdi dir="ltr">9.9–6.12.2026</bdi>).</p>
+<p>1. הבסיס מ-6000 ל-3000:</p>
+<ul>
+<li>17.09.2026 10:06: זה לא תפר זה המיספרה 6000 שהקטבים נוצרו איפה שהוא עליה בהמשך הדרך התפר הוא תפר הוא לא קשור התפר ונקודת המגע הם כבר למטה קרוב לארץ יחסית לקטבים שהם במרח חצי קוטר</li>
+<li>17.09.2026 10:11: כן בדיוק והבסיס מתכנס בלי קשר לקטבים ויוצר את התפר שמוצר כל הזמן עד שמגיע ל3000 אבל הקטבים נישארים במקומם ואוספים חומר עכשיו תסביר לי מה יוצר את האיסוף הגיאומטריה איסוף חיצוני או הכבידה המתהוה איסוף פנמי</li>
+<li>13.09.2026 08:05: טוב תראה אני רואה המיספירה יותר מאשר יריעה שנכרכה המיספירה שהיא במצב אמצע קוטר הבסיס שלה 6000 ק"מ איזור הניתוק זה מה שרשמנו למעלה כ3000 ק"מאם אנחנו משטחים את ההמיספירה אנחנו מגיעים לשטח האוקיאנוס השקט ההמיספירה ניזוניה מפתחי ימות חיצוניות המפרישות חומר החוצא בין אים זה בזרימה החוצא ובין אם זה בירי חומר שחוזר ועושה מכתשים יש כשבע ימות או פיות שדרכן עבר החומר אל הימות הישנות כארבעה או חמישה במעבר בוא נחלק את התהליך למספר שלבים שלב 1 זה השלב השטוח לגמרי שלב 2 זה התרוממות להמיספירה שלב 3 זה התרוממות ל24% שלב 4 זה ניתוק אז בין השלב הראשון לשני היו ימות מזינות שהן גם הבינוניות וגם החדשות שהזינו אל פתחי הימות הישנות את החומר החוצא בין שלב 2 לשלב 3 הימות הבינוניות נחשפות ואני לא יודע להגיד אם הם הפכו לימות מפרישות חומר נראה לי שכן אבל בוודאות הן נחשפו לאויר בין שלב 3 לשלב 4 עם הניתוק נחשפו הימות שאנו מכירים החדשות והגדולות ביותר שבוודאות הן אחרי סערת המאגמה ולא הפרישו חומר לעולם חומר רק עבר דרכן כאשר היו מכוסות</li>
+</ul>
+<p>2. הבסיס מחזיק אחרי השחרור מבחינת הכוחות:</p>
+<ul>
+<li>22.09.2026 20:00: הבסיס מחזיק את הגוף לאחר שהגוף כבר בעצם השתחרר מבחינת כבידה וגאות</li>
+</ul>
+<p>3. נקודת החיבור לא עמדה בלחץ:</p>
+<ul>
+<li>01.10.2026 21:53: חכה לא הסברתי לך הלחץ היה חזק כל הזמן והוא נאטם על ידי הגבעה שתהיה בעתיד הירח הלחץ הרים את הגבעה והמשיך להרים את הבליטה הבסיס היה 6000 ואחכ המשיך להתרומם ולתפוח מהלחץ הפנמי באיזה שהוא שלב נקודת החיבור לא עמדה בלחץ ב3000 ונוצר הפיקוק החוצא מחוץ לקורוטציה עם חוט קצר כבידה שמחבר בניהם יוצר מקלעת ומרחיק את הירח בכךל סיבוב</li>
+</ul>
+<p>4. כדור רגל על עמוד:</p>
+<ul>
+<li>09.10.2026 08:13: אתה כל הזמן שוכח ואתה מביא לי בעיות שלא היו אני אמרתי לא פעם שזה כמו כדור רגל על עמוד עם כיפה כאשר הוא מעוך על הכיפה אז יש לנו 2 כיפות אחת נוגעת בעמוד וכיפה חיצונית של הכדור שנמצאת מעל הכיפה שנוגע כאילו 2 כיפות אחת על גבי השניה והיות והבסיס 6000 הוא צמוד לעמוד הוא לא ישר והיות והוא צמוד גם הכיפה העליונה נשארת קטנה מה שקורה זה שהכיפה נשראת קטנה עם ההתעגלות הגדול מתעגל הכיפה התחתונה מתקלפת ואז נעשה כדור שהופך לפחוס וחומר יוצא ויושב עליו בעודו פחוס ואז באה הירידה מהפחיסות והכל מתכווץ מעט בין הישיבה על האגס 6000 לבין הישיבה 3000 לוקח זמן רב ה3000 מתנתק בשחרור ה6000 מתקלף עם ההתעגלות הראשונית ומגיע ל3000 ונשאר שם אבל זה תהליך רציף</li>
+</ul>
+</details>
+<p class="rawlink">הציטוטים המלאים — בערך המקוון: <a href="https://lef-model.com/enc_broadbase_he.html#raw">https://lef-model.com/enc_broadbase_he.html#raw</a></p>
+</section>
+<section>
+<span class="lab">10 · LINKS</span>
+<h2>קישורים</h2>
+<ul>
+<li><strong>מושגים קשורים:</strong> <a href="enc_roche_he.html">ב-2.05 · גבול רוש</a> · <a href="enc_linetoorbit_he.html">ב-2.09 · מן הקו אל המסלול: הגבול בין החיבור למסלול</a> · <a href="enc_whatmoves_he.html">ב-3.13 · מה נע ומה לא</a></li>
+<li><strong>ערכים:</strong> <a href="enc_gravengine_he.html">ג-1.3.48 · הכבידה כמנוע: פרופיל המדרון ומאזן האנרגיה</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>מקורות</h2>
+<h3>מאמרי מודל LEF</h3>
+<ul><li><a href="paper03_he.html">מאמר 3 · מנגנון LEF בפועל</a></li><li><a href="paper07_he.html">מאמר 7 · הקטבים</a></li></ul>
+<h3>ספרות ונתונים מבחוץ</h3>
+<ol dir="ltr" style="text-align:left;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Robbins, S. J. (2019). A new global database of lunar impact craters >1–2 km. Journal of Geophysical Research: Planets, 124, 871–892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li></ol>
+<p style="font-size:14px;color:#5b6676">חישובים שמסומנים "חישוב" עם תאריך נעשו לצורך הערך, על בסיס הנתונים והמקורות שלמעלה.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script src="lefpeek.js" defer></script>
+</body>
+</html>
