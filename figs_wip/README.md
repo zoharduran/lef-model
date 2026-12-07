@@ -15,3 +15,4 @@ Standing wish (7.12.2026): many figures per entry; the figure stage comes after 
 - spa_dome_collapse_cross_section.svg — before / heat / after cross-section, residual depth (ג-1.4.16)
 - spa_measured_profile.png — measured only: surface height vs crust-only (residual) and porosity at 10 km, centre to beyond rim (ג-1.4.16)
 - spa_cross_section_measured.png — cross-section built from measurements: surface, crust-only line, crust base (Airy from crust-only heights, 45 km outside assumed), porosity band (ג-1.4.16)
+- spa_k_th_maps.png — Q10 (ג-1.4.17): Th, K and K/Th maps around SPA from Lunar Prospector GRS 2°, plus K against Th (one line, K≈346·Th+154, r=0.75). Discussion figure.
