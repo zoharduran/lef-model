@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>From Release Coordinates to an Ellipse — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry B-4.06 of The LEF Model Encyclopedia: at the moment of release, distance and speed determine the orbit. A single number, B, gives the size and shape of the ellipse; latitude slows the speed and tilts the plane — release from 22.5° gives an inclination of 22.5°. Tables by latitude and by outward speed." name="description"/>
+<link href="https://lef-model.com/enc_releaseellipse_en.html" rel="canonical"/><meta content="893d8adccfe63a37" name="lef-source-hash"/><link href="https://lef-model.com/enc_releaseellipse_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">B-4.06</span> · <a href="LEF_enc_releaseellipse_EN.pdf">PDF</a> · <a href="enc_releaseellipse_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · THE TOOLBOX · THE ORBIT</p>
+<h1>From Release Coordinates to an Ellipse: Distance, Speed and Latitude Determine the Orbit</h1>
+<p>Concept entry · B-4.06 · Based on Paper 4</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">The LEF model → The Toolbox → 4. The orbit → From release coordinates to an ellipse · In the story: <a href="enc_story_he.html#c7">Stage 1 (A-07)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>What is it</h2>
+<p>The moment the Moon is released from the pear, it is a free body. From that moment, its orbit is determined by its position and velocity — six numbers: three for position and three for velocity. This entry explains how to get from them to the first orbit — an ellipse around the Earth. In the simple case, in which the Moon at the moment of release moves only sideways, with no inward or outward speed, the size and shape of the ellipse are set by the distance and by a single number: the ratio between the square of the speed the spin gave the Moon and the square of the circular-orbit speed at the same distance. The latitude of release determines two more things: how much speed the spin gives, and at what inclination the orbit leaves.</p>
+<ul>
+<li><strong>Term — the semi-major axis (a):</strong> half the long diameter of the ellipse — the mean of the closest and farthest distances. It sets the orbital period.</li>
+<li><strong>Term — eccentricity (e):</strong> how stretched the ellipse is. 0 — a circle; close to 1 — a long, narrow ellipse.</li>
+<li><strong>Term — perigee and apogee:</strong> the point of the orbit closest to the Earth, and the farthest.</li>
+<li><strong>Term — orbital inclination (i):</strong> the angle between the orbital plane and the plane of the Earth's equator.</li>
+<li><strong>Term — B:</strong> the ratio between the square of the sideways speed at the moment of release and the square of the circular speed at the same distance. B = 1 — a circle.</li>
+</ul>
+<p>This entry deals with the questions: which numbers define an orbit; how the orbit is calculated from the moment of release; and why latitude makes a difference — in speed and in plane.</p>
+<p>This entry does not deal with the release state the model adopts (see entry <a href="enc_releasestate_en.html">B-4.07</a>), with the transition from attachment to orbit (see entry <a href="enc_linetoorbit_en.html">B-2.09</a>), with the 22.5° latitude itself (see entry <a href="enc_paleolat_he.html">B-4.11</a>), with the Roche limit (see entry <a href="enc_roche_en.html">B-2.05</a>) or with the later evolution of the orbit (see entries B-4.08 and B-4.09).</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<ul>
+<li><strong>The Moon's orbit today:</strong> a semi-major axis of about 384,400 km, eccentricity 0.0549 — almost a circle. On average, perigee is about 363,300 km and apogee about 405,500 km; in practice they vary from month to month because of the Sun's pull (NASA).</li>
+<li>The plane of the Moon's orbit is inclined today by 5.145° to the plane of the Earth's orbit around the Sun.</li>
+<li><strong>Satellite orbits are set in exactly this way:</strong> position and velocity at the moment of engine cut-off. A satellite released at a speed slightly above circular enters an ellipse in which the release point is the closest; a satellite launched from a given latitude and moving east enters an orbit whose inclination is at least equal to the latitude.</li>
+<li>Lunar laser ranging and the JPL ephemerides (DE440) give the masses of the Earth and the Moon very precisely; the two-body calculation uses the sum of the masses (Park et al., 2021).</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<ul>
+<li>In the two-body problem — two masses attracting each other — the orbit is a conic section: circle, ellipse, parabola or hyperbola, according to the energy (Murray &amp; Dermott 1999).</li>
+<li>A body released with no velocity toward or away from the Earth, and with a tangential speed exactly equal to the circular orbital speed, is in a circular orbit. Slower than that — it begins to fall, and the release point is the apogee. Faster — it moves away, and the release point is the perigee. At √2 times the circular speed it escapes.</li>
+<li>The orbital plane always passes through the Earth's centre, and contains the position and the velocity at the moment of release. A body moving east at a given latitude enters an orbit whose inclination equals the latitude, and the release point is its most northerly (or southerly) point.</li>
+<li>The two-body formulas assume the gravity field of a point. Near a flattened planet, and especially near a non-spherical body, the field is different, and the real orbit departs from the ellipse — this is checked by numerical calculation.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF model</h2>
+<ul>
+<li><strong>One number for size and shape:</strong> B is the ratio between the square of the eastward speed the spin gave the Moon and the square of the circular speed at the same distance. B = 1 — a circle; B less than 1 — too slow, release at apogee; B between 1 and 2 — too fast, release at perigee; B = 2 — escape (Paper 4).</li>
+<li><strong>The formula, when there is no inward or outward speed:</strong> the semi-major axis = the distance divided by (2 minus B); the eccentricity = the difference between B and 1, in absolute value (Paper 4).</li>
+<li><strong>Latitude slows:</strong> a body at a latitude circles the axis at a smaller distance — the distance times the cosine of the latitude. So the same distance from the Earth's centre gives, at latitude 22.5°, less speed: B = 0.854, and the ellipse is stretched (e = 0.146) (Paper 4).</li>
+<li><strong>Latitude tilts the plane:</strong> eastward release from latitude 22.5° gives an orbit inclined by 22.5° to the equator. The release point is the most northerly point of the orbit, and the perigee — beyond the Earth, in the south.</li>
+<li><strong>The circular distance at a latitude:</strong> to get B = 1 at latitude 22.5°, one has to move farther out — not 16,399 km but 17,288 km. This is the "corotation line adjusted for latitude" of Paper 4. It is a distance at which the speed is enough for a circle, and not a corotation line in the full sense: a circular orbit there goes round in 6.25 hours, not in a 5.77-hour day.</li>
+<li><strong>The 22.5 comes from the contact:</strong> the contact point marked on the Moon gives a latitude of 22.5° (see entry <a href="enc_paleolat_he.html">B-4.11</a>).</li>
+<li><strong>The line is an active player:</strong> the corotation line separates, but it is not fixed — it moves with circumstances, for example when the spin slows ("the ballerina") or when the material differentiates. It changes the rules of the game: when the pear reaches it, the Moon detaches, and the mass that pulled the pear outward leaves it. From that moment nothing continues to lengthen the pear, and it goes back in. As long as the line did not stand in its way, the pear grew. And had the line been a little farther out, the Moon — because of drying, differentiation and the slowing of the spin — would have gone back with all its mass into the Earth, adding giant continents to it.</li>
+<li><strong>A cork on a string:</strong> the Moon detaches like a cork still tied to a string — the string keeps it rotating and carries it into orbit. In this entry's calculation, the string is the attachment until the moment of release: it gives the Moon the speed of the spin. From the moment of release, only gravity determines the orbit.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. What there is at the moment of release</h3>
+<p>Three things: the distance of the Moon's centre of mass from the Earth's centre; its latitude; and the Earth's spin rate at that moment. In the simple case the Moon moves east, together with the spin, with no inward or outward speed.</p>
+<h3>2. The speed</h3>
+<p>The eastward speed is the spin rate times the distance from the axis. At a latitude, the distance from the axis is smaller — and so is the speed.</p>
+<h3>3. The comparison</h3>
+<p>This speed is compared with the speed a circular orbit needs at the same distance — around the mass of the Earth and the Moon together. The ratio of the squares is B.</p>
+<h3>4. The ellipse</h3>
+<p>From B and the distance come the size and shape of the ellipse, and whether the release point is the farthest or the closest. From the latitude comes the plane: an inclination equal to the latitude.</p>
+<h3>5. If there is also an outward push</h3>
+<p>If at the moment of detachment the Moon also moves outward (or inward), the ellipse is more stretched, and the release point is no longer the closest or farthest — it lies somewhere between them (see table).</p>
+<h3>6. The circular distance at a latitude</h3>
+<p>For the speed to be exactly circular at latitude 22.5°, the Moon has to be farther out — about 17,300 km instead of about 16,400.</p>
+<h3>7. After release</h3>
+<p>The ellipse is the picture of the first moment. What happens afterwards — the tide, the Earth's flattening and the Sun — changes it (see entries B-4.08 and B-4.09).</p>
+</section>
+<section>
+<span class="lab">06 · TABLE</span>
+<h2>Table: the orbit by latitude, at the same distance</h2>
+<div class="tw"><table class="lab"><tr><th>Latitude</th><th>B</th><th>Eccentricity</th><th>Semi-major axis</th><th>Perigee</th><th>Apogee (the release point)</th><th>Orbital inclination</th><th>Orbital period</th><th>Relative to the day</th></tr><tr><td>0°</td><td>1.000</td><td>0</td><td>16,399 km</td><td>16,399 km</td><td>16,399 km</td><td>0°</td><td>5.77 hours</td><td>1.00</td></tr><tr><td>10°</td><td>0.970</td><td>0.030</td><td>15,919 km</td><td>15,439 km</td><td>16,399 km</td><td>10°</td><td>5.52 hours</td><td>0.96</td></tr><tr><td>22.5°</td><td>0.854</td><td>0.146</td><td>14,304 km</td><td>12,209 km</td><td>16,399 km</td><td>22.5°</td><td>4.70 hours</td><td>0.81</td></tr><tr><td>30°</td><td>0.750</td><td>0.250</td><td>13,119 km</td><td>9,839 km</td><td>16,399 km</td><td>30°</td><td>4.13 hours</td><td>0.72</td></tr><tr><td>45°</td><td>0.500</td><td>0.500</td><td>10,933 km</td><td>5,466 km</td><td>16,399 km</td><td>45°</td><td>3.14 hours</td><td>0.54</td></tr></table></div>
+<p>The table reads from top to bottom. All the rows are released at the same distance from the Earth's centre — 16,399 km, the circular distance at the equator at a 5.77-hour day, with the attracting mass that of the Earth and the Moon together (with the Earth's mass alone: 16,332 km). The higher the latitude, the slower than circular the body moves. It enters an ellipse in which the release point is the farthest, and the perigee dives inward. At 45° the perigee is already below the Earth's surface. The last column matters: as long as the orbital period is shorter than the day, the Moon circles faster than the spin, and the tide draws it inward. So at latitude 22.5° release has to be farther out (see entry <a href="enc_releasestate_en.html">B-4.07</a>).</p>
+</section>
+<section>
+<span class="lab">07 · TABLE</span>
+<h2>Table: when there is also an outward speed at the moment of detachment</h2>
+<div class="tw"><table class="lab"><tr><th>Outward speed (relative to circular speed)</th><th>How many metres per second</th><th>At the equator (B = 1): eccentricity</th><th>Perigee–apogee</th><th>At 22.5° (B = 0.854): eccentricity</th><th>Perigee–apogee</th></tr><tr><td>0</td><td>0</td><td>0</td><td><bdi dir="ltr">16,399–16,399</bdi> km</td><td>0.146</td><td><bdi dir="ltr">12,210–16,399</bdi> km</td></tr><tr><td>5%</td><td>about 250</td><td>0.050</td><td><bdi dir="ltr">15,618–17,262</bdi> km</td><td>0.154</td><td><bdi dir="ltr">12,135–16,537</bdi> km</td></tr><tr><td>10%</td><td>about 500</td><td>0.100</td><td><bdi dir="ltr">14,908–18,221</bdi> km</td><td>0.173</td><td><bdi dir="ltr">11,932–16,929</bdi> km</td></tr><tr><td>20%</td><td>about 990</td><td>0.200</td><td><bdi dir="ltr">13,666–20,499</bdi> km</td><td>0.236</td><td><bdi dir="ltr">11,328–18,316</bdi> km</td></tr><tr><td>30%</td><td>about 1,490</td><td>0.300</td><td><bdi dir="ltr">12,615–23,427</bdi> km</td><td>0.313</td><td><bdi dir="ltr">10,657–20,389</bdi> km</td></tr></table></div>
+<p>The table reads from top to bottom: the faster the Moon moves outward at the moment of detachment, the more stretched the ellipse — the apogee moves farther out and the perigee closer in. The circular speed at 16,399 km is about 4,960 metres per second. The formula: the square of the eccentricity = the square of the difference between B and 1, plus B times the square of the ratio of the outward speed. An outward push alone does not circularise an orbit — it adds stretch to it.</p>
+</section>
+<section>
+<span class="lab">08 · CONSIDERED AND REJECTED</span>
+<h2>What we considered and ruled out — and why</h2>
+<ul>
+<li><strong>"The equatorial corotation line also applies at a latitude" — ruled out:</strong> at a latitude the spin gives less speed, and the circular distance is farther out (Paper 4).</li>
+<li><strong>"The distance adjusted for latitude is a full corotation line" — not accurate:</strong> there the speed is enough for a circle, but the orbit goes round in 6.25 hours and not in a day, and is inclined by 22.5°. In the rotating frame there also remains a component of effective gravity toward the equator.</li>
+<li><strong>"The first orbit is a circle in any case" — ruled out:</strong> only if B = 1 exactly and there is no outward speed; otherwise — an ellipse (Paper 4).</li>
+<li><strong>"One number determines the whole orbit" — not accurate:</strong> B and the distance determine size and shape. The plane, the direction of perigee and the timing also need the latitude and the position.</li>
+<li>"Any release at latitude 22.5° has to be farther out so that the Moon does not fall" — not accurate: even at 16,399 km a bound ellipse results, with a perigee of 12,209 km. What determines survival is the perigee against the surface and the Roche limit, and the orbital period against the day.</li>
+<li><strong>"The string keeps turning the Moon after detachment" — not so in the model:</strong> the string is the attachment until release. After release gravity bends the orbit and conserves the angular momentum, and does not impose a shared spin.</li>
+<li><strong>"The ancient latitude can be derived from the Moon's inclination today" — ruled out:</strong> these are different planes and different periods; the transition between them requires a calculation of the evolution of the plane (see entry <a href="enc_adiabatic_he.html">B-4.08</a>).</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · PREDICTIONS · OPEN</span>
+<h2>What the model predicts and what is open</h2>
+<ul>
+<li>The line adjusted for latitude 22.5° passes about 17,288 km from the centre, at a 5.77-hour day.</li>
+<li><strong>The first orbit was inclined by about 22.5° to the Earth's equator. Requirement:</strong> to show that this inclination fits today's orbit, through the transition from the Earth's equator to the plane of its orbit around the Sun (the Laplace plane transition; Tremaine et al., 2009).</li>
+<li><strong>Requirement:</strong> the force that holds the body at latitude 22.5° until release. At such a height, effective gravity also pulls toward the equator — about 40% of gravity at that point. What holds it is the attachment (see entry <a href="enc_linetoorbit_en.html">B-2.09</a>).</li>
+<li><strong>Open:</strong> a short Newtonian integration that checks the initial ellipse in the flattened field of the fast Earth and of the pear, and with every separation speed (Paper 14, topic 24).</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_releaseellipse_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section>
+<span class="lab">11 · LINKS</span>
+<h2>Links</h2>
+<ul>
+<li><strong>Related concepts:</strong> <a href="enc_linetoorbit_en.html">B-2.09 · From the Line to the Orbit: The Boundary Between Attachment and Orbit</a> · <a href="enc_corotation_en.html">B-2.02 · The Corotation Line</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper03_en.html">Paper 3 · The LEF Mechanism in Practice</a></li><li><a href="paper04_en.html">Paper 4 · The Orbit</a></li><li><a href="paper14_en.html">Paper 14 · Research Topics</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Williams, J. G., Turyshev, S. G., &amp; Boggs, D. H. (2014). The past and present Earth–Moon system: the speed of light stays steady. Planetary Science, 3, 2. <a href="https://doi.org/10.1186/s13535-014-0002-5" rel="noopener">doi.org/10.1186/s13535-014-0002-5</a></li><li>Park, R. S., Folkner, W. M., Williams, J. G., &amp; Boggs, D. H. (2021). The JPL Planetary and Lunar Ephemerides DE440 and DE441. The Astronomical Journal, 161, 105. <a href="https://doi.org/10.3847/1538-3881/abd414" rel="noopener">doi.org/10.3847/1538-3881/abd414</a></li><li>Murray, C. D., &amp; Dermott, S. F. (1999). Solar System Dynamics. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9781139174817" rel="noopener">doi.org/10.1017/CBO9781139174817</a></li><li>Tremaine, S., Touma, J., &amp; Namouni, F. (2009). Satellite dynamics on the Laplace surface. The Astronomical Journal, 137, 3706–3717. <a href="https://arxiv.org/abs/0809.0237" rel="noopener">arxiv.org/abs/0809.0237</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
