@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>The Moment of Inertia — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry B-1.15 of The LEF Model Encyclopedia: the moment of inertia — how hard it is to change a body's spin, according to the distribution of its mass. The ballerina effect: mass moving inward speeds up the spin, mass moving outward slows it. The pear slows, the core speeds up, and the offset between them sets the day." name="description"/>
+<link href="https://lef-model.com/enc_inertia_en.html" rel="canonical"/><meta content="4ab26ad7e610567b" name="lef-source-hash"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_inertia_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">B-1.15</span> · <a href="LEF_enc_inertia_EN.pdf">PDF</a> · <a href="enc_inertia_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · THE TOOLBOX · CORE CONCEPT</p>
+<h1>The Moment of Inertia: The Ballerina Effect</h1>
+<p>Concept entry · B-1.15 · Based on Papers 1, 2 and 11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">The LEF model → The Toolbox → 1. The lifting force → The moment of inertia · In the story: <a href="enc_story_he.html#c6">Stage 0 (A-06)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>What is it</h2>
+<p>The moment of inertia measures how hard it is to change a body's spin. It depends not only on the amount of mass, but also on where it sits relative to the axis of spin: the distance from the axis enters squared, so a kilogram two metres away "weighs" four times as much for the spin as a kilogram one metre away. When there is no external torque, a body's angular momentum is conserved — so if the mass moves inward, the body spins faster, and if it moves outward, it slows. This is "the ballerina effect": a dancer or skater spins faster when she draws in her arms, and slows down when she spreads them.</p>
+<p>In the LEF model the ballerina effect is a central tool: the pear moves mass outward and slows the Earth, and the concentrating core moves mass inward and speeds it up. The two motions act in the same body at the same time, and the moment of inertia is the language that lets them be joined into one budget.</p>
+<ul>
+<li><strong>Term — the moment of inertia (I):</strong> the sum of all the masses, each multiplied by the square of its distance from the axis of spin. It describes the distribution of mass, and exists even when the body is at rest.</li>
+<li><strong>Term — the moment of inertia factor (k):</strong> a dimensionless number, I divided by the mass times the square of the radius. In a uniform sphere it is 0.4; less than that when the mass is concentrated at the centre, and more when it is outside.</li>
+<li><strong>Term — angular momentum:</strong> the "amount of spin" of a body: the moment of inertia times the spin rate. Without an external torque it is conserved.</li>
+</ul>
+<p>This entry deals with the questions: what the moment of inertia and the ballerina effect are; how shape, density and voids change it; what it reveals about the interiors of planets; and how it sets the length of the young Earth's day during the pear and during differentiation.</p>
+<p>This entry does not deal with the offset itself and its calculation (see entries B-1.19 and B-1.20), with the spin rate and its slowing (see entry <a href="enc_spinrate_en.html">B-1.11</a>), with differentiation (see entry <a href="enc_sorting_en.html">B-1.10</a>), or with the corotation line (see entry <a href="enc_corotation_en.html">B-2.02</a>).</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<ul>
+<li><strong>A planet's moment of inertia factor is inferred from a combination of two kinds of measurement:</strong> the motion of the spin axis (precession — the slow wobble of the axis, nutations and librations) and the gravity field. This is how one checks how the body responds to the known torques that the Sun and the Moon exert on it (Williams, 1994). The values by distance from the Sun — in the table below.</li>
+<li><strong>The Earth:</strong> 0.3307. The mass is highly concentrated at the centre, in the iron core.</li>
+<li><strong>Mercury:</strong> two different measurements from MESSENGER data — 0.333 ± 0.005 from radio tracking (Genova et al., 2019), and 0.343 ± 0.006 from laser-altimetry measurements (Bertone et al., 2021). The gap between the methods is still open.</li>
+<li><strong>Venus:</strong> 0.337 ± 0.024 — measured for the first time in 2021, from radar measurements of the spin-axis precession (Margot et al., 2021).</li>
+<li><strong>The Moon:</strong> 0.3931 — very close to a uniform sphere; its core is very small (Williams et al., 2014, GRAIL and laser data).</li>
+<li><strong>Mars:</strong> about 0.364, from InSight's radio tracking (Le Maistre et al., 2023).</li>
+<li><strong>The giants:</strong> Jupiter about 0.264 and Saturn about 0.218 — values that interior models predict from the gravity fields of Juno and Cassini (Militzer and Hubbard, 2023). For Uranus and Neptune the factor has not yet been measured, and models give about <bdi dir="ltr">0.225–0.229</bdi> and about <bdi dir="ltr">0.234–0.239</bdi> (Movshovitz and Fortney, 2022).</li>
+<li><strong>In figure skating the effect can be seen directly:</strong> a skater who draws in her arms speeds up her spin several times over.</li>
+<li><strong>The ballerina effect in today's Earth:</strong> melting glaciers and ice caps move water from near the axis (the poles) to the oceans near the equator. The moment of inertia grows, and the day lengthens: since 2000 by about 1.33 milliseconds per century — more than at any time in the twentieth century. In a high-emissions scenario, by 2100 this effect may reach 2.62 ± 0.79 milliseconds per century, and exceed the slowing caused by the lunar tide (Kiani Shahvandi et al., 2024).</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<ul>
+<li><strong>The definition:</strong> the moment of inertia is the sum of the masses, each multiplied by the square of its perpendicular distance from the axis. So a small mass at the rim can affect the spin more than a large mass near the axis. If a small mass is moved from one distance to another, the change it causes is the mass times the difference between the squares of the distances — so in calculating material that rises out of a planet, one needs to know both where it came from and where it arrived (OpenStax, 2016).</li>
+<li><strong>Conservation of angular momentum:</strong> angular momentum is conserved when there is no external torque — not necessarily when there is no external force. A force acting along a line through the centre can move a body without changing its angular momentum. That is why the ballerina effect works even in space, without external gravity.</li>
+<li><strong>Speed and day:</strong> if the moment of inertia decreases by 10% and angular momentum is conserved, the day shortens by exactly 10%, and the spin rate increases by 11.1% (because it is the inverse of the day). When speaking of the factor k rather than I itself, this holds only when mass and radius stay the same: a uniform increase of all distances by 10% increases I by 21%, and lengthens the day by 21%.</li>
+<li><strong>The energy:</strong> when the ballerina draws in her arms, her rotational energy increases. The addition comes from the work her muscles do as they pull the arms inward against the centrifugal force. In a planet, gravity fills this role: iron sinking inward releases gravitational energy, part of which becomes faster spin and part heat. So a calculation of a change in spin needs two budgets: of angular momentum and of energy.</li>
+<li><strong>What the factor reveals:</strong> a planet's mass depends on density times the square of the radius, and the moment of inertia — on density times the fourth power of the radius. So the outer layers weigh much more in the moment of inertia. In a uniform sphere, the inner half of the radius contains 12.5% of the mass, but only 3.1% of the moment of inertia; and the outer 20% of the radius contains 48.8% of the mass and 67.2% of the moment of inertia.</li>
+<li><strong>The limit of the information:</strong> mass and moment of inertia are only two numbers, and several different internal structures can give both. To know the size of the core and what it is made of, they are combined with further measurements — tidal response, seismology and nutations.</li>
+<li><strong>Density, concentration and differentiation are three different things:</strong> the mean density is mass divided by volume; the moment of inertia tells where the mass is; differentiation is a separation between materials. Even a sphere of uniform composition is compressed at depth, so "undifferentiated" does not mean exactly k = 0.4 — that value belongs to a sphere of completely uniform density.</li>
+<li><strong>The history:</strong> as early as 1963 Wise proposed that the formation of the core sped the Earth up to fission. The size of the effect depends on the initial state and the rate, so it has no single number known in advance (see entry <a href="enc_centrifugal_en.html">B-1.12</a>).</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · SHAPE · DENSITY · HOLES</span>
+<h2>Shape, density and voids</h2>
+<ul>
+<li><strong>The same mass, the same outer radius — different shapes:</strong> a full, uniform sphere 0.400; a thin, uniform disc (about the axis perpendicular to it) 0.500; a thin spherical shell 0.667; a thin ring 1. The farther from the axis the mass sits, the larger the factor (OpenStax, 2016).</li>
+<li><strong>The disc and the ballerina:</strong> how much the ballerina speeds up depends on the ratio between the moment of inertia before and after the change — not on the shape itself. If all the distances from the axis shrink by the same ratio, in both the sphere and the disc the moment of inertia decreases by the square of that ratio, and the spin speeds up by the same amount.</li>
+<li><strong>Flattening:</strong> material that moves parallel to the axis (down from the pole) does not change its contribution to the moment of inertia; material that spreads sideways, toward the equator, increases it. In a uniform flattened sphere, the moment of inertia about the axis depends only on the equatorial radius: if the volume is conserved and the equator widens — the moment of inertia grows.</li>
+<li><strong>The plank with holes:</strong> drilling holes removes mass, so it reduces the moment of inertia — and the same force will spin the plank faster. A hole far from the axis reduces it more than a hole near it. But there are several different experiments here, and in each the result is different — see the table below.</li>
+<li><strong>The factor k and the moment of inertia are not the same thing:</strong> holes always reduce I, but k — the distribution of mass relative to size — changes with the location of the holes. Holes at the centre leave the mass far from the axis, and k grows (the body is more like a shell or a ring); holes at the rim concentrate the remaining mass, and k shrinks; uniform holes everywhere do not change k.</li>
+<li>Material leaving a spinning body takes its angular momentum with it. A clean detachment of a part that spun together with the body leaves the spin of what remains almost as it was.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF model</h2>
+<ul>
+<li><strong>The ballerina effect is part of the model from the start:</strong> at every stage one has to check the spin rate and the change in the moment of inertia, and whether they are relevant to that stage.</li>
+<li><strong>A two-way loop:</strong> in a fast-spinning body, the spin itself spreads material outward, and material that spreads out slows the spin. In the young Earth: the fast spin helps build the pear; the lengthening pear increases the moment of inertia; and the slowing restrains further lengthening.</li>
+<li><strong>Who causes whom:</strong> with the ballerina too it is impossible to tell who causes whom — does she spread her arms, or does the spin spread them. It is a matter of perception. And even without gravity, drawing in the arms speeds up the spin.</li>
+<li><strong>Spin before everything:</strong> as with the ballerina, so with the Earth that had not yet come together and was completely in pieces — the spin consolidated it even before differentiation and before concentrated gravity formed. That is, angular momentum exists already when the material is still dispersed, before a core formed and before the body took its shape, and the spin takes part in the organisation from the first moment.</li>
+<li><strong>Shape and density decide:</strong> a ballerina as flat as a disc, rather than spherical, slows less. And a less dense, more hollow body is "less of a ballerina" — like a plank with holes. What decides in the end is the ratio of the moment of inertia after the change to the moment of inertia before it: removing mass from near the axis has a different effect from removing it from the rim.</li>
+<li><strong>The offset:</strong> the lengthening pear moves mass outward and slows; the organising core moves mass inward and speeds up. The pear alone would have moved the corotation line outward; when differentiation is taken into account, the ballerina is offset. The core organises itself at the same time, so the day should be around 5.7 hours — because there were both lengthening and contraction here (see entry <a href="enc_offset_he.html">B-1.19</a>).</li>
+<li><strong>The line moves with the ballerina:</strong> the corotation line is a dividing line, but it can move with the circumstances — the ballerina or differentiation. It is an active player, not only a passive line. When the pear reached the line, the part beyond it detached, and no mass remained to keep pulling and lengthening the pear — and the pear returned.</li>
+<li><strong>What would have happened had the line been farther away:</strong> had the line been slightly farther away, the Moon — because of drying, differentiation and the slowing of the spin — would have returned with all its mass to the Earth. This would have added giant continents, and changed the face of the Earth.</li>
+<li>The pear's wobble was fast, because the pear returned, and the ballerina's effect was offset.</li>
+<li><strong>The lag of the tip:</strong> it is possible that the pear's tip lagged behind the Earth's spin because of the ballerina — and so the Moon's point of departure is closer to the east, and very far from the Ring of Fire in the west. Material that moves away from the axis and keeps its angular momentum spins more slowly than the body — so the tip may lag, and the accumulated lag can shift the place of origin on the map.</li>
+<li>Differentiation speeds up the spin, and is not a cause of slowing (see entry <a href="enc_spinrate_en.html">B-1.11</a>).</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. An almost uniform sphere</h3>
+<p>At first the Earth is mixed and undifferentiated: the mass is spread almost uniformly, and k is close to 0.4. It spins once every 5.5 hours, and already has all its angular momentum.</p>
+<h3>2. The pear — the arms open</h3>
+<p>The spin and the asymmetric mass build one bulge, the internal pressure feeds it, and it lengthens outward from latitude 22. Mass that moves outward increases the moment of inertia. Angular momentum is conserved, so the Earth slows. On its own, the pear would have lengthened the day from 5.50 to 6.44 hours (Paper 2).</p>
+<h3>3. The core — the arms close</h3>
+<p>At the same time the iron sinks to the centre and the core organises itself. Mass that moves inward reduces the moment of inertia, and the gravitational energy released turns partly into faster spin. When the concentration of the core (an inner layer twice as dense as the outer) is added to the pear, the day at the moment of release is 0.67 hours shorter than with the pear alone.</p>
+<h3>4. The offset</h3>
+<p>The two processes act together and almost cancel each other. At the moment of release the day is 5.77 hours — a lengthening of only about a quarter of an hour compared with 5.5. Because of this the corotation line hardly moves, and stays about 16,300 km from the centre (see entries B-1.19 and B-2.02).</p>
+<h3>5. The release</h3>
+<p>The material at the pear's tip carried angular momentum even while it was attached. At the moment of detachment the angular momentum is not created — it is only redistributed: the Earth's own spin, the Moon's own spin, and the motion of the two around each other.</p>
+<h3>6. After the release</h3>
+<p>The Moon leaves, and its angular momentum passes into the orbit. The Earth goes on differentiating slowly, and its moment of inertia factor keeps decreasing toward today's value, 0.3307.</p>
+<h3>Table: the moment of inertia factor in the Solar System</h3>
+<div class="tw"><table class="lab"><tr><th>Body</th><th>Moment of inertia factor</th><th>What stands behind the number</th><th>What it means</th></tr><tr><td>Uniform sphere (reference)</td><td>0.400</td><td>mathematical calculation</td><td>the mass is spread uniformly</td></tr><tr><td>Mercury</td><td>0.333 ± 0.005 / 0.343 ± 0.006</td><td>MESSENGER: radio / laser</td><td>a very large core relative to its size; a gap between the methods</td></tr><tr><td>Venus</td><td>0.337 ± 0.024</td><td>radar precession, 2021</td><td>a core; large uncertainty</td></tr><tr><td>The Earth today</td><td>0.3307</td><td>precession and gravity field</td><td>highly differentiated</td></tr><tr><td>The Moon</td><td>0.3931</td><td>GRAIL and laser</td><td>almost uniform; small core</td></tr><tr><td>Mars</td><td>about 0.364</td><td>InSight</td><td>a large but less dense core</td></tr><tr><td>Jupiter</td><td>about 0.264</td><td>models from Juno</td><td>highly centrally concentrated</td></tr><tr><td>Saturn</td><td>about 0.218</td><td>models from Cassini</td><td>the most concentrated</td></tr><tr><td>Uranus</td><td>about <bdi dir="ltr">0.225–0.229</bdi></td><td>models; not measured</td><td>highly concentrated</td></tr><tr><td>Neptune</td><td>about <bdi dir="ltr">0.234–0.239</bdi></td><td>models; not measured</td><td>slightly less concentrated than Uranus</td></tr></table></div>
+<h3>Table: the same mass, the same outer radius — different shapes</h3>
+<div class="tw"><table class="lab"><tr><th>Shape</th><th>Moment of inertia factor</th><th>Where the mass is</th></tr><tr><td>Full, uniform sphere</td><td>0.400</td><td>fills the whole volume</td></tr><tr><td>Thin, uniform disc</td><td>0.500</td><td>spread in a plane</td></tr><tr><td>Thin spherical shell</td><td>0.667</td><td>on the shell</td></tr><tr><td>Thin ring</td><td>1.000</td><td>all at the radius from the axis</td></tr></table></div>
+<h3>Table: the plank with holes — four different experiments</h3>
+<div class="tw"><table class="lab"><tr><th>What is changed</th><th>What happens to the moment of inertia</th></tr><tr><td>The density is lowered everywhere by the same ratio, without changing shape</td><td>I and the mass decrease together; the factor k does not change</td></tr><tr><td>Material is moved from the centre to the rim, with the same mass</td><td>I grows — the body spins more slowly (the ballerina effect)</td></tr><tr><td>Holes are drilled — mass is removed</td><td>I decreases, more if the hole is far from the axis</td></tr><tr><td>The mass is kept and the body is inflated (foam)</td><td>I grows with the square of the size</td></tr></table></div>
+<h3>Table: the young Earth in the LEF model, by degree of differentiation (inner layer to 55% of the radius)</h3>
+<div class="tw"><table class="lab"><tr><th>Inner layer denser by a factor of</th><th>Moment of inertia factor</th><th>Day at the moment of release</th><th>The corotation line</th></tr><tr><td>1 (undifferentiated)</td><td>0.400</td><td>6.44 hours</td><td>17,569 km</td></tr><tr><td>1.5</td><td>0.379</td><td>6.08 hours</td><td>16,907 km</td></tr><tr><td>2 (the adopted state)</td><td>0.360</td><td>5.77 hours</td><td>16,331 km</td></tr><tr><td>2.5</td><td>0.344</td><td>5.51 hours</td><td>15,827 km</td></tr><tr><td>3</td><td>0.330</td><td>5.27 hours</td><td>15,382 km</td></tr></table></div>
+<p>The first table is ordered by distance from the Sun. The values are not defined in exactly the same way: for the Moon, the moment of inertia of the solid part is normalised by the mean radius, for Jupiter and Saturn by the equatorial radius, and for the giants these are model predictions; the comparison between them is a comparison of concept, not of the last digit.</p>
+<p>The last table reads from top to bottom: the denser the core, the smaller the moment of inertia, the shorter the day at the moment of release, and the closer the corotation line. The factor column is calculated from the two-layer formula (we rechecked it); the day and the line are calculated in Paper 2, together with the pear, and are detailed in entry B-1.19. The first row is the pear alone, without differentiation; the third row is the state the model adopts.</p>
+</section>
+<section>
+<span class="lab">07 · CONSIDERED AND REJECTED</span>
+<h2>What we considered and rejected — and why</h2>
+<ul>
+<li><strong>"Differentiation slows the spin" — rejected:</strong> it moves mass inward and speeds it up.</li>
+<li><strong>"The day can be calculated from the pear alone" — rejected:</strong> the pear alone gives too long a day, 6.44 hours; without the offset with the core the picture is wrong (Paper 2).</li>
+<li><strong>"With the ballerina it is clear who causes whom" — rejected:</strong> whether she spreads or the spin spreads her — it is a matter of perception. The conservation equation ties shape to spin, but does not say who started; that is set by the forces and the initial conditions.</li>
+<li><strong>"Angular momentum is conserved only when there is no external force at all" — corrected:</strong> the condition is that there is no external torque. That is why the ballerina works even in space, and even when gravity pulls the whole body toward its centre.</li>
+<li><strong>"A less dense or flat body always responds less" — corrected:</strong> the answer depends on which experiment is done. A plank drilled with holes loses mass and moment of inertia; but a body that inflates with the same mass gets a larger moment of inertia. What sets the strength of the effect is the ratio between before and after.</li>
+<li><strong>"If angular momentum is conserved, rotational energy is conserved too" — rejected:</strong> when the moment of inertia decreases by 10%, the rotational energy increases by 11%. The addition comes from internal work — muscles in the ballerina, gravity in sinking iron.</li>
+<li><strong>"Measuring k reveals the size of the core on its own" — rejected:</strong> k is one number; a small, very dense core and a large, less dense core can give the same value.</li>
+<li><strong>"A planet's factor today tells when it differentiated" — rejected:</strong> it describes today's structure; to reconstruct the history, more information and a description of the evolution are needed.</li>
+<li><strong>"The Moon's angular momentum was created at the moment of detachment" — rejected:</strong> the material at the pear's tip carried angular momentum even while it was attached; the detachment only redistributes it.</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · PREDICTIONS · OPEN</span>
+<h2>What the model predicts and what is open</h2>
+<ul>
+<li>The Earth's moment of inertia factor at the moment of release was about 0.355 to 0.360 — between a uniform sphere and today's Earth. The value 0.360 belongs to the two-layer model; the factor of the whole system, together with the pear, is calculated in entry B-1.19.</li>
+<li><strong>The corotation line moves slightly with every change in the distribution of mass:</strong> outward with the pear, inward with the core.</li>
+<li><strong>Latitude 22:</strong> material at latitude 22 sits closer to the axis than at the same depth at the equator, and so contributes about 86% of the contribution it would have at the equator. The calculation of the pear has to take this into account.</li>
+<li><strong>Open:</strong> whether the pear's tip lagged behind the spin, and by how many degrees. To check, the speed difference has to be calculated along the whole path outward and back, and connected to the map. Requirement: the map of continents and oceans has changed since then through plate motion, so the comparison with the Ring of Fire has to go through a reconstruction of the location of the source region at the time of release.</li>
+<li><strong>Open:</strong> how the shape (flattening, pear) and holes in the material (foam) change the ballerina effect quantitatively — a full calculation requires solving shape, layers and spin together (Paper 14, topic 2).</li>
+<li><strong>Open:</strong> the pear's wobble. The moment of inertia is only one part; the rate of the wobble also depends on the force that restores the pear and on the rate at which the motion is damped.</li>
+<li><strong>What still has to be calculated:</strong> the factors of the two-layer model are reproducible; the days in the table — 6.44 hours for the pear without the offset and 5.77 at the release — need a full calculation of the mass distribution in the pear and of the angular momentum, with a defined centre and radius.</li>
+<li><strong>What heat cannot do:</strong> heat in the core can drive motion and transfer angular momentum between parts of the planet, but not create new angular momentum in an isolated planet. So cooling alone is not a general law of slowing.</li>
+<li><strong>The detachment and the remainder:</strong> a clean detachment does not by itself speed up the remainder, because the departing material takes its angular momentum with it. What speeds up the Earth is the organising core, which moves mass inward.</li>
+<li><strong>What would refute it:</strong> a calculation showing that the day obtained from the full combination of the pear's lengthening and the core's organisation contradicts the position of the corotation line that the Moon needs in order to leave.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_inertia_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section>
+<span class="lab">10 · LINKS</span>
+<h2>Links</h2>
+<ul>
+<li><strong>Related concepts:</strong> <a href="enc_spinrate_en.html">B-1.11 · The Young Earth's Spin Rate and Its Slowing</a> · <a href="enc_sorting_en.html">B-1.10 · Differentiation</a> · <a href="enc_centrifugal_en.html">B-1.12 · The Centrifugal Force</a> · B-1.19 · The Offset · <a href="enc_corotation_en.html">B-2.02 · The Corotation Line</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper01_en.html">Paper 1 · The Model</a></li><li><a href="paper02_en.html">Paper 2 · The LEF Mechanism in Principle</a></li><li><a href="paper11_en.html">Paper 11 · Moon Births</a></li><li><a href="paper14_en.html">Paper 14 · Research Topics</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ling, S. J., Sanny, J., &amp; Moebs, W. (2016). University Physics, Volume 1, chapters 10–11 (rotation; angular momentum). OpenStax, Rice University. <a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum" rel="noopener">openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Genova, A., Goossens, S., Mazarico, E., Lemoine, F. G., Neumann, G. A., Kuang, W., et al. (2019). Geodetic evidence that Mercury has a solid inner core. Geophysical Research Letters, 46(7), 3625–3633. <a href="https://doi.org/10.1029/2018GL081135" rel="noopener">doi.org/10.1029/2018GL081135</a></li><li>Bertone, S., Mazarico, E., Barker, M. K., Goossens, S., Sabaka, T. J., Neumann, G. A., &amp; Smith, D. E. (2021). Deriving Mercury geodetic parameters with altimetric crossovers from the Mercury Laser Altimeter (MLA). Journal of Geophysical Research: Planets, 126, e2020JE006683. <a href="https://doi.org/10.1029/2020JE006683" rel="noopener">doi.org/10.1029/2020JE006683</a></li><li>Margot, J.-L., Campbell, D. B., Giorgini, J. D., Jao, J. S., Snedeker, L. G., Ghigo, F. D., &amp; Bonsall, A. (2021). Spin state and moment of inertia of Venus. Nature Astronomy, 5, 676–683. <a href="https://doi.org/10.1038/s41550-021-01339-7" rel="noopener">doi.org/10.1038/s41550-021-01339-7</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Militzer, B., &amp; Hubbard, W. B. (2023). Relation of gravity, winds, and the moment of inertia of Jupiter and Saturn. The Planetary Science Journal, 4, 95. <a href="https://doi.org/10.3847/PSJ/acd2cd" rel="noopener">doi.org/10.3847/PSJ/acd2cd</a></li><li>Movshovitz, N., &amp; Fortney, J. J. (2022). The promise and limitations of precision gravity: application to the interior structure of Uranus and Neptune. The Planetary Science Journal, 3, 88. <a href="https://doi.org/10.3847/PSJ/ac60ff" rel="noopener">doi.org/10.3847/PSJ/ac60ff</a></li><li>Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S., &amp; Soja, B. (2024). The increasingly dominant role of climate change on length of day variations. Proceedings of the National Academy of Sciences, 121(30), e2406930121. <a href="https://doi.org/10.1073/pnas.2406930121" rel="noopener">doi.org/10.1073/pnas.2406930121</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
