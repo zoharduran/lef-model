@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>The Magma Ocean Switch for a One-Sided Lid — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry B-1.22 of The LEF Model Encyclopedia: a moon with a thick lid on the far side and a thin one on the near side cools differently from a moon with a uniform shell. When it solidified — and why this decides whether the 22.5° orbital inclination survived out to 20 Earth radii." name="description"/>
+<link href="https://lef-model.com/enc_mocap_en.html" rel="canonical"/><meta content="d31bc6e236b10de5" name="lef-source-hash"/><link href="https://lef-model.com/enc_mocap_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_mocap_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_mocap_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">B-1.22</span> · <a href="LEF_enc_mocap_EN.pdf">PDF</a> · <a href="enc_mocap_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · THE TOOLBOX · CORE CONCEPT</p>
+<h1>The Magma Ocean Switch: When Did a Moon with a One-Sided Lid Solidify</h1>
+<p>Concept entry · B-1.22 · Based on Papers 3, 4 and 14</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">The LEF model → The Toolbox → 1. The lifting force → The magma ocean switch · In the story: <a href="enc_story_he.html#c7">Stage 1 (A-07)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>What is it</h2>
+<p>The young Moon was hot, and inside it was a molten layer — a magma ocean. As long as this layer is liquid and connected, the Moon is "soft": the Earth's tide deforms it, dissipating a lot of energy within it. When it solidifies, the Moon becomes more rigid, and the tide acts on it differently. This transition is called here "the switch". In the LEF model the question is special: the LEF Moon was not covered by a uniform shell. Its far side was covered by a thick lid, and its near side by a thin lid — and the maria on the near side were still hot at the time of the detachment. Such a lid cools differently, so the switch acts at a different time.</p>
+<ul>
+<li><strong>Term — magma ocean:</strong> a large molten layer beneath the surface of a young body.</li>
+<li><strong>Term — orbital inclination:</strong> the angle between the plane of the Moon's orbit and a reference plane. In the LEF model it starts at 22.5° relative to the Earth's equator (see entry <a href="enc_paleolat_he.html">B-4.11</a>); today's 5.1° is measured relative to the plane of the Earth's orbit around the Sun — a different plane.</li>
+<li><strong>Term — one-sided lid:</strong> a thick crust on one side of the body and a thin one on the other.</li>
+<li><strong>Term — "mush":</strong> magma that is mostly crystals and partly liquid. It is neither liquid nor solid, and it is precisely in it that the tide dissipates a lot of energy.</li>
+</ul>
+<p>This entry deals with the questions: what the switch is; why it matters for the orbital inclination; and what is special about the LEF Moon, with a thick lid on the far side and a thin one on the near side.</p>
+<p>This entry does not deal with the inclination law itself and the orbit calculation (see entries B-4), with the tide (see entry <a href="enc_tide_en.html">B-1.16</a>), with crustal thickness (see entry <a href="enc_crust_he.html">C-1.1.03</a>), or with the maria (see entries C-1.2).</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<ul>
+<li>The Moon's crust is thick on the far side and thin on the near side. According to GRAIL the average thickness of the whole crust is <bdi dir="ltr">34–43</bdi> km, and on the far side it is about twice that on the near side (Wieczorek et al., 2013; see entry C-1.1.03).</li>
+<li>The maria, floods of dark lava, are concentrated almost entirely on the near side, and so are the heat-producing elements (thorium, potassium).</li>
+<li><strong>The near side is hotter at depth too:</strong> analysis of the monthly tidal response found a difference of <bdi dir="ltr">2–3</bdi>% in the rigidity (shear modulus) of the mantle between the two sides, explained by a difference of <bdi dir="ltr">100–200</bdi> degrees between the mantle beneath the near side and that beneath the far side (Park et al., 2025). Basalts brought by Chang'e-6 from the far side formed about 2.8 billion years ago from a mantle about 100 degrees colder than that of the near side (He S. et al., 2025), and drier (He H. et al., 2025; see entry B-1.21).</li>
+<li>The Moon's magma ocean reached more than 99% crystallisation 4,429 ± 76 million years ago, according to a model age of the KREEP source calculated from zircons by the lutetium–hafnium method (Dauphas et al., 2025). The ancient rocks of the lunar highlands (anorthosite) are dated to about 4.4 to 4.5 billion years.</li>
+<li>The Moon's orbit is inclined today by about 5.145° to the plane of the Earth's orbit around the Sun. The models show that in the past the inclination relative to the Earth's equator was greater.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<ul>
+<li>According to the accepted model, the Moon began with a magma ocean that covered all of it. Heavy crystals sank, and light crystals (plagioclase) floated and built the highland crust. Most of the ocean crystallised fast; after about 80% crystallisation an insulating lid formed, and the cooling slowed greatly — up to <bdi dir="ltr">150–200</bdi> million years in calculations where the lid insulates well (Maurice et al., 2020).</li>
+<li><strong>"Solid" is not one state:</strong> when about <bdi dir="ltr">50–60</bdi>% of the magma is already crystals, it behaves completely differently, long before the last drop freezes (Michaut and Neufeld, 2022). In this mush stage the tide can dissipate more energy than in a low-viscosity liquid or in a cold solid; exactly how much depends on the viscosity and the tidal frequency, and 50–60% crystals is not a single threshold for every case.</li>
+<li><strong>The tide can also keep the ocean hot:</strong> Zhao et al. (2025) found that tidal heating in a cooling magma ocean rises until it equals the heat loss, and the ocean "stalls" at a constant temperature — and then solidifies all at once. In the same calculation the far side came out <bdi dir="ltr">20–60</bdi> degrees colder than the near side, for 10 to 100 million years.</li>
+<li>As long as the magma ocean is liquid, the tide dissipates a lot of energy in it, and the Moon's orbital inclination decreases. The damping strengthens around 20 Earth radii. For an ancient inclination to survive, the Moon must solidify early, or the dissipation in the Earth must be weak — a quality factor Q above about 300 in the scenarios tested (Chen and Nimmo, 2016).</li>
+<li><strong>A solid also dissipates energy:</strong> newer models, with a magma ocean beneath the crust and a "fossil shape", show that even the solid Moon can erase an ancient inclination (Downey et al., 2023).</li>
+<li><strong>The switch can reopen:</strong> in a scenario in which the Earth started with a large axial tilt, when the Moon passed the "Laplace plane transition" (around 19 Earth radii) the orbit became elliptical and the tide heated it and remelted parts of it — without needing a new global magma ocean — and this may be the source of the ages of about 4.35 billion years in lunar rocks (Nimmo, Kleine and Morbidelli, 2024).</li>
+<li><strong>The shape of the layer changes the tide directly:</strong> in a calculation of a magma layer at a depth of 50 km, a difference of only 3 km in thickness between the pole and the equator lengthened the damping time of the inclination from about a million years to about 100 million years (Rovira-Navarro, Matsuyama and Hay, 2023).</li>
+<li>Coupled orbital models (tide + heat + orbit) usually assume a uniform shell. But there are thermal models of asymmetry: the light of the glowing Earth heated the near side (Roy et al., 2014); tidal heating in the crust is <bdi dir="ltr">10–20</bdi>% higher on the near side when the Moon is close (Quillen et al., 2019); and horizontal flow in the magma ocean, after the Moon became locked, carried anorthosite to the far side (Gu et al., 2026).</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF model</h2>
+<ul>
+<li><strong>The LEF Moon comes out with a one-sided lid:</strong> the far side is the upper dome, with a thick sialic shell that slid onto it from the pear; the near side is the contact zone, thin and hot, and the maria in it were still active at the time of the detachment (Paper 3).</li>
+<li><strong>The lid already has a history at the moment of detachment:</strong> it was built and began to cool while the Moon was still attached. The cooling after the detachment starts from a map of thicknesses and temperatures, not from a uniform, molten sphere.</li>
+<li>The inclination starts at 22.5° and decreases according to a closed law with distance (Paper 4). But if the Moon is still molten when it is far away, the damping of the inclination is stronger. The question is whether the switch acted before the Moon reached 20 Earth radii (Paper 4; Paper 14, topic 27).</li>
+<li><strong>A lid of uneven thickness cools differently from a uniform shell:</strong> the thin, hot side loses heat faster, and the thick side insulates. So the solidification time of the LEF Moon differs from that in the symmetric models (Paper 4).</li>
+<li><strong>Bubbles beneath the lid:</strong> the bubble layer beneath the lid has a role — it may create the shear, the separation between the lid and the interior. The outer part was cold, with the vapour coming from above.</li>
+<li><strong>Part of the crust penetrated inward:</strong> not all of the crust, but part of it penetrated into the Moon's interior.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. At the moment of detachment</h3>
+<p>The Moon begins to round, and its outer shell is already rigid. On the far side — a thick lid of sialic material. On the near side — a thin lid over the contact zone, and the maria there are still hot.</p>
+<h3>2. The cooling</h3>
+<p>On the near side the heat leaves fast, through the thin lid and the open maria. On the far side the thick lid traps the heat. If the magma beneath flows between the sides, heat from beneath the thick side passes to the thin side and leaves through it.</p>
+<h3>3. Three milestones</h3>
+<p>The switch is not one moment. First a continuous lid forms; then the magma beneath becomes mush and stops being one connected layer, and the tide acts on it differently; and only at the end does the last melt freeze. For the tide it is mainly the second milestone that matters.</p>
+<h3>4. The bubbles and the penetrating crust</h3>
+<p>Beneath the cold lid, bubbles and vapour accumulate. They can create a weak layer in which the lid and the interior move relative to each other — shear and separation. At the same time, part of the crust penetrates inward, opening the lid in certain places and bringing cold material into the hot interior.</p>
+<h3>5. The switch</h3>
+<p>As long as there is a large, connected molten layer beneath the lid, the Moon is soft, and the tide dissipates energy in it. When the layer becomes mush and then solid, the Moon becomes rigid, and the dissipation decreases — but does not disappear.</p>
+<h3>6. The inclination</h3>
+<p>The Moon recedes, and its inclination decreases with distance. If the switch acted early — before 20 Earth radii — the inclination survived on the way as the law predicts, down to today's 5.1°. If late — it may have been damped more.</p>
+<h3>7. What has to be calculated</h3>
+<p>A thermal model of a moon with an asymmetric lid — thick on the far side and thin on the near side — that will say exactly when the switch acted, and a tidal model of the same shape.</p>
+</section>
+<section>
+<span class="lab">06 · HEAT</span>
+<h2>A thin lid and a thick lid: the heat budget</h2>
+<ul>
+<li><strong>How much heat passes through a lid:</strong> roughly the thermal conductivity, times the temperature difference between the base of the lid and its surface, divided by the thickness. A lid half as thick passes twice the heat.</li>
+<li><strong>So it is not the average that decides, but the distribution:</strong> let us divide the Moon into two equal halves, with an average thickness of 40 km, the same material and the same temperature difference (1,000 degrees, conductivity 2 watts per metre-degree), and magma that carries heat between the sides.</li>
+</ul>
+<h3>Table: the same average thickness — different heat output</h3>
+<div class="tw"><table class="lab"><tr><th>Thickness on the near side (km)</th><th>Thickness on the far side (km)</th><th>The "effective" thickness (km)</th><th>The heat leaving, relative to a uniform lid</th><th>The share leaving through the thin side</th></tr><tr><td>40</td><td>40</td><td>40</td><td>1.00</td><td>50%</td></tr><tr><td>30</td><td>50</td><td>37.5</td><td>1.07</td><td>62.5%</td></tr><tr><td>20</td><td>60</td><td>30</td><td>1.33</td><td>75%</td></tr><tr><td>5</td><td>75</td><td>9.4</td><td>4.27</td><td>about 94%</td></tr></table></div>
+<p>The table reads from top to bottom: the greater the difference between the sides, the more heat leaves — and most of it through the thin side. The effective thickness is the harmonic mean of the two thicknesses. This is an illustrative example: the thicknesses were chosen, and they are neither a measurement nor the model's parameters.</p>
+<ul>
+<li><strong>The lid also grows:</strong> a thin lid cools faster, and so thickens faster from below. In this way the cooling itself narrows a thickness difference — unless new heat keeps arriving at the thin side, through the maria and through what remains of the feeding.</li>
+<li>High temperature, fast heat output and fast solidification are three different things. A region can give off a lot of heat and still stay hot, if heat keeps arriving there.</li>
+</ul>
+</section>
+<section>
+<span class="lab">07 · APPROACHES</span>
+<h2>Table: three approaches to the Moon's lid</h2>
+<div class="tw"><table class="lab"><tr><th>Feature</th><th>Symmetric orbital models</th><th>Asymmetric thermal models</th><th>The LEF model</th></tr><tr><td>Where the asymmetry comes from</td><td>none — a uniform shell</td><td>earthlight, uneven tidal heating, horizontal flow in the ocean</td><td>from the building itself: the thick sialic dome on the far side, the thin contact zone on the near side</td></tr><tr><td>How the heat leaves</td><td>through a uniform crust</td><td>a different crystallisation rate on the two sides</td><td>insulation on the far side, a hot "window" on the near side</td></tr><tr><td>Beneath the lid</td><td>a smooth solidification boundary</td><td>a boundary with temperature differences between the sides</td><td>bubbles and vapour — a shear layer; part of the crust penetrates inward</td></tr><tr><td>The link to the inclination</td><td>fully calculated</td><td>not yet linked to the inclination calculation</td><td>condition: the switch acts before 20 Earth radii</td></tr></table></div>
+<p>The table compares approaches, not numbers. In the last column — the model's requirements, which still have to be calculated.</p>
+</section>
+<section>
+<span class="lab">08 · BUBBLES</span>
+<h2>Bubbles beneath the lid</h2>
+<ul>
+<li><strong>Where from:</strong> when the magma cools and crystallises, the volatiles in it concentrate in the remaining liquid, and at low enough pressure they come out as bubbles. The bubbles rise and stop beneath the lid. A similar mechanism on a small scale — bubbles accumulating beneath the crust of a lava flow and lifting it — is known from the lunar maria (Zhang et al., 2020).</li>
+<li><strong>A shear layer:</strong> a liquid with bubbles responds to motion differently from a liquid without bubbles. Small, round bubbles can increase its viscosity, and deformed bubbles can reduce it; it depends on the size of the bubbles and the rate of motion (Llewellin et al., 2002). The question is formulated thus: whether a bubble-rich layer beneath the lid transmits less stress, and allows the lid and the interior to move relative to each other.</li>
+<li><strong>Two effects on the heat:</strong> as long as the bubbles are trapped, they insulate — gas conducts heat worse than rock. When they break through a thin or cracked spot, they release heat and volatiles quickly. So on the far side, beneath the thick lid, the bubbles add insulation, and on the thin near side they probably break through and speed up the cooling.</li>
+<li><strong>Effect on the tide:</strong> a lid detached from the interior by a weak layer deforms more under the tide. This can increase the dissipation of energy in the lid itself — so the calculation has to check both directions.</li>
+<li><strong>Crust penetrating inward:</strong> crystallisation experiments on the lunar magma ocean show that dense parts of the first crust can sink and remelt (Schmidt and Kraettli, 2022). In the model, such penetration opens the lid in certain places and increases the heat output there, and at the same time brings cold material into the interior — and both effects bring the switch closer.</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · CONSIDERED AND REJECTED</span>
+<h2>What we considered and rejected — and why</h2>
+<ul>
+<li><strong>"To use the solidification times of the symmetric models" — not adopted:</strong> the LEF Moon's lid is one-sided, and it cools differently (Paper 4). The symmetric models serve for comparison and for checking the method.</li>
+<li><strong>"Solidification switches off the tide" — not correct:</strong> a solid body also dissipates energy; the switch changes the strength, it does not cancel it (Paper 4; Downey et al., 2023).</li>
+<li><strong>"All the crust stays on top" — not adopted:</strong> part of the crust penetrated inward.</li>
+<li><strong>"The switch acts only when the last drop freezes" — not correct:</strong> the tide changes already when the magma becomes mush and stops being one connected layer. For the tide this stage is what matters.</li>
+<li><strong>"Liquid — strong dissipation, solid — weak dissipation, and that's it" — too simplistic:</strong> the peak is in the mush, and the dissipation also depends on the shape of the layer and the tidal frequency.</li>
+<li><strong>"The bubble layer speeds up cooling" — not when it is trapped:</strong> gas insulates. The bubbles speed up cooling only when they break out.</li>
+<li>"Freezing before 20 Earth radii guarantees that 22.5° reaches 5.1°" — not on its own: the solid also dissipates, and the two angles are measured relative to different planes. A combined calculation with entries B-4 is needed.</li>
+<li>"The thick crust on the far side means that the far side stayed hotter" — not necessarily: in the model the source of heat — the feeding and the maria — was on the near side.</li>
+</ul>
+</section>
+<section>
+<span class="lab">10 · PREDICTIONS · OPEN</span>
+<h2>What the model predicts and what is open</h2>
+<ul>
+<li>A thermal model of the one-sided lid will give a solidification time different from that of the symmetric models.</li>
+<li>If the switch acted before 20 Earth radii, the initial inclination of 22.5° reaches today's inclination according to the law of Paper 4 — subject to the combined calculation.</li>
+<li><strong>Check:</strong> the near side is hotter. In the model the hot feeding and the maria were on the near side; the measurements show a hotter mantle beneath the near side, by <bdi dir="ltr">100–200</bdi> degrees (Park et al., 2025; He S. et al., 2025). A LEF thermal calculation has to reproduce the direction and size of the difference.</li>
+<li><strong>Check:</strong> three calculations side by side — a uniform lid (control); an uneven lid over magma that carries heat between the sides; and an uneven lid over separate reservoirs. The comparison will show how much of the result comes from the thickness and how much from the flow.</li>
+<li><strong>Check:</strong> the tide of a detached lid — whether a bubble layer beneath the lid increases or decreases the dissipation of energy.</li>
+<li><strong>Requirement:</strong> to check what happens to the orbit of Paper 4 in the Laplace plane transition region (about 19 Earth radii) — whether the switch reopens there. This depends on the Earth's axial tilt at that time.</li>
+<li><strong>Open:</strong> the thermal calculation itself (Paper 14, topic 27).</li>
+<li><strong>Four transitions, not one:</strong> one has to distinguish between the formation of a crust on the surface, the formation of a crystal framework, the end of the large-scale flow of the liquid, and the final crystallisation. And even after solidification the tide goes on dissipating energy.</li>
+<li><strong>What would refute it:</strong> a calculation and measurements showing that under the model's conditions (a day of 5.5–5.77 hours, a one-sided lid, volatiles and crustal penetration) the switch acts only long after 20 Earth radii and still leaves the 22.5° inclination without significant damping; or findings that the mantle beneath the far side was hotter or more volatile-rich than the near side in the early period.</li>
+<li><strong>Comparing angles:</strong> an orbital inclination relative to the Earth's equator and an inclination relative to the plane of the orbit around the Sun are two different angles; comparing them requires an explicit conversion.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_mocap_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section>
+<span class="lab">12 · LINKS</span>
+<h2>Links</h2>
+<ul>
+<li><strong>Related concepts:</strong> <a href="enc_tide_en.html">B-1.16 · The Tide</a> · <a href="enc_volatiles_en.html">B-1.21 · The Volatile Cycle, Cooling and the Timeline</a> · B-4.11 · The Palaeolatitude · <a href="enc_crust_he.html">C-1.1.03 · Crustal Thickness</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper03_en.html">Paper 3 · The LEF Mechanism in Practice</a></li><li><a href="paper04_en.html">Paper 4 · The Orbit</a></li><li><a href="paper14_en.html">Paper 14 · Research Topics</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Park, R. S., Berne, A., Konopliv, A. S., Keane, J. T., et al. (2025). Thermal asymmetry in the Moon's mantle inferred from monthly tidal response. Nature, 641, 1188–1192. <a href="https://doi.org/10.1038/s41586-025-08949-5" rel="noopener">doi.org/10.1038/s41586-025-08949-5</a></li><li>He, S., Li, Y., Zhu, X., Chen, J., Li, Z., et al. (2025). A relatively cool lunar farside mantle inferred from Chang’e-6 basalts and remote sensing. Nature Geoscience. <a href="https://doi.org/10.1038/s41561-025-01815-z" rel="noopener">doi.org/10.1038/s41561-025-01815-z</a></li><li>He, H., Li, L., Hu, S., et al. (2025). Water abundance in the lunar farside mantle. Nature, 643, 366–370. <a href="https://doi.org/10.1038/s41586-025-08870-x" rel="noopener">doi.org/10.1038/s41586-025-08870-x</a></li><li>Dauphas, N., Zhang, Z. J., Chen, X., Barboni, M., Szymanowski, D., Schoene, B., Leya, I., &amp; McKeegan, K. D. (2025). Completion of lunar magma ocean solidification at 4.43 Ga. PNAS, 122(2), e2413802121. <a href="https://doi.org/10.1073/pnas.2413802121" rel="noopener">doi.org/10.1073/pnas.2413802121</a></li><li>Maurice, M., Tosi, N., Schwinger, S., Breuer, D., &amp; Kleine, T. (2020). A long-lived magma ocean on a young Moon. Science Advances, 6, eaba8949. <a href="https://doi.org/10.1126/sciadv.aba8949" rel="noopener">doi.org/10.1126/sciadv.aba8949</a></li><li>Michaut, C., &amp; Neufeld, J. A. (2022). Formation of the lunar primary crust from a long-lived slushy magma ocean. Geophysical Research Letters, 49, e2021GL095408. <a href="https://doi.org/10.1029/2021GL095408" rel="noopener">doi.org/10.1029/2021GL095408</a></li><li>Zhao, W., Lau, H., Parman, S., &amp; Head, J. W. (2025). Tidal heating of the lunar magma ocean. arXiv:2511.19946. <a href="https://arxiv.org/abs/2511.19946" rel="noopener">arxiv.org/abs/2511.19946</a></li><li>Chen, E. M. A., &amp; Nimmo, F. (2016). Tidal dissipation in the lunar magma ocean and its effect on the early evolution of the Earth–Moon system. Icarus, 275, 132–142. <a href="https://ui.adsabs.harvard.edu/abs/2016Icar..275..132C" rel="noopener">ui.adsabs.harvard.edu/abs/2016Icar..275..132C</a></li><li>Downey, B. G., Nimmo, F., &amp; Matsuyama, I. (2023). The thermal–orbital evolution of the Earth–Moon system with a subsurface magma ocean and fossil figure. Icarus, 389, 115257. <a href="https://ui.adsabs.harvard.edu/abs/2023Icar..38915257D/abstract" rel="noopener">ui.adsabs.harvard.edu/abs/2023Icar..38915257D/abstract</a></li><li>Nimmo, F., Kleine, T., &amp; Morbidelli, A. (2024). Tidally driven remelting around 4.35 billion years ago indicates the Moon is old. Nature, 636, 598–602. <a href="https://doi.org/10.1038/s41586-024-08231-0" rel="noopener">doi.org/10.1038/s41586-024-08231-0</a></li><li>Rovira-Navarro, M., Matsuyama, I., &amp; Hay, H. C. F. C. (2023). Thin-shell tidal dynamics of ocean worlds. The Planetary Science Journal, 4, 23. <a href="https://doi.org/10.3847/PSJ/acae9a" rel="noopener">doi.org/10.3847/PSJ/acae9a</a></li><li>Roy, A., Wright, J. T., &amp; Sigurðsson, S. (2014). Earthshine on a young Moon: explaining the lunar farside highlands. The Astrophysical Journal Letters, 788, L42. <a href="https://doi.org/10.1088/2041-8205/788/2/L42" rel="noopener">doi.org/10.1088/2041-8205/788/2/L42</a></li><li>Quillen, A. C., Martini, L., &amp; Nakajima, M. (2019). Near/far side asymmetry in the tidally heated Moon. Icarus, 329, 182–196. <a href="https://doi.org/10.1016/j.icarus.2019.04.010" rel="noopener">doi.org/10.1016/j.icarus.2019.04.010</a></li><li>Gu, Y., Zhang, Y., Ouyang, W., Hui, H., et al. (2026). Lunar farside–nearside asymmetry formation during magma ocean solidification. National Science Review. <a href="https://www.sciencedaily.com/releases/2026/10/261012185019.htm" rel="noopener">www.sciencedaily.com/releases/2026/10/261012185019.htm</a></li><li>Zhang, F., Head, J. W., Wöhler, C., et al. (2020). Ring-moat dome structures (RMDSs) in the lunar maria: Statistical, compositional, and morphological characterization and assessment of theories of origin. Journal of Geophysical Research: Planets, 125, e2019JE005967. <a href="https://doi.org/10.1029/2019JE005967" rel="noopener">doi.org/10.1029/2019JE005967</a></li><li>Llewellin, E. W., Mader, H. M., &amp; Wilson, S. D. R. (2002). The constitutive equation and flow dynamics of bubbly magmas. Geophysical Research Letters, 29(24), 2170. <a href="https://doi.org/10.1029/2002GL015697" rel="noopener">doi.org/10.1029/2002GL015697</a></li><li>Schmidt, M. W., &amp; Kraettli, G. (2022). Experimental crystallization of the lunar magma ocean, initial selenotherm and density stratification, and implications for crust formation, overturn and the bulk silicate Moon composition. Journal of Geophysical Research: Planets, 127, e2022JE007187. <a href="https://doi.org/10.1029/2022JE007187" rel="noopener">doi.org/10.1029/2022JE007187</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>

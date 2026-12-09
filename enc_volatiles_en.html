@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>The Volatile Cycle, Cooling and the Timeline — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry B-1.21 of The LEF Model Encyclopedia: today's water was then vapour, and the system was rich in volatiles at depth too. Material rises, cools, sinks and is heated again — like a pot of soup. The timeline of ejecta from the start of building to the detachment, and where the volatiles went." name="description"/>
+<link href="https://lef-model.com/enc_volatiles_en.html" rel="canonical"/><meta content="83f87989e59caa7f" name="lef-source-hash"/><link href="https://lef-model.com/enc_volatiles_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_volatiles_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_volatiles_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">B-1.21</span> · <a href="LEF_enc_volatiles_EN.pdf">PDF</a> · <a href="enc_volatiles_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · THE TOOLBOX · CORE CONCEPT</p>
+<h1>The Volatile Cycle, Cooling and the Timeline: A Pot of Soup on the Stove</h1>
+<p>Concept entry · B-1.21 · Based on Paper 2 (updates)</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">The LEF model → The Toolbox → 1. The lifting force → The volatile cycle · In the story: <a href="enc_story_he.html#c6">Stage 0 (A-06)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>What is it</h2>
+<p>Volatiles are substances that pass easily into gas: water, carbon dioxide, sulphur, nitrogen and more — and also "moderately volatile" elements such as sodium, potassium and zinc. In the LEF model the young Earth was much richer in them than today — in the deep material, in the magma and in the vapour above the surface. The water that is today in the seas and oceans was then vapour. The volatiles did not stay put: material rich in them rose, gave off heat and cooled, and part of it sank back, was heated and rose again — like a pot of soup on the stove, whose surface gives off heat while the inside keeps turning over. This entry describes this cycle, the cooling it allows, the way the forming Moon served as a "steam vent" for the Earth, and the timeline from the start of building to the detachment.</p>
+<ul>
+<li><strong>Term — volatiles:</strong> substances that evaporate easily — water, gases and light compounds, and elements such as sodium, potassium and zinc.</li>
+<li><strong>Term — ejecta:</strong> material thrown out of the attached body during building; it lands later and creates craters (see entries C-1.3).</li>
+<li><strong>Term — steam vent:</strong> an opening through which vapour escapes. In the model — the forming Moon at the pear's tip, through which many volatiles escaped from the Earth.</li>
+</ul>
+<p>This entry deals with the questions: how many volatiles there were, and where; how the cycle cools the surface; what happens to the ejecta during the building; and where the volatiles went.</p>
+<p>This entry does not deal with the thermal expansion of the parent body (see entry <a href="enc_thermexp_en.html">B-1.18</a>), with buoyancy (see entry <a href="enc_buoyancy_en.html">B-1.14</a>), with differentiation (see entry <a href="enc_sorting_en.html">B-1.10</a>), or with the craters themselves (see entries C-1.3).</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<ul>
+<li><strong>The Moon has very few volatiles compared with the Earth:</strong> little water, little sodium, potassium and zinc. This is one of the central findings from the Apollo samples, and it characterises the whole Moon — lunar meteorites from places Apollo did not reach also show the same depletion (Dai et al., 2025).</li>
+<li><strong>Even so, water has been found on the Moon:</strong> in volcanic glass beads, in magma droplets trapped inside crystals, and in ice in shadowed craters at the poles (see the table below).</li>
+<li><strong>The far side is drier:</strong> basalts brought by Chang'e-6 from the South Pole–Aitken basin show a deep source beneath the landing region containing only <bdi dir="ltr">1–1.5</bdi> grams of water per tonne — at the dry end of everything measured on the near side (He et al., 2025).</li>
+<li><strong>The depletion left a signature:</strong> the Moon's zinc and potassium contain more of the heavy isotopes than the Earth's — a sign that the light ones evaporated. In the Chang'e-6 basalts the potassium signature is even heavier (Tian et al., 2026, who measured potassium and iron).</li>
+<li>The hydrogen isotopes in the water inside trapped magma droplets are similar to those of the Earth and of carbonaceous meteorites (Saal et al., 2013). In nitrogen the picture is more complex: it has several components, and some of them were added from outside (Füri et al., 2015).</li>
+<li>On the Earth, water and volatiles still escape from the interior today through volcanic activity. The oceans contain about <bdi dir="ltr">1.4×10²¹</bdi> kg of water — about 0.023% of the Earth's mass, but about 1.9% of the Moon's mass. If all this water were vapour, it would create a pressure of about 270 atmospheres at the surface.</li>
+<li>New experiments show that the main mineral of the lower mantle (bridgmanite) takes up much more water when it is very hot — so that while the Earth's magma ocean crystallised, a lot of water could stay trapped at depth (Lu et al., 2025).</li>
+</ul>
+</section>
+<section>
+<span class="lab">06 · WATER</span>
+<h2>Table: water in the Moon — what was measured, and in what</h2>
+<div class="tw"><table class="lab"><tr><th>Material</th><th>Amount of water</th><th>What it represents</th><th>Source</th></tr><tr><td>Volcanic glass beads (Apollo)</td><td>about 745 grams per tonne before eruption (at least 260)</td><td>magma before it lost gases; reconstruction</td><td>Saal et al., 2008 (a later estimate, based on the diffusion rate, differs)</td></tr><tr><td>Magma droplets trapped in olivine crystals</td><td><bdi dir="ltr">615–1,410</bdi> grams per tonne</td><td>magma trapped before eruption; measurement</td><td>Hauri et al., 2011</td></tr><tr><td>The source of the Chang'e-5 basalts (near side, about 2 billion years old)</td><td>up to <bdi dir="ltr">1–5</bdi> grams per tonne</td><td>a local deep source; reconstruction</td><td>Hu et al., 2021</td></tr><tr><td>The source of the Chang'e-6 basalts (far side)</td><td><bdi dir="ltr">1–1.5</bdi> grams per tonne (in the magma itself <bdi dir="ltr">15–168</bdi>)</td><td>a deep source on the far side; reconstruction</td><td>He et al., 2025</td></tr><tr><td>Shadowed craters at the poles</td><td>ice exposed at the surface</td><td>an external reservoir</td><td>Li et al., 2018</td></tr></table></div>
+<p>The table is ordered from the magma to the deep source and to the surface. Each row represents a different stage in the path of the water, so they must not be compared as if they were a single measurement. A gram per tonne equals one part per million (ppm).</p>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<ul>
+<li>The accepted model explains the scarcity of volatiles in the Moon by the heat of the giant collision: volatile substances evaporated from the hot cloud or disc from which the Moon was built, and part of them were drawn into the Earth.</li>
+<li><strong>One proposal especially close to the model:</strong> Charnoz et al. (2021) showed that when a molten moon is built close to the Earth — 3 to 6 Earth radii — the Earth's tide helps vapour escape from its surface. Such escape, in less than a thousand years and at a temperature of about <bdi dir="ltr">1,600–1,700</bdi> kelvin, reproduces the Moon's deficit in sodium and potassium. Chromium isotopes also point to evaporation at a relatively "low" temperature, up to about 1,800 kelvin (Sossi et al., 2018).</li>
+<li>After the collision, the Earth was covered by a magma ocean and a thick vapour atmosphere. This atmosphere is like a blanket: water vapour absorbs infrared radiation, so the heat leaves to space slowly — only around 280 watts per m² under some conditions (Marcq et al., 2017).</li>
+<li><strong>How long it takes to cool depends heavily on the assumptions:</strong> about a million and a half years (Lebrun et al., 2013), about four million years with an inventory of five oceans (Hamano et al., 2015), and tens to hundreds of millions of years when tidal heating from the Moon is added (van Dijk et al., 2026).</li>
+<li>Zircon crystals about 4.4 billion years old suggest that already then the Earth had a crust and liquid water (Wilde et al., 2001).</li>
+<li>At depth, under high pressure, water and volatiles are dissolved in the magma or bound in crystals — not bubbles. Bubbles form only close to the surface, when the pressure drops. And when rock is already solid and cold, water passes through it very slowly; drying out the depth requires melting and eruption.</li>
+<li>The Earth's water came, according to most models, partly from the material from which the Earth was built, and partly from late asteroids.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF model</h2>
+<ul>
+<li><strong>A large inventory at the start:</strong> the ancient inventory of volatiles is much larger than today's. The volatiles are in the deep material, in the magma and in the developing body; part of them were lost to space, and another part was lost at the time of the detachment (Paper 2, update).</li>
+<li><strong>The water was vapour:</strong> "the water represented today in the seas and oceans was then in a vapour state" (Paper 2, update — the author's clarification).</li>
+<li><strong>A cycle:</strong> volatile-rich material rises, gives off heat and cools, sinks and is heated and rises again — "like a pot of soup on a stove" (Paper 2, update). The cycle brings the heat to the surface and helps the outer part cool and keep a record, while the base stays hot and mobile.</li>
+<li><strong>The cooling window:</strong> about 600 million years in the working scenario (Paper 2, update).</li>
+<li><strong>The pressure of the volatiles:</strong> if there are many volatiles — steam pressing from inside outward — the pressures are enormous, and there is no pressure problem. And the inventory affects the whole body. On Mars, for example: many volatiles change the mass, the radius is larger, and the corotation point moves too (see entry <a href="enc_thermexp_en.html">B-1.18</a>).</li>
+<li><strong>The Moon as a "steam vent":</strong> besides the departure of the Moon itself, it was also the Earth's steam vent — many volatiles escaped through it.</li>
+<li><strong>The steam vent sets the size of the pear:</strong> this strengthens the idea that the corotation line is the line that sets the size of the pear. Material that leaves and disappears does not enlarge the pear; the pear grows only as long as the material stays on it. When the volatiles leave, they leave behind dry mass at the pear's tip, which becomes the Moon — and afterwards the Moon itself separates.</li>
+<li><strong>Two sources for the Moon's material:</strong> a large amount of sial came from outside — it climbed up the pear; and on the other hand, most of the pear's feeding came from inside. From inside, mainly heat, volatiles and pressure reached the Moon; the maria and the Moon's interior are inner material — in the shape of a cone, wide at the maria and narrow at the Moon's centre. Which of the sources supplied most of the material — open.</li>
+<li><strong>Mixing in fast spin:</strong> not all the iron sank, and all the oceans mix into the material, with a spin of once every 5.5 hours. The heavy material was perhaps pushed inward, and perhaps outward — and if both, there is an offset. It is possible that the main differentiation took place as the Earth slowed, long after the Moon separated (see entry <a href="enc_sorting_en.html">B-1.10</a>).</li>
+<li><strong>The evaporation continued:</strong> the Moon is poor in volatiles, because they evaporated over 4.5 billion years. It is unlikely that many volatiles remained in it after such a time.</li>
+<li><strong>Drying and mass:</strong> releasing volatiles is in fact releasing mass, and it changes over the years. Stronger drying means there were more volatiles, and a larger radius at the start.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. A wet, hot system</h3>
+<p>At first the Earth is hot and rich in volatiles. The water is vapour above the surface, and volatiles are dissolved in the deep material and in the magma.</p>
+<h3>2. The pot</h3>
+<p>Volatile-rich material rises because it is light. Near the surface the pressure drops, and the volatiles leave it as vapour. The material cools, becomes heavier and sinks, is heated at depth and rises again.</p>
+<h3>3. The blanket</h3>
+<p>The cycle brings the heat to the surface, but the way out is set by the atmosphere. The water vapour is a blanket: it absorbs radiation, and the heat leaves to space slowly. So the pot carries heat from inside outward, and the blanket sets how fast it leaves.</p>
+<h3>4. A cooling shell, a hot base</h3>
+<p>The outer part cools and hardens. Beneath it the base stays hot and mobile. So a body can keep a record on its surface, and at the same time go on moving inside — stable shells alongside hot feeding channels.</p>
+<h3>5. Two sources for the Moon</h3>
+<p>From outside, the sial climbs up the pear and reaches the tip. From inside, through a cone wide at the maria and narrow at the Moon's centre, mainly heat, volatiles and pressure arrive — and inner material that builds the maria.</p>
+<h3>6. The steam vent</h3>
+<p>Much of the volatiles that left the Earth escaped through the pear's tip, through the forming Moon. They left behind dry material, which built the Moon. The pear grows only as long as the material stays on it; what escapes — does not add to it.</p>
+<h3>7. Ejecta</h3>
+<p>As long as the Moon is attached to the Earth and subject to its internal pressure, material is thrown out of it. As the pear grows and the Moon moves away from the Earth's centre, the ejecta become fewer, but do not stop.</p>
+<h3>8. The detachment</h3>
+<p>At the moment of detachment the Moon is cut off from the Earth's internal pressure, and the ejecta fed by the Earth stop. From then on the Moon cools on its own, with the inventory left in it, and the remaining volatiles go on leaving over billions of years.</p>
+</section>
+<section>
+<span class="lab">07 · BUDGET</span>
+<h2>Inventory, throughput and loss</h2>
+<ul>
+<li><strong>Three different quantities:</strong> inventory — how much there is now; throughput — how much passed through the steam vent over time; loss — how much left the system for good. The same portion of water can leave, condense and return many times; so a large throughput via the pear is possible even when most of the material returns.</li>
+<li><strong>Where the volatiles can end up:</strong> stay in the shared atmosphere, condense on the Earth or on the forming Moon, be reabsorbed into the material, or escape to space. To know how much of the Earth's drying passed through the Moon, the throughput has to be divided among these four destinations.</li>
+<li><strong>Escaping water is mainly hydrogen:</strong> water vapour breaks down, the light hydrogen escapes, and the oxygen can remain and bind to rock. Hydrogen is only a ninth of the mass of water — so great drying is not necessarily a great loss of mass.</li>
+<li><strong>Scale:</strong> to clear one ocean in 600 million years, an average of about 74 tonnes of water per second is needed; if only the hydrogen escapes — about 8 tonnes of hydrogen per second.</li>
+<li><strong>The mass and the line:</strong> the loss of one ocean is 0.023% of the Earth's mass. This moves the corotation line by only about one kilometre. The way the volatiles change the line goes through the radius and the moment of inertia — an inflated body spins more slowly (see entry <a href="enc_thermexp_en.html">B-1.18</a>).</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · HEAT</span>
+<h2>The heat budget: how long it takes to cool</h2>
+<ul>
+<li>For a body to cool, the energy has to leave it. The internal cycle moves heat from region to region; only what leaves by radiation to space, or with escaping material, really leaves the system.</li>
+<li><strong>An illustrative example:</strong> a rocky mass of <bdi dir="ltr">4×10²⁴</bdi> kg that cools by a thousand degrees and crystallises — about <bdi dir="ltr">6.4×10³⁰</bdi> joules. The time to remove this energy depends on the net flux leaving each square metre:</li>
+</ul>
+<h3>Table: cooling flux and time</h3>
+<div class="tw"><table class="lab"><tr><th>Net cooling flux (watts per m²)</th><th>Time to remove the energy</th></tr><tr><td>100</td><td>about 4 million years</td></tr><tr><td>10</td><td>about 40 million years</td></tr><tr><td>1</td><td>about 400 million years</td></tr><tr><td>about 0.66</td><td>600 million years</td></tr></table></div>
+<p>The table reads from top to bottom: the lower the flux, the longer the cooling. The 600-million-year window corresponds to a very small net flux on average — less than one watt per m², after subtracting the sunlight and adding the internal heat. The example shows the order of magnitude; it is not a calculation of the pear.</p>
+</section>
+<section>
+<span class="lab">09 · TABLE</span>
+<h2>Table: the timeline</h2>
+<div class="tw"><table class="lab"><tr><th>Stage</th><th>Ejecta outward</th><th>The attachment</th><th>The volatiles and the steam vent</th><th>Thermal state</th></tr><tr><td>A — active building</td><td>present; the material relatively rich in volatiles</td><td>attached</td><td>a large inventory; the water is vapour; high internal pressure</td><td>hot; the cycle works through the atmosphere</td></tr><tr><td>B — the pear grows</td><td>become fewer, but do not stop</td><td>attached</td><td>the steam vent works: volatiles escape through the tip; sial climbs from outside, a cone feeds from inside</td><td>the shell cools; the base hot and mobile</td></tr><tr><td>C — close to release</td><td>present at a low rate</td><td>attached</td><td>dry material builds up at the tip</td><td>enough mobility remains; not everything has frozen</td></tr><tr><td>D — the detachment</td><td>the ejecta fed by the Earth stop</td><td>detaches</td><td>the supply of heat, volatiles and pressure from the Earth is cut off</td><td>the Moon is cut off from the Earth's pressure</td></tr><tr><td>E — a separate body</td><td>no feeding from the Earth</td><td>separate</td><td>the remaining inventory leaves gradually, mainly in eruptions</td><td>late lunar volcanism and cooling; the Earth slows, and differentiation perhaps strengthens</td></tr></table></div>
+<p>The table reads row by row: each row is a stage. In the first column one sees how the ejecta fade as the pear grows, and stop only at the detachment. No dates were set for the intermediate stages, because they were not calculated (Paper 2, update).</p>
+</section>
+<section>
+<span class="lab">10 · CONSIDERED AND REJECTED</span>
+<h2>What we considered and rejected — and why</h2>
+<ul>
+<li><strong>"To derive the ancient volatile inventory from today's samples" — rejected:</strong> the ancient inventory was much larger, and a large part of it was lost (Paper 2, update). The samples are stations along the way, not the inventory itself.</li>
+<li><strong>"Gas bubbles at every depth" — rejected:</strong> at depth the volatiles are dissolved; bubbles and vapour appear only when the pressure drops (Paper 2, update).</li>
+<li><strong>"The ejecta stop when the pear starts to grow" — rejected:</strong> they become fewer but continue as long as the body is attached, and stop only at the detachment.</li>
+<li><strong>A "soda bottle" as an image — rejected:</strong> it is an instantaneous event; this is a process.</li>
+<li><strong>"The cycle itself removes the heat from the system" — not accurate:</strong> the cycle carries heat from inside to the surface; the rate of escape to space is set by the atmosphere, the blanket.</li>
+<li><strong>"The pressure of the volatiles alone raises the pear" — not adopted as the sole explanation:</strong> at depth the volatiles are dissolved, and the bubbles expand only close to the surface. Elevation requires a pressure difference and work (see entry <a href="enc_buoyancy_en.html">B-1.14</a>).</li>
+<li><strong>"The loss of the water's mass moves the corotation line" — checked and rejected:</strong> one ocean moves the line by about a kilometre. The effect of the volatiles on the line goes through the radius (see entry <a href="enc_thermexp_en.html">B-1.18</a>).</li>
+<li>"Solid, cold rock dries slowly over 4.5 billion years down to the depth" — not adopted as a mechanism for the depth: water passes through cold rock too slowly. The drying of the depth happened when the material was hot and liquid — during the building, through the steam vent; what remained left afterwards mainly in eruptions.</li>
+</ul>
+</section>
+<section>
+<span class="lab">11 · PREDICTIONS · OPEN</span>
+<h2>What the model predicts and what is open</h2>
+<ul>
+<li>The Moon is poor in volatiles not only because of heat, but because the volatiles escaped through it during the building — it was the steam vent — and went on leaving afterwards.</li>
+<li>Material thrown out earlier is richer in volatiles than material thrown out later. Check: rock units from the same source and of different ages — whether the ratio of volatile to non-volatile decreases with time.</li>
+<li><strong>Check:</strong> the near side versus the far side. The model's cone is wide at the maria, most of which are on the near side; what should the gap in volatiles and isotopes between the two sides be? Chang'e-6 found a drier far side, heavier in potassium, and the researchers attribute this to the impact that created the southern basin (He et al., 2025; Tian et al., 2026). The model has to calculate what it predicts here.</li>
+<li><strong>Check:</strong> GRAIL gravity maps beneath the maria — whether they contain a structure matching a cone wide at the maria and narrow inward.</li>
+<li><strong>Requirement:</strong> one budget over the building window — how much rock and how many volatiles enter the pear, how much stays, how much returns and how much escapes; and in the same calculation, how much heat enters and leaves.</li>
+<li><strong>Requirement:</strong> to show how a hard shell keeps a record above a hot base for 600 million years, while the atmosphere is still hot — and how this fits with the 4.4-billion-year-old zircon crystals.</li>
+<li><strong>Open:</strong> how many volatiles there were, in what state at each depth, and how fast they were lost.</li>
+<li><strong>Open:</strong> the heat flux through the vapour atmosphere and the duration of cooling (Paper 2, update).</li>
+<li><strong>What time alone does not explain:</strong> the passage of time alone does not dry out the depth; drying the depth requires hot, liquid material and a way out — here, the steam vent during the building. And high pressure alone is not a sustained elevation mechanism.</li>
+<li><strong>The line and escape:</strong> material that crosses the corotation line is in orbit around the Earth; this does not yet mean that it leaves the Earth–Moon system. To know how many volatiles left the system, the throughput has to be divided among destinations: return to the Earth, condensation on the Moon, reabsorption, and escape to space.</li>
+<li><strong>An open dispute in science:</strong> in the literature on tide-assisted vapour escape there is a gap between the calculated escape rates and what the isotope fractionation allows. The model's budget has to satisfy both.</li>
+<li><strong>What would refute it:</strong> an explicit mass and energy budget showing that the passage of volatiles through the Moon cannot give the required drying within the time window without contradicting the conservation laws.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_volatiles_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section>
+<span class="lab">13 · LINKS</span>
+<h2>Links</h2>
+<ul>
+<li><strong>Related concepts:</strong> <a href="enc_thermexp_en.html">B-1.18 · The Thermal Expansion of the Parent Body</a> · <a href="enc_buoyancy_en.html">B-1.14 · Buoyancy: Light Material Rises</a> · <a href="enc_sorting_en.html">B-1.10 · Differentiation</a> · <a href="enc_sortend_en.html">B-1.20 · The Effect of Differentiation on the End State</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper02_en.html">Paper 2 · The LEF Mechanism in Principle</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Saal, A. E., Hauri, E. H., Lo Cascio, M., Van Orman, J. A., Rutherford, M. C., &amp; Cooper, R. F. (2008). Volatile content of lunar volcanic glasses and the presence of water in the Moon's interior. Nature, 454, 192–195. <a href="https://doi.org/10.1038/nature07047" rel="noopener">doi.org/10.1038/nature07047</a></li><li>Hauri, E. H., Weinreich, T., Saal, A. E., Rutherford, M. C., &amp; Van Orman, J. A. (2011). High pre-eruptive water contents preserved in lunar melt inclusions. Science, 333(6039), 213-215. <a href="https://doi.org/10.1126/science.1204626" rel="noopener">doi.org/10.1126/science.1204626</a></li><li>Saal, A. E., Hauri, E. H., Van Orman, J. A., &amp; Rutherford, M. J. (2013). Hydrogen isotopes in lunar volcanic glasses and melt inclusions reveal a carbonaceous chondrite heritage. Science, 340, 1317–1320. <a href="https://archive2.news.brown.edu/2007-2015/articles/2013/05/moonwater.html" rel="noopener">archive2.news.brown.edu/2007-2015/articles/2013/05/moonwater.html</a></li><li>Hu, S., et al. (2021). A dry lunar mantle reservoir for young mare basalts of Chang’e-5. Nature, 600, 49–53. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8636271/" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC8636271/</a></li><li>He, H., Li, L., Hu, S., et al. (2025). Water abundance in the lunar farside mantle. Nature, 643, 366–370. <a href="https://doi.org/10.1038/s41586-025-08870-x" rel="noopener">doi.org/10.1038/s41586-025-08870-x</a></li><li>Li, S., Lucey, P. G., Milliken, R. E., et al. (2018). Direct evidence of surface exposed water ice in the lunar polar regions. PNAS, 115, 8907–8912. <a href="https://doi.org/10.1073/pnas.1802345115" rel="noopener">doi.org/10.1073/pnas.1802345115</a></li><li>Füri, E., Barry, P. H., Taylor, L. A., &amp; Marty, B. (2015). Indigenous nitrogen in the Moon: Constraints from coupled nitrogen–noble gas analyses of mare basalts. Earth and Planetary Science Letters, 431, 195–205. <a href="https://doi.org/10.1016/j.epsl.2015.09.022" rel="noopener">doi.org/10.1016/j.epsl.2015.09.022</a></li><li>Dai, W., Moynier, F., Long, Z.-Y., Fang, L., Day, J. M. D., Paquet, M., &amp; Siebert, J. (2025). A whole-scale volatile-depleted lunar interior. PNAS, 122(22), e2422726122. <a href="https://doi.org/10.1073/pnas.2422726122" rel="noopener">doi.org/10.1073/pnas.2422726122</a></li><li>Tian, H.-C., et al. (2026). Isotopic evidence for volatile loss driven by South Pole–Aitken basin–forming impact. PNAS, 123(3), e2515408123. <a href="https://doi.org/10.1073/pnas.2515408123" rel="noopener">doi.org/10.1073/pnas.2515408123</a></li><li>Lu, W., Yang, Y.-N., Long, T., Xian, H., Li, Y., &amp; Du, Z. (2025). Substantial water retained early in Earth's deep mantle. Science, 390, 1177–1180. <a href="https://doi.org/10.1126/science.adx5883" rel="noopener">doi.org/10.1126/science.adx5883</a></li><li>Charnoz, S., Sossi, P. A., Lee, Y.-N., Siebert, J., Hyodo, R., Allibert, L., et al. (2021). Tidal pull of the Earth strips the proto-Moon of its volatiles. Icarus, 364, 114451. <a href="https://doi.org/10.1016/j.icarus.2021.114451" rel="noopener">doi.org/10.1016/j.icarus.2021.114451</a></li><li>Sossi, P. A., Moynier, F., &amp; van Zuilen, K. (2018). Volatile loss following cooling and accretion of the Moon revealed by chromium isotopes. PNAS, 115(43), 10920–10925. <a href="https://doi.org/10.1073/pnas.1809060115" rel="noopener">doi.org/10.1073/pnas.1809060115</a></li><li>Marcq, E., Salvador, A., Massol, H., &amp; Davaille, A. (2017). Thermal radiation of magma ocean planets using a 1-D radiative-convective model of H2O–CO2 atmospheres. Journal of Geophysical Research: Planets, 122, 1539–1553. <a href="https://doi.org/10.1002/2016JE005224" rel="noopener">doi.org/10.1002/2016JE005224</a></li><li>Lebrun, T., Massol, H., Chassefière, E., et al. (2013). Thermal evolution of an early magma ocean in interaction with the atmosphere. Journal of Geophysical Research: Planets, 118, 1155–1176. <a href="https://doi.org/10.1002/jgre.20068" rel="noopener">doi.org/10.1002/jgre.20068</a></li><li>Hamano, K., Kawahara, H., Abe, Y., Onishi, M., &amp; Hashimoto, G. L. (2015). Lifetime and spectral evolution of a magma ocean with a steam atmosphere. The Astrophysical Journal, 806, 216. <a href="https://doi.org/10.1088/0004-637X/806/2/216" rel="noopener">doi.org/10.1088/0004-637X/806/2/216</a></li><li>van Dijk, M. R., Nicholls, H., &amp; Lichtenberg, T. (2026). Onset of habitable conditions on the Hadean Earth set by feedback between tides and greenhouse forcing. The Planetary Science Journal, 7, 94. <a href="https://arxiv.org/abs/2511.00952" rel="noopener">arxiv.org/abs/2511.00952</a></li><li>Wilde, S. A., Valley, J. W., Peck, W. H., &amp; Graham, C. M. (2001). Evidence from detrital zircons for the existence of continental crust and oceans on the Earth 4.4 Gyr ago. Nature, 409, 175–178. <a href="https://doi.org/10.1038/35051550" rel="noopener">doi.org/10.1038/35051550</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
