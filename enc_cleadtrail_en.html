@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Leading vs. Trailing — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry C-1.3.08 of the LEF Model Encyclopedia: the trailing hemisphere is 1.79 times denser than the leading one — the opposite of what bodies from outside would produce — yet the leading hemisphere has more central peaks. According to LEF the connected body threw material from its own maria: the trailing side moved away from it and it landed there gently, while the leading side ran into it." name="description"/>
+<link href="https://lef-model.com/enc_cleadtrail_en.html" rel="canonical"/><meta content="09b4959992638638" name="lef-source-hash"/><link href="https://lef-model.com/enc_cleadtrail_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_cleadtrail_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_cleadtrail_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">C-1.3.08</span> · <a href="LEF_enc_cleadtrail_EN.pdf">PDF</a> · <a href="enc_cleadtrail_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · THE TREE OF MYSTERIES · THE MOON · THE CRATERS</p>
+<h1>Leading vs. Trailing: Quantity vs. Strength</h1>
+<p>Mystery entry · C-1.3.08 · Based on Paper 6 and on the decisions of 17.10</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">The LEF model → The Tree of Mysteries → 1. The Moon → 1.3 The craters and the poles → Leading vs. Trailing · In the story: <a href="enc_story_he.html#c9">A-09</a> to <a href="enc_story_he.html#c14">A-14</a></p></div>
+</section>
+<section>
+<span class="lab">01 · THE MYSTERY</span>
+<h2>The mystery</h2>
+<p>The Moon turns once on its axis in each orbit, so one half always faces forward along the orbit — the leading hemisphere, around 90° west — and the other half always faces backward — the trailing hemisphere, around 90° east. A body moving forward meets more material from the space in its path, just as a car's windscreen gets wetter from raindrops than the rear window. So accepted research expects an excess of craters in the leading hemisphere. But a clean count finds the opposite: the trailing hemisphere is the denser one. And yet it is precisely the craters of the leading hemisphere that have more central peaks — a sign of a strong landing. How can one half hold more craters, and the other — craters formed with greater strength?</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<ul>
+<li>A count in 30° caps on the equator, craters 20 km and larger per million km², excluding the maria and SPA: trailing hemisphere (90°E) 249, leading hemisphere (90°W) 139. The ratio 1.79 (<bdi dir="ltr">1.56–2.05</bdi>); also without the large basins 1.44 (<bdi dir="ltr">1.24–1.67</bdi>). Resampling whole 5° × 5° cells: <bdi dir="ltr">1.48–2.19</bdi> (Paper 6).</li>
+<li><strong>The difference lies in the small and medium craters:</strong> below about 70 km the trailing hemisphere holds 1.2 to 2.4 times as many in each size group; above this limit the two halves are similar, or the leading hemisphere is richer (Paper 6).</li>
+<li>The size distribution in the trailing hemisphere is shifted towards smaller craters, by a factor of <bdi dir="ltr">0.75–0.81</bdi> relative to the leading hemisphere; the range of the factor still includes 1 (Paper 6).</li>
+<li><strong>Craters 20–30 km across with a central peak:</strong> leading hemisphere 60%, trailing hemisphere 49%, far side 46%, near side 56% (Paper 6).</li>
+<li><strong>Floor depth below the ground:</strong> between the leading and trailing hemispheres there is no difference — all the ranges include zero (Paper 6).</li>
+<li>In accepted research, for bodies from outside, an excess of tens of per cent is expected in the leading hemisphere, and this excess is used to calibrate the Moon's crater clock (Le Feuvre &amp; Wieczorek 2008; Gallant et al. 2009).</li>
+</ul>
+</section>
+<section>
+<span class="lab">03 · AN IMAGE</span>
+<h2>Image: walking in the rain</h2>
+<p>You walk in the rain with the wind, and then against it. Walking against the wind, the drops strike your face and chest, hard. Walking with the wind, the drops catch up with your back slowly and land on it gently, collecting on your coat. The same rain, all the way — an entirely different landing, solely because of the direction you are walking. So with the leading and trailing hemispheres of the connected body: one ran into the material falling on it, the other moved away from it.</p>
+</section>
+<section>
+<span class="lab">04 · SCIENCE AND MODEL</span>
+<h2>Science vs. the model</h2>
+<ul>
+<li><strong>What is agreed:</strong> the counts themselves; the definition of the leading and trailing hemispheres; a body moving forward meets more material from the space coming towards it.</li>
+<li><strong>What differs:</strong> in accepted research the craters formed from landings of bodies from outside, so the leading hemisphere should be the denser one. In the LEF model most small and medium craters formed from material the body itself threw from its own maria, while it rotated together with the Earth. Material thrown from the trailing hemisphere landed while the ground was moving away from it — gently, and stayed there; material from the far side was also carried there. The leading hemisphere ran into the material it threw — so material landed on it with greater strength, but not more often.</li>
+<li><strong>What is taken and what is new:</strong> the crater catalogue (Robbins) and the mare maps are taken from the scientific literature. What is new: counting the four longitudes side by side, with the maria, SPA and the basins removed from each cap; and reading two separate signs — the quantity, and the landing strength.</li>
+</ul>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. Four sides</h3>
+<p>The connected body rotated together with the Earth, and always faced it with the same side — much like the Moon today. It had four fixed sides: a near side, a far side, a leading hemisphere and a trailing hemisphere.</p>
+<h3>2. The body threw by itself</h3>
+<p>The body threw material from its maria, mainly near its equator. The throws were not strong: material thrown below the body's escape speed — about 2.0 km per second — fell back onto it (C-1.3.10).</p>
+<h3>3. The trailing hemisphere — a soft landing</h3>
+<p>Material thrown from the trailing hemisphere came down while this half was moving on away from it: it caught up with the ground from behind and landed gently. A soft landing leaves a smaller crater from the same mass — which is why the distribution there is shifted towards small craters.</p>
+<h3>4. The far side drifts to the trailing hemisphere</h3>
+<p>Material thrown from the far side lagged slightly behind the rotation, and drifted towards 90° east (C-1.3.09). The trailing hemisphere received both its own material and the far side's — so it is the densest. This excess has two causes: the openings of the trailing hemisphere itself, and material that lagged and landed behind (proposed 17.10.2026).</p>
+<h3>5. The leading hemisphere — a hard landing</h3>
+<p>The leading hemisphere ran into the material it threw, like a runner entering the rain. The material landed on it with greater strength, but not more often. A strong landing near the threshold size leaves a central peak — which is why the 20–30 km craters of the leading hemisphere have the highest proportion of central peaks (C-1.3.14).</p>
+<h3>6. The large ones — from another stage</h3>
+<p>The difference lies only below about 70 km. The larger craters formed from stronger throws, during the flattening, and are distributed more evenly.</p>
+</section>
+<section>
+<span class="lab">06 · KEY EQUATIONS</span>
+<h2>Key formulas</h2>
+<div class="eqs">
+<p>The landing speed relative to the ground — minus when the ground is moving away, plus when it is coming towards it:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mtext>land</mtext></msub><mo>=</mo><msub><mi>v</mi><mtext>mat</mtext></msub><mo>∓</mo><msub><mi>v</mi><mtext>ground</mtext></msub></mrow><annotation encoding="application/x-tex">v_{\text{land}}=v_{\text{mat}}\mp v_{\text{ground}}</annotation></semantics></math></span></div></div>
+<p>The escape speed from a body:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≈</mo><msqrt><mrow><mn>2</mn><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>R</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">v\approx\sqrt{2\,g\,R}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">07 · IN REALITY</span>
+<h2>The signature in reality</h2>
+<ul>
+<li>The trailing hemisphere is denser than the leading hemisphere — 1.79 times — the reverse of what is expected from bodies from outside.</li>
+<li>The excess lies only in the small and medium craters.</li>
+<li>A higher proportion of central peaks in the leading hemisphere, near the threshold size.</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · WHAT WOULD REFUTE IT</span>
+<h2>What would refute the reading, and what is still open?</h2>
+<ul>
+<li><strong>Would refute:</strong> an excess of craters in the leading hemisphere in a clean count; or an excess in the trailing hemisphere among the large craters rather than the small ones; or a lower proportion of central peaks in the leading hemisphere among craters near the threshold size.</li>
+<li><strong>Open:</strong> the shift of the size distribution (<bdi dir="ltr">0.75–0.81</bdi>) has not yet been shown to be significant; what is needed is a count in narrow longitude strips, at all latitudes, and for craters 5–20 km across; and a full calculation of the throw trajectories from a rotating connected body.</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICTIONS · TESTS</span>
+<h2>Predictions, tests and what would refute it</h2>
+<ul>
+<li><strong>Prediction:</strong> below 70 km the trailing hemisphere will be denser</li>
+<li><strong>Test:</strong> a repeat count with the same catalogue, masks and area correction</li>
+<li><strong>Would refute:</strong> an excess in the leading hemisphere at all sizes</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · LAB BOX</span>
+<h2>Lab box: work it out yourself</h2>
+<div class="callout"><span class="tag">Lab box · How fast the ground moved</span>
+<p>How fast did the ground of the connected body move? The body rotated once in 5.5 hours, like the Earth, and its radius was about 2,381 km (at a density of 1,300 kg/m³). The circumference: 2 × 3.14 × 2,381 ≈ 14,960 km. Divided by 5.5 × 3,600 = 19,800 seconds: about 0.76 km per second. And the escape speed from the body, at a gravity of about 0.87 m/s²: √(2 × 0.87 × 2,381,000) ≈ 2,035 m per second — about 2.0 km per second. That is, the motion of the ground is about a third of the highest throw speed that still returns to the body — enough to change the strength of the landing.</p></div>
+</section>
+<section>
+<span class="lab">10 · SUMMARY TABLE</span>
+<h2>Summary table</h2>
+<div class="tw"><table class="lab"><tr><th>Measure</th><th>Value</th><th>Source</th></tr><tr><td>Craters ≥20 km per million km²: trailing / leading</td><td>249 / 139</td><td>Paper 6</td></tr><tr><td>Trailing divided by leading</td><td>1.79 (<bdi dir="ltr">1.56–2.05</bdi>); without the basins 1.44 (<bdi dir="ltr">1.24–1.67</bdi>)</td><td>Paper 6</td></tr><tr><td>Sampling in 5° × 5° cells</td><td><bdi dir="ltr">1.48–2.19</bdi></td><td>Paper 6</td></tr><tr><td>Trailing against leading, below about 70 km</td><td>×<bdi dir="ltr">1.2–2.4</bdi> in each bin</td><td>Paper 6</td></tr><tr><td>Shift of the size distribution in the trailing hemisphere</td><td><bdi dir="ltr">0.75–0.81</bdi> (includes 1)</td><td>Paper 6</td></tr><tr><td>Central peaks, 20–30 km: leading / trailing</td><td>60% / 49%</td><td>Paper 6</td></tr><tr><td>Ground speed of the body / escape speed from it</td><td>About 0.76 / about 2.0 km/s</td><td>Calculation, 27.11.2026</td></tr></table></div>
+</section>
+<section>
+<span class="lab">11 · LINKS AND NEXT</span>
+<h2>Links and the door onward</h2>
+<ul>
+<li><strong>In the story:</strong> <a href="enc_story_he.html#c9">A-09</a> · stage 3 · the pear; <a href="enc_story_he.html#c10">A-10</a> · stage 4 · the rounding; <a href="enc_story_he.html#c12">A-12</a> · stage 5 · the release; <a href="enc_story_he.html#c14">A-14</a> · stage 7 · the recession.</li>
+<li><strong>Related concepts:</strong> <a href="enc_returned_en.html">B-5.02 · The Returned Material</a> · <a href="enc_craters_en.html">B-5.03 · Craters Without Asteroids</a> · <a href="enc_record_en.html">B-5.04 · Crater and Record</a>.</li>
+<li><strong>Nearby mysteries:</strong> <a href="enc_crecord_en.html">C-1.3.03 · The Crater Record = The Mare Record</a> · <a href="enc_cnearfar_en.html">C-1.3.07 · Near Versus Far</a> · <a href="enc_mleadtrail_en.html">C-1.2.17 · Leading vs. Trailing Maria</a> · <a href="enc_cpeak_he.html">C-1.3.14 · The Central Peak</a> · <a href="enc_crim_he.html">C-1.3.13 · The Rim at Four Longitudes</a>.</li>
+<li><strong>Tests:</strong> <a href="enc_pubdata_he.html">D-2.06 · Public Data</a>.</li>
+<li><strong>Door onward:</strong> the material from the far side drifted east, and material thrown from every opening landed to the west of it. Why? <a href="enc_clongitude_en.html">C-1.3.09 · Longitude</a>.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_cleadtrail_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper06_en.html">Paper 6 · The Craters</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Le Feuvre, M., &amp; Wieczorek, M. A. (2008). Nonuniform cratering of the terrestrial planets. Icarus, 197, 291–306. <a href="https://doi.org/10.1016/j.icarus.2008.04.011" rel="noopener">doi.org/10.1016/j.icarus.2008.04.011</a></li><li>Gallant, J., Gladman, B., &amp; Ćuk, M. (2009). Current bombardment of the Earth–Moon system: Emphasis on cratering asymmetries. Icarus, 202, 371–382. <a href="https://arxiv.org/abs/astro-ph/0608373" rel="noopener">arxiv.org/abs/astro-ph/0608373</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
