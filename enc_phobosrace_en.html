@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Phobos's Race with the Line — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry C-3.1.08 of the LEF Model Encyclopedia: Phobos descends 1.8 metres per century, and yet it has survived four billion years. In the model the gaseous edge of the ring held it near the line until the ring dried, near 19,000 km; since then it has been descending — and hence also the 3.2 orbits per day." name="description"/>
+<link href="https://lef-model.com/enc_phobosrace_en.html" rel="canonical"/><meta content="20a9745a841bfdb7" name="lef-source-hash"/><link href="https://lef-model.com/enc_phobosrace_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_phobosrace_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_phobosrace_he.html" hreflang="he" rel="alternate"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">C-3.1.08</span> · <a href="LEF_enc_phobosrace_EN.pdf">PDF</a> · <a href="enc_phobosrace_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · Tree of Mysteries · Mars · The Bulge and the Moons</p>
+<h1>Phobos's Race with the Line: The Leash and the Fall</h1>
+<p>Mystery entry · C-3.1.08 · Based on Papers 10 and 14 and on the decisions of 18.10, 20.10 and 24.10</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">LEF Model ← Tree of Mysteries ← 3. Mars ← 3.1 The bulge and the moons ← Phobos's Race with the Line · In the story (the Earth parallel): <a href="enc_story_he.html#c14">A-14</a> to <a href="enc_story_he.html#c15">A-15</a></p></div>
+</section>
+<section>
+<span class="lab">01 · THE MYSTERY</span>
+<h2>The mystery</h2>
+<p>Phobos is descending towards Mars — about 1.8 metres every century — and in a few tens of millions of years it will break up. At such a rate, and with the tidal dissipation measured today, it would have had to fall long ago, had it started close in. And yet it is still here, after four billion years. And one more thing: today it orbits Mars 3.2 times in every Martian day. How did a descending moon survive so long — and where does the ratio 3.2 come from?</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What has been measured</h2>
+<ul>
+<li>Phobos runs ahead of its calculated position, because it descends about 1.8 metres every century; the tidal dissipation of Mars derived from this: k₂/Q ≈ 1.8 × 10⁻³ (Lainey et al. 2021).</li>
+<li>Phobos will reach the Roche limit and break up into a ring within a few tens of millions of years (Black &amp; Mittal 2015; Hesselbrock &amp; Minton 2017).</li>
+<li>It orbits in 7.65 hours, at 2.14 km/s, with an eccentricity of 0.015 and an inclination of about one degree (Paper 10, K.7).</li>
+<li>Calculating the descent backward, with today's dissipation, places it at 18,807 km 3.5 billion years ago, at 19,119 km 3.9 billion years ago, and at 19,541 km 4.5 billion years ago (Paper 10, Table 20; Cheng et al. 2022).</li>
+</ul>
+</section>
+<section>
+<span class="lab">03 · AN IMAGE</span>
+<h2>Image: a dog on a leash beside a walking man</h2>
+<p>A man walks slowly, and a dog stays close to him on a leash. The dog wants to run ahead, but the leash holds it beside the man, and it advances only at his pace. Then the leash snaps. The man keeps walking, and the dog — tired by now — stays behind and falls back from him slowly, and then faster.</p>
+</section>
+<section class="slbox">
+<span class="lab">04 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<ul>
+<li>Phobos is inside the line and descending; the descent accelerates as it gets closer; calculating backward with today's dissipation places it near 19,000 km about four billion years ago.</li>
+<li>In accepted research the leading proposal is that Phobos formed close in and late — the last moon in a chain of rings and moons — or that it is very young (Hesselbrock &amp; Minton 2017).</li>
+<li>The measured rate, the dissipation and the backward calculation are taken from the literature.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">05 · THE LEF MODEL</span>
+<div class="lefm"><h2>LEF model</h2>
+<ul>
+<li>In the LEF model Phobos left right on the line of the young Mars, at 9,870 km, and stayed close to the line while the line moved outward: the gaseous inner edge of the ring held it.</li>
+<li>When the ring dried, near 19,000 km, the line passed it, and since then it has been descending (Paper 10, F.4, G).</li>
+<li>The novelty: "the leash" — a weak headwind in the gaseous edge of the ring, which balanced the push of the tide.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. The line runs away</h3>
+<p>Mars slowed all the time, because water and gas left through the line. As it slowed, the line moved outward: from 9,870 km at a day of 8.3 hours to today's 20,428 km (Paper 10, E.2).</p>
+<h3>2. Did Phobos cross the line?</h3>
+<p>Phobos may never have crossed the line: its recession speed was smaller than the recession speed of the line, and so it did not pass it. Phobos left just outside the line. With nothing holding it, the tide of the young Mars — hot and soft — would have pushed it outward fast: from 9,880 to 19,000 km within <bdi dir="ltr">23–58</bdi> million years (Paper 10, Table 14).</p>
+<h3>3. The leash</h3>
+<p>It is the ring that keeps Phobos close to the line. At the inner edge, near the line, the ring is mainly thin gas, moving slightly slower than orbital speed. There Phobos met a weak headwind. The tide pushed it with an acceleration of only about 10⁻¹¹ m/s²; to balance it, a headwind of about 100 m/s requires gas at a density of a few 10⁻⁸ kg/m³ — as thin as the Earth's air at a height of about 115 km. The tide pushed, the gas held back, and Phobos stayed at the inner edge. As the line moved outward, the edge moved with it and carried Phobos (Paper 10, F.4; Weidenschilling 1977).</p>
+<h3>4. The ring dried</h3>
+<p>When the crust tightened and the flow of vapour stopped, the ring dried. Phobos then lay near 19,000 km, and the day of Mars was about 22 hours. The line went on outward and passed it, and since then Phobos has been inside the line (Paper 10, F.5; C-3.2.01). The leash story was confirmed again on 3.11.2026, with the backward calculation as its quantitative test.</p>
+<h3>5. A slow fall, and then a fast one</h3>
+<p>The tide pulling Phobos down weakens roughly as the 5.5th power of the distance. At 19,100 km it descended about 4 cm per century; today — 1.8 metres. In the first three billion years it descended only about 3,800 km; in the last 400 million years — more than 4,000 km (Paper 10, Table 15). Had the ring dried early, when Phobos was still near 9,900 km, it would have reached today's orbit in less than a hundred million years (Paper 10, Q&amp;A 23).</p>
+<h3>6. Where 3.2 comes from</h3>
+<p>The model has to explain both Phobos's position today and the fact that it orbits more times than the parent body rotates. When the fall began, Phobos orbited in 22.3 hours, and Mars rotated in about 22 hours — almost one orbit per day. Phobos fell and sped up: the orbit shortened to 7.65 hours, 2.9 times. Mars slowed: the day lengthened to 24.6 hours, 1.1 times. Together: 2.9 × 1.1 ≈ 3.2 (Paper 10, K.8).</p>
+</section>
+<section>
+<span class="lab">07 · KEY EQUATIONS</span>
+<h2>Key formulas</h2>
+<div class="eqs">
+<p>The rate of tidal descent:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>a</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>∝</mo><mo>−</mo><mfrac><msub><mi>k</mi><mn>2</mn></msub><mi>Q</mi></mfrac><mtext> </mtext><msup><mi>a</mi><mrow><mo>−</mo><mn>11</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{da}{dt}\propto-\frac{k_2}{Q}\,a^{-11/2}</annotation></semantics></math></span></div></div>
+<p>Orbital period:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><msqrt><mfrac><msup><mi>a</mi><mn>3</mn></msup><mrow><mi>G</mi><mi>M</mi></mrow></mfrac></msqrt></mrow><annotation encoding="application/x-tex">T=2\pi\sqrt{\frac{a^3}{GM}}</annotation></semantics></math></span></div></div>
+<p>The headwind that balances the tide:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mrow><mi>t</mi><mi>i</mi><mi>d</mi><mi>e</mi></mrow></msub><mo>≈</mo><mfrac><mrow><msub><mi>ρ</mi><mrow><mi>g</mi><mi>a</mi><mi>s</mi></mrow></msub><mtext> </mtext><msup><mi>v</mi><mn>2</mn></msup><mi>A</mi></mrow><mi>m</mi></mfrac></mrow><annotation encoding="application/x-tex">a_{tide}\approx\frac{\rho_{gas}\,v^2 A}{m}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">08 · IN REALITY</span>
+<h2>The signature in reality</h2>
+<ul>
+<li>A moon that descended very slowly for most of history, and fast only at the end.</li>
+<li>A starting point of the fall, in the backward calculation, within a few percent of the line of a slowed Mars.</li>
+<li>A nearly circular, equatorial orbit; today's small eccentricity, 0.015, was added by the tide during the fall (Paper 10, Q&amp;A 20).</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · WHAT WOULD REFUTE IT</span>
+<h2>What would refute the reading, and what is still open?</h2>
+<ul>
+<li><strong>Would refute:</strong> a young age for Phobos itself — hundreds of millions of years — in the samples MMX will return. The model requires an ancient Phobos, which left the young Mars and spent about four billion years below the line (Paper 10, F.6; D-2.01).</li>
+<li><strong>Open:</strong> a full tidal integration, from the release to today, with the ring, with a contracting Mars and with changing dissipation (Paper 14, topics <bdi dir="ltr">96–97</bdi>).</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICTIONS · TESTS</span>
+<h2>Predictions, tests and what would refute</h2>
+<ul>
+<li><strong>Age of Phobos's descent:</strong> an orbital reconstruction that includes time-varying friction will place Phobos around 19,000 km about four billion years ago</li>
+<li><strong>Signs of the ring:</strong> ancient deposits in the equatorial region of Mars will show material that returned from a ring around the planet</li>
+<li><strong>Accelerating descent:</strong> precise measurements of Phobos's orbit will show a continuing acceleration of the descent, as the 5.5-power law predicts</li>
+<li><strong>What would refute:</strong> a full reconstruction in which Phobos was always close to today's line, and not at 19,000 km</li>
+</ul>
+</section>
+<section>
+<span class="lab">10 · LAB BOX</span>
+<h2>Lab box: work it out yourself</h2>
+<div class="callout"><span class="tag">Lab box · Where 3.2 comes from</span>
+<p>How is 3.2 built? At 19,100 km: T = 2π √((1.91 × 10⁷)³ / 4.283 × 10¹³) ≈ 2π × 12,750 ≈ 80,100 s ≈ 22.3 hours. Today, at 9,375 km: T ≈ 7.65 hours. 22.3 / 7.65 ≈ 2.9. The day of Mars: 24.6 / 22 ≈ 1.12. Together: 2.9 × 1.12 ≈ 3.25 — almost exactly today's 3.2 orbits.</p></div>
+</section>
+<section>
+<span class="lab">11 · SUMMARY TABLE</span>
+<h2>Summary table</h2>
+<div class="tw"><table class="lab"><tr><th>Quantity</th><th>Value</th><th>Source</th></tr><tr><td>Rate of descent today</td><td>About 1.8 m per century</td><td>Lainey et al. 2021</td></tr><tr><td>Dissipation of Mars</td><td>k₂/Q ≈ 1.8 × 10⁻³</td><td>Lainey et al. 2021</td></tr><tr><td>Phobos at exit</td><td>9,870 km, day 8.3 hours</td><td>Paper 10, E.3</td></tr><tr><td>Phobos when the ring dried</td><td>About 19,000 km, day about 22 hours</td><td>Paper 10, F.5</td></tr><tr><td>The backward calculation, 3.9 billion years ago</td><td>19,119 km</td><td>Paper 10, Table 20</td></tr><tr><td>Gas density in the leash</td><td>A few 10⁻⁸ kg/m³</td><td>Paper 10, F.4</td></tr><tr><td>From one orbit per day to 3.2</td><td>2.9 × 1.1</td><td>Paper 10, K.8</td></tr><tr><td>"Perhaps Phobos never crossed the line"</td><td>—</td><td>Decision, 20.10.2026</td></tr></table></div>
+</section>
+<section>
+<span class="lab">12 · LINKS AND NEXT</span>
+<h2>Links and a door onward</h2>
+<ul>
+<li><strong>In the story:</strong> <a href="enc_story_he.html#c14">A-14</a> · Stage 7 · The recession; <a href="enc_story_he.html#c15">A-15</a> · Stage 8 · Today (on the Earth).</li>
+<li><strong>Related concepts:</strong> <a href="enc_corotation_en.html">B-2.02 · The Corotation Line</a> · <a href="enc_ambudget_en.html">B-2.04 · The Angular Momentum Budget</a> · <a href="enc_twolines_en.html">B-6.03 · Two Lines Around Every Planet</a>.</li>
+<li><strong>Related mysteries:</strong> <a href="enc_mtwomoons_en.html">C-3.1.01 · Two Moons on Both Sides of the Line</a> · <a href="enc_deimosfirst_en.html">C-3.1.07 · Deimos First, Phobos Second</a> · <a href="enc_mring_he.html">C-3.2.01 · The Steam Ring</a>.</li>
+<li><strong>Tests:</strong> <a href="enc_mmx_he.html">D-2.01 · MMX</a> · <a href="enc_pubdata_he.html">D-2.06 · Public Data</a>.</li>
+<li><strong>A door onward:</strong> the leash was the edge of a whole ring. Where did this ring come from, and where did it vanish to? <a href="enc_mring_he.html">C-3.2.01 · The Steam Ring</a>.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_phobosrace_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper10_en.html">Paper 10 · Mars: The Bulge and the Ring</a></li><li><a href="paper14_en.html">Paper 14 · Research Topics</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Lainey, V., et al. (2021). Mars moon ephemerides after 14 years of Mars Express data. Astronomy &amp; Astrophysics, 650, A64. <a href="https://doi.org/10.1051/0004-6361/202039406" rel="noopener">doi.org/10.1051/0004-6361/202039406</a></li><li>Black, B. A., &amp; Mittal, T. (2015). The demise of Phobos and development of a Martian ring system. Nature Geoscience, 8, 913–917. <a href="https://doi.org/10.1038/ngeo2583" rel="noopener">doi.org/10.1038/ngeo2583</a></li><li>Hesselbrock, A. J., &amp; Minton, D. A. (2017). An ongoing satellite–ring cycle of Mars and the origins of Phobos and Deimos. Nature Geoscience, 10, 266–269. <a href="https://doi.org/10.1038/ngeo2916" rel="noopener">doi.org/10.1038/ngeo2916</a></li><li>Cheng, B., Asphaug, E., Ballouz, R.-L., Yu, Y., &amp; Baoyin, H. (2022). Numerical simulations of drainage grooves in response to extensional fracturing: testing the Phobos groove formation model. The Planetary Science Journal, 3, 249. <a href="https://doi.org/10.3847/PSJ/ac8c33" rel="noopener">doi.org/10.3847/PSJ/ac8c33</a></li><li>Weidenschilling, S. J. (1977). Aerodynamics of solid bodies in the solar nebula. Monthly Notices of the Royal Astronomical Society, 180, 57–70. <a href="https://doi.org/10.1093/mnras/180.1.57" rel="noopener">doi.org/10.1093/mnras/180.1.57</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
