@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPA and the South Pole — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry C-1.4.15 of the LEF Model Encyclopedia: SPA extends over a considerable part of the southern cap. Removing it raises the crater density there by 35%–42% — and the poles become equal. SPA does not create the southern excess; it hides part of it." name="description"/>
+<link href="https://lef-model.com/enc_spapole_en.html" rel="canonical"/><meta content="1dbf84c54bd6e122" name="lef-source-hash"/><link href="https://lef-model.com/enc_spapole_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_spapole_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spapole_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">C-1.4.15</span> · <a href="LEF_enc_spapole_EN.pdf">PDF</a> · <a href="enc_spapole_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · Tree of Mysteries · The Moon · The SPA Basin</p>
+<h1>SPA and the South Pole: The Basin That Hides the Excess</h1>
+<p>Entry · C-1.4.15 · Based on Papers 7 and 8</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">LEF Model ← Tree of Mysteries ← 1. The Moon ← 1.4 The SPA Basin ← SPA and the South Pole · In the story: <a href="enc_story_he.html#c9">A-09</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>What it is</h2>
+<p>The South Pole–Aitken basin, SPA, extends over a large part of the far side of the Moon and reaches the vicinity of the south pole. Its geometric centre, used in this work, lies at 53° south, 191° east, about 37° from the pole. A basin extending into the polar region is therefore not necessarily a basin centred on the pole. This distinction is at the heart of the entry: the basin's influence on the crater count in the south, its position relative to the pole, its southward tapering and the magnetic band on its north-western side must be examined separately.</p>
+<p>In the counts reported in the series, removing the SPA region from the southern caps raises the crater density by 35%–42%. In the 15° and 20° caps, densities close to those in the north are obtained. In the 10° cap, a higher southern density is obtained, but the remaining sample is small and the uncertainty range wide. The chosen wording is therefore “the poles are close to each other”. The data do not establish exact equality. [Internal source: Paper 8, §B1i; Paper 7, §A.8.4 and §D.4; discussion of 7.12.2026, question 6.]</p>
+<p>The LEF model attributes SPA to antipodal heating opposite the vents and the contact point of the forming Moon with the Earth. Within the model, the heating began during the attachment and affected material that also went through changes of shape. The upper flow to the northwest belongs to the attachment stage. The release removes the constraint of the attachment and allows the body to change its orientation relative to the Earth. The later release from flattening changes the shape of the basin and the relative positions of the marks on it. Each process has its own time, moving material and spatial signature.</p>
+<p>Terms needed for reading:</p>
+<p>Pole — the point where the axis of rotation intersects the surface of the body. The pole itself has no angular radius; when the axis changes, one must state which period the definition refers to.</p>
+<p>Polar cap — a domain around the pole defined by angular distance from it. In the crater count here, caps with radii of 10°, 15° and 20° are examined. These are test windows chosen for comparison, not three definitions of the physical size of the pole. The broad cap beyond latitude 60° is defined separately.</p>
+<p>Mask — a domain removed from the comparison. Both the craters within it and its area are removed from the denominator.</p>
+<p>The SPA working circle — a round computational boundary used in the counts. It is not identical to the outline of the basin.</p>
+<p>The crater record — the relief that remains of the craters and can be identified. A weak record or low density does not mean an empty area.</p>
+<p>Remanent magnetisation — magnetisation preserved in material after the field in which it was acquired changed or disappeared. The field measured above the lunar surface is the result of the magnetised sources and their arrangement.</p>
+<p>The leading side and the trailing side — the two sides defined relative to the direction of motion. Their position during the attachment period must be reconstructed within the early rotational frame.</p>
+<p>The general bipolar count is detailed in entry C-1.3.50; the crustal differences between the sides in entry C-1.1.08; the location of the deficit core in entry C-1.4.01; and the count in rings around SPA in entry C-1.4.14. Here the connection between these findings and the south pole is examined.</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<p>The internal numbers in this section are kept as given in the working letter and in the series reports cited in it. Counts, area overlaps and samples of a field model are marked as reported calculation results. The rewrite is not a new run of the source files.</p>
+<p>The count of the southern caps</p>
+<p class="chk">Removing SPA gives the following changes in the density of craters 20 km in diameter and above, in units of craters per million km²:</p>
+<p>In the 10° cap: from 250 to 348, an increase of 39%.</p>
+<p>In the 15° cap: from 215 to 305, an increase of 42%.</p>
+<p>In the 20° cap: from 207 to 280, an increase of 35%.</p>
+<p>Within the 15° cap, the part marked as SPA carries about 150 craters per million km². In the part outside it, about 305 were given. The average of the whole cap thus mixes two domains with different densities. [Internal source: Paper 8, §B1i.]</p>
+<p>In the comparison after the masks, the densities given for the north are 298, 300 and 270, for the 10°, 15° and 20° caps respectively. The south/north ratios are:</p>
+<p>10°: ratio 1.17, with a range of <bdi dir="ltr">0.77–1.74.</bdi> Only 36 craters remained in the southern cap.</p>
+<p>15°: ratio 1.02, with a range of <bdi dir="ltr">0.78–1.32</bdi> at the 95% level.</p>
+<p>20°: ratio 1.04; no uncertainty range was given in the discussion.</p>
+<p>The uncertainty ranges allow equality, but they also allow differences that are not negligible. The closeness of the results must therefore not be converted into a statement that the densities are identical. [Internal source: Paper 7, §A.8.4 and §D.4; discussion of 7.12.2026, question 6.]</p>
+<p>How much of the south leaves the count</p>
+<p>In the overlap calculation provided, the SPA working circle overlaps about 1.23 million km² of the southern cap beyond latitude 60° south. That is about half of that cap and about 24% of the two caps together. This refers to the broad cap beyond 60°, not to an overlap percentage measured separately for each of the 10°, 15° and 20° counting caps.</p>
+<p>The radius of the working circle appears in the detailed tables as 39.57°, and in the discussion of the map rounded to 39.6°. The discussion estimated that the outline of SPA itself occupies about a third of the broad southern cap. This estimate refers to the basin as seen on the map. It is not the result of a new area calculation of a boundary polygon supplied for the rewrite.</p>
+<p>The difference is practical: a round mask can also remove polar ground outside the basin. After removing an extensive area, fewer craters remain, and so the imprecision of the comparison grows. Checking the mask boundary is part of the measurement itself. [Internal source: the overlap calculation and the discussion of 7.12.2026, question 6.]</p>
+<p>The different centres</p>
+<p>The term “centre of SPA” has several uses. To avoid swapping points during the explanation, the following distinctions must be kept:</p>
+<div class="tw"><table class="lab"><tr><th>Marker</th><th>Definition</th><th>Location given</th><th>Use in the entry</th></tr><tr><td>A</td><td>The geometric centre of the basin</td><td>53° south, 191° east</td><td>Location of the basin, the working circle and the distance from the pole</td></tr><tr><td>B</td><td>The crater minimum in the recent discussion</td><td>45.4° south, 197.9° east</td><td>The marker the model adopts for the heating focus</td></tr><tr><td>The dome centre</td><td>The centre used in the Paper 8 processing</td><td>51.4° south, 196.8° east</td><td>Centre of the magnetic rings reported here</td></tr><tr><td>G</td><td>Centre of the thin-crust domain</td><td>About 105 km south-southwest of A</td><td>A measure of the space in which the crust becomes thin</td></tr></table></div>
+<p>According to the calculations given in the discussion, B lies about 270 km north-northeast of A. The magnetic rings must not be transferred to it without recalculating them. Nor is G necessarily the point where the crust is thinnest in the whole basin; it is the centre of the thin-crust domain defined in the processing. [Internal source: discussion of 7.12.2026, questions <bdi dir="ltr">3–4.</bdi>]</p>
+<p>Magnetism: a weak core and an arc on one side</p>
+<p>The processing reported in Paper 8 uses the T2015_449 field model, evaluated at an altitude of 25 km above the lunar surface. The model is based on magnetic mapping from spacecraft measurements. The area percentages below are the series' calculations on the model, not numbers quoted as they stand from the original mapping paper. The product documentation defines it as a spherical-harmonic expansion of the global mapping. [Sources: the 2015 mapping study, DOI: 10.1002/2014JE004785; T2015_449 documentation.]</p>
+<p>The rings were calculated around the dome centre. The measure is the fraction of area in which the field strength exceeds 5 nT:</p>
+<div class="tw"><table class="lab"><tr><th>Domain around the dome centre</th><th>Fraction of area above 5 nT</th></tr><tr><td>0°–10°</td><td>0.8%</td></tr><tr><td>10°–20°</td><td>2%</td></tr><tr><td>The northern sector in the 20°–40° ring</td><td>32%</td></tr><tr><td>The north-western sector in the 20°–40° ring</td><td>42%</td></tr><tr><td>The western sector in the 20°–40° ring</td><td>34%</td></tr><tr><td>The eastern sector in the 20°–40° ring</td><td>0%</td></tr><tr><td>The south-eastern sector in the 20°–40° ring</td><td>0%</td></tr><tr><td>The southern sector in the 20°–40° ring</td><td>0%</td></tr><tr><td>The north-eastern and south-western sectors</td><td>Not reported</td></tr></table></div>
+<p>The point values also clarify the meaning of the word “weak”: 3.8 nT was given at the dome centre; 1.9 nT at B, the crater minimum; and 0.9 nT at the Chang’e-6 site. The regional peak given is about 22 nT near Mare Ingenii. [Internal source: Paper 8, §B16; discussion of 7.12.2026, question 4.]</p>
+<p>The finding is a partial arc with a relatively strong field in the north, northwest and west. The centre of the domain is weak relative to it. 0% above the threshold is not a zero field, and 42% is a fraction of area above a threshold, not the fraction of iron in the material. A magnetic map is also not a gravity map: the first describes a field linked to magnetisation; the second is linked to the distribution of mass. The same source depth or the same distribution of material must not be inferred from both.</p>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<p>The shape of the basin</p>
+<p>SPA is interpreted in planetary research as an ancient impact basin. A 2009 study described the topographic and compositional signatures by means of ellipses, and set the working centre at 53° south, 191° east. The long direction is roughly north–south. The study does not confirm the claim that every tapered outline points with a given angular precision towards the pole. [Source 1.]</p>
+<p>A 2025 study identified a southward tapering in the outline and a more gradual transition in the south in height and crustal thickness. It interpreted the combination as evidence of an impact trajectory from north to south. [Source 2.]</p>
+<p>Another 2025 study was based on 201 plausible ring remnants. Its fits gave an ellipticity not exceeding 1.06, that is, rings close to circular, and a steeper impact was inferred from them. These are different definitions of the measured boundary: ring remnants, a floor outline and boundaries in the gravity field are not the same geometric object. Comparing the studies requires showing on a map which boundary was chosen in each. [Source 3.]</p>
+<p>Change in the Moon's orientation</p>
+<p>A 2014 gravity reconstruction attributed to the formation of SPA a change of about 15° in the Moon's orientation, which placed the basin closer to the south pole. This is a reconstruction of true polar wander: a change in the position of the body's surface relative to the axis of rotation. It is not a measurement of a layer sliding within the basin. [Source 4.]</p>
+<p>Locking and preservation of an early shape</p>
+<p>Tidal locking of the Moon means a match between its rotation about itself and its revolution around the Earth. The Earth's daily rotation period is a separate period. A ratio between the number of the Moon's rotations and the number of the Earth's rotations therefore does not by itself define whether the Moon is locked. [Source 7.]</p>
+<p>A 2018 study calculated how thickening of the rigid outer layer, cooling of the Moon and change of its orbit can fix part of the early tidal and rotational bulges. Preservation of the shape depends on the ratio between the rate at which the equilibrium conditions change and the rate of the material's response. The study provides a framework for testing a fossil shape; it is not a measurement of an exponential decay continuing to the present. [Source 8.]</p>
+<p>The source of the magnetic anomalies</p>
+<p>A 2012 study proposed that material rich in magnetisation-carrying minerals from the impactor contributed to the strong anomalies near the northern margins of SPA. In the calculated scenario, the material acquired magnetisation while cooling in a lunar dynamo field. The impact trajectory examined in this explanation was from south to north. [Source 5.]</p>
+<p>This direction differs from the direction proposed in the 2025 tapering study. The two should be presented as separate research explanations, with different trajectory assumptions. The mapping of the field itself rests on measurements, whereas the source of the material, the time of its magnetisation and the depth of its sources require interpretation. [Sources 2, <bdi dir="ltr">5–6.</bdi>]</p></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF model</h2>
+<p>1. SPA hides part of the polar record</p>
+<p>In the model, the convergence linked to the change in the body's shape left a record of high crater density in the polar regions. In the south, the SPA heating region was added on top of this record. The heating weakened part of the early record, so the southern cap today includes both crater-dense ground and relatively depleted ground.</p>
+<p>Hence the meaning of the removal: when the depleted domain is removed, the average density of the remaining southern area rises. SPA hides part of the polar excess that the model seeks to test. The result is consistent with the direction of the explanation, but identifying the cause of the density also requires the tests of shape, age and mask.</p>
+<p>The depletion within the basin is relative. In the recent discussion it was given that the geometric counting core, 0°–10°, carries about 59% of the density of the surroundings in the first catalogue. In the second count, for craters of 20 km and above, a ratio of 0.65 was given. These are results of different catalogues. They do not define an area without craters, nor are they the count around B. The details of the rings and of the two catalogues are in entry C-1.4.14.</p>
+<p>In the model, part of the early record weakened during the heating, and part of the craters seen today were added after the material hardened. Early craters moved and deformed with the area on which they formed; late craters were recorded on a shape that had already changed. Groups of craters and the superposition relations between them must therefore be examined separately. The prediction is that the early record will express the convergence more clearly. Crater size alone does not determine its age, and the population formed in a late, short window may be too small to identify easily.</p>
+<p>The count also has a condition of identification. In the model, an early crater whose relief weakened may remain identifiable, whereas a crater whose material was reintegrated into an active surface may lose its identifiable shape. The crater catalogue includes the forms that survived the change and the late craters that were added. One must test whether part of the deficit reflects a loss of identifiability, and separate this from crowding of the same population onto a smaller area.</p>
+<p>The model also proposes that late craters formed in colder, more rigid material may retain more prominent rims. This is a prediction for testing the state of the material, the age of the crater and the conditions under which material reached it. A preserved appearance is not in itself a clock: different exposure and erosion on the leading and trailing sides may also change it. Rim, floor and central peak require separate measures. [Internal source: the discussions on crowding and the record in the archive; supplement, 28.9.2026, 09:<bdi dir="ltr">42–10</bdi>:09; 10.10.2026, 14:06; discussion of 7.12.2026, questions <bdi dir="ltr">1–3.</bdi>]</p>
+<p>2. Antipodal heating from the start</p>
+<p>The model's starting geometry is a single continuous pear-shaped bulge. The tip of the pear is drawn out, its attachment zone narrows, and the tip develops into the separate lunar body. The lunar body is that same developing tip. This continuity defines the path of heat and material transfer during the attachment. [Supplement, part A, 2.10.2026, 06:15.]</p>
+<p>SPA is the product of antipodal heating opposite the vents and the contact point. In the model, the heat comes from the Earth through the attached pear to beneath the far side. “The burner” is a name for this heat transfer and its prolonged activity beneath the basin region.</p>
+<p>The activity begins while the attached body is forming. The signature seen today is built gradually, over the change in its shape and in the material conditions. In the model's description, the terrestrial heating reaches along the attachment as far as the corotation domain and beyond it. Corotation denotes a match between an orbital period and a rotation period; it is not a thermal boundary. The requirement is to describe how heat is transferred along the attached body at each stage. [Supplement, part A, 17.11.2026, 09:56; part B, 7.10.2026, 11:51.]</p>
+<p>The duration of the activity that created the signature, the duration of the relaxation of flattening and the duration of the cooling of the Moon's interior are three distinct timescales that must be separated. The release ends the supply through the attachment. In the model, remaining internal heat and internal pressure continue to decay afterwards. Late activity in side vents and on the far side need not end at the same time as activity in the Earth-facing vents. The details of the sequence belong to the maria and crater entries; here one must separate the end of the terrestrial supply from the end of the lunar response. Durations not set in the working material must not be attached to these times.</p>
+<p>The SPA region is an extensive heating domain. Within the latest position, a local breakout at the centre and a flow of material from it west and northwest remain a possibility in the model. This possibility does not require the whole area of the basin to be a mare. The discussion also proposed a thin cover over mobile material, alongside parts that were exposed to space. Questions of source, exposure and preservation of elements are treated in entry C-1.4.17.</p>
+<p>3. The south and the north responded differently to heat</p>
+<p>In the model, the wall above the heating region on the far side was hotter and more mobile than the more rigid parts of the Earth-facing wall. There was also non-uniformity between the polar regions: the position of the pear, the attachment and heat convection in the rotating system gave the southern region a stronger thermal influence.</p>
+<p>In the model's description, the outer layer in the north was thicker and colder than the heated southern region. The colder, more rigid material resisted change of shape and hardly changed position, whereas the hotter material in the southern region changed more easily. This distinction proposes a link between differences in density, differences in mobility and changes of position during the rounding. It is formulated here in terms of heat, mobility and rigidity; viscosity values and their definitions are required separately.</p>
+<p>Within SPA itself, the model distinguishes between the thicker north-eastern side and the thinner south-southwestern side. The heat affected a wider domain on the thin side. Therefore the centre of the outline of the affected region can lie far from the place where the heating was strongest.</p>
+<p>This is the meaning of the distinction between B and A and G: in the model, B serves as a marker of the heating focus that weakened the crater record; A describes the centre of shape; G describes the centre of the thin-crust domain. The spread of the thermal effect over a larger domain in the southwest is not in itself proof that the same material was pushed there. The details of the distinction are in entry C-1.4.01. The response at depth, the uplift of the mantle, the movement of the crust and the local contraction are discussed in entry C-1.4.16.</p>
+<p>4. Why the centre is magnetically weak</p>
+<p>The model attributes the weakness of the magnetisation at the centre to the strong, prolonged heating that acted there. The material at the centre underwent a greater thermal change, and its early magnetic record weakened more.</p>
+<p>This interpretation has a complementary requirement: to show what happened when the material cooled. One must determine which minerals carried the magnetisation, what the field was at the time of their cooling, and why no new magnetisation of strength similar to that in the arc was acquired at the centre. In this way the heating, the flow of material and the present magnetic state are linked to the same history.</p>
+<p>The expression “empty centre”, which appeared during the discussion, is used here only as a shorthand for a small area with a field above the chosen threshold. The point values at the centre are not zero. Nor, in the southern and eastern sectors where 0% above the threshold was given, does the datum alone establish that iron or the magnetisation-carrying material is absent.</p>
+<p>5. Why the arc is in the northwest</p>
+<p>The direction set in the recent discussion is a flow of upper material during the attachment. The body was deformed, relatively flat in parts and rotating fast as part of the attached system. The model attributes to this state a movement towards the early equator and a sideways deflection arising from the rotation.</p>
+<p>In the description chosen in the discussion, the tangential component of the centrifugal acceleration has a role in driving material towards the equator. In a frame where the SPA region lies in the southern hemisphere, this direction is north; the rotational deflection is to the left relative to a northward flow, that is, westward. Together they give the north-westward flow the model proposes. The transported material reaches a band where accumulation can occur, and after cooling a stronger magnetic record is preserved there.</p>
+<p>A condition for the mechanism is that the attached body and its pressure field are not in an equilibrium that cancels the tangential drive. Flattening and rotation in themselves do not establish a sustained flow. The model is required to show the drive under its particular attachment conditions.</p>
+<p>The requirement is to reconstruct the rotational frame in which this took place. North and west on the present map are not a sufficient definition of the early flow directions, since the model itself includes changes of shape and orientation. Nor does the early computational assumption of an exit from the Earth's equator determine the latitude of the attachment in the full scenario. The calculation must include the gravity of both bodies, the pressure, the shape of the attachment and the mobility of the material, and also show why the flow concentrated and stopped in the appropriate region.</p>
+<p>The length of the rotation period was given in the discussion in several contexts: about 5.5 hours at a certain attached stage; about 5.6 hours approximately near the release; and 5.77 hours as the series' release value in this document. These are not three numbers to be averaged. Each must be assigned to the stage about which it was stated.</p>
+<p>The model proposes iron-rich material from a deep terrestrial source as one of the sources of the magnetisation-carrying material. The source of the material and the source of the magnetising field are different questions. The material can undergo thermal change during its movement, and the discussion of its subsequent magnetisation requires the history of the lunar and terrestrial fields. This inquiry also belongs to entry C-1.4.08 and to the magnetism entries.</p>
+<p>6. The link to thorium and potassium</p>
+<p>The recent discussion also links the north-western direction to the band in which high concentrations of thorium and potassium were given. In the model, a flow can transport material of different composition in the same general direction. Iron-bearing material and thorium- and potassium-rich material need not come from the same depth or acquire their signature at the same time.</p>
+<p>The proposed link is a link in the direction of transport. It is not a statement that every magnetic peak coincides with a thorium peak. The earlier remark that the maps do not match fully is kept through a requirement to compare the maps in the same coordinate system and at suitable scales.</p>
+<p>In the history of the discussion, a source in sialic material, passage through the contact zone and the vents, and concentration in liquid remaining during crystallisation were also proposed. The latest discussion distinguished between the silicate material carrying thorium and potassium and a possible separate source for iron. The decision on the composition of the source and its exact path remains for entry C-1.4.17 and the questions for the editor. Here the distinction between the supply of material, the direction of its flow and the fixing of magnetisation is kept.</p>
+<p>7. The release, the realignment and the changes in the map</p>
+<p>In the model, the attachment holds the forming body in a backward-tilted state. The release removes the attachment constraint and allows realignment relative to the Earth. The mass can organise itself towards the Earth while the model keeps the same side facing it. This is a change in the conditions of motion and in the body's orientation. The rounding changes its shape and the geometric relations between the marks on it. Distinguishing the two processes requires showing the forces, torques and rate of response; the removal of the constraint alone does not establish immediate realignment.</p>
+<p>The model description includes examples of half a lunar rotation while the Earth completes one rotation, and later one lunar rotation while the Earth completes three rotations. These are illustrations of a changing ratio between the rates. No calculated trajectory or times assigning these ratios to particular stages were given here. Maintaining the lock requires matching the Moon's rotation to its orbital motion; how both change relative to the Earth's rotation must be defined separately. [Supplement, part A, 5.10.2026, 22:14.]</p>
+<p>For reading the maps, four changes must be separated:</p>
+<p>A change in the centre of shape: a thin side responds to heating over a larger area. The centre of the outline shifts relative to the heating focus even without establishing a path of motion for that material.</p>
+<p>Upper flow to the northwest: material moves relative to other material during the attachment. This is the proposed process for the magnetic band and for part of the compositional pattern.</p>
+<p>Change of position and shape during the rounding: marks on the body change their place and the relations between them when the body changes its shape.</p>
+<p>Change in the body's orientation: the body changes its orientation relative to the Earth or to the axis of rotation. A rigid rotation preserves the mutual distances of the marks; relative motion or deformation may change them.</p>
+<p>The rounding thus creates a new geometric view: the same set of marks appears on a body of different shape, and sometimes also in a different orientation. This must also be separated from a change in map projection, which can change the appearance of the shape without changing the body. The practical test is tracking distances and directions between the counting centres, the dome centre, magnetic sources and gravity marks, in a common frame. In this way “the migration of SPA” acquires the meaning of a defined process. [Supplement, part A, 2.10.2026, 06:28; 5.10.2026, 23:01.]</p>
+<p>8. Rounding in two stages</p>
+<p>The first stage takes place during the attachment. The forming body becomes more rounded, but the fast rotation and the attachment leave it flattened and deformed. During this period a new record forms on material that already carried an earlier record. Existing craters change with the area, and further craters arrive on it.</p>
+<p>The second stage takes place after the release. The body begins to be released from its earlier flattening. In the model, the adjustment to the new shape is not uniform: rigid regions respond less, and hot, mobile regions respond more. The shift of SPA towards the pole and the southward tapering are attributed to this stage.</p>
+<p class="chk">The model links the preservation of part of the deformation to the strengthening of the material during cooling. The body hardened before completing the transition to the new equilibrium shape. Hence its description as a body that kept a signature of its earlier shape. Cooling preserves the record that formed; the source of the crowding sought is the change of shape and the movement of material accompanying it.</p>
+<p>In the description of the late process, the residual elongation decreases over the years in an exponential decay continuing to the present. This is a relaxation law the model proposes, not a rate measured in the documents provided. Required are a definition of the measured elongation, the target state, a characteristic decay time and a dependence on material mobility. It must be shown how the relaxation can continue while early relief and shape are preserved, and which layers participate in it and at what rate. A mathematical continuation of decay can be smaller than the measurement capability; it must not be replaced by a claim that a present-day change has already been measured. [Supplement, part A, 17.11.2026, 09:56.]</p>
+<p>The contact point, the seam and the two poles are different marks. The poles are set by the axis of rotation of the forming body; the contact point and the seam belong to the geometry of the attachment towards the Earth. A pole must not be identified with an attachment point merely because both appear in the rounding figure.</p>
+<p>The archive also describes a gradual narrowing of the broad attachment zone before the release. The old terms linked to this transition do not define a new detachment mechanism here. The distinction that must be maintained in this entry is between the change of shape while the body is attached and the relaxation of flattening after detachment.</p>
+<p>9. The tapering towards the pole and the source of convergence</p>
+<p>The model links the shape of SPA to the direction of the pole in two senses: the long axis of the elliptical shape points roughly towards the pole, and the southern part of the outline narrows towards it. The direction of a long axis and the tapering of an end are two different measures. In the model they strengthen the interpretation of a change of shape with a polar component, and each must be measured separately. [Supplement, part A, 27.9.2026, 18:50; discussion of 7.12.2026, question 5.]</p>
+<p>The model's observation on the GRAIL gravity map is that the southern point is aimed at the pole. The model links this to the mechanism that raises crater density in the polar regions: a non-uniform change of area during the release from flattening. In SPA, the southern part is closer to the pole than the northern part. The claim is that it underwent greater narrowing, so a domain that the model describes as round at first took on a shape that tapers southward.</p>
+<p>A full explanation must identify what drives the material towards the pole. A description of a smaller final area explains how density can rise; to explain why the material moves this way, the forces and the motion of the body's interior must also be calculated. In the internal mechanism proposed, material moves outward and towards the equatorial region during expansion and flattening. During relaxation, part of the dense material returns inward, and this motion drags the outer cover towards the poles. This is the process proposed for linking the change in the body's structure to the convergence on its surface. The image of a cover being pulled does not establish that the outer layer was specifically thin; its thickness and how it is coupled to the material beneath it require definition. [Supplement, part A, 18.9.2026, 10:25; part B, 17.11.2026, 10:<bdi dir="ltr">50–11</bdi>:01.]</p>
+<p>The role of gravity is also included in this test. One must examine whether and how the gravity field of the flattened body contributes to convergence, alongside pressure, rotation and stresses in the material. Greater gravity near a pole is not enough to establish sideways motion towards it: the direction is set by the total force and its component tangential to the surface. The question of gravity thus becomes a requirement for calculation, not an assumption that the pole itself is a separate centre of attraction. [Supplement, part A, 18.9.2026, 10:30.]</p>
+<p>One must also separate the sinking of dense material within the body from a change in its polar radius. In the simple volume-preserving mapping of a flattened body to a sphere, the polar radius grows and the equatorial radius shrinks, and yet a material area near the pole can contract. “Inward”, “towards the pole” and “reduction of area” therefore denote different motions and measures. The calculation of the mechanism must connect them while conserving mass.</p>
+<p>Polar crowding is examined separately from crowding in the area of the seam or the base of the attachment. It is also required to explain the polar record outside SPA. Within the basin, heating, material mobility and crater preservation join it. The description of the point as aiming “exactly” at the pole comes from reading the map in the discussion; the direction and its uncertainty must be measured. Both the shape of the basin and the crater density must follow from the same description of the motion.</p>
+<p>10. The early line and today's distances</p>
+<p>In the model, the line between the contact point and the focus of SPA is linked to the heating line from the Earth through the attached body to the far side. The starting point is an exact early match between the marks defined as antipodal. A change in the body's orientation changes their position relative to the Earth and to the axis of rotation. A change in the antipodality itself requires a change in relative position, a corresponding deformation or a change in the definition of the centre. To choose between the processes, the same marks must be tracked from the early configuration to the present map.</p>
+<p>The early calculation of an exit from the Earth's equator is an approximation meant to develop the scenario. The full description sets an exit from a different latitude and requires recalculation accordingly. The heating line, the direction of transport or the trajectory must therefore not be fixed on the basis of the equatorial approximation alone. The attachment line and the heat-transfer line are geometric objects separate from the Earth's axis of rotation. [Supplement, part A, 7.10.2026, 12:15.]</p>
+<p>In the context of the early geometry, an attachment near a north pole also appears. It must be defined whose pole it was, in which period and relative to which axis. The present southern position of SPA does not determine the position of the early attachment. Until the frame is defined, the distinction between the Earth's pole, the Moon's pole, the contact point and the focus on the far side is kept. [Supplement, part A, 27.9.2026, 19:55.]</p>
+<p>Paper 8 gave two changes in angular distance linked to the two exits: 17°→24° for the exit identified with Mare Serenitatis, and 21°→29° for the one identified with Mare Imbrium. In the current version, this increase is attributed to the stage after the release. The numbers describe a geometric reconstruction of the model; the early distances are not a direct measurement.</p>
+<p>For a binding test, one must define which points mark the exits, whether their antipodal points were used, and which of the SPA centres is the other end of each distance. The reconstruction of the axes must link these marks, the early shape of the body and the present map. The possibility that the Earth's orientation also changed was raised within the model and remains a subject for the axes research. The details of the geometry belong to entry C-1.4.02.</p></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<p>The tip of the pear develops into the lunar body. Material and heat pass through the continuous attachment; the heating acts from the start beneath the far side, opposite the vents and the contact point.</p>
+<p>The material responds according to its state and thickness. The heating focus weakens the early record; the effect spreads differently towards the thick side and towards the thin side.</p>
+<p>Upper material flows during the fast rotation. The model proposes a motion that appears today as a north-western band. The path requires reconstruction in the early frame.</p>
+<p>The magnetic record changes. The centre undergoes strong heating. In material that reached the outer band, magnetisation is preserved or acquired according to the history of cooling and of the field.</p>
+<p>The body becomes more rounded while still attached. It is still flattened, and the crater record continues to develop on its surface.</p>
+<p>The release allows a change of orientation. Removing the attachment constraint allows the body to realign relative to the Earth; the course and rate of the response require a calculation separate from the change of shape.</p>
+<p>After the release, the flattening decreases gradually. In the proposed mechanism, internal motion and change of area concentrate the outer cover in the polar regions. In the SPA region, the change narrows the part near the pole and changes the relations between the marks. Cooling determines how much of the record is preserved and how much relaxation can continue.</p>
+<p>Today's count mixes the two signatures. Within the southern cap lies the relatively depleted heating region too. Removing it raises the density of the remaining area and allows the polar record in the north and in the south to be compared.</p>
+</section>
+<section>
+<span class="lab">06 · TABLE</span>
+<h2>Table: the southern cap with and without SPA</h2>
+<div class="tw"><table class="lab"><tr><th>Cap radius</th><th>The south with SPA</th><th>The south without SPA</th><th>Reported change</th><th>The north after mask</th><th>South/north ratio after mask</th></tr><tr><td>10°</td><td>250</td><td>348</td><td>‎+39%</td><td>298</td><td>1.17</td></tr><tr><td>15°</td><td>215</td><td>305</td><td>‎+42%</td><td>300</td><td>1.02</td></tr><tr><td>20°</td><td>207</td><td>280</td><td>‎+35%</td><td>270</td><td>1.04</td></tr></table></div>
+<p>Densities are for craters of 20 km and above per million km². The columns of change in the south are taken from the SPA-removal count in Paper 8, §B1i. The comparison with the north is taken from the Paper 7 mask series, in which maria and SPA were removed according to the definitions given. For reproduction, the identity of the base masks in the two series must be checked.</p>
+<p>In all three caps, removing SPA raises the density in the south. In the 15° and 20° caps the results are especially close to the north. In the 10° cap a denser south is obtained, with 36 craters and a wide ratio range. The wording “removal brings it closer to the north at every radius” therefore does not accurately describe all the rows of the table.</p>
+</section>
+<section>
+<span class="lab">07 · CONSIDERED AND REJECTED</span>
+<h2>What we considered and ruled out — and why</h2>
+<p>SPA as the source of the southern excess</p>
+<p>The possibility that SPA is what raises the density of the south does not fit the direction of change in the tables: removing it raises the density. Its contribution to the raw average is a lowering. Hence the wording that the basin hides part of the polar record.</p>
+<p>Equal poles and a mask that is the basin boundary</p>
+<p>The wording “the poles are equal” was replaced by “close to each other”. The presentation of the working circle as the boundary of SPA was also corrected. The difference between half a cap and about a third of a cap depends on the definition of the boundary, and must be kept visible on the map.</p>
+<p>The direction of migration and the reason for realignment</p>
+<p>The wording according to which the centre of SPA moved towards the equator was a writing error. In the record of 27.9.2026 at 15:18 it was explicitly corrected to migration towards the south pole. The direction of migration in the model has been decided; the test that remains is what exactly moves, in which frame and at which stage.</p>
+<p>The identification of the realignment with the rounding was also corrected. The release allows a change of orientation by removing the attachment constraint; the rounding changes the shape and produces new geometric relations. The latest decision adds the release from flattening after the release as a stage of change of SPA. The old descriptions of polar crowding and ring stretching before the release are kept as a question of division between the stages, and do not replace the latest timing.</p>
+<p>Magnetism that stayed in place while all the material moved</p>
+<p>An earlier explanation assumed an initial coincidence between the magnetic centres and the centre of SPA, followed by a movement of the basin towards the pole while the magnetism remained. This explanation does not define a relative motion if the magnetised material moves with the rest of the basin. Remanent magnetisation belongs to the material that carries it.</p>
+<p>The discussion examined two alternatives: a hot upper layer moving over a magnetised deep layer, or a mobile centre surrounded by rigid margins that keep their place. These are different possibilities requiring a definition of layers and times. They were not adopted as the final explanation of the arc. The current direction is upper flow during the attachment, examined separately from the later change of the basin.</p>
+<p>Setting the arc by the maria opposite</p>
+<p>The location of the antipodal maria was proposed as an explanation of where iron-rich material arrived. In the recent discussion, setting the arc this way was rejected, because it links the magnetic pattern directly to vent locations without dealing with the motion of the body and the material. Later in the same discussion, the possibility that the vents served as a supply path returned. The question of the path remains to be decided, while the north-western direction is attributed in the current proposal to flow and rotation.</p>
+<p>The local maria as an explanation of the crater minimum</p>
+<p>In earlier stages it was proposed that local maria added returning material and craters around them, and therefore distort the comparison between the centres. In the test described in the latest discussion, two mare areas and a halo around them were removed. The reported density around G changed from 146 to 119; around A from 111 to 113; and around B from 87 to 108. These are densities per million km², in 10° circles and at a 20 km threshold.</p>
+<p>However, around B only 35% of the circle and 11 craters remained. The model decision was to keep the original numbers and attribute the difference to the effect of heating and to the thickness of the material. According to the sequence of events in the model, the craters on the mare surfaces were recorded after the surfaces became fixed and the relevant activity in them had ended, while the heating from below continued. The local maria were therefore removed from the chosen explanation of the minimum. The test itself is kept: it is not statistical proof that every local influence of maria has been ruled out. The full procedure is detailed in entry C-1.4.01.</p>
+<p>An empty core, a sharp transition and an absolute absence of breakout</p>
+<p>The core is not empty of craters. In the current wording, the record changes through a ramp — a gradual spatial transition that may be steep — and not through a sharp boundary proven by broad rings. The ramp must be examined both at the surface and in the structure beneath it. The quantitative discussion belongs to entry C-1.4.14.</p>
+<p>The statement that the heat did not break out anywhere onto the surface was also updated on the same day. The latest position allows a local breakout at the centre and material that flowed from it west and northwest. An earlier proposal of an early central mare whose boundaries changed in the heating remains part of the history of the explanation, and its exact status requires the editor's decision.</p>
+</section>
+<section>
+<span class="lab">08 · PREDICTIONS · OPEN</span>
+<h2>What the model predicts and what is open</h2>
+<p>Testing the mask and the density</p>
+<p>The comparison of the poles must be repeated with the working circle and with a documented outline of the basin. In every run, the number of craters, the remaining area, the mare mask and the uncertainty range must be published. Removing the record of SPA itself from a catalogue is not the same as removing all the craters in its area. In the ring count, the craters on its floor are kept; in the polar mask, the defined domain and its area are removed together.</p>
+<p>The model requirement is that the closeness between the poles holds under reasonable boundaries that do not needlessly remove dense southern ground. If the closeness arises only through a mask that also removes an extensive area outside the basin, the conclusion about the degree of closeness must change.</p>
+<p>A joint calculation for crowding and tapering</p>
+<p>A possible starting point is a mapping of a flattened body with symmetry about its axis to a spherical shape, in which each axis changes its length by a constant ratio while preserving volume. If \(a\) is the equatorial semi-axis and \(c\) the polar semi-axis, the area factors given in the discussion are:</p>
+<p>\[ J_{\mathrm{pole}}=\left(\frac{c}{a}\right)^{2/3} \]</p>
+<p>\[ J_{\mathrm{equator}}=\left(\frac{a}{c}\right)^{1/3} \]</p>
+<p>\(J\) is the ratio of final to initial area. Where the number of craters is preserved, the density changes in inverse proportion to the area factor. This is a defined geometric approximation, and the requirement is to test whether it describes the motion of material in the model.</p>
+<p>The 1.8:1.4:1 shape given for the peak of deformation and the 1.04 value given for the release must be used separately. The first is a triaxial shape, and therefore requires an appropriate mapping. Since the tapering is attributed to the stage after the release, one must show what can be produced from the shape remaining at release, and which record formed before it. Changes in crater diameter that may cross the counting threshold must also be tracked.</p>
+<p>The result of the calculation must include an outline, a field of area change and distances between marks. A rise of 35%–42% following a change of mask is a change in the sample; it must not be treated as a measurement of the amount of contraction of the body.</p>
+<p>An internal motion field must be added to the geometric calculation: where material moves outward in the flattening stage, where it returns inward, and how it transmits stress to the outer layer. One must test whether the sign of convergence, its magnitude and its direction are obtained in the same frame. A change in layer thickness alone does not decide between stretching, internal motion and the addition of material that returned and landed on it. These contributions must be measured and described separately. [Supplement, 17.11.2026, 10:<bdi dir="ltr">17–11</bdi>:01.]</p>
+<p>Traces of a gradual process</p>
+<p>The proposal of exponential relaxation must yield testable predictions. Marks formed at different stages must be compared: an early record that went through most of the change of shape and a late record formed after part of the relaxation was already complete. In this way one can test whether the direction and strength of the deformation change consistently with the order of formation of the surfaces. Such a comparison requires an age or a superposition order not inferred from the same shape being tested.</p>
+<p>A further test is of local directionality: the tilt of rims, floors and peaks in craters relative to the early direction of the Earth, to the axis of rotation and to the leading and trailing sides. These are proposed signs to look for; no measurements confirming such a tilt were given here. They must be compared with the calculated deformation field, alongside the boundaries of SPA and the distances between the magnetic and gravity marks.</p>
+<p>Finally, the residual shape must be linked to the gravity field and to the properties of the layers able to preserve it. The decay law must produce both the cumulative change and the residual rate expected today. If the expected rate is smaller than the measurement capability, the test will rely on the ancient shape and record, not on a claim of motion observed in real time. [Supplement, part A, 17.11.2026, 09:56; part B, 17.11.2026, 08:20 and 08:34.]</p>
+<p>The rotational frame and the flow</p>
+<p>The early axis, the rotation period at each stage, the shape of the body and the pressure field must be defined. Then the path of the material must be calculated and mapped to present coordinates. The calculation must produce a sustained flow in the attached body, explain its accumulation in the band and give a direction that can be compared with the map.</p>
+<p>A complete magnetic history</p>
+<p class="chk">A timeline linking heating, transport, cooling and the fixing of magnetisation is required. From the predicted magnetised sources, the field at an altitude of 25 km must be calculated and compared at the same 5 nT threshold. The test must reproduce both the weak centre and the arc, and include the sectors not yet reported.</p>
+<p>Relative motion and change of axes</p>
+<p>It must be defined what moves relative to what. A rigid rotation and a central linear mapping preserve the antipodality of a pair of points that was exactly antipodal. A change in antipodality therefore requires an additional defined component: non-uniform deformation, relative motion of material, or a change in the marker called “centre”. The component must not be chosen without a decision and without a calculation.</p>
+<p>The documentation required for the maps</p>
+<p>Every map must state the centre, the projection, the altitude or depth of the test, the measurement threshold and the outline. The comparison between magnetism, thorium, gravity and craters must be made while keeping these differences. The count map must show both poles and the area actually remaining. The geometry figure must show A, B, the dome centre and G; the line linked to the Earth and the axes of rotation; and the vents identified with Mare Serenitatis and Mare Imbrium before and after the change of shape. The figure must separate the rounding during the attachment, the change of orientation enabled at release and the late relaxation.</p>
+<p>Sources of the entry</p>
+<p class="chk">Internal sources: the original letter for entry C-1.4.15, containing the previous version of the entry, the full discussion of 7.12.2026 and 228 archive records; and the supplement, containing 12 statements in part A and 135 context records in part B. All the statements of part A are integrated into the text, and the issues not yet decided also appear in the questions for the editor. The discussion of 7.12.2026, and especially its late decisions, remains the latest position. References to the series papers and section numbers were kept according to the letter. The internal data are reports from these documents, not a re-check of the source files in this rewrite.</p>
+<p>SPA shape and the working centre, 2009: Elliptical structure of the lunar South Pole-Aitken basin — DOI: 10.1016/j.icarus.2009.05.032.</p>
+<p>Southward tapering, 2025: Southward impact excavated magma ocean at the lunar South Pole–Aitken basin — DOI: 10.1038/s41586-025-09582-y.</p>
+<p>Reconstruction of near-circular rings, 2025: Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event — DOI: 10.1016/j.epsl.2024.119123.</p>
+<p>Polar wander, 2014: Evidence for lunar true polar wander and a past low-eccentricity, synchronous lunar orbit — DOI: 10.1002/2014GL061195.</p>
+<p>Impactor material and the magnetic anomalies, 2012: An impactor origin for lunar magnetic anomalies — DOI: 10.1126/science.1214773.</p>
+<p>Magnetic mapping, 2015: Surface vector mapping of magnetic anomalies over the Moon using Kaguya and Lunar Prospector observations — DOI: 10.1002/2014JE004785. T2015_449 product documentation.</p>
+<p>Definition of tidal locking: The Moon’s Rotation — NASA.</p>
+<p>Preservation of an early shape, 2018: Formation of the Lunar Fossil Bulges and Its Implication for the Early Earth and Moon — DOI: 10.1002/2017GL076278.</p>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_spapole_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section>
+<span class="lab">10 · LINKS</span>
+<h2>Links</h2>
+<ul>
+<li><strong>Entries:</strong> <a href="enc_spaobject_en.html">C-1.4.14 · SPA as an Independent Spatial Object</a> · <a href="enc_spaburner_en.html">C-1.4.02 · The Underground Burner</a>: Heat from the Earth through the Attached Moon · <a href="enc_spamag_en.html">C-1.4.08 · Magnetism and Light Swirls</a>: The Iron Carried to the Trailing Side · <a href="enc_nsasym_en.html">C-1.1.08 · The Deep Anomaly and the North–South Asymmetry (also after removing SPA)</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper07_en.html">Paper 7 · The Poles</a></li><li><a href="paper08_en.html">Paper 8 · South Pole–Aitken</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Andrews-Hanna, J. C., et al. (2025). Southward impact excavated magma ocean at the lunar South Pole–Aitken basin. Nature. <a href="https://doi.org/10.1038/s41586-025-09582-y" rel="noopener">doi.org/10.1038/s41586-025-09582-y</a></li><li>Keane, J. T., &amp; Matsuyama, I. (2014). Evidence for lunar true polar wander and a past low-eccentricity, synchronous lunar orbit. Geophysical Research Letters, 41, 6610–6619. <a href="https://arxiv.org/abs/1408.6863" rel="noopener">arxiv.org/abs/1408.6863</a></li><li>Wieczorek, M. A., Weiss, B. P., &amp; Stewart, S. T. (2012). An impactor origin for lunar magnetic anomalies. Science, 335, 1212–1215. <a href="https://doi.org/10.1126/science.1214773" rel="noopener">doi.org/10.1126/science.1214773</a></li><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
