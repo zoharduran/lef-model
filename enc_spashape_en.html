@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Shape and Depth of SPA — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry C-1.4.16 of the LEF Model Encyclopedia: SPA is the lowest region on the Moon. Even after calculating how low a thin crust should sit, 1.1–1.8 km of excess depth remain at the centre, decreasing towards the rim — like a dome that collapsed." name="description"/>
+<link href="https://lef-model.com/enc_spashape_en.html" rel="canonical"/><meta content="aa2bc0e261cc21e6" name="lef-source-hash"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spashape_he.html" hreflang="he" rel="alternate"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">C-1.4.16</span> · <a href="LEF_enc_spashape_EN.pdf">PDF</a> · <a href="enc_spashape_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · Tree of Mysteries · The Moon · The SPA Basin</p>
+<h1>Shape and Depth of SPA: Deeper Than the Crust Explains</h1>
+<p>Entry · C-1.4.16 · Based on Paper 8</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">LEF Model ← Tree of Mysteries ← 1. The Moon ← 1.4 The SPA Basin ← Shape and Depth of SPA · In the story: <a href="enc_story_he.html#c9">A-09</a></p></div>
+</section>
+<section>
+<span class="lab">01 · WHAT IS IT</span>
+<h2>What it is</h2>
+<p>The SPA basin is a huge depression on the far side of the Moon, and within it lie the lowest surfaces on the Moon. To understand its depth, two things must be separated: the low level expected where the crust is thin, and the additional depth that remains after the crust's contribution is calculated. In the Paper 8 working table, a residual of <bdi dir="ltr">1.1–1.8</bdi> km remains at the centre, and it generally decreases towards the rim, down to <bdi dir="ltr">0.2–0.3</bdi> km.</p>
+<p>The LEF model interprets this structure as the result of antipodal heating, opposite the vents and the contact point with the terrestrial body. The heating came from below, raised mantle material, created a broad dome and allowed the crust to move sideways. The decay of the heating led to contraction and subsidence. The depression that remained reflects, according to the model, also permanent changes in the distribution of material and in the volume of voids.</p>
+<p>The central question of the entry is how a low surface, a thin crust, a relatively high crustal base beneath the centre, and a residual depth not explained by the crustal model alone arise together. To it is added the question of shape: why the basin is wide in certain directions and tapers southward.</p>
+<p>Terms needed for reading</p>
+<p>Isostatic equilibrium: in a simple local model, light crust is supported above a mantle denser than it. A change in crustal thickness changes the surface level. Thinner crust allows a lower level, given the other assumptions.</p>
+<p>Residual depth: the difference between the observed height and the height obtained in a calculation based on crustal thickness and material densities. A negative residual means the surface is lower than expected in this calculation.</p>
+<p>Porosity: the fraction of void volume within the total volume of the material. A porosity percentage describes volume; it is not a count of individual voids.</p>
+<p>Dome: in the model, a broad uplift of hot material and of the layers above it. One must distinguish between a dome reconstructed from the past, relief on the surface, and the structure of the crustal base at depth.</p>
+<p>Measurement rings: domains around a reference point, used to calculate averages. These are sampling domains on the map; the basin's mountain rings are separate terrain features.</p>
+<p>The word depth also has three meanings here: the height of the floor relative to a reference surface; the height difference between the floor and the basin rim; and the depth of a particular crater within the basin. Each has its own measurement and question.</p>
+<p>The discussion of craters is detailed in C-1.4.01 and C-1.4.14; of the mountain rings in C-1.4.03; of the deep mass in C-1.4.04; of the voids in C-1.4.10; and of the missing crust in C-1.4.11. Here they serve to understand the shape and depth of the basin.</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What is measured</h2>
+<p>The shape of the basin and the measurement domains</p>
+<p>A 2009 study described an elliptical shape of about 2,400 × 2,050 km, centred at 53°S, 191°E. The description is based on fitting topographic and compositional patterns on a broad scale.</p>
+<p>The working circle in the entry has a radius of 39.6°, approximately the semi-major axis; the semi-minor axis is about 34°. A given circular ring therefore lies close to the rim in one direction and far from it in another. In some of the series' calculations the value 39.57° was kept. The numbers in each table are given according to its original calculation definition.</p>
+<p>For a radial profile, circular rings are a useful tool. For testing the southward tapering, the actual outline chosen from the map is needed. The topographic boundary, the gravity boundary and the remnants of the mountain rings require separate marking.</p>
+<p>How the depth of the basin was measured</p>
+<p>In the first stage, the heights over the whole area were examined. Later it became clear that large, deep craters formed after the basin was shaped introduce their own depths into the profile. The measurement of the regional depression was therefore defined on the plains between the craters, without the floors of the later craters. In this way the level on which they sit is examined.</p>
+<p>This choice is linked to the purpose of the measurement. The full topographic map describes the surface today; the masked profile is meant to describe the broad structure of the basin. Details of the mask, the diameter thresholds and the remaining areas are needed to reproduce the result. Removing craters from the height measurement is not an instruction to remove them from the crater count as well.</p>
+<p>In a single crater a further separation is needed: the floor level, the height of the rim crest above the area outside the crater, and the height difference between the crest and the floor. The central peak within the crater is also measured separately. If infill raises the floor, the height difference between it and the rim decreases even when the rim crest itself stays at the same level. If the rim erodes, the same difference can decrease through a different change. A single depth measure therefore does not by itself identify what changed.</p>
+<p>These are the depth definitions given in the working document:</p>
+<div class="tw"><table class="lab"><tr><th>Quantity</th><th>Value provided</th><th>What is compared</th></tr><tr><td>Floor versus mean rim</td><td>About 6 km</td><td>The floor in the 0°–10° range versus the mean rim height; LOLA processing in Paper 8</td></tr><tr><td>Floor versus the high ridges</td><td>About 9 km</td><td>The floor versus the top 5% of ridge heights; LOLA processing in Paper 8</td></tr><tr><td>Level difference in the north of the basin</td><td>8.5 km</td><td>The difference between the most common levels of the floor and of the rim in the 2018 regional study</td></tr><tr><td>Historical estimates from Clementine data</td><td>About 12 km and more</td><td>Early definitions of the height difference between the rim crest and the floor</td></tr><tr><td>Floor level relative to the reference height</td><td>About 4.8 km below it</td><td>Floor level given in Paper 8; the reference surface should appear alongside the figure</td></tr></table></div>
+<p>The value 8.5 km refers to the most common levels in the northern region studied. The historical description of about 12 km refers to the rim crest and the floor. These are different measures, so they must not be interchanged or averaged into a single number. In this entry the main working measure is the difference versus the mean rim, which is less sensitive to individual peaks.</p>
+<p>What is known about the structure beneath the surface</p>
+<p>LOLA provides height measurements. GRAIL provides gravity measurements. Crustal thickness, its density and the porosity at depth are obtained from a computational interpretation of the measurements, with assumptions about composition, density and structure. The residual depth is a further calculation, combining topography with the crustal model.</p>
+<p>The working document gives a cross-section in which the base of the crust lies at about 18 km at the centre, about 28 km in the intermediate region, and about 43 km at the rim. The cross-section was built assuming 45 km outside the rim, and densities of 2,550 and 3,220 kg/m³. These are reconstruction values from the calculation dated 7.12.2026. The reference plane for the base depths is not explicit in the letter, so the values are kept as a description of the cross-section and are not presented here as an independent measurement of crustal thickness.</p>
+<p>An important geometric distinction is that a low surface and a relatively high crustal base can coexist: the distance between them is small, so the crust is thin. The history that led to this state is a further question.</p>
+<p>Porosity at the surface and at depth</p>
+<p>In the processing given in Paper 8, §B6, the porosity at the surface is about 19%–20% in the regions examined. At a depth of 10 km the following results were given:</p>
+<div class="tw"><table class="lab"><tr><th>Domain</th><th>Linear model</th><th>Exponential model</th></tr><tr><td>Centre of the basin</td><td>4.4%</td><td>2.9%</td></tr><tr><td>10°–20°</td><td>3.2%</td><td>3.1%</td></tr><tr><td>20°–30°</td><td>5.1%</td><td>3.6%</td></tr><tr><td>30°–40°</td><td>6.2%</td><td>4.2%</td></tr><tr><td>Outside the rim</td><td>8.8%</td><td>7.1%</td></tr><tr><td>Far-side highlands</td><td>7.9%</td><td>Not provided</td></tr></table></div>
+<p>In the linear table the minimum lies in the 10°–20° ring, and the centre is higher than it. In the exponential table the centre is slightly lower than this ring. Further outward, both reconstructions show a rise. Both the regional trend and the difference between the reconstructions must therefore be kept. A gravity map is not an image of the voids themselves; separating the contribution of voids from the contribution of material composition is part of the calculation.</p>
+<p>The mass excess and the evidence of volatile loss</p>
+<p>A 2019 study inferred a mass excess of at least 2.18 × 10¹⁸ kg in the mantle beneath SPA. The exact distribution at depth is not well known; the study favours extension to depths of hundreds of kilometres, probably beyond 300 km.</p>
+<p>In the Chang’e-6 samples, an enrichment in the heavy isotopes of potassium was measured. In a study published in 2026 it was interpreted as evidence of a mantle source that underwent potassium loss by evaporation. The measurement in the samples does not by itself determine how much material was lost in the whole basin or from what total volume.</p>
+<p>Status of the internal data: the Paper 8 tables, the cross-section estimates and the residual values are given here as provided in the letter and in the discussion of 7.12.2026. They were kept without numerical change. The rewrite of the entry is not a recalculation of them.</p>
+<p>A method test kept in the archive: separating the floor from the central peak</p>
+<p>The supplement includes an earlier calculation report of 10.10.2026 on a repeat measurement of 1,457 craters, with two floor definitions and without changing the sample or the masks. The report deals with a comparison of the 270°E/90°E regions, and is not a test of the residual depth in SPA. It is given here because of the lesson for the measurement method: central relief can change the floor level attributed to a crater.</p>
+<p>According to the report, removing the central relief reduced part of the depth gap in craters of <bdi dir="ltr">30–100</bdi> km. After the correction, all the confidence intervals of the depth ratio included 1, in both masks and both floor definitions. The example given is mask B, for the inner floor out to 0.4R, after peak removal:</p>
+<div class="tw"><table class="lab"><tr><th>Diameter, km</th><th>Depth ratio before</th><th>Depth ratio after</th><th>95% confidence interval after</th></tr><tr><td><bdi dir="ltr">20–30</bdi></td><td>0.974</td><td>0.933</td><td><bdi dir="ltr">0.790–1.133</bdi></td></tr><tr><td><bdi dir="ltr">30–50</bdi></td><td>0.795</td><td>0.906</td><td><bdi dir="ltr">0.740–1.036</bdi></td></tr><tr><td><bdi dir="ltr">50–100</bdi></td><td>0.789</td><td>0.839</td><td><bdi dir="ltr">0.646–1.070</bdi></td></tr></table></div>
+<p>In the same report, rim height and floor level were separated, and a division by rim preservation that does not use depth was made. It was reported that code, tables and eight examples with maps and cross-sections were included. 425 cases were flagged as having uncertain identification of the peak boundaries, and a result without them was also checked. The report did not present the automatic identification as manual geological verification.</p>
+<p class="chk">The meaning is that in this test no difference from a ratio of 1 was established after the correction; this is not proof of equality. The data are given as a supplied archival report, not as a reproduction carried out in editing the entry. The methodological principle is kept: floor, rim and central peak require separate measures.</p>
+</section>
+<section class="slbox">
+<span class="lab">03 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<p>The accepted explanation of SPA is formation by a large impact. Its final shape reflects excavation, movement of material, collapse of parts of the initial structure, melting, cooling and later mechanical evolution. The present depth is therefore not a direct measurement of the depth of the initial excavation cavity.</p>
+<p>A quantitative explanation for the central depression was published in 2019: the weight of the mass excess in the mantle, and the stresses it creates, can explain a lowering of the floor. Two sources were proposed for the mass excess: metallic material from the impactor, or dense oxides left over from the late stages of magma-ocean crystallisation. This calculation is based on the deep structure and on the support of the surface.</p>
+<p>There are also different conclusions regarding the shape of the basin. A 2025 study found a southward tapering in gravity and topography, and interpreted it as the result of an oblique impact moving from north to south.</p>
+<p>Another study, based on 201 possible remnants of the basin's rings, reconstructed nearly circular rings, with an axis ratio not exceeding 1.06, and inferred an impact at a steeper angle. The result does not require a vertical impact. This study examined mainly remnants of ridges; the tapering study examined broad outlines in gravity and topography. The difference between the features measured is part of the disagreement.</p>
+<p>The isotopic evidence of potassium loss is also interpreted, in the study that published it, within the framework of heating caused by the impact. One must distinguish between the chemical signature measured and the mechanism chosen to explain it.</p>
+<p>Infill, floor uplift and rim change</p>
+<p>In studies of partly buried craters, lava flows cover low areas while part of the rim crest can remain exposed. Measuring the infill must also take into account erosion and change of the rim that preceded the flooding.</p>
+<p>A shallow floor with a preserved rim can also form through uplift of the floor following magma intrusion beneath it. A study of floor-fractured craters examined this possibility separately, as well as viscous relaxation following heating. A sharp rim alone is therefore not a single test of lava infill, and thermal change does not require the same rim response under every condition.</p>
+<p>Mixing and the signature of impactor material</p>
+<p>A large impact does not require a uniform composition in all parts of the melt and at all depths of the basin. A study of lunar impact melt documented differences in mineralogical composition preserved in it.</p>
+<p>A study of norite fragments from Chang’e-6 samples reported iron–nickel metal with Ni/Co ratios of <bdi dir="ltr">8.5–22.9,</bdi> interpreted as evidence of a contribution from impactor material. This is a finding in elemental composition and in the sample texture; it must not be called a measurement of foreign isotopes. The absence of a particular signal in another sample requires examining the component tested, the sensitivity of the measurement and the representativeness of the samples.</p></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF model</h2>
+<p>Antipodal heating from depth</p>
+<p>SPA is, according to the model, the product of antipodal heating opposite the vents and the contact point. At the stage when the lunar body was attached to the terrestrial body, the heating path ran from within the terrestrial body, through the attachment zone and the interior of the lunar body, to beneath the surface on the far side. The tip of the developing body received prolonged heating. The term “burner” is used in the model to describe the region in which the heating was concentrated.</p>
+<p>The current position is that the region was already active in the early stages, when the shape of the body differed from the shape of the Moon today. The early pattern changed as the body developed and as its flattening changed. Hence the requirement to distinguish between the positions measured today and the positions reconstructed for the attachment stage.</p>
+<p class="chk">The direction of heating also determines the vertical question: how high did the heating from below reach? The bottom of the hot region, its top and the material above it must be described. The path of heat transfer and the source of the material are discussed at length in C-1.4.18; here the geometric outcome in the SPA region is examined.</p>
+<p>The mantle rises and the crust moves sideways</p>
+<p>The heating raised the mantle material and created a broad dome. The description of the mechanism includes pressure from material rising from below and expansion due to heating. The crust above it became hotter and more easily deformed. It moved from the raised region to the sides, and thinner crust remained at the centre.</p>
+<p>There are two motions here: an upward motion of material from within the body, and a sideways motion of the crustal material above it. The model attributes to the heating a role in creating the thinness itself. The outcome is not only a change in surface height; it is also a change in the distribution of material between the centre of the region and its surroundings.</p>
+<p>The crust–mantle boundary serves in the model to test this reconstruction. In the cross-section described, the base of the crust lies closer to the surface at the centre. The model interprets the structure within the framework of the uplift and the movement of the crust. To establish that an uplift took place in the past, a reconstruction of the state before the heating and of the movement of material from it is also needed.</p>
+<p>The thick ground and the thin ground respond differently</p>
+<p>One of the model's insights is that the thick side of SPA continues to be thick outside the ring as well, and the thin side continues to be thin beyond it. The basin must therefore be described within the regional structure around it. The visible rim is not necessarily a boundary at which the properties of the material change all at once.</p>
+<p>According to the current explanation, in the northeast the heating faced thicker crust, linked to the structure of the far side. This part was affected by the heating, but the thick layer allowed better preservation of the outer record. In the south-southwest the thin crust was affected over a wider area. The affected region expanded in this direction, so the centre of the outline lies further south than the heating centre.</p>
+<p>This is also the explanation given for the differences in steepness of the inner and outer rings: both formed within a non-uniform substrate. The effect of heating on the thin and thick substrate differs, and so an asymmetric response is obtained even without locally shifting the heat source.</p>
+<p>In the processing cited from Paper 8, §B3, the thin region is especially short to the northeast, 24°, and longest to the south, 37°; its centre lies about 105 km south-southwest of the geometric centre. These are results of the particular processing provided. Their degree of dependence on the crustal model must be shown in the quantitative test.</p>
+<p>The model therefore holds two components: a regional difference in material thickness, and additional thinning created by the heating. Separating the initial thickness from the added thinning is a requirement for a full reconstruction.</p>
+<p>The archive also proposed that a region stretched during the change of shape lost some of its thickness, and that layers of returning material added thickness later. The present crustal thickness is therefore a possible outcome of several processes. The model is required to divide the change between them, while keeping the timeline.</p>
+<p>Which centre is meant</p>
+<p>The word “centre” has several definitions here, each with a different meaning:</p>
+<div class="tw"><table class="lab"><tr><th>Point</th><th>Location or definition</th><th>Its role in the discussion</th></tr><tr><td>A — the geometric centre</td><td>53°S, 191°E</td><td>The working centre of the basin description and of the geometric rings</td></tr><tr><td>B — minimum of crater density</td><td>45.4°S, 197.9°E</td><td>The heating centre adopted in the model's latest discussion</td></tr><tr><td>The dome centre in earlier calculations</td><td>51.4°S, 196.8°E</td><td>A centre used in some of the Paper 8 processing</td></tr><tr><td>G — centre of the thin-crust region</td><td>About 105 km south-southwest of A</td><td>Describes the distribution of the thin crust in the cited processing</td></tr></table></div>
+<p>B lies about 270 km north-northeast of A. In the model it represents the place where the heating was strongest; G represents the place where the crust responded with the greatest thinning. The difference is explained by the combination of heating intensity and the local conditions of the material.</p>
+<p>The geometric centre remains a useful reference point for measurement, but in the model it must not be automatically identified with the heat source. The residual table and the porosity table must also be read according to the centre used in calculating them. Moving to centre B requires calculation around it. The details of identifying B and the effect of the later craters on it are in C-1.4.01 and C-1.4.14.</p>
+<p>What contracted and what remained sunken</p>
+<p>The body that changed in the model is a column of heated material at depth, together with the layers above it. In the heating stage it expanded and rose. In the decay stage it cooled, its volume decreased and the surface above it subsided. The contraction was greatest in the region that received the strongest and most prolonged heating.</p>
+<p>To explain a permanent depression relative to the initial state, the model includes three changes that are not undone when the temperature falls:</p>
+<p>Crust that moved sideways. The crustal material that left the centre was not returned to it with cooling. The distribution of thickness changed.</p>
+<p>Volatiles that left. The heating changed the inventory of material in the column. To translate this into subsidence, the amount of material that left, its escape path and the response of the remaining material are needed.</p>
+<p>Voids that closed. The material's bulk density increased as the void volume decreased. Closure that persisted after cooling leaves a structural change.</p>
+<p>Each component changes a different part of the mass and volume balance. Loss of material can create voids before they close; their closure changes the volume and the density. A joint balance is therefore needed, including the surface response too. It must not be assumed that every escape of volatiles in itself increases the density.</p>
+<p>Thermal contraction describes the descent from the hot state to the cold state. The permanent changes are needed to explain why the final state is lower than the state the same column would have reached had it returned to the same conditions without movement of material and structural change.</p>
+<p>Heating of the existing record: the floor, the rim and the later craters</p>
+<p>The model proposes that heating from below also changed a crater record that already existed. It could have lowered parts of the rim, changed the sharpness of its crests and weakened the record until it is no longer identified as a crater. In this description, the reduction in depth is not explained only by a rise of the floor: the upper boundary of the crater can also change.</p>
+<p>The proposed test combines three measurements: the floor level, the height of the rim crest relative to the outer substrate, and the shape of the crest. The heating prediction is a change of the rim itself, including lower and less sharp crests in some of the regions exposed to prolonged heating. It must also be checked whether the plain outside the crater changed, so that its rise or fall is not mistakenly interpreted as a change of the rim.</p>
+<p>In the model's explanation of the populations, some of the large craters formed in a period when the maria were still active. Their record was affected, and some merged into the hot material until the original boundary disappeared. Some of the small, sharp ones were added after the activity weakened and the surface hardened. A wider distribution was proposed for small material, also from additional sources. This is a proposed division into stages; diameter alone is not a date.</p>
+<p>The model also distinguishes between two heating conditions: heating of the contact plains from the terrestrial body beneath them, and heating from the bottom of a crater or mare through the interior of the lunar body. In the first, change of the rims on a hot substrate was emphasised; in the second, the possibility of wider merging with the mare material. To apply the distinction in SPA, the substrate, the heating source and the stage of formation of the record must be identified.</p>
+<p>Hence the selection problem in the catalogue: a greatly weakened record may not be included in it, while late craters on material that had cooled and hardened will remain clear. A high or preserved rim in the craters identified today therefore does not necessarily describe the response of the early craters to heating. The comparison must take into account preservation of the record, substrate properties, age and the conditions of crater formation.</p>
+<p>In this context the distinction between leading and trailing is also kept: a difference in rim preservation can reflect a different history of erosion, and must not by itself be turned into an age measure. The detailed study of the craters and maria is referred to the appropriate entries; here it defines how to interpret measures of depth and shape.</p>
+<p>Material that was raised, sank and stopped at depth</p>
+<p>In a complementary proposal of the model, the material attributed to the deep mass was first pushed upward over a broad region. Afterwards it began to sink towards the interior of the body and the core as part of differentiation. With cooling, the resistance of the surroundings to motion grew, and the sinking slowed until the material was preserved at the depth it had reached.</p>
+<p>The degree to which the material concentrated during the motion remains open: the proposal does not yet establish whether a continuous body was preserved, whether the material moved in parts, or whether its area changed. The path by which it reached its present place also requires calculation.</p>
+<p>The insight relevant to the depth of SPA is that the mass can belong to a history of material movement, cooling and sinking. How that history affected the floor, and how the weight of the mass remaining at depth contributes to the height today, must be calculated separately. The details belong to C-1.4.04. The old expression that linked the stopping of the sinking to a decline in core activity requires clarification of the thermal and mechanical conditions.</p>
+<p>Duration of fluidity and composition of the material</p>
+<p>The model also attaches importance to how long material remained mobile. In the description proposed, the contact zone remained liquid longer, while other regions became fixed earlier. The duration of mobility affects the possibility of separating components and of their movement to depth.</p>
+<p>In the description of the supply from the terrestrial body, a difference was proposed between material further along the supply path and material in the contact zone: the differentiation process changes the composition arriving at each place. According to the proposal, the late material that reached the end of the supply path was lighter, and the contact zone, which lies up the path, was richer in heavy material. The model links this to differences in materials rich in iron, titanium and thorium, and seeks to distinguish between the composition of the floor and that of the surrounding plain.</p>
+<p>The supplement proposed interpreting a relative 24% titanium excess between floor and plain also as a result of the depletion of the plain used for comparison. It was further proposed that in the contact zone some of the titanium sank, but the thorium was transferred inward to a greater extent; and in another comparison, the absence of a contrast in titanium concentration was attributed to a comparison plain rich in it. These are claims about ratios and about the movement of components, so they require a definition of the measurement regions, the denominator, the concentrations and the stage in the process. The poor plain and the rich plain must not be joined into the same region without identification. In this entry their meaning is that a density change does not by itself show whether the voids, the composition or both changed. Composition and source are detailed in C-1.4.17 and C-1.4.18.</p>
+<p>Why in the linear model more voids remained at the centre than in the adjacent ring</p>
+<p>The explanation adopted in the latest discussion includes a difference in composition: the material at the centre is described as mantle material; the material in the adjacent ring is described as a mixture with crustal material. The model attributes to the mantle material a better ability to retain part of its voids, even after strong heating.</p>
+<p>In this explanation, therefore, the strongest heating does not require the lowest porosity percentage in every comparison. In the linear model, 4.4% remained at the centre and 3.2% in the 10°–20° ring. The difference in properties between the materials is meant to explain this order. From this ring outward, porosity increases, in line with the decrease in the heating effect in the model.</p>
+<p>This is a model explanation of a result of the linear reconstruction. In the exponential reconstruction the central order is different: 2.9% at the centre and 3.1% in the adjacent ring. Testing the explanation therefore requires defining the composition and properties of each layer, and comparing the reconstructions. What the void fraction was before the heating must not be inferred from the percentages alone.</p>
+<p>The mechanism refers first and foremost to voids at depth. The early descriptions also included the creation of voids through material movement and volatile escape near the surface. The creation of voids, their closure and the voids remaining today must be tracked separately. The details are in C-1.4.10.</p>
+<p>Broad heating and a possible local breakout</p>
+<p>The current description includes a broad region heated from below, and within it the possibility of a local breakout at the centre. Over most of the region, no covering of the surface by a broad melt layer is required; existing features were affected by the heating to different degrees and part of the record was preserved.</p>
+<p>According to the possibility added in the latest discussion, deep material emerged at the centre and flowed west and west-northwest. The material that reached the surface could have moved on, so that no giant mare remained at the centre. This possibility is part of the current formulation; the area of the breakout, its duration and the volume of material that emerged from it remain requirements for testing.</p>
+<p>The approximately 4% mare coverage reported in Paper 8, §B8, is the fraction of the total SPA area covered by exposed mare deposits. It is not the coverage percentage for the central region alone. The figure describes the present map; to infer an early flow from it, the history of the coverage, material transferred elsewhere and buried basalts are also needed.</p>
+<p class="chk">The development of the idea also included a description of an early mare in the 0°–15° range, whose boundaries changed as the heating continued. The current possibility of a local breakout leaves room to test this idea. The status of a defined early mare, versus a possible breakout, requires an explicit decision.</p>
+<p>The latest discussion adds a distinction between material exposed to space and material preserved under a thin cover. According to the model, part of the volatiles was lost from the exposed material, and part was preserved in the material that was covered. The thickness, permeability and temperature of the cover must explain together the preservation of the material and the possibility of flow. The link to thorium, potassium and the west-northwest band is detailed in C-1.4.17.</p>
+<p>The flow of upper material and the overall change of shape</p>
+<p>The model distinguishes between a flow of upper material during the attachment and a change in the body's geometry after the release. For the upper flow, a direction towards the equator was proposed, with a westward deflection due to rotation. In the system of directions discussed, a motion to the northwest results. The calculation must use the body's shape and axis of rotation at that stage.</p>
+<p>This flow serves in the model to explain the transport of material to the west-northwest side. The change in the position of SPA on the map of the body with the release from flattening is a different process. In this way the movement of material, the position of the measurement centres and the shape of the whole basin can be discussed separately. The distribution of magnetism is discussed in C-1.4.08 and C-1.4.15.</p>
+<p>During the model's development, a realignment after the release was also distinguished from the rounding itself. It was proposed that the body, which had been bent or lagging relative to the direction of rotation during the attachment, changed its orientation after the attachment constraint was removed, while keeping its face towards the Earth. Such a change of orientation and a change in the axis ratios are different quantities. The proposal is kept for testing the trajectory and the axes; it must not be used as if the motion of SPA across the body had already been calculated.</p>
+<p>Why the basin tapers southward</p>
+<p>The model accepts the southern tapering as a feature to be explained. In the observation on the GRAIL map recorded in the discussion, the point was identified as facing the south pole. The claim of exact alignment with the pole requires a measurement of direction and uncertainty; it is kept here as the model's observation.</p>
+<p>Even before the latest discussion, it was proposed to see the direction of the ellipse's long axis towards the pole as a sign linked to the change of shape. The direction of the long axis must be separated from the direction of the southern point: these are two features of the outline, and the degree of their coincidence must not be inferred from a visual impression alone.</p>
+<p>The model describes a transition of a three-dimensional body from a flattened state to a rounder shape. An ellipse on a map is a description of a particular feature in a particular projection. The change of shape can change distances and angles between features and also the overall appearance on the map. Cooling and hardening determine how much of the deformation is preserved; they are not in themselves the force that rounds the body or changes its axis ratio.</p>
+<p>The proposed explanation links the tapering to the same change of shape that concentrates the crater record at the poles: as the body is released from its flattening, areas near the pole contract. The southern part of SPA is closer to the pole, so the model attributes greater narrowing to it. “Pull towards the pole” here describes a change of the body's surface during relaxation.</p>
+<p>In the model's current position, without this mechanism SPA would be round. It must be checked how this starting assumption fits with the non-uniformity of crustal thickness that already affects the boundaries of the heated region. C-1.4.15 concentrates the polar test; here a quantitative fit to the basin's outline is required.</p>
+<p>The time sequence</p>
+<p>The heating that created the SPA signature is assigned in the model to the attachment stage and to the terrestrial heat source. During the attachment the body had already progressed towards a rounder shape, but remained flattened. After the release, the release from flattening began, and SPA activity decayed together with the change in the body's state.</p>
+<p>Prolonged cooling of the Moon's interior is a further part of the history. It does not in itself establish that the shaping heating of SPA continued at the same intensity after detachment. The model requires separating the duration of heat supply, the duration of flow, the duration of the region's subsidence and the duration of the overall change in the body's shape.</p>
+<p>The end of vent activity also requires a regional division. In the context descriptions, a distinction was made between the sealing of the near vents and residual activity of side or far vents, which could continue to scatter small material. The decay of the terrestrial pressure source is therefore not presented as a simultaneous sealing of every vent.</p>
+<p>In a later description of the process, a gradual decay of the elongation was emphasised, and an exponential character continuing to the present was proposed for it. To turn this into a prediction, one must define what decays — elongation, flattening, stress or rate of motion — and what the relaxation time is. The expression “to the present” is not used here as a measurement of a present-day change of shape; a process that remains active must be distinguished from a residue of an early shape.</p>
+<p>In the same description, the terrestrial heating reached the material at the corotation line and beyond it. This is a description of the position of material heated in the model. The corotation radius does not in itself determine the thermal boundary of the heated region.</p></div>
+</section>
+<section>
+<span class="lab">05 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<p>Heating from below. During the attachment there is antipodal heating opposite the vents and the contact point. The heating region develops already in the early stages of the body.</p>
+<p>Uplift and sideways motion. The mantle material rises. The hot crust moves sideways, and the central region becomes thin. The thickness and composition of the substrate affect the extent of the response in each direction.</p>
+<p>Continuous change of the material. The heating changes the volume, the voids and the volatile inventory. Material can remain under a cover; at the centre the possibility of a local breakout and of transport of material west and west-northwest is kept.</p>
+<p>Decay and subsidence. The hot region cools and contracts. The movement of the crust and the closure of voids leave changes that are not undone with cooling. A depression forms whose maximum depth is not explained by the crustal calculation alone.</p>
+<p>Change of the body's shape. The release from flattening changes the areas and the outline. The model attributes to contraction in the polar region part of the southern tapering. This stage requires a calculation separate from the local thermal change.</p>
+</section>
+<section>
+<span class="lab">06 · TABLE</span>
+<h2>Table: the observed height versus what the crust alone gives</h2>
+<p>The crustal calculation uses the thickness difference between each domain and the reference region, and the density contrast between crust and mantle. In a simple local isostatic model:</p>
+<p>$h_{\mathrm{crust}}=(t-t_{\mathrm{ref}})\frac{\rho_m-\rho_c}{\rho_m}$</p>
+<p>where $t$ is the crustal thickness in the domain tested, $t_{\mathrm{ref}}$ its thickness in the reference region, and $\rho_c$ , $\rho_m$ are the densities of the crust and the mantle. The residual is:</p>
+<p>$h_{\mathrm{residual}}=h_{\mathrm{observed}}-h_{\mathrm{crust}}$</p>
+<p>The following table is taken from Paper 8, §B2, as provided. All heights in it are measured relative to the ground in the 39.6°–50° domain, outside the basin's working circle. All values are in kilometres.</p>
+<div class="tw"><table class="lab"><tr><th>Ring from the centre of SPA</th><th>Observed height</th><th>What the crust alone gives</th><th>Residual</th></tr><tr><td>0°–5°</td><td>−7.0</td><td>−5.3 to −5.9</td><td>−1.1 to −1.8</td></tr><tr><td>5°–10°</td><td>−6.9</td><td>−5.3 to −5.9</td><td>−1.0 to −1.6</td></tr><tr><td>10°–15°</td><td>−6.4</td><td>−5.2 to −5.9</td><td>−0.6 to −1.2</td></tr><tr><td>15°–20°</td><td>−6.5</td><td>−5.3 to −6.0</td><td>−0.5 to −1.2</td></tr><tr><td>20°–25°</td><td>−5.1</td><td>−4.2 to −4.8</td><td>−0.3 to −0.9</td></tr><tr><td>25°–30°</td><td>−4.0</td><td>−3.3 to −3.8</td><td>−0.2 to −0.7</td></tr><tr><td>30°–35°</td><td>−2.7</td><td>−1.9 to −2.2</td><td>−0.5 to −0.8</td></tr><tr><td>35°–39.6° — rim</td><td>−0.8</td><td>−0.5</td><td>−0.2 to −0.3</td></tr></table></div>
+<p>The ranges represent four GRAIL crustal models. They describe the change obtained by the choice of model; they are not statistical confidence intervals. The four should not be regarded as four independent measurements of the same heights.</p>
+<p>The three inner rows show the transition from the central residual to a smaller residual: <bdi dir="ltr">1.1–1.8,</bdi> then <bdi dir="ltr">1.0–1.6,</bdi> and then <bdi dir="ltr">0.6–1.2</bdi> km in absolute value. Further out the general decreasing trend continues, but it is not uniform in every ring. In particular, in the 30°–35° ring there is a local increase in the residual.</p>
+<p>The height −7.0 km in the first row refers to the surroundings outside the basin. The floor level of about −4.8 km was given relative to a different reference height. The 6 km versus the mean rim and the 9 km versus the high ridges also use other comparisons. Each figure must be attached to its definition and its measurement mask.</p>
+<p>In the model, the gradual decrease in the residual is part of the pattern of heating and subsidence. It is formulated as a ramp — a spatial transition that may be steep in part and gentle in part. Broad rings present the profile as steps in the table, but they do not establish that a sharp boundary exists in the terrain. The prediction of a parallel ramp in density and crustal thickness is a further test, to be carried out at the same centres and with the same definition of distance.</p>
+</section>
+<section>
+<span class="lab">07 · CONSIDERED AND REJECTED</span>
+<h2>What we considered and ruled out — and why</h2>
+<p>Measuring all the heights together</p>
+<p>The initial measurement also included the floors of deep craters. For the basin profile, the plains between them were chosen, so that the local depth of a later crater does not determine the depth of the regional depression. The full map and the masked profile are kept as two descriptions with different purposes.</p>
+<p>Using the word “shallow” without definition</p>
+<p>In the discussion of floors and rims, it became clear that the word “shallow” can mix floor level, rim height and crater depth. The correction is to state each time which difference is measured. Conclusions about a single crater do not replace a measurement of the whole basin.</p>
+<p>The possibility of identifying an active vent by a shallow floor was also examined. Later the problem was raised explicitly that material ejected and landed near a vent can create a shallow surface without the place it reached having itself been a source of ejection. Shallowness alone is therefore not enough for classification as a mare or a vent.</p>
+<p>In the list of maria mentioned in the supplement, 34 sites were given that were chosen by observation, without using in advance the existence of a subsurface dome as a selection condition. This distinction is needed if one later wants to test a link between maria and domes. It does not turn the visual classification into a test of the material's source.</p>
+<p>Cooling as the sole explanation of a permanent depression</p>
+<p>The thermal estimate shows how much a hot column can shorten when cooling. If temperature and pressure return to their initial values and the other properties of the material have not changed, reversible expansion and contraction alone leave no permanent depression. In this case a change that persisted is needed: movement of material, a change in composition or structure, closure of voids or a sustained mechanical response. Cooling to a final state colder than the initial state requires a separate test of thermal subsidence. The current model also includes sideways movement of the crust and a balance of voids and volatiles.</p>
+<p>A sweeping statement that there was no breakout</p>
+<p>In the discussion of the extent of the maria, it was at first proposed that all the heating remained beneath the cover. Later the possibility was accepted that deep material broke out at the centre and flowed outward. The current formulation combines broad subsurface heating with the possibility of a local breakout. The fraction of exposed coverage today does not by itself decide between different flow histories.</p>
+<p>One centre for all phenomena</p>
+<p>The centre of the outline, the crater minimum, the dome centre and the thin region represent different quantities. The distinction between them is kept. The influence of the maria on identifying the crater minimum was also examined in the latest discussion and removed from the explanation chosen there; this is no decision about their role in every other measure. The count tests and their limitations are detailed in C-1.4.01 and C-1.4.14.</p>
+<p>Equating the residual depth with the effect of the deep mass</p>
+<p>The Paper 8 residual is obtained from the difference between topography and a crust-based calculation. The lowering in the deep-mass study is obtained from a model of the deep structure and the stresses. A possible similarity between the orders of magnitude justifies a comparison; it does not make the two quantities the same result.</p>
+<p>A dome that remained and an inner hill</p>
+<p>In an early description, it was proposed that the outer part cooled first, that the centre cooled later and that after the subsidence a hill remained. A jagged inner relief was also described, whose shape in the dome stage was stretched and smoother upward. These are insights about the cooling order and the preservation of relief, and their place relative to the current description of a central depression must be determined. They are not turned here into a statement about a particular hill or its depth without identifying the feature.</p>
+<p>In another description, it was proposed that the heating erased subsurface domes beneath some of the local maria within SPA. The insight attributes to the heating also a change of smaller structures within the region. These local domes must be distinguished from the broad uplift the model attributes to the basin, and a depth and scale identified for each.</p>
+<p>A map observation mentioned in the archive and the context it lacks</p>
+<p>Two identical records of 13.9.2026 described a map in which the display width, from edge to edge, represented the Moon's circumference. A light-blue line was marked as the long axis of an elliptical pattern and as the base of the hemisphere in stage 2; a black line marked a region described as 24%. Shades of red and yellow were described at the sides of the ellipse, and shades of green and yellow along the light-blue line.</p>
+<p>The insight proposed was to compare the geometry of the body's formation stages with a spatial pattern on the map. The map and the legend are not attached to the supplement, so this is a description of an observation from the archive, not a new measurement of SPA. It must be identified which quantity was shown in colour, what 24% means and what the link is between the pattern and the basin. The two records are kept as two messages containing one insight.</p>
+<p>Oxygen, volatile escape and sinking of material</p>
+<p>An early discussion proposed a link between prolonged heating, gas escape, oxygen transfer and the sinking of the mass. In this description, material that was high in the central region took up oxygen and carried it with it when sinking; at the same time it was proposed that the centre remained poor in oxygen after cooling.</p>
+<p>This is a chemical direction for testing, not a finding of a measured oxygen minimum in the basin. It must be defined whether this is gaseous oxygen, mineral-bound oxygen, the oxidation state of iron or another quantity. It must be explained how the uptake, the transfer and the final depletion fit into one balance. The idea is kept in C-1.4.04 and C-1.4.17 as a question about the composition of the material and its effect on density.</p>
+<p>The expectation of uniform mixing and a deepening furrow</p>
+<p class="chk">During the discussion, an expectation was proposed that an impact would mix the material uniformly. It was reformulated as a testable question: what mixing does a particular scenario predict, in which materials, at which depths and at what scale? Preservation of compositional differences is a datum to be explained, but it is not by itself a test that decides the basin's origin.</p>
+<p>In a separate note on two hypotheses not identified in the supplement, it was proposed to expect more material movement and a furrow that keeps deepening. The idea is kept as a test of mass balance and of a trajectory feature. Until the two hypotheses are defined, the furrow must not be attributed to a particular mechanism or its direction drawn.</p>
+<p>The proposal to test whether the inner margins subsided with the surface, as opposed to features formed in the uplift, was also kept. Testing this requires reconstructing the movement of layers and earlier heights. A present rim shape does not by itself determine the direction of its past movement.</p>
+</section>
+<section>
+<span class="lab">08 · PREDICTIONS · OPEN</span>
+<h2>What the model predicts and what is open</h2>
+<p>A closed mass and volume balance</p>
+<p>The first requirement is to calculate the contribution of each process to the change in height: how much crust left the centre and where it went, how much material left the column, how much of the void volume closed, and what the response at depth was. The contributions already included in the crustal thickness and density model must be separated from those remaining in the residual. The deep mass excess must fit into the same balance.</p>
+<p>The model predicts a spatial link between thinning of the centre and the material displaced sideways. It must be tested whether the thickness changes around the basin match in amount, composition and direction the material that left it. The test of the missing crust and the thickening around it is detailed in C-1.4.11.</p>
+<p>The height of the hot region</p>
+<p>The discussion of 7.12.2026 gave an estimate according to which a contraction of about 1%, with a temperature drop of about 1,000 degrees, can give a shortening of 1.5 km in a column about 150 km high. This is a conditional estimate of the height of the heated column.</p>
+<p>To use it, one must establish whether 1% is a vertical length change or a volume change, what the limits on sideways motion are, and what the boundaries of the column are. The question is how high the heating from below reached and what remained above it. The estimate does not in itself establish that melt reached the surface.</p>
+<p>Closure of voids</p>
+<p>Paper 8, §B2, gave an estimate of a column <bdi dir="ltr">9–15</bdi> km thick and a 12% change in voids to explain the residual. Before using it in the balance, the denominator must be defined: whether it is a fraction of the total volume, a change in percentage points of porosity, or a fraction of the voids that existed. The initial and final porosity must also be defined.</p>
+<p>The prediction is more significant closure in the strongly heated region compared with the margins, depending on the composition and properties of the material. It must be tested against both porosity reconstructions and against several control regions. A present porosity profile as a function of depth is not by itself a history of void closure over time.</p>
+<p>The location of the ramp and the centres of the phenomena</p>
+<p>A comparison is needed between the residual depth, crustal thickness, density, material composition and the crater deficit. In the model, a subsurface transition is expected beneath the transition between the core and the adjacent ring. The test must be carried out around B and also around the earlier working centres, to establish which pattern is kept when the measurement centre changes.</p>
+<p>The location of the residual peak must also be compared with the centre of the deep mass excess. Coincidence or offset can distinguish between reconstructions only after the prediction of each has been calculated. An offset towards the heating is a test direction of the model, and is not by itself proof of the mechanism.</p>
+<p>Southward tapering</p>
+<p>The tapering test requires reconstructing the deformation of the outline from the early shape to the present shape. The discussion proposed using, as a geometric step, a volume-preserving affine mapping of an axisymmetric flattened body to a sphere: a uniform change of scale along each principal axis. In this particular mapping, the area factor at the pole is:</p>
+<p>$\left(\frac{c}{a}\right)^{2/3}$</p>
+<p>And at the equator:</p>
+<p>$\left(\frac{a}{c}\right)^{1/3}$</p>
+<p>Here $a$ is the equatorial semi-axis and $c$ the polar semi-axis. These are area factors of a defined mapping; they are not a calculation of the flow of material or of the whole outline.</p>
+<p>The values given for the discussion are 1.8:1.4:1 at the peak of flattening and 1.04 at release. The first describes three different axes. It must be established which stage deformed SPA and to what degree, and the starting shape of that stage used. The calculation of the change after release must start from the release state. The result must be compared separately with the gravity and topographic outlines and with the reconstructed rings.</p>
+<p>The supplement also kept a remark according to which the measured values were consistently lower than the prediction column linked to flattening. This is a requirement to test the strength of the deformation, not a justification for choosing a new axis ratio without the data. The original table, the predicted quantity and the uncertainty must be part of the comparison.</p>
+<p>Tilt of floors and walls as a directional test</p>
+<p>A further test of the body's early configuration was proposed: to look for differences in the direction of floor and walls within regions defined as inner and outer rings relative to the Earth. The prediction given is:</p>
+<div class="tw"><table class="lab"><tr><th>Domain in the early description</th><th>Floor level within the crater</th><th>Proposed direction of wall tilt</th></tr><tr><td>The outward-facing ring, from the equator towards space</td><td>Higher on the side far from the Earth and lower on the near side</td><td>Both walls discussed tilt outward, to the far side</td></tr><tr><td>The inward-facing ring, towards the Earth</td><td>Higher on the near side and lower on the far side</td><td>Tilt towards the Earth</td></tr></table></div>
+<p>These are directional predictions, not measurement results. Required are the ring boundaries, the definition of near and far, the axis of rotation and the shape of the body at the relevant stage. The effect of the gravity of both bodies and the rotation must be calculated together, and a crater's tilt relative to the local substrate separated from a broad slope of the substrate. The link to SPA will depend on its position within the reconstruction.</p>
+<p>The breakout, the cover and the duration of activity</p>
+<p>If there was a breakout at the centre, the model is required to show the volume of material that emerged, the path of its movement west and west-northwest, and the place where it was preserved. If part of the material was covered, the properties of the cover must explain the preservation of volatiles alongside heat removal and material flow.</p>
+<p>A separation in time is also needed between the heating, the change of the crust, the closure of voids, the subsidence and the release from flattening. A calculation that fails to explain together the residual, the composition and the shape, under the same sequence of events, will require a change in the proposed mechanism.</p>
+<p>Sources for the entry</p>
+<p>Internal source: the letter for entry C-1.4.16, the existing version of the entry, the full discussion of 7.12.2026 and the attached archive, as well as the supplement comprising 31 messages in part A and 116 context messages in part B. According to the supplement, the archive pool focused on the entry numbers 64 messages, including the 31 messages now added. These are counts of messages, not of independent measurements or findings. From them, the results of Paper 8 were taken, in particular §B2, §B3, §B6 and §B8, together with the model's insights. The report on 1,457 craters is a separate methodological source kept in the archive.</p>
+<div class="tw"><table class="lab"><tr><th>Marker</th><th>Scientific source</th><th>DOI</th></tr><tr><td>L1</td><td>Elliptical structure of the lunar South Pole-Aitken basin — 2009</td><td>10.1016/j.icarus.2009.05.032</td></tr><tr><td>L2</td><td>Geologic History of the Northern Portion of the South Pole-Aitken Basin on the Moon — 2018</td><td>10.1029/2018JE005590</td></tr><tr><td>L3</td><td>Distribution and modes of occurrence of lunar anorthosite — 2003</td><td>10.1029/2002JE001890</td></tr><tr><td>L4</td><td>Deep Structure of the Lunar South Pole-Aitken Basin — 2019</td><td>10.1029/2019GL082252</td></tr><tr><td>L5</td><td>Southward impact excavated magma ocean at the lunar South Pole–Aitken basin — 2025</td><td>10.1038/s41586-025-09582-y</td></tr><tr><td>L6</td><td>Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event — 2025</td><td>10.1016/j.epsl.2024.119123</td></tr><tr><td>L7</td><td>Isotopic evidence for volatile loss driven by South Pole-Aitken basin–forming impact — 2026</td><td>10.1073/pnas.2515408123</td></tr><tr><td>L8</td><td>Thickness of Lunar Mare Basalts: New Results Based on Modeling the Degradation of Partially Buried Craters</td><td>10.1029/2018JE005872</td></tr><tr><td>L9</td><td>Lunar floor-fractured craters: Classification, distribution, origin and implications for magmatism and shallow crustal structure</td><td>10.1029/2012JE004134</td></tr><tr><td>L10</td><td>South Pole–Aitken massive impact 4.25 billion years ago revealed by Chang’e-6 samples — 2025</td><td>10.1093/nsr/nwaf103</td></tr><tr><td>L11</td><td>Large mineralogically distinct impact melt feature at Copernicus crater — Evidence for retention of compositional heterogeneity</td><td>10.1002/grl.50255</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_spashape_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section>
+<span class="lab">10 · LINKS</span>
+<h2>Links</h2>
+<ul>
+<li><strong>Entries:</strong> <a href="enc_spaintro_en.html">C-1.4.13 · SPA: The Basin, the Puzzle and the Accepted Reading</a> · <a href="enc_spacrust_en.html">C-1.4.11 · The Missing Crust of SPA</a>: Smoothed, Pushed, Melted · <a href="enc_spapores_en.html">C-1.4.10 · SPA Porosity</a>: Heating from Below and the Voids Left at Depth · <a href="enc_spamass_en.html">C-1.4.04 · The Dense Mass</a>: Iron Concentrated in Place</li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF model papers</h3>
+<ul><li><a href="paper08_en.html">Paper 8 · South Pole–Aitken</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Ivanov, M. A., Hiesinger, H., van der Bogert, C. H., Orgel, C., Pasckert, J. H., &amp; Head, J. W. (2018). Geologic history of the northern portion of the South Pole–Aitken basin on the Moon. Journal of Geophysical Research: Planets, 123, 2585–2612. <a href="https://doi.org/10.1029/2018JE005590" rel="noopener">doi.org/10.1029/2018JE005590</a></li><li>James, P. B., Smith, D. E., Byrne, P. K., Kendall, J. D., Melosh, H. J., &amp; Zuber, M. T. (2019). Deep structure of the lunar South Pole–Aitken basin. Geophysical Research Letters, 46, 5100–5106. <a href="https://doi.org/10.1029/2019GL082252" rel="noopener">doi.org/10.1029/2019GL082252</a></li><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Andrews-Hanna, J. C., et al. (2025). Southward impact excavated magma ocean at the lunar South Pole–Aitken basin. Nature. <a href="https://doi.org/10.1038/s41586-025-09582-y" rel="noopener">doi.org/10.1038/s41586-025-09582-y</a></li><li>Bernhardt, H., Walsh, J. M., Schröder, L. M., Clark, J. D., Henriksen, M. R., &amp; Edwards, C. S. (2025). Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event. Earth and Planetary Science Letters, 650, 119123. <a href="https://doi.org/10.1016/j.epsl.2024.119123" rel="noopener">doi.org/10.1016/j.epsl.2024.119123</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
