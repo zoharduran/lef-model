@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>The Life Cycle of a Ring — The LEF Model Encyclopedia</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entry C-4.3.03 of the LEF Model Encyclopedia: every ring has one life cycle — feeding, decline, disappearance. Saturn is in feeding, Uranus and Neptune in decline, and Mars's ring has vanished; rings with no moon and no feeding are expected to disappear." name="description"/>
+<link href="https://lef-model.com/enc_ringlife_en.html" rel="canonical"/><meta content="eb0d2a6cad620525" name="lef-source-hash"/><link href="https://lef-model.com/enc_ringlife_en.html" hreflang="x-default" rel="alternate"/><link href="https://lef-model.com/enc_ringlife_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_ringlife_he.html" hreflang="he" rel="alternate"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">THE LEF MODEL</a><span><a href="encyclopedia-en.html">The Encyclopedia</a> · <a href="encyclopedia-toc-en.html">Contents</a> · <span dir="ltr">C-4.3.03</span> · <a href="LEF_enc_ringlife_EN.pdf">PDF</a> · <a href="enc_ringlife_he.html" hreflang="he">עברית</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF ENCYCLOPEDIA · Tree of Mysteries · The Solar System · The Rings</p>
+<h1>The Life Cycle of a Ring: Feeding, Decline, Disappearance</h1>
+<p>Mystery entry · C-4.3.03 · Based on Papers 10 and 12 and on the decisions of 25.10 and 10.11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in the hierarchy</span>
+<p style="margin:0">LEF Model ← Tree of Mysteries ← 4. The Solar System ← 4.3 The rings ← The Life Cycle of a Ring · In the story (the Earth parallel): <a href="enc_story_he.html#c12">A-12</a> to <a href="enc_story_he.html#c15">A-15</a></p></div>
+</section>
+<section>
+<span class="lab">01 · THE MYSTERY</span>
+<h2>The mystery</h2>
+<p>Mars has no ring today, but there are signs that it had a ring in the past (Ćuk et al. 2020). Uranus has narrow, thin rings, and some of them have no moon holding them — a finding that accepted research cannot explain. Saturn has a massive ring. Are these three different kinds of ring — or three stages in the life of the same ring?</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>What has been measured</h2>
+<ul>
+<li><strong>The line relative to the Roche limit for ice:</strong> Jupiter 0.82, Saturn 0.86 — inside the ring zone; Uranus 1.18, Neptune 1.13, Mars 1.50, Earth 1.47 — outside it (Paper 12, B.5).</li>
+<li><strong>Uranus:</strong> the ε, ν and μ rings are linked to moons: ε to Cordelia and Ophelia, ν lies between Portia and Rosalind, and μ to Mab. For the ζ, 6, 5, 4, α, β, η, γ and δ rings no moon holding them has been found (Paper 12, F.3).</li>
+<li><strong>Neptune:</strong> the Adams and Le Verrier rings are linked to the moons Galatea and Despina; Galle and Lassell have no moon (Paper 12, F.3).</li>
+<li><strong>Mars:</strong> the inclination of Deimos's orbit fits an ancient ring (Ćuk et al. 2020). According to the model, the ring disappeared <bdi dir="ltr">3.7–3.5</bdi> billion years ago (Paper 10).</li>
+</ul>
+</section>
+<section>
+<span class="lab">03 · AN IMAGE</span>
+<h2>Image: a campfire</h2>
+<p>A campfire burns high as long as wood is added. When you stop adding it, the flames get lower, and then only embers are left. An ember that someone still blows on keeps glowing; the others go out. In the end only ash is left — and a black stain on the ground.</p>
+</section>
+<section class="slbox">
+<span class="lab">04 · ACCEPTED SCIENCE</span>
+<div class="sci"><h2>Accepted science</h2>
+<ul>
+<li>Rings drain without feeding; small moons can hold narrow rings; Mars may have had a ring.</li>
+<li>In accepted research each ring is examined on its own, and narrow rings without a moon are an open question.</li>
+<li>The measurements — taken from the literature.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">05 · THE LEF MODEL</span>
+<div class="lefm"><h2>The LEF Model</h2>
+<ul>
+<li>In the LEF model every ring has one life cycle — feeding, decline, disappearance — and the stage is set by the feeding and by the position of the line (Paper 12, part F).</li>
+<li>What is new: the three stages, and the prediction that rings without a moon and without feeding will disappear.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · THE MECHANISM</span>
+<h2>The mechanism in words</h2>
+<h3>1. The feeding stage</h3>
+<p>The line is close to the surface, differentiation is active, and material leaks and is trapped inside the Roche limit. The ring is massive — Saturn today, and young Mars (Paper 12, F.2).</p>
+<h3>2. Mars — feeding that stopped</h3>
+<p>The ring was fed as long as the ground was not compacted and allowed volatiles to escape. Over time the ground compacted, because of the drop in spin rate and because of prolonged settling; the confinement strengthened until it was complete, the crust cooled and thickened — and so the feeding of the ring stopped, and it dried up. In addition, the spin slowed, and the line moved out beyond the Roche limit (Paper 12, B.5; C-3.2.01).</p>
+<h3>3. The decline stage — the line moves</h3>
+<p>When the planet slows — because of a heavy moon, or because of water that escaped through the line — the line moves outward. Material that was on the line or above it now lies below it: it is braked, and descends to the planet. If at the same time the feeding also stops, the ring drains (Paper 12, F.1; C-4.1.05).</p>
+<h3>4. A ring without a moon</h3>
+<p>A ring with no moon beside it is a ring that will disappear: it has passed the moon stage, and there is no one to feed it — unless it is being fed right now from the ground. So it is with Saturn's D, C and B rings — they exist only because the ground feeds them; and so with the rings of Uranus and Neptune that have no moon — there the ground no longer feeds, and they are expected to disappear (Paper 12, B.4; F.3).</p>
+<h3>5. A feeding moon — and what happens to it</h3>
+<p>The question: what happens to the ring material — does it recede into space, and do these moons always shrink until they disappear? A moon feeds only if it is active, or if dust is splashed off it. Dry, quiet moons, such as Phobos and Deimos, do not feed a ring. And at Enceladus most of the ice grains in the jets fall back onto it as snow, and only a small part feeds the E ring (Paper 12, B.4; D.4; Kempf et al. 2010).</p>
+<h3>6. The disappearance stage</h3>
+<p>The feeding stopped, and what remained of the ring descended to the planet. What remains in the system is the moon that crossed the line, and the mass that landed on the parent — on Mars: the dust, and Phobos slowly descending (Paper 12, F.2; C-3.2.06).</p>
+<h3>7. Distant — frozen</h3>
+<p>Distant moons have no rings because they froze. As with the arc of births: close to the Sun planets dry out, far from it they freeze, and the peak — at Saturn (Paper 12, B.5; B-6.02).</p>
+</section>
+<section>
+<span class="lab">07 · KEY EQUATIONS</span>
+<h2>Key formulas</h2>
+<div class="eqs">
+<p>Ratio of the line to the Roche limit (below 1 — in the ring zone):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>x</mi><mi>c</mi></msub><msub><mi>x</mi><mi>R</mi></msub></mfrac><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mi>P</mi><msup><mi>P</mi><mo>∗</mo></msup></mfrac><mo fence="true">)</mo></mrow><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{x_c}{x_R}=\left(\frac{P}{P^*}\right)^{2/3}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">08 · IN REALITY</span>
+<h2>The signature in reality</h2>
+<ul>
+<li>Saturn — a massive ring in the feeding stage.</li>
+<li>Uranus and Neptune — narrow rings below the line, in the decline stage.</li>
+<li>Mars — a ring that disappeared, dust on the ground, and Phobos descending.</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · WHAT WOULD REFUTE IT</span>
+<h2>What would refute the reading, and what is still open?</h2>
+<ul>
+<li><strong>Would refute:</strong> a ring with no moon feeding it and no feeding from the ground, which keeps its mass over geological time without shrinking (Paper 12, part L).</li>
+<li><strong>Open:</strong> whether small moons will be found holding the narrow rings of Uranus; repeat measurements that will show whether these rings, and those of Galle and Lassell, are indeed declining (Paper 12, part L); where exactly the mass of Mars's ring landed (Paper 12, question 4).</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICTIONS · TESTS</span>
+<h2>Predictions, tests and what would refute</h2>
+<ul>
+<li><strong>The stage by the line:</strong> for each ring the stage (feeding, decline, disappearance) will be set by the position of the line and by the source of the material; a massive, active ring in a stage that the model sets as disappearance would refute the rule.</li>
+<li><strong>Mars:</strong> if Mars had a ring, fine silicate material originating in the ring will be found in its surroundings or on the surface of Deimos.</li>
+<li><strong>Distinguishing structure from mass:</strong> a change in Neptune's arcs will be checked against a change in total mass; decline in the model is a drop in mass, not just a change of shape.</li>
+</ul>
+</section>
+<section>
+<span class="lab">10 · LAB BOX</span>
+<h2>Lab box: work it out yourself</h2>
+<div class="callout"><span class="tag">Lab box · Where Uranus's line is relative to the Roche limit</span>
+<p>Where is Uranus's line relative to the Roche limit? x_c / x_R = (P / 13.4)^(2/3). Uranus: 17.2 / 13.4 ≈ 1.28; to the power 2/3 ≈ 1.18 — the line is beyond the limit. Neptune: 16.1 / 13.4 ≈ 1.20 → 1.13. Mars today: 24.6 / 13.4 ≈ 1.84 → 1.50. Saturn: 10.6 / 13.4 ≈ 0.79 → 0.86 — inside the ring zone (Paper 12, B.5).</p></div>
+</section>
+<section>
+<span class="lab">11 · SUMMARY TABLE</span>
+<h2>The summary table</h2>
+<div class="tw"><table class="lab"><tr><th>Planet</th><th>Rings with a moon</th><th>Rings without a moon</th><th>The stage</th></tr><tr><td>Saturn</td><td>A, F, G, E</td><td>D, C, B — fed from the ground</td><td>Feeding</td></tr><tr><td>Jupiter</td><td>The whole system — dust from the moons</td><td>—</td><td>Feeding through moons</td></tr><tr><td>Uranus</td><td>ε, ν, μ</td><td>ζ, 6, 5, 4, α, β, η, γ, δ</td><td>Decline</td></tr><tr><td>Neptune</td><td>Adams, Le Verrier</td><td>Galle, Lassell</td><td>Decline</td></tr><tr><td>Mars</td><td>—</td><td>The ancient ring</td><td>Disappeared</td></tr></table></div>
+</section>
+<section>
+<span class="lab">12 · LINKS AND NEXT</span>
+<h2>Links and a door onward</h2>
+<ul>
+<li><strong>In the story:</strong> <a href="enc_story_he.html#c12">A-12</a> · Stage 5 · The release; <a href="enc_story_he.html#c14">A-14</a> · Stage 7 · The recession (on the Earth).</li>
+<li><strong>Related concepts:</strong> <a href="enc_birtharc_en.html">B-6.02 · The Arc of Births</a> · <a href="enc_twolines_en.html">B-6.03 · Two Lines Around Every Planet</a> · <a href="enc_threshold_en.html">B-6.04 · The 13.4-Hour Threshold Day</a>.</li>
+<li><strong>Nearby mysteries:</strong> <a href="enc_mring_en.html">C-3.2.01 · The Steam Ring</a>: a ring that Mars fed from inside · <a href="enc_mdust_en.html">C-3.2.06 · The Dust of Mars</a>: the ring as a grinding mill · <a href="enc_waterline_en.html">C-4.1.05 · How Much Water Escaped Through the Line</a> · <a href="enc_saturnflow_en.html">C-4.3.02 · Equilibrium Flow at Saturn</a>.</li>
+<li><strong>Tests:</strong> <a href="enc_pubdata_he.html">D-2.06 · Public Data</a>.</li>
+<li><strong>A door onward:</strong> a ring disappears — but it leaves a mark on the moons that passed through it. <a href="enc_ringmark_en.html">C-4.3.04 · A Ring's Mark on a Moon</a>.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · THE AUTHOR'S WORDS</span><h2>The author's raw notes</h2><p>The author's original notes behind this entry are kept in Hebrew, unedited. <a href="enc_ringlife_he.html#raw">Read them on the Hebrew page</a>.</p></section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>Sources</h2>
+<h3>LEF Model papers</h3>
+<ul><li><a href="paper10_en.html">Paper 10 · Mars: The Bulge and the Ring</a></li><li><a href="paper12_en.html">Paper 12 · The Rings</a></li></ul>
+<h3>External literature and data</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ćuk, M., Minton, D. A., Pouplin, J. L. L., &amp; Wishard, C. (2020). Evidence for a past Martian ring from the orbital inclination of Deimos. The Astrophysical Journal Letters, 896, L28. <a href="https://arxiv.org/abs/2006.00645" rel="noopener">arxiv.org/abs/2006.00645</a></li><li>Kempf, S., Beckmann, U., &amp; Schmidt, J. (2010). How the Enceladus dust plume feeds Saturn’s E ring. Icarus, 206, 446–457. <a href="https://doi.org/10.1016/j.icarus.2009.09.016" rel="noopener">doi.org/10.1016/j.icarus.2009.09.016</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Calculations marked "calculation" with a date were made for this entry, based on the data and sources above.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
