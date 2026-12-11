@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Redondeo hacia fuera, achatamiento, hacia dentro — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada B-3.10 de la Enciclopedia del modelo LEF: el cuerpo de la punta se redondeó hacia fuera mientras estaba unido, se acható al girar con la Tierra —con su máximo en el momento de la liberación— y se redondeó hacia dentro tras la liberación, a medida que el achatamiento disminuía y los polos se apiñaban." name="description"/>
+<link href="https://lef-model.com/enc_rounding_es.html" rel="canonical"/><link href="https://lef-model.com/enc_rounding_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_rounding_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_rounding_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_rounding_en.html" hreflang="x-default" rel="alternate"/><meta content="0f3be5821bcfe52f" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">B-3.10</span> · <a href="LEF_enc_rounding_ES.pdf">PDF</a> · <a href="enc_rounding_he.html" hreflang="he">עברית</a> · <a href="enc_rounding_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · LA CAJA DE HERRAMIENTAS · LA PERA Y EL CUERPO EN SU PUNTA</p>
+<h1>Redondeo hacia fuera, achatamiento, hacia dentro: tres cambios de forma</h1>
+<p>Entrada de concepto · B-3.10 · Basada en los artículos 3 y 7 y en las decisiones del 23.11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF → La caja de herramientas → 3. La pera y el cuerpo en su punta → Redondeo hacia fuera, achatamiento, hacia dentro · En la historia: de <a href="enc_story_en.html#c10">A-10</a> a <a href="enc_story_en.html#c14">A-14</a></p></div>
+</section>
+<section>
+<span class="lab">01 · QUÉ ES</span>
+<h2>Qué es</h2>
+<p>El cuerpo construido en la punta de la pera pasó por tres cambios de forma sucesivos, uno tras otro. El primero, el redondeo hacia fuera: todavía unido, el cuerpo achatado que se asentaba sobre una punta ancha se convirtió en una esfera, con exactamente el mismo volumen, y su contacto con la pera se redujo de 6,000 a 3,000 km. El segundo, el achatamiento creciente: el cuerpo gira junto con la Tierra, y la rotación lo achata en los polos; el máximo llega en el momento de la liberación. El tercero, el achatamiento decreciente: tras la liberación desaparece la fuerza que sostenía la forma alargada, y el cuerpo se compacta y se redondea hacia dentro. En esta tercera etapa los polos se apiñan.</p>
+</section>
+<section>
+<span class="lab">02 · UNA IMAGEN</span>
+<h2>Una imagen: una pelota blanda sobre un soporte</h2>
+<p>Una pelota blanda y medio vacía apretada sobre la cima de un soporte redondeado lo toca en un área ancha. Cuando se infla, se vuelve redonda, y se despega del soporte desde los bordes hacia dentro, hasta que solo lo toca en un área pequeña en el centro. Así exactamente ocurrió en la primera etapa: el cuerpo se redondeó, y el área de contacto se redujo. Aquí ocurren dos procesos al mismo tiempo, y es importante distinguirlos: el cambio de forma (de achatado a redondo), y el despegue (el contacto que se reduce). Son dos temas distintos; el propio despegue se explica en la entrada B-4.01.</p>
+</section>
+<section>
+<span class="lab">03 · QUÉ SE MIDE</span>
+<h2>Qué se mide</h2>
+<ul>
+<li><strong>Los polos de la Luna están apiñados de cráteres:</strong> en un recuento limpio, la densidad en los polos es 1.20 ± 0.05 veces la del ecuador, y 1.53 veces para los cráteres grandes (artículo 7).</li>
+<li><strong>Los cráteres de los polos no se encogieron:</strong> su mediana es 1.06 veces la del ecuador.</li>
+<li><strong>La Luna actual tiene un abultamiento fósil:</strong> está más achatada y alargada de lo que producen la rotación y la marea actuales, una forma que se congeló cuando estaba más cerca y giraba más deprisa (Garrick-Bethell et al. 2006; Keane y Matsuyama 2014).</li>
+<li><strong>La forma actual de la Luna es casi esférica:</strong> 1.0014 : 1.0012 : 1 (un ajuste a la altimetría de LOLA).</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">04 · LA CIENCIA ACEPTADA</span>
+<div class="sci"><h2>La ciencia aceptada</h2>
+<ul>
+<li>Un cuerpo en rotación se achata en los polos; cuando la rotación se frena, el achatamiento disminuye; la Luna conserva un abultamiento fósil de una época temprana en la que estaba cerca y giraba deprisa.</li>
+<li>Una forma achatada no puede convertirse en una esfera sin que la superficie se mueva (Gauss, 1827).</li>
+<li>En la investigación aceptada el abultamiento fósil se congeló en una Luna que ya estaba libre en su órbita.</li>
+<li>El achatamiento por rotación y el abultamiento fósil se toman de la física clásica.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">05 · EL MODELO LEF</span>
+<div class="lefm"><h2>El modelo LEF</h2>
+<ul>
+<li>En el modelo LEF la forma pasó por tres etapas —dos de ellas mientras el cuerpo estaba unido a la pera, y la tercera tras la liberación—, y fue la tercera la que apiñó los polos.</li>
+<li>Lo que añade LEF: la secuencia de las tres etapas, y la lectura de la densidad de cráteres en los polos como una huella directa de la tercera etapa.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<h3>1. Redondeo hacia fuera</h3>
+<p>Al principio el cuerpo se asentaba sobre una punta ancha, como una masa achatada. A medida que crecía su autogravedad, se redondeó, con el mismo volumen, sin expandirse. El área de contacto con la pera se redujo de 6,000 a 3,000 km, y el anillo entre estos dos diámetros se despegó desde los bordes hacia dentro, junto con la capa de sial que tenía encima.</p>
+<h3>2. Cada parte conserva su proporción</h3>
+<p>En el redondeo hacia fuera cada parte de la superficie conserva su proporción relativa. El contacto —el 7% de la superficie— se convirtió en un casquete de 31° en la cara visible. El anillo que se despegó —el 26%— se convirtió en la franja entre 31° y 70°. La cúpula superior —el 67%— se convirtió en la cara oculta. La esfera tiene menos superficie que el cuerpo achatado, pero de forma completamente uniforme, como una fotografía que se reduce: cada figura se queda en su sitio, y ningún cráter se mueve respecto a otro.</p>
+<h3>3. Achatamiento creciente</h3>
+<p>El cuerpo gira junto con la Tierra, una vez cada 5.5 a 5.77 horas. La rotación lo ensancha en su ecuador y lo baja en los polos. Para que pudiera achatarse, subió en los polos material de la capa interior de su manto exterior, desde una profundidad de unos <bdi dir="ltr">25–45</bdi> km, e hizo sitio. La fuerza de marea de la Tierra también lo estiraba hacia la Tierra (B-3.11). La forma resultante: un eje largo hacia la Tierra, un eje intermedio a lo largo de la órbita, y un eje corto a través de los polos.</p>
+<h3>4. El máximo, en el momento de la liberación</h3>
+<p>El cuerpo se despegó y se liberó unos 210 km más allá de la línea de corrotación, hinchado y en su máximo achatamiento: con una densidad de unos 1,700 kg/m³, y con una forma de aproximadamente 1.8 : 1.4 : 1. Mientras estuvo unido, no hubo apiñamiento.</p>
+<h3>5. Achatamiento decreciente</h3>
+<p>Tras la liberación desapareció el estiramiento que sostenía la forma: la Luna se alejó de la línea, la marea de la Tierra frenó su rotación (la contracción sola la habría acelerado, de hecho), y el tirón hacia fuera disminuyó. Ya ninguna fuerza sostenía el achatamiento. El achatamiento disminuyó, el cuerpo se compactó de 1,700 a 2,600 kg/m³ y más, y se redondeó hacia dentro, de achatado a esfera.</p>
+<h3>6. Los polos se apiñan</h3>
+<p>El material que había subido en los polos era más pesado, así que fue el primero en volver a bajar, a la misma profundidad. En un cuerpo en rotación, la atracción hacia dentro en los polos es más fuerte que en el ecuador, donde la rotación la debilita. El material que se hundía arrastraba la superficie tras él hacia el centro del polo. Los propios cráteres no cambiaron de tamaño: solo se acercaron entre sí. El achatamiento creciente aleja material de los polos, el achatamiento decreciente devuelve lo que se alejó, y el registro de cráteres de encima responde en densidad en consecuencia (C-1.3.23).</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><line stroke="#ece7da" x1="80" x2="640" y1="270.0" y2="270.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="274.0">0</text><line stroke="#ece7da" x1="80" x2="640" y1="210.0" y2="210.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="214.0">5</text><line stroke="#ece7da" x1="80" x2="640" y1="150.0" y2="150.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="154.0">10</text><line stroke="#ece7da" x1="80" x2="640" y1="90.0" y2="90.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="94.0">15</text><line stroke="#ece7da" x1="80" x2="640" y1="30.0" y2="30.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="34.0">20</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="80.0" y="288.0">5</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="220.0" y="288.0">10</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="360.0" y="288.0">15</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="500.0" y="288.0">20</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="640.0" y="288.0">25</text><line stroke="#5b6676" x1="80" x2="640" y1="270" y2="270"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="360.0" y="310.0">Duración del día del cuerpo (horas)</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" transform="rotate(-90 20 150.0)" x="20" y="150.0">Debilitamiento de la atracción hacia dentro en el ecuador (%)</text><polyline fill="none" points="94.0,30.0 96.8,30.0 99.6,33.3 102.4,41.4 105.2,49.0 108.0,56.3 110.8,63.3 113.6,69.9 116.4,76.2 119.2,82.2 122.0,88.0 124.8,93.4 127.6,98.7 130.4,103.7 133.2,108.4 136.0,113.0 138.8,117.4 141.6,121.6 144.4,125.7 147.2,129.5 150.0,133.3 152.8,136.8 155.6,140.3 158.4,143.6 161.2,146.8 164.0,149.8 166.8,152.8 169.6,155.6 172.4,158.4 175.2,161.0 178.0,163.5 180.8,166.0 183.6,168.4 186.4,170.7 189.2,172.9 192.0,175.0 194.8,177.1 197.6,179.1 200.4,181.1 203.2,183.0 206.0,184.8 208.8,186.5 211.6,188.3 214.4,189.9 217.2,191.5 220.0,193.1 222.8,194.6 225.6,196.1 228.4,197.5 231.2,198.9 234.0,200.2 236.8,201.5 239.6,202.8 242.4,204.1 245.2,205.3 248.0,206.4 250.8,207.6 253.6,208.7 256.4,209.8 259.2,210.8 262.0,211.8 264.8,212.8 267.6,213.8 270.4,214.8 273.2,215.7 276.0,216.6 278.8,217.5 281.6,218.3 284.4,219.2 287.2,220.0 290.0,220.8 292.8,221.6 295.6,222.3 298.4,223.1 301.2,223.8 304.0,224.5 306.8,225.2 309.6,225.9 312.4,226.5 315.2,227.2 318.0,227.8 320.8,228.4 323.6,229.0 326.4,229.6 329.2,230.2 332.0,230.8 334.8,231.3 337.6,231.9 340.4,232.4 343.2,232.9 346.0,233.4 348.8,233.9 351.6,234.4 354.4,234.9 357.2,235.4 360.0,235.8 362.8,236.3 365.6,236.7 368.4,237.1 371.2,237.6 374.0,238.0 376.8,238.4 379.6,238.8 382.4,239.2 385.2,239.6 388.0,240.0 390.8,240.3 393.6,240.7 396.4,241.1 399.2,241.4 402.0,241.7 404.8,242.1 407.6,242.4 410.4,242.7 413.2,243.1 416.0,243.4 418.8,243.7 421.6,244.0 424.4,244.3 427.2,244.6 430.0,244.9 432.8,245.2 435.6,245.4 438.4,245.7 441.2,246.0 444.0,246.3 446.8,246.5 449.6,246.8 452.4,247.0 455.2,247.3 458.0,247.5 460.8,247.8 463.6,248.0 466.4,248.2 469.2,248.5 472.0,248.7 474.8,248.9 477.6,249.1 480.4,249.4 483.2,249.6 486.0,249.8 488.8,250.0 491.6,250.2 494.4,250.4 497.2,250.6 500.0,250.8 502.8,251.0 505.6,251.2 508.4,251.3 511.2,251.5 514.0,251.7 516.8,251.9 519.6,252.0 522.4,252.2 525.2,252.4 528.0,252.6 530.8,252.7 533.6,252.9 536.4,253.0 539.2,253.2 542.0,253.4 544.8,253.5 547.6,253.7 550.4,253.8 553.2,254.0 556.0,254.1 558.8,254.3 561.6,254.4 564.4,254.5 567.2,254.7 570.0,254.8 572.8,254.9 575.6,255.1 578.4,255.2 581.2,255.3 584.0,255.5 586.8,255.6 589.6,255.7 592.4,255.8 595.2,256.0 598.0,256.1 600.8,256.2 603.6,256.3 606.4,256.4 609.2,256.5 612.0,256.6 614.8,256.8 617.6,256.9 620.4,257.0 623.2,257.1 626.0,257.2 628.8,257.3 631.6,257.4 634.4,257.5 637.2,257.6 640.0,257.7" stroke="#b5562e" stroke-width="2.6"></polyline><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="192.0" y="167.0">Densidad 1,700</text><polyline fill="none" points="94.0,103.7 96.8,109.6 99.6,115.2 102.4,120.5 105.2,125.5 108.0,130.3 110.8,134.8 113.6,139.2 116.4,143.3 119.2,147.2 122.0,151.0 124.8,154.5 127.6,158.0 130.4,161.2 133.2,164.4 136.0,167.4 138.8,170.2 141.6,173.0 144.4,175.6 147.2,178.2 150.0,180.6 152.8,182.9 155.6,185.2 158.4,187.3 161.2,189.4 164.0,191.4 166.8,193.3 169.6,195.2 172.4,197.0 175.2,198.7 178.0,200.4 180.8,202.0 183.6,203.6 186.4,205.1 189.2,206.5 192.0,207.9 194.8,209.3 197.6,210.6 200.4,211.9 203.2,213.1 206.0,214.3 208.8,215.4 211.6,216.6 214.4,217.6 217.2,218.7 220.0,219.7 222.8,220.7 225.6,221.7 228.4,222.6 231.2,223.5 234.0,224.4 236.8,225.2 239.6,226.1 242.4,226.9 245.2,227.7 248.0,228.4 250.8,229.2 253.6,229.9 256.4,230.6 259.2,231.3 262.0,232.0 264.8,232.6 267.6,233.3 270.4,233.9 273.2,234.5 276.0,235.1 278.8,235.7 281.6,236.2 284.4,236.8 287.2,237.3 290.0,237.8 292.8,238.3 295.6,238.8 298.4,239.3 301.2,239.8 304.0,240.2 306.8,240.7 309.6,241.1 312.4,241.6 315.2,242.0 318.0,242.4 320.8,242.8 323.6,243.2 326.4,243.6 329.2,244.0 332.0,244.3 334.8,244.7 337.6,245.1 340.4,245.4 343.2,245.7 346.0,246.1 348.8,246.4 351.6,246.7 354.4,247.0 357.2,247.3 360.0,247.6 362.8,247.9 365.6,248.2 368.4,248.5 371.2,248.8 374.0,249.1 376.8,249.3 379.6,249.6 382.4,249.9 385.2,250.1 388.0,250.4 390.8,250.6 393.6,250.8 396.4,251.1 399.2,251.3 402.0,251.5 404.8,251.7 407.6,252.0 410.4,252.2 413.2,252.4 416.0,252.6 418.8,252.8 421.6,253.0 424.4,253.2 427.2,253.4 430.0,253.6 432.8,253.8 435.6,253.9 438.4,254.1 441.2,254.3 444.0,254.5 446.8,254.6 449.6,254.8 452.4,255.0 455.2,255.1 458.0,255.3 460.8,255.5 463.6,255.6 466.4,255.8 469.2,255.9 472.0,256.1 474.8,256.2 477.6,256.4 480.4,256.5 483.2,256.6 486.0,256.8 488.8,256.9 491.6,257.0 494.4,257.2 497.2,257.3 500.0,257.4 502.8,257.6 505.6,257.7 508.4,257.8 511.2,257.9 514.0,258.0 516.8,258.1 519.6,258.3 522.4,258.4 525.2,258.5 528.0,258.6 530.8,258.7 533.6,258.8 536.4,258.9 539.2,259.0 542.0,259.1 544.8,259.2 547.6,259.3 550.4,259.4 553.2,259.5 556.0,259.6 558.8,259.7 561.6,259.8 564.4,259.9 567.2,260.0 570.0,260.1 572.8,260.2 575.6,260.2 578.4,260.3 581.2,260.4 584.0,260.5 586.8,260.6 589.6,260.7 592.4,260.7 595.2,260.8 598.0,260.9 600.8,261.0 603.6,261.0 606.4,261.1 609.2,261.2 612.0,261.3 614.8,261.3 617.6,261.4 620.4,261.5 623.2,261.6 626.0,261.6 628.8,261.7 631.6,261.8 634.4,261.8 637.2,261.9 640.0,262.0" stroke="#2a5d8f" stroke-width="2.6"></polyline><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="192.0" y="199.9">Densidad 2,600</text><circle cx="101.6" cy="39.0" fill="#b5562e" r="5"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="124.8" y="43.0">En la liberación: cerca del 19%</text></svg><figcaption>Cuánto debilita la rotación la atracción hacia dentro en el ecuador del cuerpo, según la duración de su día y su densidad. En la liberación (5.77 horas, 1,700), cerca del 19%; cuando el cuerpo se ha compactado a 2,600, cerca del 13%; con un día de 24 horas, cerca del 1%. Al comienzo del achatamiento decreciente los polos tiran hacia dentro con más fuerza que en ningún otro lugar.</figcaption></figure>
+<h3>7. La congelación</h3>
+<p>El apiñamiento se detuvo cuando se congeló la forma actual, no perfectamente redonda —el abultamiento fósil—, cuando la Luna estaba a unos 16 radios terrestres (una estimación que depende del método y de las suposiciones térmicas y orbitales; en la literatura aparecen valores distintos).</p>
+</section>
+<section>
+<span class="lab">07 · ECUACIONES CLAVE</span>
+<h2>Fórmulas clave</h2>
+<div class="eqs">
+<p>Cuánto debilita la rotación la atracción hacia dentro en el ecuador de un cuerpo en rotación:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msup><mi mathvariant="normal">Ω</mi><mn>2</mn></msup><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mn>3</mn></mfrac></mstyle><mtext> </mtext><mi>G</mi><mtext> </mtext><mi>ρ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{\Omega^2}{\tfrac{4\pi}{3}\,G\,\rho}</annotation></semantics></math></span></div></div>
+<p>La superficie de una esfera, la forma con menor superficie para un volumen dado:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>4</mn><mi>π</mi><msup><mi>r</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S=4\pi r^2</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">08 · EN LA REALIDAD</span>
+<h2>La huella en la realidad</h2>
+<ul>
+<li>Los polos están apiñados de cráteres (1.20), y el cociente sube con el tamaño del cráter (1.09 → 1.53): los cráteres formados cerca del máximo achatamiento pasaron por toda la contracción.</li>
+<li><strong>Los cráteres de los polos no se encogieron (1.06):</strong> iban sobre una corteza rígida.</li>
+<li><strong>El abultamiento fósil:</strong> la forma se congeló antes de llegar a una esfera perfecta.</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · EN LA HISTORIA</span>
+<h2>Dónde actúa en la historia</h2>
+<p>Etapa 4 (<a href="enc_story_en.html#c10">A-10</a>): redondeo hacia fuera, seguido de achatamiento creciente. Etapa 5 (<a href="enc_story_en.html#c12">A-12</a>): liberación en el máximo achatamiento. Etapa 7 (<a href="enc_story_en.html#c14">A-14</a>): el alejamiento: achatamiento decreciente y congelación.</p>
+</section>
+<section>
+<span class="lab">10 · QUÉ RESUELVE</span>
+<h2>Qué problemas resuelve</h2>
+<ul>
+<li><strong>Por qué los polos de la Luna están apiñados de cráteres:</strong> la superficie convergió en ellos a medida que el achatamiento disminuía.</li>
+<li><strong>Por qué la cara visible, la franja y la cara oculta difieren entre sí:</strong> son tres partes distintas del cuerpo en la punta de la pera, y el redondeo hacia fuera mantuvo cada una en su sitio.</li>
+<li><strong>Por qué la Luna tiene un abultamiento fósil:</strong> la forma se congeló mientras todavía disminuía.</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICCIONES · PRUEBAS</span>
+<h2>Predicciones, pruebas y qué lo refutaría</h2>
+<ul>
+<li><strong>La prueba del mapa de movimiento:</strong> el redondeo por sí solo no determina hacia dónde se mueve la superficie: hay que calcular un único mapa de movimiento que prediga a la vez la densidad de cráteres en los polos, el cambio en los diámetros de los cráteres y la deformación entre ellos.</li>
+<li><strong>La prueba de la compactación:</strong> la compactación de 1,700 a 2,600 kg/m³ a masa constante supone una disminución de cerca del 35% del volumen; exige un modelo de material (porosidad, volátiles) que la explique.</li>
+<li><strong>La prueba del recuento:</strong> el recuento de cráteres en los polos y en el ecuador tiene que ser reproducible: catálogo, límites de las regiones, umbral de diámetro y filtrado. Los modelos de impacto ya predicen un cierto exceso en los polos, así que se exige un exceso por encima de ese.</li>
+<li><strong>Qué lo refutaría:</strong> una prueba de que el apiñamiento en los polos se explica por completo por el flujo de impactos y el rejuvenecimiento posterior de la superficie, o de que los diámetros de los cráteres en los polos cambiaron como predeciría una deformación continua.</li>
+</ul>
+</section>
+<section>
+<span class="lab">11 · LABORATORIO</span>
+<h2>Laboratorio: calcúlelo usted mismo</h2>
+<div class="callout"><span class="tag">Laboratorio · Cuánto debilita la rotación</span>
+<p>¿Cuánto debilita la rotación la atracción hacia dentro en el ecuador de la Luna joven? Introduzca: un día de 5.77 horas: Ω = 2π / (5.77 × 3,600) ≈ <bdi dir="ltr">3.02×10⁻⁴</bdi> por segundo; densidad 1,700 kg/m³; G = <bdi dir="ltr">6.674×10⁻¹¹</bdi>. El cálculo: Ω² / ((4π/3)·G·ρ) ≈ <bdi dir="ltr">9.1×10⁻⁸</bdi> / <bdi dir="ltr">4.75×10⁻⁷</bdi> ≈ 0.19, cerca del 19%. Ahora pruebe con una densidad de 2,600: cerca del 13%. Y con un día de 24 horas: solo cerca del 1%. Así, al comienzo de la disminución, mientras el cuerpo todavía gira deprisa, los polos tiran hacia dentro con más fuerza que en ningún otro lugar.</p></div>
+</section>
+<section>
+<span class="lab">12 · HISTORIA</span>
+<h2>Breve historia de la idea</h2>
+<p>Isaac Newton mostró en 1687 que la Tierra está achatada por su rotación. Maclaurin y Jacobi encontraron en los siglos XVIII y XIX las formas de equilibrio de un cuerpo fluido en rotación, y Poincaré añadió la forma de pera en 1885. Jeffreys propuso en 1915 que la Luna conserva una forma fósil de una época temprana, y en el siglo XXI el abultamiento fósil se calculó a partir de datos de satélites. En el modelo LEF la forma de la Luna pasó por tres etapas, y la tercera dejó su huella en la densidad de cráteres de los polos.</p>
+</section>
+<section>
+<span class="lab">13 · DE UN VISTAZO</span>
+<h2>Tabla resumen</h2>
+<div class="tw"><table class="lab"><tr><th>Parámetro</th><th>Valor</th><th>Fuente</th></tr><tr><td>El contacto: al principio / en la liberación</td><td>6,000 / 3,000 km</td><td>Artículo 3 §B.4</td></tr><tr><td>Reparto de la superficie: contacto / anillo / cúpula superior</td><td>7% / 26% / 67%</td><td>Artículo 3 §B.4</td></tr><tr><td>Forma y densidad en el máximo achatamiento (momento de la liberación)</td><td>aproximadamente 1.8 : 1.4 : 1, unos 1,700 kg/m³</td><td>Artículo 7; decisión 23.11.2026</td></tr><tr><td>Densidad tras la compactación</td><td>2,600 y más</td><td>Artículo 7</td></tr><tr><td>La forma actual de la Luna</td><td>1.0014 : 1.0012 : 1</td><td>Ajuste a LOLA</td></tr><tr><td>Cociente polo/ecuador, recuento limpio</td><td>1.20 ± 0.05</td><td>Artículo 7</td></tr><tr><td>Debilitamiento de la atracción en el ecuador (1,700; 5.77 horas)</td><td>cerca del 19%</td><td>cálculo, 24.11.2026</td></tr></table></div>
+</section>
+<section>
+<span class="lab">14 · ENLACES</span>
+<h2>Enlaces</h2>
+<ul>
+<li><strong>En la historia:</strong> <a href="enc_story_en.html#c10">A-10</a> · Etapa 4; <a href="enc_story_en.html#c12">A-12</a> · Etapa 5; <a href="enc_story_en.html#c14">A-14</a> · Etapa 7.</li>
+<li><strong>Conceptos relacionados:</strong> <a href="enc_shelltip_es.html">B-3.06 · La corteza creciente de la Luna se asienta en la punta; el material caliente fluye bajo ella y hacia ella</a> · <a href="enc_heldtide_en.html">B-3.11 · Una marea sobre un cuerpo sujeto por su base</a> · <a href="enc_peel_en.html">B-4.01 · El desprendimiento</a> · <a href="enc_roche_es.html">B-2.05 · El límite de Roche</a>.</li>
+<li><strong>Misterios:</strong> <a href="enc_polescrowded_en.html">C-1.3.23 · Polos abarrotados</a> · <a href="enc_ctriax_en.html">C-1.3.26 · Una forma triaxial: el cuerpo leído en los cráteres</a> · <a href="enc_cround_en.html">C-1.3.27 · Redondeo tras la liberación: nada que sostenga el achatamiento</a>.</li>
+</ul>
+</section>
+<section>
+<span class="lab">15 · CONTINUACIÓN</span>
+<h2>Una puerta hacia delante</h2>
+<p>En la segunda etapa el cuerpo no solo lo achataba la rotación: la marea de la Tierra también lo estiraba hacia la Tierra, y solo resistía porque estaba unido. Cómo: <a href="enc_heldtide_en.html">B-3.11 · Una marea sobre un cuerpo sujeto por su base</a>.</p>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_rounding_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper03_es.html">Artículo 3 · Mecanismo LEF en la práctica</a></li><li><a href="paper07_es.html">Artículo 7 · Los polos</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., Wisdom, J., &amp; Zuber, M. T. (2006). Evidence for a past high-eccentricity lunar orbit. Science, 313, 652–655. <a href="https://groups.csail.mit.edu/mac/users/wisdom/evidence.pdf" rel="noopener">groups.csail.mit.edu/mac/users/wisdom/evidence.pdf</a></li><li>Keane, J. T., &amp; Matsuyama, I. (2014). Evidence for lunar true polar wander and a past low-eccentricity, synchronous lunar orbit. Geophysical Research Letters, 41, 6610–6619. <a href="https://arxiv.org/abs/1408.6863" rel="noopener">arxiv.org/abs/1408.6863</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S" rel="noopener">ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
