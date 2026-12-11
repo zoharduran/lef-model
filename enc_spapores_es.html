@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Porosidad de SPA — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada C-1.4.10 de la Enciclopedia del modelo LEF: en la superficie la SPA es tan porosa como las tierras altas, pero a 10 km de profundidad los huecos del interior de la cuenca están casi cerrados. La presión cierra huecos por igual en todas partes; un cierre fuerte en el interior de la cuenca necesita un calor que persistió allí, y explica buena parte de la profundidad que falta." name="description"/>
+<link href="https://lef-model.com/enc_spapores_es.html" rel="canonical"/><link href="https://lef-model.com/enc_spapores_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spapores_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="x-default" rel="alternate"/><meta content="350baae8dc3e7582" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">C-1.4.10</span> · <a href="LEF_enc_spapores_ES.pdf">PDF</a> · <a href="enc_spapores_he.html" hreflang="he">עברית</a> · <a href="enc_spapores_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · El árbol de los misterios · La Luna · La cuenca SPA</p>
+<h1>Porosidad de SPA: calentamiento desde abajo y los huecos que quedaron en profundidad</h1>
+<p>Entrada de misterio · C-1.4.10 · Basada en el artículo 8 y en las decisiones del 5.10, 9.10 y 17.10</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF → El árbol de misterios → 1. La Luna → 1.4 La cuenca SPA → Porosidad de SPA · En la historia: de <a href="enc_story_en.html#c9">A-09</a> a <a href="enc_story_en.html#c15">A-15</a></p></div>
+</section>
+<section>
+<span class="lab">01 · EL MISTERIO</span>
+<h2>El misterio</h2>
+<p>La porosidad es la fracción del volumen que ocupan los huecos dentro del material: espacios entre granos, grietas y huecos que quedaron tras escapar los volátiles. Para entender la densidad del suelo hay que saber tanto de qué está hecho el material como cuánto hueco contiene. Un material con granos pesados puede ser poroso; un material con granos más ligeros puede ser compacto.</p>
+<p>En la SPA, la imagen de la superficie difiere de la imagen en profundidad. En los cálculos del artículo 8, la porosidad atribuida a la superficie está cerca de la de las tierras altas de la cara oculta. A 10 km de profundidad, en cambio, la región interior de la cuenca es pobre en huecos respecto al borde y a las regiones de comparación. Al alejarse de la región interior, la tendencia general es un aumento de la porosidad.</p>
+<p>Dentro de esta imagen hay un detalle que la explicación debe acomodar: en el modelo lineal en profundidad, la porosidad en el círculo central es del 4.4%, mientras que en el anillo adyacente, de 10°–20°, es del 3.2%. La región que, según el LEF, recibió el calentamiento más fuerte no tiene por qué ser la región donde quedó la menor fracción de huecos.</p>
+<p>La explicación LEF vincula el calentamiento con la composición del material: el calentamiento subió desde abajo y redujo los huecos en profundidad. En el centro, el material del manto conserva sus huecos mejor que el material mezclado con la corteza. Más hacia fuera, el calentamiento recibido disminuye de forma continua, y la fracción de huecos que quedó crece.</p>
+<p>El misterio, completo, es este: ¿cómo se formó un interior compacto bajo una capa superior porosa, cómo varía la porosidad a lo largo de la cuenca, y qué nos dice la diferencia entre el centro y el anillo adyacente sobre el material que pasó por el proceso?</p>
+</section>
+<section>
+<span class="lab">02 · QUÉ SE MIDE</span>
+<h2>Qué se mide</h2>
+<p>De la gravedad a los huecos</p>
+<p>GRAIL midió el campo de gravedad de la Luna. Un análisis combinado de la gravedad, la topografía y la composición permite estimar la densidad global y una estructura que varía con la profundidad. La porosidad se deduce comparando la densidad global con la densidad de grano. Un valor de porosidad a una profundidad dada es el resultado de una inversión y un cálculo, no un recuento directo de huecos a esa profundidad.</p>
+<p>Los números detallados de aquí son los resultados del artículo 8, tal como se proporcionaron en el material fuente de la entrada. Su origen metodológico está en la literatura sobre gravedad y densidad; su división en anillos y dos regiones de comparación es el procesamiento del artículo 8. Hay que distinguir entre las mediciones de los satélites, los resultados del procesamiento y la explicación que ofrece el modelo.</p>
+<p>Del mismo modo, la expresión «porosidad de la superficie» designa aquí el valor superficial del modelo de densidad. No es una medición de grano directa de la capa de polvo más superior.</p>
+<p>Los anillos y las dos regiones de comparación</p>
+<p>Los anillos de la tabla se midieron alrededor del centro geométrico:</p>
+<p>$53^\circ S,\qquad 191^\circ E$</p>
+<p>Son bandas de distancia trazadas en el mapa. El círculo de 0°–10° es la región interior; las bandas que le siguen son anillos. Sus límites son límites del método de suma, no paredes ni escalones dentro del material.</p>
+<p>La comparación se mantiene frente a dos regiones:</p>
+<p>Tierras altas de la cara oculta: la región de comparación para el terreno alto.</p>
+<p>El resto de la cara oculta: la región de comparación amplia definida en la máscara del artículo 8.</p>
+<p>Hacen falta ambas regiones porque el fondo elegido cambia el tamaño de la diferencia. Sus máscaras deberían mostrarse en el mapa en dos colores, marcando cualquier superposición entre ellas.</p>
+<p>Densidad de grano</p>
+<div class="tw"><table class="lab"><tr><th>Región</th><th>Densidad de grano, kg/m³</th></tr><tr><td>Centro de la SPA</td><td>3,005</td></tr><tr><td>Borde de la SPA</td><td>2,906</td></tr><tr><td>Tierras altas de la cara oculta</td><td>2,897</td></tr><tr><td>El resto de la cara oculta</td><td>~2,920</td></tr></table></div>
+<p>Fuente: artículo 8, tal como se proporcionó.</p>
+<p>Los números describen el material sin la contribución de los huecos a su volumen. Por eso hay que incluir en el cálculo la composición más pesada del centro antes de atribuir la alta densidad al cierre de huecos.</p>
+<p>Porosidad atribuida a la superficie</p>
+<div class="tw"><table class="lab"><tr><th>Región</th><th>Porosidad</th></tr><tr><td>Anillos de la SPA</td><td>18.9%–19.7%</td></tr><tr><td>Tierras altas de la cara oculta</td><td>20.3%</td></tr><tr><td>El resto de la cara oculta</td><td>14.5%</td></tr></table></div>
+<p>Fuente: artículo 8, tal como se proporcionó.</p>
+<p>En la superficie la semejanza es sobre todo con las tierras altas de la cara oculta. Comparados con el resto de la cara oculta, los valores de la SPA son mayores. Por eso ambos fondos deben quedar visibles en cada comparación.</p>
+<p>Porosidad a 10 km de profundidad</p>
+<div class="tw"><table class="lab"><tr><th>Distancia al centro geométrico</th><th>Modelo exponencial</th><th>Modelo lineal</th></tr><tr><td>0°–10°</td><td>2.9%</td><td>4.4%</td></tr><tr><td>10°–20°</td><td>3.1%</td><td>3.2%</td></tr><tr><td>20°–30°</td><td>3.6%</td><td>5.1%</td></tr><tr><td>30°–40°</td><td>4.2%</td><td>6.2%</td></tr><tr><td>Banda del borde, 40°–50°</td><td>7.1%</td><td>8.8%</td></tr><tr><td>Tierras altas de la cara oculta</td><td>6.2%</td><td>7.9%</td></tr><tr><td>El resto de la cara oculta</td><td>9.6%</td><td>12.8%</td></tr></table></div>
+<p>Fuente: artículo 8, tal como se proporcionó.</p>
+<p>Ambos modelos en profundidad muestran una región interior pobre en huecos respecto al borde y a las dos regiones de comparación. La ubicación del mínimo interior depende del modelo: en el modelo exponencial está en el círculo central; en el lineal, en el anillo de 10°–20°. Son dos formas de describir los mismos datos de base, no dos mediciones independientes. Los pares 2.9% / 4.4% y 7.1% / 8.8% no son rangos de error.</p>
+<p>Qué significa la disminución con la profundidad</p>
+<p>En el modelo lineal, la comparación en el centro va del 19.7% en la superficie al 4.4% a 10 km de profundidad: una disminución relativa de casi cuatro quintos. En el ejemplo de las tierras altas proporcionado, la comparación va del 20% al 7.9%: una disminución de unos tres quintos. El 20% es el valor redondeado del ejemplo; el 20.3% sigue siendo el valor de la tabla de superficie.</p>
+<p>La comparación describe una diferencia entre profundidades hoy. Para convertirla en una cantidad de hueco que se cerró con el tiempo, hay que definir la porosidad inicial del material a cada profundidad.</p>
+<p>El vínculo con la profundidad de la cuenca</p>
+<p>La estimación proporcionada para el cierre de huecos en el rango de <bdi dir="ltr">0–20</bdi> km da un hundimiento de unos <bdi dir="ltr">0.5–1.2</bdi> km. La profundidad residual que el modelo de corteza delgada por sí solo no explica es:</p>
+<div class="tw"><table class="lab"><tr><th>Región</th><th>Profundidad residual</th></tr><tr><td>0°–10°</td><td><bdi dir="ltr">1.1–1.8</bdi> km</td></tr><tr><td>10°–20°</td><td><bdi dir="ltr">0.5–1.2</bdi> km</td></tr><tr><td>El borde</td><td><bdi dir="ltr">0.2–0.3</bdi> km</td></tr></table></div>
+<p>Fuente: artículo 8; C-1.4.11.</p>
+<p>En la división más estrecha proporcionada en la discusión reciente, el residuo es de <bdi dir="ltr">1.1–1.8</bdi> km en el rango de 0°–5°, de <bdi dir="ltr">1.0–1.6</bdi> km en el de 5°–10°, y de <bdi dir="ltr">0.6–1.2</bdi> km en el de 10°–15°. También aquí la imagen es una transición gradual.</p>
+<p>El centro geométrico y el foco del calor</p>
+<p>En la lectura LEF actual, el foco del calor se identifica con el mínimo de densidad de cráteres:</p>
+<p>$45.4^\circ S,\qquad 197.9^\circ E$</p>
+<p>Es un punto distinto del centro geométrico alrededor del cual se calcularon las tablas de porosidad. La palabra «centro» en las tablas se refiere, por tanto, al círculo de medición alrededor de 53°S, 191°E. Comprobar la predicción alrededor del foco del calor requiere un procesamiento adicional alrededor del foco del modelo, y un examen aparte del centro de la cúpula y del centro de la región de corteza delgada. La relación espacial se detalla en C-1.4.01 y C-1.4.14.</p>
+</section>
+<section>
+<span class="lab">03 · UNA IMAGEN</span>
+<h2>Imagen: dos capas perforadas sobre una fuente de calor</h2>
+<p>Imagine un cuerpo hecho de materiales que responden de forma distinta a la carga. Ambos contienen huecos. Un material cambia de forma con más facilidad cuando está caliente; el otro conserva mejor su estructura en las condiciones examinadas. Bajo el cuerpo hay una fuente de calor, cuya influencia es fuerte en la región interior y disminuye hacia fuera.</p>
+<p>En profundidad, el calentamiento y el peso del material superior actúan juntos. Donde el material puede cambiar, las paredes de los huecos se acercan entre sí, y el cuerpo se vuelve más compacto. En la parte superior, los volátiles que pasan hacia fuera pueden abrir caminos y dejar huecos. Así puede obtenerse un cuerpo cuya parte superior es más porosa que sus partes profundas.</p>
+<p>Ahora sitúe precisamente en el centro el material que conserva mejor sus huecos. Aunque reciba más calentamiento, puede conservar más huecos que el material más sensible que tiene al lado. Más hacia fuera, la disminución del calentamiento pasa a ser el factor dominante, y la porosidad sube.</p>
+<p>Es una imagen de la secuencia de procesos que propone el LEF. La propiedad que la imagen da al material central es exactamente la propiedad que el modelo debe definir y comprobar en el material lunar.</p>
+</section>
+<section>
+<span class="lab">04 · CIENCIA Y MODELO</span>
+<h2>La ciencia frente al modelo</h2>
+<p>La descripción de la investigación aceptada</p>
+<p>La investigación separa la densidad que surge de la composición de la densidad que surge de la porosidad. La composición de la SPA corresponde a una densidad de grano alta, del orden de unos 3,000 kg/m³. El análisis por profundidad apunta a una capa porosa más somera dentro de la cuenca en comparación con otras partes de la cara oculta.</p>
+<p>Los estudios de cuencas de impacto también han encontrado centros pobres en porosidad y entornos más porosos. Los mecanismos examinados incluyen la compactación de huecos por una onda de choque, la producción de fundido y su solidificación, la fracturación y las capas de eyecta. Una porosidad baja en el centro de una cuenca es, por tanto, un fenómeno que tiene explicaciones dentro del marco de los procesos de impacto.</p>
+<p>La descripción del modelo LEF</p>
+<p>La SPA es el producto de un calentamiento antipodal opuesto a las aberturas y al punto de contacto. El calentamiento llegó a la región desde abajo mientras la Luna estaba unida. Levantó material del manto, afectó a la corteza que tenía encima, permitió que el material se deslizara hacia los lados y redujo el volumen de huecos en profundidad.</p>
+<p>El material del centro y el material de alrededor responden de forma distinta. En el centro, el modelo sitúa material del manto que conserva mejor sus huecos. A su alrededor hay material mezclado con la corteza, en el que el cierre de huecos puede ser mayor aunque el calentamiento sea algo más débil. Más hacia fuera, la disminución del calentamiento permite conservar una fracción mayor de huecos.</p>
+<p>La prueba que distingue</p>
+<p>La prueba es un ajuste combinado: la ubicación de la fuente de calentamiento, la estructura del material por profundidad, la porosidad, el espesor de la corteza, la profundidad residual y el registro de cráteres deben encajar todos con el mismo proceso y una cronología definida.</p>
+<p>Qué hay de nuevo en la lectura</p>
+<p>La lectura de perfiles radiales de porosidad ya existe en la literatura.</p>
+<p>La contribución que se propone aquí es la conexión del conjunto de anillos y de las dos regiones de comparación con el mecanismo LEF: calentamiento desde abajo, una diferencia de material entre el centro y su entorno, una comparación de los huecos con la profundidad residual y una prueba alrededor del foco de calor definido en el modelo. La validez de esta conexión depende de la capacidad de calcularla y de comprobar las predicciones que se siguen de ella.</p>
+</section>
+<section>
+<span class="lab">05 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<h3>1. La parte exterior se construyó con material que pasó por varios procesos</h3>
+<p>En el modelo, la parte exterior de la cara oculta se construyó con material siálico que llegó a ella y con material que regresaba y se depositó sobre ella una y otra vez. El material expulsado más allá de la superficie de la Luna en la cara oculta volvió y cayó sobre ella, creó cráteres y añadió capas. El material que regresa se define aquí como material que vuelve al sistema lunar y no se pierde de él de forma permanente.</p>
+<p>Dentro de este proceso actuaron el calentamiento, la pérdida de volátiles y la compactación. Por eso los huecos iniciales no surgieron necesariamente de un solo mecanismo: había espacios entre trozos de material, huecos que quedaron tras escapar los volátiles y límites entre capas. Este fondo importa para entender cómo respondió el suelo al calentamiento posterior.</p>
+<p>Junto al material de construcción exterior, la explicación actual sitúa una subida de material del manto en el centro de la SPA. La sección necesaria debería mostrar las posiciones relativas de este material, la corteza y el material que regresa.</p>
+<h3>2. La región estuvo activa desde el principio de su desarrollo</h3>
+<p>En el LEF, la actividad antipodal de la SPA empieza durante la unión. Está vinculada a las aberturas y al punto de contacto por los que se produjo el aporte térmico desde la Tierra. La forma de la cuenca que se ve hoy conserva el resultado de un proceso que continuó mientras cambiaba la forma de la Luna.</p>
+<p>De ahí se sigue también la posibilidad de que algunas de las estructuras tempranas activas en la región perdieran después sus límites. La pregunta de si existió un mar temprano en el centro se discute más abajo; la actividad antipodal temprana forma parte de la explicación actual.</p>
+<h3>3. El calentamiento subió desde abajo</h3>
+<p>El calor llegó a las profundidades de la SPA y desde allí subió. La pregunta geométrica es hasta dónde llegó el calentamiento, qué capas afectó y cómo varió a lo largo de la cuenca.</p>
+<p>Según el modelo, el calentamiento levantó el manto. La corteza que tenía encima, sensible al calentamiento, se deslizó hacia los lados. El efecto varió también con el espesor de la corteza: una cubierta gruesa alteró la respuesta de la superficie, y una cubierta delgada permitió que el efecto se expresara en un área distinta y en distinto grado. Por eso el centro de la forma exterior, el centro de la corteza delgada y el foco del borrado de cráteres pueden estar en lugares distintos.</p>
+<p>Mientras el material seguía caliente y deformable, la carga que tenía encima podía reducir sus huecos. Una descripción cuantitativa del proceso debe incluir la temperatura, la presión, la duración del calentamiento, la composición y la presión del material dentro de los huecos.</p>
+<h3>4. En el centro, el calentamiento y la composición actúan juntos</h3>
+<p>La predicción original era que el centro tendría menos huecos en profundidad, y que hacia fuera se conservarían más. La discusión reciente añade el efecto del propio material.</p>
+<p>En el centro, el modelo sitúa material del manto que conserva sus huecos mejor que el material mezclado con la corteza que lo rodea. Así explica los valores del modelo lineal: 4.4% en el círculo interior frente a 3.2% en el anillo de 10°–20°.</p>
+<p>La intensidad del calentamiento y la fracción final de huecos son magnitudes distintas. Un material puede sufrir un calentamiento más fuerte y aun así terminar el proceso con más huecos, si su respuesta a la carga y al calentamiento es distinta. Calcularlo requiere un estado inicial y propiedades del material; una densidad de grano alta por sí sola no basta.</p>
+<p>La explicación apunta a la anomalía del perfil lineal. El perfil exponencial muestra un 2.9% en el centro y un 3.1% en el anillo adyacente, y por tanto no requiere la misma anomalía local. Una prueba de composición debería determinar si la diferencia entre los perfiles refleja una propiedad real del material o el método de reconstrucción.</p>
+<h3>5. Hacia fuera se conservan más huecos</h3>
+<p>Desde el anillo interior hacia fuera, la porosidad en profundidad sube en ambos cálculos. En el modelo lineal sube del 3.2% al 5.1%, 6.2% y 8.8%. En el exponencial sube del 3.1% al 3.6%, 4.2% y 7.1%.</p>
+<p>El LEF atribuye la tendencia a la disminución del calentamiento recibido con la distancia al foco del efecto. El material más lejano sufrió menos compactación térmica y por eso conservó una fracción mayor de huecos.</p>
+<p>«Más huecos hacia fuera» describe aquí una fracción de volumen mayor. No afirma que los propios huecos se desplazaran del centro al borde.</p>
+<p>La transición espacial es una rampa. Resumir los datos en anillos anchos da un valor para cada banda, pero el material cambia gradualmente entre las bandas. La rampa debería examinarse por profundidad y por dirección, ya que el espesor y la composición de la corteza no son uniformes alrededor de la cuenca.</p>
+<h3>6. La capa superior conservó un registro distinto del de las profundidades</h3>
+<p>En el modelo, el paso de volátiles y la vaporización en la parte superior crearon huecos, mientras que en profundidad dominaban condiciones que ayudaban a cerrarlos. Por eso puede existir una porosidad relativamente alta en la parte superior sobre un material profundo más denso.</p>
+<p>Hay que distinguir entre los caminos de paso que se abrieron, los caminos que se cerraron después y los huecos que quedaron. Un camino que se cerró en caliente no es un hueco que siga abierto hoy. La explicación requiere mostrar qué huecos se conservaron en la capa superior y cuáles se cerraron debajo de ella.</p>
+<p>La formulación actual del modelo incluye la posibilidad de una ruptura local en el centro, por la que salió material profundo que fluyó hacia el oeste y el oeste-noroeste. Esta posibilidad no exige que toda la cuenca quedara cubierta por un mar continuo; el material que salió pudo desplazarse a otro lugar.</p>
+<p>En otros lugares, según la explicación propuesta, hubo una cubierta delgada que limitó la exposición del material al vacío. La ubicación de la cubierta, su capacidad de dejar pasar gases y su relación con los huecos requieren definición. El vínculo con la pérdida de volátiles y con el material que quedó en el fondo se detalla en C-1.4.05, C-1.4.07 y C-1.4.17.</p>
+<h3>7. El enfriamiento fijó el resultado de un cambio en el material</h3>
+<p>Con la separación, el aporte directo desde la Tierra se detuvo. El calor restante decayó, y el material se enfrió. En el modelo, la región que sufrió el mayor calentamiento sufrió también un mayor cambio de volumen durante el proceso.</p>
+<p>Aquí actúan tres componentes distintos: el cierre de huecos mientras el material era deformable; la contracción del material al enfriarse; y el desplazamiento o la pérdida de material de la columna. Es la combinación de todos ellos la que produce la altura final.</p>
+<p>Una depresión permanente requiere un cambio que se mantuvo tras el enfriamiento. En el LEF, el deslizamiento lateral de la corteza, el cierre de huecos y la pérdida de material aportan los componentes del cambio irreversible. El calentamiento durante la unión da forma al proceso; el enfriamiento que le sigue completa y fija su resultado.</p>
+<p>El momento del cierre de huecos no lo determina la mera existencia del enfriamiento. Hay que calcular en qué etapa el material todavía podía compactarse, y la posibilidad de que se formaran grietas nuevas en una etapa posterior.</p>
+<h3>8. La porosidad y la profundidad residual deben encajar en el mismo balance</h3>
+<p>Cerrar huecos reduce el volumen de la columna y puede, por tanto, bajar su superficie. La estimación de <bdi dir="ltr">0.5–1.2</bdi> km en el rango de <bdi dir="ltr">0–20</bdi> km es del orden de parte de la profundidad residual proporcionada.</p>
+<p>En el anillo de 10°–20°, el rango de profundidad residual es de <bdi dir="ltr">0.5–1.2</bdi> km. En el centro es de <bdi dir="ltr">1.1–1.8</bdi> km. En la formulación original, la contribución de la compactación en el centro se describía como de un tercio hasta todo el residuo; es una comparación de órdenes de magnitud, no una coincidencia probada para cada columna de material.</p>
+<p>Para determinar cuánto de la depresión explican los huecos, hay que calcular el volumen que se cerró a cada profundidad y en cada región, y compararlo con la topografía. Toda profundidad restante sin explicar debe examinarse junto con el movimiento de la corteza, la pérdida de volátiles y los cambios de densidad. No debe atribuirse todo el resto a la vaporización sin un balance de masa.</p>
+<p>La independencia de la comparación también es limitada: el cálculo de la porosidad y el del espesor de la corteza usan parte de los mismos datos de gravedad y suposiciones de densidad relacionadas. Es una prueba de coherencia conjunta, en la que también hay que calcular los errores compartidos.</p>
+<h3>9. El material receptor cambia el registro de cráteres</h3>
+<p>En el modelo, el material que regresaba cayó sobre superficies en estados distintos. Un material caliente y blando puede alterar un registro que ya se había formado. Un material que se ha enfriado y se ha vuelto más compacto responde de otra forma a un nuevo aterrizaje.</p>
+<p>De ahí se sigue la predicción de que los cráteres tardíos de la región interior mostrarán bordes más altos y una profundidad relativa menor que los cráteres formados en el material más poroso del cinturón de fuera del borde. Esta predicción requiere una comparación de cráteres similares en tamaño, condiciones de aterrizaje y estado de conservación, y un cálculo de la respuesta del material.</p>
+<p>La fracción de huecos por sí sola no determina la altura del borde ni la profundidad del fondo. También hay que tener en cuenta la resistencia del material, la estratificación, el calentamiento posterior y la velocidad del material que aterriza. La discusión detallada está en C-1.4.01.</p>
+<p>Las deliberaciones por el camino</p>
+<p>Un mar temprano cuyos límites cambiaron. Se planteó la posibilidad de que un mar temprano estuviera activo en el centro, y de que un calentamiento prolongado alterara o borrara sus límites. La posibilidad vincula la actividad temprana con el registro posterior. En la formulación actual es posible una ruptura local; la condición de un gran mar temprano todavía requiere una decisión. Las huellas de material enterrado pertenecen a C-1.4.09.</p>
+<p>La expulsión por rotación durante y después de la etapa de corrotación. Se planteó una distinción entre el material empujado hacia fuera y las expulsiones tardías de material lanzado por la rotación tras alcanzar la corrotación. Está vinculada también con la pregunta de por qué el material expulsado vuelve mientras la Luna sigue en órbita. Una respuesta requiere condiciones iniciales y órbitas separadas para el material y para la Luna; el valor de la porosidad no las determina. Continúa en B-5.02 y en las entradas de corrotación y órbita.</p>
+<p>El cambio de forma de la Luna. El cambio de posición y de forma de la SPA durante la liberación del achatamiento pertenece a un movimiento amplio del cuerpo. El cierre de huecos pertenece al cambio local del volumen del material. Los dos procesos deben combinarse en la sección y en la cronología, manteniendo la distinción entre ellos. Continúa en C-1.4.15 y C-1.4.16.</p>
+<p>La inclinación de bordes y fondos. Se propuso una prueba aparte para cráteres formados en la ventana de tiempo cercana a la corrotación y al fin de la tormenta de magma. En esta hipótesis, en el anillo ecuatorial que mira hacia fuera el fondo es alto en su lado lejano y bajo en su lado cercano, y ambas paredes se inclinan hacia fuera. En el anillo que mira a la Tierra el fondo es alto en su lado cercano y bajo en su lado lejano, y las paredes se inclinan hacia la Tierra. El cálculo debe incluir también la gravedad de la Luna, que compensa parte del efecto propuesto. Estos anillos pertenecen a la geometría de la Luna respecto a la Tierra; son distintos de los anillos de medición alrededor de la SPA. Por la definición de la prueba, la SPA y los mares quedan excluidos de ella. La predicción se conserva en las entradas de los cráteres.</p>
+</section>
+<section>
+<span class="lab">06 · ECUACIONES CLAVE</span>
+<h2>Fórmulas clave</h2>
+<div class="eqs">
+<p>Cuando la masa del material de los huecos es despreciable:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}=\rho_{\mathrm{grain}}(1-\phi)</annotation></semantics></math></span></div></div>
+<p>Y por tanto:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>ϕ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\phi=1-\frac{\rho_{\mathrm{bulk}}}{\rho_{\mathrm{grain}}}}</annotation></semantics></math></span></div></div>
+<p>Cuando los huecos contienen un fluido u otro material cuya masa es significativa:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>ϕ</mi><msub><mi>ρ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}} =(1-\phi)\rho_{\mathrm{solid}}+\phi\rho_{\mathrm{pore}}</annotation></semantics></math></span></div></div>
+<p>El perfil exponencial se escribe:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi><mi mathvariant="normal">/</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(z)=\phi_0 e^{-z/d}</annotation></semantics></math></span></div></div>
+<p>En una representación lineal de la densidad:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}(z)=\rho_{\mathrm{bulk},0}+az</annotation></semantics></math></span></div></div>
+<p>Y por tanto, suponiendo una densidad de grano constante en la columna:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\phi(z)=1-\frac{\rho_{\mathrm{bulk},0}+az}{\rho_{\mathrm{grain}}}</annotation></semantics></math></span></div></div>
+<p>La estimación simple de la entrada es:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>≈</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mtext> </mtext><mi>H</mi></mrow><annotation encoding="application/x-tex">\Delta h\approx\Delta\phi\,H</annotation></semantics></math></span></div></div>
+<p>Para una columna de área constante, en la que la masa de material sólido se conserva y su densidad de grano no cambia:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">(1-\phi_i)H_i=(1-\phi_f)H_f</annotation></semantics></math></span></div></div>
+<p>De ahí:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mo>−</mo><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mfrac><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\Delta h=H_i-H_f =H_i\frac{\phi_i-\phi_f}{1-\phi_f}}</annotation></semantics></math></span></div></div>
+<p>Si se define directamente la fracción perdida del volumen total inicial, \epsilon_V , se obtiene:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>ϵ</mi><mi>V</mi></msub><msub><mi>H</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta h=\epsilon_V H_i</annotation></semantics></math></span></div></div>
+<p>Presión con la profundidad</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P(z)=\int_0^z \rho_{\mathrm{bulk}}(z')\,g(z')\,dz'</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">07 · EN LA REALIDAD</span>
+<h2>La huella en la realidad</h2>
+<p>La firma que el modelo intenta explicar consta de varias partes relacionadas:</p>
+<p>Una capa superior relativamente porosa: 18.9%–19.7% en la SPA, cerca del 20.3% de las tierras altas de la cara oculta.</p>
+<p>Una región interior pobre en huecos a 10 km de profundidad: 2.9% / 4.4% en el círculo central, según los modelos exponencial y lineal.</p>
+<p>Una tendencia creciente hacia fuera: hasta 7.1% / 8.8% en la banda del borde.</p>
+<p>Una diferencia interior que depende del modelo: en el modelo lineal, el anillo de 10°–20° es más bajo que el centro; en el exponencial, el centro es el mínimo.</p>
+<p>Una profundidad residual mayor en la región interior: hacerla coincidir con el cierre de huecos requiere un balance de volumen y de masa.</p>
+<p>Una transición gradual: el modelo predice una rampa en la estructura bajo la superficie, que hay que comprobar frente a la transición en el registro de cráteres.</p>
+<p>Estos datos son formas distintas de un registro actual. La explicación LEF debe reproducirlos juntos, con la misma geometría y definiciones de material coherentes.</p>
+</section>
+<section>
+<span class="lab">08 · QUÉ LO REFUTARÍA</span>
+<h2>¿Qué refutaría la lectura, y qué sigue abierto?</h2>
+<p>Pruebas que pueden refutar componentes de la explicación</p>
+<p>La diferencia en profundidad desaparece. Si una inversión de gravedad que incluya una composición variable con la profundidad muestra que la región interior no es pobre en huecos respecto a ambas regiones de comparación, desaparecerá la base para describirla como una región que sufrió un cierre de huecos reforzado.</p>
+<p>La diferencia de material falla. Si los materiales y las condiciones requeridos en el centro y en el anillo adyacente no pueden producir el orden de porosidad lineal, se rechazará la explicación de la conservación de huecos en el material del manto.</p>
+<p>La coincidencia espacial falla. Si la estructura en profundidad no encaja con el foco de calor del modelo incluso tras incluir el espesor de la corteza y la composición, habrá que cambiar el vínculo entre el calentamiento antipodal y el perfil de huecos.</p>
+<p>Un balance de volumen que no cierra. Si el volumen de huecos que puede desaparecer es demasiado pequeño para explicar la contribución al hundimiento que se le atribuye, hay que corregir el reparto de contribuciones entre compactación, movimiento de material y pérdida de material.</p>
+<p>Requisitos para completar la prueba</p>
+<p>Hacen falta secciones de la densidad de grano y de la densidad global en función de la profundidad, junto con cálculos separados alrededor del centro geométrico y del foco de calor, máscaras explícitas para las dos regiones de comparación, y estimaciones de incertidumbre que tengan en cuenta las dependencias entre los parámetros de la inversión.</p>
+<p>También hace falta un cálculo térmico y mecánico: cuánto tiempo estuvo cada material en condiciones que permiten el cierre de huecos, cómo cambia la presión de los volátiles y cuándo se fija la estructura. La interpretación del centro como manto requiere situar el material propuesto a la profundidad a la que se calcula la porosidad.</p>
+<p>En la etapa de comprobación, mapas completos y secciones por dirección deberían sustituir a la dependencia solo de los promedios por anillos. Así pueden comprobarse tanto la rampa como la asimetría creada por la corteza.</p>
+</section>
+<section>
+<span class="lab">09 · LABORATORIO</span>
+<h2>Laboratorio: calcúlelo usted mismo</h2>
+<div class="callout"><span class="tag">Laboratorio · Cuánto se hunde</span>
+<p>Una comprobación de una fila de la tabla: en el centro, 2,412 / 3,005 ≈ 0.80, es decir, cerca de un 20% de vacío, como se midió (19.7%). Ahora el hundimiento: un material que pierde el 12% de su volumen al cerrarse sus huecos se vuelve un 12% más delgado. Un material de 9 km de espesor se hunde 0.12 × 9 ≈ 1.1 km, y uno de 15 km, 1.8 km: exactamente la profundidad que falta en el centro, <bdi dir="ltr">1.1–1.8</bdi> km.</p></div>
+</section>
+<section>
+<span class="lab">10 · TABLA RESUMEN</span>
+<h2>Tabla resumen</h2>
+<div class="tw"><table class="lab"><tr><th>Medida</th><th>Valor proporcionado</th><th>Estado y significado</th></tr><tr><td>Densidad de grano: centro / borde / tierras altas / resto de la cara oculta</td><td>3,005 / 2,906 / 2,897 / ~2,920 kg/m³</td><td>Estimaciones de composición en el artículo 8</td></tr><tr><td>Porosidad de la superficie: SPA / tierras altas / resto de la cara oculta</td><td>18.9%–19.7% / 20.3% / 14.5%</td><td>Valores superficiales del modelo</td></tr><tr><td>Porosidad a 10 km de profundidad, centro: exponencial / lineal</td><td>2.9% / 4.4%</td><td>Dos suposiciones de profundidad</td></tr><tr><td>Porosidad a 10 km de profundidad, 10°–20°: exponencial / lineal</td><td>3.1% / 3.2%</td><td>Aquí está el mínimo lineal</td></tr><tr><td>Porosidad a 10 km de profundidad, 20°–30°: exponencial / lineal</td><td>3.6% / 5.1%</td><td>Subida hacia fuera</td></tr><tr><td>Porosidad a 10 km de profundidad, 30°–40°: exponencial / lineal</td><td>4.2% / 6.2%</td><td>Subida hacia fuera</td></tr><tr><td>Porosidad a 10 km de profundidad, 40°–50°: exponencial / lineal</td><td>7.1% / 8.8%</td><td>La banda del borde en la tabla</td></tr><tr><td>Porosidad a 10 km de profundidad, tierras altas: exponencial / lineal</td><td>6.2% / 7.9%</td><td>Región de comparación</td></tr><tr><td>Porosidad a 10 km de profundidad, resto de la cara oculta: exponencial / lineal</td><td>9.6% / 12.8%</td><td>Región de comparación</td></tr><tr><td>Disminución relativa de la superficie a 10 km: centro / tierras altas</td><td>Casi cuatro quintos / unos tres quintos</td><td>Una diferencia espacial a lo largo de la sección</td></tr><tr><td>Hundimiento por compactación, <bdi dir="ltr">0–20</bdi> km</td><td>~<bdi dir="ltr">0.5–1.2</bdi> km</td><td>Estimación proporcionada en el artículo 8</td></tr><tr><td>Profundidad residual: 0°–10° / 10°–20° / borde</td><td><bdi dir="ltr">1.1–1.8</bdi> / <bdi dir="ltr">0.5–1.2</bdi> / <bdi dir="ltr">0.2–0.3</bdi> km</td><td>Depende del modelo de corteza y densidad</td></tr><tr><td>Pérdida del 12% del volumen total en una columna de 9 / 15 km</td><td>1.1 / 1.8 km</td><td>Ejemplo de cálculo del 27.11.2026</td></tr><tr><td>Conservación de huecos en el material del manto en el centro</td><td>Requiere un cálculo de las propiedades del material</td><td>Explicación LEF de la anomalía lineal</td></tr><tr><td>Fuente del calentamiento</td><td>Desde abajo, antipodal a las aberturas y al punto de contacto</td><td>Mecanismo LEF</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_spapores_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section>
+<span class="lab">12 · ENLACES Y CONTINUACIÓN</span>
+<h2>Enlaces y una puerta hacia delante</h2>
+<p>Conceptos relacionados: B-1.07 · Temperatura, viscosidad, tiempo; <a href="enc_returned_es.html">B-5.02 · El material que regresa</a>; las entradas de corrotación y órbita.</p>
+<p>Misterios relacionados: <a href="enc_ctwolayer_es.html">C-1.3.29 · Una corteza de dos capas: un interior blando, losas rígidas</a>; <a href="enc_spadeficit_es.html">C-1.4.01 · Falta de cráteres en el centro de SPA: el calor desde abajo los borró</a>; C-1.4.02 · El quemador subterráneo; <a href="enc_spavolat_es.html">C-1.4.05 · Un manto que perdió volátiles: una llama pequeña y prolongada</a>; C-1.4.07 · Vapores que evaporaron metales; C-1.4.08 · Magnetismo y remolinos claros; C-1.4.09 · Basaltos enterrados; C-1.4.14 · SPA como objeto espacial independiente; <a href="enc_spapole_en.html">C-1.4.15 · SPA y el polo sur</a>; C-1.4.16 · Forma y profundidad de SPA; C-1.4.17 · Un suelo anómalo; <a href="enc_porodepth_en.html">C-1.5.11 · Porosidad según la profundidad: una espuma que se comprimió</a>.</p>
+<p>Pruebas: <a href="enc_grail_en.html">D-2.03 · GRAIL: la corteza ordenada alrededor del centro de contacto</a>.</p>
+<p>Una puerta hacia delante: la porosidad determina cuánto espacio ocupaban los huecos dentro del material. El espesor de la corteza determina cuánto material cortical quedó sobre el manto. Hay que combinar las dos magnitudes para establecer qué parte de la depresión se formó por compactación y qué parte por desplazamiento de material. Continúa en <a href="enc_spacrust_en.html">C-1.4.11 · La corteza que falta en SPA: alisada, empujada, fundida</a>.</p>
+<p>Fuentes</p>
+<p>Fuente interna: artículo 8 · Polo Sur–Aitken; las tablas de la entrada original; la discusión del 07.12.2026; las afirmaciones del archivo en la carta. Las tablas de anillos y las profundidades residuales se dan según la fuente interna proporcionada.</p>
+<p>Literatura y datos externos, por título, sin nombres personales:</p>
+<p>The Crust of the Moon as Seen by GRAIL. Science, 339, <bdi dir="ltr">671–675,</bdi> 2013. Base del vínculo entre gravedad, densidad cortical y porosidad. DOI: 10.1126/science.1231530.</p>
+<p>GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, <bdi dir="ltr">5771–5777,</bdi> 2014. Ajuste de una estructura de densidad lineal y exponencial con la profundidad. DOI: 10.1002/2014GL060240.</p>
+<p>Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003, 2012. Estimación de la densidad de grano a partir de la composición y su separación de la densidad global. DOI: 10.1029/2012JE004062.</p>
+<p>Gravity Field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) Mission. Science, 339, <bdi dir="ltr">668–671,</bdi> 2013. Medición del campo de gravedad en la que se basa el procesamiento geofísico. DOI: 10.1126/science.1231507.</p>
+<p>Crustal Porosity of Lunar Impact Basins. Journal of Geophysical Research: Planets, 125, e2019JE006335, 2020. Perfiles de porosidad en cuencas y explicaciones de la compactación en el centro y de una porosidad mayor a su alrededor. DOI: 10.1029/2019JE006335.</p>
+</section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper08_es.html">Artículo 8 · South Pole–Aitken</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Besserer, J., et al. (2014). GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, 5771–5777. <a href="https://doi.org/10.1002/2014GL060240" rel="noopener">doi.org/10.1002/2014GL060240</a></li><li>Huang, Q., &amp; Wieczorek, M. A. (2012). Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003. <a href="https://doi.org/10.1029/2012JE004062" rel="noopener">doi.org/10.1029/2012JE004062</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
