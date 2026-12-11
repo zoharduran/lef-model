@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Forma y profundidad de SPA — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada C-1.4.16 de la Enciclopedia del modelo LEF: la SPA es la región más baja de la Luna. Incluso después de calcular a qué altura debería quedar una corteza delgada, en el centro sobran entre 1.1 y 1.8 km de profundidad, que disminuyen hacia el borde, como una cúpula que se hundió." name="description"/>
+<link href="https://lef-model.com/enc_spashape_es.html" rel="canonical"/><link href="https://lef-model.com/enc_spashape_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spashape_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="x-default" rel="alternate"/><meta content="5845bc0a5ba9b2f5" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">C-1.4.16</span> · <a href="LEF_enc_spashape_ES.pdf">PDF</a> · <a href="enc_spashape_he.html" hreflang="he">עברית</a> · <a href="enc_spashape_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · El árbol de los misterios · La Luna · La cuenca SPA</p>
+<h1>Forma y profundidad de SPA: más honda de lo que explica la corteza</h1>
+<p>Entrada · C-1.4.16 · Basada en el artículo 8</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF → El árbol de misterios → 1. La Luna → 1.4 La cuenca SPA → Forma y profundidad de SPA · En la historia: <a href="enc_story_en.html#c9">A-09</a></p></div>
+</section>
+<section>
+<span class="lab">01 · QUÉ ES</span>
+<h2>Qué es</h2>
+<p>La cuenca SPA es una enorme depresión en la cara oculta de la Luna, y dentro de ella están las superficies más bajas de la Luna. Para entender su profundidad hay que separar dos cosas: el nivel bajo que se espera donde la corteza es delgada, y la profundidad adicional que queda después de calcular la contribución de la corteza. En la tabla de trabajo del artículo 8 queda en el centro un residuo de <bdi dir="ltr">1.1–1.8</bdi> km, que en general disminuye hacia el borde, hasta <bdi dir="ltr">0.2–0.3</bdi> km.</p>
+<p>El modelo LEF interpreta esta estructura como el resultado de un calentamiento antipodal, opuesto a las aberturas y al punto de contacto con el cuerpo terrestre. El calentamiento vino desde abajo, elevó material del manto, creó una cúpula amplia y permitió que la corteza se moviera hacia los lados. La extinción del calentamiento llevó a contracción y hundimiento. La depresión que quedó refleja, según el modelo, también cambios permanentes en la distribución del material y en el volumen de los huecos.</p>
+<p>La pregunta central de la entrada es cómo surgen juntos una superficie baja, una corteza delgada, una base de la corteza relativamente alta bajo el centro y una profundidad residual que el modelo de corteza por sí solo no explica. A ella se suma la pregunta de la forma: por qué la cuenca es ancha en ciertas direcciones y se estrecha hacia el sur.</p>
+<p>Términos necesarios para la lectura</p>
+<p>Equilibrio isostático: en un modelo local sencillo, una corteza ligera se sostiene sobre un manto más denso que ella. Un cambio en el espesor de la corteza cambia el nivel de la superficie. Una corteza más delgada permite un nivel más bajo, dados los demás supuestos.</p>
+<p>Profundidad residual: la diferencia entre la altura observada y la altura que se obtiene en un cálculo basado en el espesor de la corteza y en las densidades de los materiales. Un residuo negativo significa que la superficie está más baja de lo esperado en ese cálculo.</p>
+<p>Porosidad: la fracción del volumen de huecos dentro del volumen total del material. Un porcentaje de porosidad describe un volumen; no es un recuento de huecos individuales.</p>
+<p>Cúpula: en el modelo, un levantamiento amplio de material caliente y de las capas que tiene encima. Hay que distinguir entre una cúpula reconstruida del pasado, el relieve en la superficie y la estructura de la base de la corteza en profundidad.</p>
+<p>Anillos de medición: dominios alrededor de un punto de referencia, usados para calcular promedios. Son dominios de muestreo en el mapa; los anillos montañosos de la cuenca son rasgos del terreno distintos.</p>
+<p>La palabra profundidad tiene aquí además tres sentidos: la altura del suelo respecto a una superficie de referencia; la diferencia de altura entre el suelo y el borde de la cuenca; y la profundidad de un cráter concreto dentro de la cuenca. Cada uno tiene su propia medición y su propia pregunta.</p>
+<p>La discusión de los cráteres se detalla en C-1.4.01 y C-1.4.14; la de los anillos montañosos, en C-1.4.03; la de la masa profunda, en C-1.4.04; la de los huecos, en C-1.4.10; y la de la corteza que falta, en C-1.4.11. Aquí sirven para entender la forma y la profundidad de la cuenca.</p>
+</section>
+<section>
+<span class="lab">02 · QUÉ SE MIDE</span>
+<h2>Qué se mide</h2>
+<p>La forma de la cuenca y los dominios de medición</p>
+<p>Un estudio de 2009 describió una forma elíptica de unos 2,400 × 2,050 km, centrada en 53°S, 191°E. La descripción se basa en el ajuste de patrones topográficos y de composición a gran escala.</p>
+<p>El círculo de trabajo de la entrada tiene un radio de 39.6°, aproximadamente el semieje mayor; el semieje menor es de unos 34°. Por eso un anillo circular dado queda cerca del borde en una dirección y lejos de él en otra. En algunos de los cálculos de la serie se mantuvo el valor 39.57°. Los números de cada tabla se dan según su definición de cálculo original.</p>
+<p>Para un perfil radial, los anillos circulares son una herramienta útil. Para poner a prueba el estrechamiento hacia el sur hace falta el contorno real elegido en el mapa. El límite topográfico, el límite de gravedad y los restos de los anillos montañosos requieren un marcado aparte.</p>
+<p>Cómo se midió la profundidad de la cuenca</p>
+<p>En la primera etapa se examinaron las alturas de toda el área. Más tarde quedó claro que los cráteres grandes y profundos formados después de que la cuenca tomara forma introducen sus propias profundidades en el perfil. Por eso la medición de la depresión regional se definió sobre las llanuras entre los cráteres, sin los suelos de los cráteres posteriores. Así se examina el nivel sobre el que se asientan.</p>
+<p>Esta elección está ligada al propósito de la medición. El mapa topográfico completo describe la superficie actual; el perfil con máscara pretende describir la estructura amplia de la cuenca. Para reproducir el resultado se necesitan los detalles de la máscara, los umbrales de diámetro y las áreas que quedan. Retirar cráteres de la medición de altura no es una instrucción para retirarlos también del recuento de cráteres.</p>
+<p>En un solo cráter hace falta otra separación: el nivel del suelo, la altura de la cresta del borde sobre el área exterior al cráter y la diferencia de altura entre la cresta y el suelo. El pico central dentro del cráter se mide también aparte. Si un relleno eleva el suelo, la diferencia de altura entre él y el borde disminuye aunque la cresta del borde se mantenga al mismo nivel. Si el borde se erosiona, la misma diferencia puede disminuir por un cambio distinto. Una sola medida de profundidad no identifica, por tanto, por sí misma qué cambió.</p>
+<p>Estas son las definiciones de profundidad dadas en el documento de trabajo:</p>
+<div class="tw"><table class="lab"><tr><th>Magnitud</th><th>Valor disponible</th><th>Qué se compara</th></tr><tr><td>Suelo frente al borde medio</td><td>Unos 6 km</td><td>El suelo en el intervalo 0°–10° frente a la altura media del borde; procesamiento LOLA en el artículo 8</td></tr><tr><td>Suelo frente a las crestas altas</td><td>Unos 9 km</td><td>El suelo frente al 5% más alto de las alturas de las crestas; procesamiento LOLA en el artículo 8</td></tr><tr><td>Diferencia de nivel en el norte de la cuenca</td><td>8.5 km</td><td>La diferencia entre los niveles más frecuentes del suelo y del borde en el estudio regional de 2018</td></tr><tr><td>Estimaciones históricas a partir de datos de Clementine</td><td>Unos 12 km o más</td><td>Definiciones tempranas de la diferencia de altura entre la cresta del borde y el suelo</td></tr><tr><td>Nivel del suelo respecto a la altura de referencia</td><td>Unos 4.8 km por debajo</td><td>Nivel del suelo dado en el artículo 8; la superficie de referencia debería aparecer junto a la cifra</td></tr></table></div>
+<p>El valor de 8.5 km se refiere a los niveles más frecuentes en la región norte estudiada. La descripción histórica de unos 12 km se refiere a la cresta del borde y al suelo. Son medidas distintas, así que no deben intercambiarse ni promediarse en un único número. En esta entrada, la medida de trabajo principal es la diferencia frente al borde medio, menos sensible a picos individuales.</p>
+<p>Lo que se sabe sobre la estructura bajo la superficie</p>
+<p>LOLA aporta mediciones de altura. GRAIL aporta mediciones de gravedad. El espesor de la corteza, su densidad y la porosidad en profundidad se obtienen de una interpretación de cálculo de las mediciones, con supuestos sobre composición, densidad y estructura. La profundidad residual es un cálculo más, que combina la topografía con el modelo de corteza.</p>
+<p>El documento de trabajo da un corte en el que la base de la corteza está a unos 18 km en el centro, a unos 28 km en la región intermedia y a unos 43 km en el borde. El corte se construyó suponiendo 45 km fuera del borde y densidades de 2,550 y 3,220 kg/m³. Son valores de reconstrucción del cálculo fechado el 7.12.2026. El plano de referencia de las profundidades de la base no es explícito en la carta, así que los valores se mantienen como descripción del corte y no se presentan aquí como una medición independiente del espesor de la corteza.</p>
+<p>Una distinción geométrica importante es que una superficie baja y una base de la corteza relativamente alta pueden coexistir: la distancia entre ellas es pequeña, así que la corteza es delgada. La historia que llevó a este estado es otra pregunta.</p>
+<p>Porosidad en la superficie y en profundidad</p>
+<p>En el procesamiento dado en el artículo 8, §B6, la porosidad en la superficie es de alrededor del 19%–20% en las regiones examinadas. A una profundidad de 10 km se dieron los siguientes resultados:</p>
+<div class="tw"><table class="lab"><tr><th>Dominio</th><th>Modelo lineal</th><th>Modelo exponencial</th></tr><tr><td>Centro de la cuenca</td><td>4.4%</td><td>2.9%</td></tr><tr><td>10°–20°</td><td>3.2%</td><td>3.1%</td></tr><tr><td>20°–30°</td><td>5.1%</td><td>3.6%</td></tr><tr><td>30°–40°</td><td>6.2%</td><td>4.2%</td></tr><tr><td>Fuera del borde</td><td>8.8%</td><td>7.1%</td></tr><tr><td>Tierras altas de la cara oculta</td><td>7.9%</td><td>No disponible</td></tr></table></div>
+<p>En la tabla lineal, el mínimo está en el anillo de 10°–20°, y el centro queda por encima de él. En la tabla exponencial, el centro queda ligeramente por debajo de ese anillo. Más hacia fuera, ambas reconstrucciones muestran una subida. Hay que mantener, por tanto, tanto la tendencia regional como la diferencia entre las reconstrucciones. Un mapa de gravedad no es una imagen de los huecos en sí; separar la contribución de los huecos de la contribución de la composición del material forma parte del cálculo.</p>
+<p>El exceso de masa y las pruebas de pérdida de volátiles</p>
+<p>Un estudio de 2019 dedujo un exceso de masa de al menos 2.18 × 10¹⁸ kg en el manto bajo la SPA. La distribución exacta en profundidad no se conoce bien; el estudio favorece una extensión hasta profundidades de cientos de kilómetros, probablemente más allá de 300 km.</p>
+<p>En las muestras de Chang’e-6 se midió un enriquecimiento en los isótopos pesados del potasio. En un estudio publicado en 2026 se interpretó como prueba de una fuente del manto que sufrió pérdida de potasio por evaporación. La medición en las muestras no determina por sí sola cuánto material se perdió en toda la cuenca ni de qué volumen total.</p>
+<p>Estado de los datos internos: las tablas del artículo 8, las estimaciones del corte y los valores residuales se dan aquí tal como figuran en la carta y en la discusión del 7.12.2026. Se mantuvieron sin cambios numéricos. La reescritura de la entrada no es un nuevo cálculo de ellos.</p>
+<p>Una prueba de método conservada en el archivo: separar el suelo del pico central</p>
+<p>El suplemento incluye un informe de cálculo anterior, del 10.10.2026, sobre una nueva medición de 1,457 cráteres, con dos definiciones del suelo y sin cambiar la muestra ni las máscaras. El informe trata de una comparación de las regiones de 270°E y 90°E, y no es una prueba de la profundidad residual de la SPA. Se recoge aquí por la lección para el método de medición: el relieve central puede cambiar el nivel del suelo atribuido a un cráter.</p>
+<p>Según el informe, retirar el relieve central redujo parte de la diferencia de profundidad en los cráteres de <bdi dir="ltr">30–100</bdi> km. Tras la corrección, todos los intervalos de confianza de la razón de profundidad incluían el 1, en ambas máscaras y en ambas definiciones del suelo. El ejemplo dado es la máscara B, para el suelo interior hasta 0.4R, tras retirar el pico:</p>
+<div class="tw"><table class="lab"><tr><th>Diámetro, km</th><th>Razón de profundidad antes</th><th>Razón de profundidad después</th><th>Intervalo de confianza del 95% después</th></tr><tr><td><bdi dir="ltr">20–30</bdi></td><td>0.974</td><td>0.933</td><td><bdi dir="ltr">0.790–1.133</bdi></td></tr><tr><td><bdi dir="ltr">30–50</bdi></td><td>0.795</td><td>0.906</td><td><bdi dir="ltr">0.740–1.036</bdi></td></tr><tr><td><bdi dir="ltr">50–100</bdi></td><td>0.789</td><td>0.839</td><td><bdi dir="ltr">0.646–1.070</bdi></td></tr></table></div>
+<p>En el mismo informe se separaron la altura del borde y el nivel del suelo, y se hizo una división por conservación del borde que no usa la profundidad. Se informó de que se incluyeron el código, las tablas y ocho ejemplos con mapas y cortes. Se marcaron 425 casos con identificación incierta de los límites del pico, y se comprobó también un resultado sin ellos. El informe no presentó la identificación automática como una verificación geológica manual.</p>
+<p class="chk">El sentido es que en esta prueba no se estableció, tras la corrección, una diferencia respecto a una razón de 1; esto no es una demostración de igualdad. Los datos se dan como un informe de archivo aportado, no como una reproducción hecha al editar la entrada. Se mantiene el principio metodológico: el suelo, el borde y el pico central requieren medidas separadas.</p>
+</section>
+<section class="slbox">
+<span class="lab">03 · LA CIENCIA ACEPTADA</span>
+<div class="sci"><h2>La ciencia aceptada</h2>
+<p>La explicación aceptada de la SPA es su formación por un gran impacto. Su forma final refleja la excavación, el movimiento de material, el colapso de partes de la estructura inicial, la fusión, el enfriamiento y la evolución mecánica posterior. Por eso la profundidad actual no es una medición directa de la profundidad de la cavidad inicial de excavación.</p>
+<p>En 2019 se publicó una explicación cuantitativa de la depresión central: el peso del exceso de masa en el manto, y las tensiones que crea, pueden explicar un descenso del suelo. Se propusieron dos fuentes para el exceso de masa: material metálico del impactor u óxidos densos sobrantes de las últimas etapas de cristalización del océano de magma. Este cálculo se basa en la estructura profunda y en el sostén de la superficie.</p>
+<p>También hay conclusiones distintas sobre la forma de la cuenca. Un estudio de 2025 encontró un estrechamiento hacia el sur en la gravedad y en la topografía, y lo interpretó como el resultado de un impacto oblicuo que se movía de norte a sur.</p>
+<p>Otro estudio, basado en 201 posibles restos de los anillos de la cuenca, reconstruyó anillos casi circulares, con una razón de ejes que no supera 1.06, y dedujo un impacto con un ángulo más pronunciado. El resultado no exige un impacto vertical. Este estudio examinó sobre todo restos de crestas; el estudio del estrechamiento examinó contornos amplios en gravedad y topografía. La diferencia entre los rasgos medidos es parte del desacuerdo.</p>
+<p>Las pruebas isotópicas de pérdida de potasio también se interpretan, en el estudio que las publicó, en el marco de un calentamiento causado por el impacto. Hay que distinguir entre la firma química medida y el mecanismo elegido para explicarla.</p>
+<p>Relleno, levantamiento del suelo y cambio del borde</p>
+<p>En los estudios de cráteres parcialmente enterrados, las coladas de lava cubren las zonas bajas mientras parte de la cresta del borde puede quedar expuesta. Medir el relleno exige tener en cuenta también la erosión y el cambio del borde anteriores a la inundación.</p>
+<p>Un suelo poco profundo con un borde conservado también puede formarse por levantamiento del suelo tras una intrusión de magma bajo él. Un estudio de cráteres de suelo fracturado examinó esta posibilidad por separado, así como la relajación viscosa tras un calentamiento. Un borde nítido no es, por tanto, por sí solo una prueba única de relleno de lava, y un cambio térmico no exige la misma respuesta del borde en todas las condiciones.</p>
+<p>Mezcla y firma del material del impactor</p>
+<p>Un gran impacto no exige una composición uniforme en todas las partes de la fusión ni en todas las profundidades de la cuenca. Un estudio de la fusión de impacto lunar documentó diferencias de composición mineralógica conservadas en ella.</p>
+<p>Un estudio de fragmentos de norita de las muestras de Chang’e-6 informó de metal de hierro–níquel con razones Ni/Co de <bdi dir="ltr">8.5–22.9,</bdi> interpretado como prueba de una contribución de material del impactor. Es un hallazgo de composición elemental y de textura de la muestra; no debe llamarse medición de isótopos ajenos. La ausencia de una señal concreta en otra muestra exige examinar el componente analizado, la sensibilidad de la medición y la representatividad de las muestras.</p></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · EL MODELO LEF</span>
+<div class="lefm"><h2>El modelo LEF</h2>
+<p>Calentamiento antipodal desde la profundidad</p>
+<p>La SPA es, según el modelo, el producto de un calentamiento antipodal, opuesto a las aberturas y al punto de contacto. En la etapa en que el cuerpo lunar estaba unido al cuerpo terrestre, el camino del calentamiento iba desde el interior del cuerpo terrestre, a través de la zona de unión y del interior del cuerpo lunar, hasta debajo de la superficie de la cara oculta. La punta del cuerpo en desarrollo recibió un calentamiento prolongado. El término «quemador» se usa en el modelo para describir la región en la que se concentró el calentamiento.</p>
+<p>La posición actual es que la región ya estaba activa en las primeras etapas, cuando la forma del cuerpo era distinta de la forma actual de la Luna. El patrón temprano cambió a medida que el cuerpo se desarrollaba y cambiaba su achatamiento. De ahí el requisito de distinguir entre las posiciones medidas hoy y las posiciones reconstruidas para la etapa de unión.</p>
+<p class="chk">La dirección del calentamiento determina también la pregunta vertical: ¿hasta qué altura llegó el calentamiento desde abajo? Hay que describir el fondo de la región caliente, su parte superior y el material que tenía encima. El camino de transferencia del calor y el origen del material se tratan con detalle en C-1.4.18; aquí se examina el resultado geométrico en la región de la SPA.</p>
+<p>El manto sube y la corteza se desplaza hacia los lados</p>
+<p>El calentamiento elevó el material del manto y creó una cúpula amplia. La descripción del mecanismo incluye la presión del material que sube desde abajo y la expansión debida al calentamiento. La corteza de encima se volvió más caliente y más fácil de deformar. Se desplazó desde la región elevada hacia los lados, y en el centro quedó una corteza más delgada.</p>
+<p>Aquí hay dos movimientos: un movimiento ascendente de material desde el interior del cuerpo y un movimiento lateral del material de la corteza que tiene encima. El modelo atribuye al calentamiento un papel en la creación del propio adelgazamiento. El resultado no es solo un cambio de la altura de la superficie; es también un cambio en la distribución del material entre el centro de la región y su entorno.</p>
+<p>El límite corteza–manto sirve en el modelo para poner a prueba esta reconstrucción. En el corte descrito, la base de la corteza está más cerca de la superficie en el centro. El modelo interpreta la estructura en el marco del levantamiento y del movimiento de la corteza. Para establecer que hubo un levantamiento en el pasado, hace falta también una reconstrucción del estado previo al calentamiento y del movimiento de material a partir de él.</p>
+<p>El terreno grueso y el terreno delgado responden de forma distinta</p>
+<p>Una de las ideas del modelo es que el lado grueso de la SPA sigue siendo grueso también fuera del anillo, y el lado delgado sigue siendo delgado más allá de él. Por eso la cuenca debe describirse dentro de la estructura regional que la rodea. El borde visible no es necesariamente un límite en el que las propiedades del material cambian de golpe.</p>
+<p>Según la explicación actual, en el noreste el calentamiento encontró una corteza más gruesa, ligada a la estructura de la cara oculta. Esta parte se vio afectada por el calentamiento, pero la capa gruesa permitió una mejor conservación del registro exterior. En el sur-suroeste, la corteza delgada se vio afectada en un área más amplia. La región afectada se extendió en esta dirección, de modo que el centro del contorno queda más al sur que el centro del calentamiento.</p>
+<p>Esta es también la explicación dada a las diferencias de pendiente de los anillos interior y exterior: ambos se formaron dentro de un sustrato no uniforme. El efecto del calentamiento sobre el sustrato delgado y sobre el grueso es distinto, y así se obtiene una respuesta asimétrica incluso sin desplazar localmente la fuente de calor.</p>
+<p>En el procesamiento citado del artículo 8, §B3, la región delgada es especialmente corta hacia el noreste, 24°, y más larga hacia el sur, 37°; su centro está a unos 105 km al sur-suroeste del centro geométrico. Son resultados del procesamiento concreto disponible. Su grado de dependencia del modelo de corteza debe mostrarse en la prueba cuantitativa.</p>
+<p>El modelo contiene, por tanto, dos componentes: una diferencia regional en el espesor del material y un adelgazamiento adicional creado por el calentamiento. Separar el espesor inicial del adelgazamiento añadido es un requisito para una reconstrucción completa.</p>
+<p>El archivo propuso también que una región estirada durante el cambio de forma perdió parte de su espesor, y que capas de material que regresa añadieron espesor más tarde. El espesor actual de la corteza es, por tanto, un resultado posible de varios procesos. Se exige al modelo que reparta el cambio entre ellos, respetando la línea de tiempo.</p>
+<p>A qué centro se refiere</p>
+<p>La palabra «centro» tiene aquí varias definiciones, cada una con un sentido distinto:</p>
+<div class="tw"><table class="lab"><tr><th>Punto</th><th>Ubicación o definición</th><th>Su papel en la discusión</th></tr><tr><td>A: el centro geométrico</td><td>53°S, 191°E</td><td>El centro de trabajo de la descripción de la cuenca y de los anillos geométricos</td></tr><tr><td>B: mínimo de densidad de cráteres</td><td>45.4°S, 197.9°E</td><td>El centro de calentamiento adoptado en la discusión más reciente del modelo</td></tr><tr><td>El centro de la cúpula en cálculos anteriores</td><td>51.4°S, 196.8°E</td><td>Un centro usado en parte del procesamiento del artículo 8</td></tr><tr><td>G: centro de la región de corteza delgada</td><td>Unos 105 km al sur-suroeste de A</td><td>Describe la distribución de la corteza delgada en el procesamiento citado</td></tr></table></div>
+<p>B está a unos 270 km al norte-noreste de A. En el modelo representa el lugar donde el calentamiento fue más fuerte; G representa el lugar donde la corteza respondió con el mayor adelgazamiento. La diferencia se explica por la combinación de la intensidad del calentamiento y las condiciones locales del material.</p>
+<p>El centro geométrico sigue siendo un punto de referencia útil para medir, pero en el modelo no debe identificarse automáticamente con la fuente de calor. La tabla de residuos y la tabla de porosidad deben leerse también según el centro usado para calcularlas. Pasar al centro B exige calcular alrededor de él. Los detalles de la identificación de B y del efecto de los cráteres posteriores sobre él están en C-1.4.01 y C-1.4.14.</p>
+<p>Qué se contrajo y qué quedó hundido</p>
+<p>El cuerpo que cambió en el modelo es una columna de material calentado en profundidad, junto con las capas que tiene encima. En la etapa de calentamiento se expandió y subió. En la etapa de extinción se enfrió, su volumen disminuyó y la superficie de encima se hundió. La contracción fue mayor en la región que recibió el calentamiento más fuerte y prolongado.</p>
+<p>Para explicar una depresión permanente respecto al estado inicial, el modelo incluye tres cambios que no se deshacen cuando baja la temperatura:</p>
+<p>Corteza que se desplazó hacia los lados. El material de corteza que salió del centro no volvió a él con el enfriamiento. La distribución del espesor cambió.</p>
+<p>Volátiles que salieron. El calentamiento cambió el inventario de material de la columna. Para traducirlo en hundimiento, hacen falta la cantidad de material que salió, su camino de escape y la respuesta del material restante.</p>
+<p>Huecos que se cerraron. La densidad aparente del material aumentó al disminuir el volumen de huecos. Un cierre que persistió tras el enfriamiento deja un cambio estructural.</p>
+<p>Cada componente cambia una parte distinta del balance de masa y de volumen. La pérdida de material puede crear huecos antes de que se cierren; su cierre cambia el volumen y la densidad. Por eso hace falta un balance conjunto, que incluya también la respuesta de la superficie. No debe suponerse que todo escape de volátiles aumenta por sí mismo la densidad.</p>
+<p>La contracción térmica describe el descenso del estado caliente al estado frío. Los cambios permanentes son necesarios para explicar por qué el estado final es más bajo que el estado que habría alcanzado la misma columna si hubiera vuelto a las mismas condiciones sin movimiento de material ni cambio estructural.</p>
+<p>Calentamiento del registro existente: el suelo, el borde y los cráteres posteriores</p>
+<p>El modelo propone que el calentamiento desde abajo cambió también un registro de cráteres que ya existía. Pudo rebajar partes del borde, cambiar la nitidez de sus crestas y debilitar el registro hasta que ya no se identificara como cráter. En esta descripción, la reducción de la profundidad no se explica solo por una subida del suelo: también puede cambiar el límite superior del cráter.</p>
+<p>La prueba propuesta combina tres mediciones: el nivel del suelo, la altura de la cresta del borde respecto al sustrato exterior y la forma de la cresta. La predicción del calentamiento es un cambio del propio borde, con crestas más bajas y menos nítidas en parte de las regiones expuestas a un calentamiento prolongado. Hay que comprobar también si cambió la llanura exterior al cráter, para que su subida o bajada no se interprete por error como un cambio del borde.</p>
+<p>En la explicación del modelo sobre las poblaciones, parte de los cráteres grandes se formaron en un periodo en que los mares todavía estaban activos. Su registro se vio afectado, y algunos se fundieron con el material caliente hasta desaparecer el límite original. Parte de los pequeños y nítidos se añadieron después de que la actividad se debilitara y la superficie se endureciera. Para el material pequeño se propuso una distribución más amplia, también desde fuentes adicionales. Es una división en etapas propuesta; el diámetro por sí solo no es una fecha.</p>
+<p>El modelo distingue también entre dos condiciones de calentamiento: el calentamiento de las llanuras de contacto desde el cuerpo terrestre situado bajo ellas, y el calentamiento desde el fondo de un cráter o de un mar a través del interior del cuerpo lunar. En la primera se destacó el cambio de los bordes sobre un sustrato caliente; en la segunda, la posibilidad de una fusión más amplia con el material del mar. Para aplicar la distinción en la SPA hay que identificar el sustrato, la fuente de calentamiento y la etapa de formación del registro.</p>
+<p>De ahí el problema de selección en el catálogo: un registro muy debilitado puede no estar incluido en él, mientras que los cráteres tardíos sobre material que ya se había enfriado y endurecido seguirán siendo nítidos. Un borde alto o conservado en los cráteres identificados hoy no describe, por tanto, necesariamente la respuesta de los cráteres tempranos al calentamiento. La comparación debe tener en cuenta la conservación del registro, las propiedades del sustrato, la edad y las condiciones de formación de los cráteres.</p>
+<p>En este contexto se mantiene también la distinción entre el lado delantero y el trasero: una diferencia en la conservación del borde puede reflejar una historia de erosión distinta, y no debe convertirse por sí sola en una medida de edad. El estudio detallado de los cráteres y los mares se remite a las entradas correspondientes; aquí define cómo interpretar las medidas de profundidad y de forma.</p>
+<p>Material que subió, se hundió y se detuvo en profundidad</p>
+<p>En una propuesta complementaria del modelo, el material atribuido a la masa profunda fue empujado primero hacia arriba sobre una región amplia. Después empezó a hundirse hacia el interior del cuerpo y hacia el núcleo como parte de la diferenciación. Con el enfriamiento, la resistencia del entorno al movimiento creció, y el hundimiento se frenó hasta que el material quedó conservado a la profundidad que había alcanzado.</p>
+<p>Queda abierto en qué grado se concentró el material durante el movimiento: la propuesta aún no establece si se conservó un cuerpo continuo, si el material se movió por partes o si cambió su área. El camino por el que llegó a su lugar actual también requiere cálculo.</p>
+<p>La idea relevante para la profundidad de la SPA es que la masa puede pertenecer a una historia de movimiento de material, enfriamiento y hundimiento. Cómo afectó esa historia al suelo, y cómo contribuye hoy a la altura el peso de la masa que queda en profundidad, debe calcularse por separado. Los detalles pertenecen a C-1.4.04. La expresión antigua que vinculaba la detención del hundimiento a una disminución de la actividad del núcleo requiere aclarar las condiciones térmicas y mecánicas.</p>
+<p>Duración de la fluidez y composición del material</p>
+<p>El modelo da importancia también al tiempo que el material permaneció móvil. En la descripción propuesta, la zona de contacto siguió líquida más tiempo, mientras que otras regiones se fijaron antes. La duración de la movilidad afecta a la posibilidad de separar componentes y a su movimiento hacia la profundidad.</p>
+<p>En la descripción del aporte desde el cuerpo terrestre se propuso una diferencia entre el material más avanzado en el camino de aporte y el material de la zona de contacto: el proceso de diferenciación cambia la composición que llega a cada lugar. Según la propuesta, el material tardío que llegó al final del camino de aporte era más ligero, y la zona de contacto, que está más atrás en el camino, era más rica en material pesado. El modelo vincula esto a diferencias en materiales ricos en hierro, titanio y torio, y busca distinguir entre la composición del suelo y la de la llanura circundante.</p>
+<p>El suplemento propuso interpretar un exceso relativo de titanio del 24% entre el suelo y la llanura también como resultado del empobrecimiento de la llanura usada para la comparación. Se propuso además que en la zona de contacto parte del titanio se hundió, pero el torio se transfirió hacia dentro en mayor medida; y en otra comparación, la ausencia de contraste en la concentración de titanio se atribuyó a una llanura de comparación rica en él. Son afirmaciones sobre razones y sobre el movimiento de componentes, así que requieren una definición de las regiones de medición, del denominador, de las concentraciones y de la etapa del proceso. La llanura pobre y la llanura rica no deben unirse en la misma región sin identificarlas. En esta entrada su sentido es que un cambio de densidad no muestra por sí solo si cambiaron los huecos, la composición o ambos. La composición y el origen se detallan en C-1.4.17 y C-1.4.18.</p>
+<p>Por qué en el modelo lineal quedaron más huecos en el centro que en el anillo vecino</p>
+<p>La explicación adoptada en la discusión más reciente incluye una diferencia de composición: el material del centro se describe como material del manto; el material del anillo vecino, como una mezcla con material de corteza. El modelo atribuye al material del manto una mayor capacidad de conservar parte de sus huecos, incluso tras un calentamiento fuerte.</p>
+<p>En esta explicación, por tanto, el calentamiento más fuerte no exige el porcentaje de porosidad más bajo en toda comparación. En el modelo lineal quedó un 4.4% en el centro y un 3.2% en el anillo de 10°–20°. La diferencia de propiedades entre los materiales pretende explicar este orden. Desde este anillo hacia fuera la porosidad aumenta, en línea con la disminución del efecto del calentamiento en el modelo.</p>
+<p>Es una explicación del modelo para un resultado de la reconstrucción lineal. En la reconstrucción exponencial el orden central es distinto: un 2.9% en el centro y un 3.1% en el anillo vecino. Probar la explicación exige, por tanto, definir la composición y las propiedades de cada capa, y comparar las reconstrucciones. No debe deducirse solo de los porcentajes cuál era la fracción de huecos antes del calentamiento.</p>
+<p>El mecanismo se refiere ante todo a los huecos en profundidad. Las descripciones tempranas incluían también la creación de huecos por movimiento de material y escape de volátiles cerca de la superficie. La creación de huecos, su cierre y los huecos que quedan hoy deben seguirse por separado. Los detalles están en C-1.4.10.</p>
+<p>Un calentamiento amplio y una posible salida local</p>
+<p>La descripción actual incluye una región amplia calentada desde abajo y, dentro de ella, la posibilidad de una salida local en el centro. En la mayor parte de la región no se requiere que una capa de fusión amplia cubriera la superficie; los rasgos existentes se vieron afectados por el calentamiento en distinto grado y parte del registro se conservó.</p>
+<p>Según la posibilidad añadida en la discusión más reciente, en el centro emergió material profundo que fluyó hacia el oeste y el oeste-noroeste. El material que llegó a la superficie pudo seguir moviéndose, de modo que en el centro no quedó un mar gigante. Esta posibilidad forma parte de la formulación actual; el área de la salida, su duración y el volumen de material que emergió por ella siguen siendo requisitos de prueba.</p>
+<p>La cobertura de mar de aproximadamente un 4% que informa el artículo 8, §B8, es la fracción del área total de la SPA cubierta por depósitos de mar expuestos. No es el porcentaje de cobertura de la región central sola. La cifra describe el mapa actual; para deducir de ella un flujo temprano hacen falta también la historia de la cobertura, el material trasladado a otros lugares y los basaltos enterrados.</p>
+<p class="chk">El desarrollo de la idea incluyó también la descripción de un mar temprano en el intervalo 0°–15°, cuyos límites cambiaron al continuar el calentamiento. La posibilidad actual de una salida local deja espacio para poner a prueba esta idea. El estado de un mar temprano definido, frente a una posible salida, requiere una decisión explícita.</p>
+<p>La discusión más reciente añade una distinción entre el material expuesto al espacio y el material conservado bajo una cubierta delgada. Según el modelo, parte de los volátiles se perdió del material expuesto, y parte se conservó en el material que quedó cubierto. El espesor, la permeabilidad y la temperatura de la cubierta deben explicar juntos la conservación del material y la posibilidad de flujo. El vínculo con el torio, el potasio y la franja oeste-noroeste se detalla en C-1.4.17.</p>
+<p>El flujo de material superior y el cambio de forma general</p>
+<p>El modelo distingue entre un flujo de material superior durante la unión y un cambio de la geometría del cuerpo después de la liberación. Para el flujo superior se propuso una dirección hacia el ecuador, con una desviación hacia el oeste debida a la rotación. En el sistema de direcciones discutido resulta un movimiento hacia el noroeste. El cálculo debe usar la forma del cuerpo y su eje de rotación en esa etapa.</p>
+<p>Este flujo sirve en el modelo para explicar el transporte de material hacia el lado oeste-noroeste. El cambio de la posición de la SPA en el mapa del cuerpo con la liberación del achatamiento es un proceso distinto. Así se pueden tratar por separado el movimiento de material, la posición de los centros de medición y la forma de toda la cuenca. La distribución del magnetismo se trata en C-1.4.08 y C-1.4.15.</p>
+<p>Durante el desarrollo del modelo se distinguió también una reorientación tras la liberación respecto al propio redondeo. Se propuso que el cuerpo, que durante la unión había estado curvado o retrasado respecto a la dirección de rotación, cambió su orientación después de retirarse la restricción de la unión, manteniendo su cara hacia la Tierra. Un cambio de orientación así y un cambio de las razones de los ejes son magnitudes distintas. La propuesta se mantiene para poner a prueba la trayectoria y los ejes; no debe usarse como si ya se hubiera calculado el movimiento de la SPA sobre el cuerpo.</p>
+<p>Por qué la cuenca se estrecha hacia el sur</p>
+<p>El modelo acepta el estrechamiento hacia el sur como un rasgo que hay que explicar. En la observación sobre el mapa de GRAIL registrada en la discusión, la punta se identificó como orientada hacia el polo sur. La afirmación de una alineación exacta con el polo requiere una medición de dirección y de incertidumbre; se mantiene aquí como observación del modelo.</p>
+<p>Ya antes de la discusión más reciente se propuso ver la dirección del eje largo de la elipse hacia el polo como una señal ligada al cambio de forma. La dirección del eje largo debe separarse de la dirección de la punta sur: son dos rasgos del contorno, y el grado de su coincidencia no debe deducirse solo de una impresión visual.</p>
+<p>El modelo describe la transición de un cuerpo tridimensional de un estado achatado a una forma más redonda. Una elipse en un mapa es la descripción de un rasgo concreto en una proyección concreta. El cambio de forma puede cambiar distancias y ángulos entre rasgos y también el aspecto general en el mapa. El enfriamiento y el endurecimiento determinan cuánto de la deformación se conserva; no son en sí la fuerza que redondea el cuerpo o cambia la razón de sus ejes.</p>
+<p>La explicación propuesta vincula el estrechamiento al mismo cambio de forma que concentra el registro de cráteres en los polos: cuando el cuerpo se libera de su achatamiento, las áreas cercanas al polo se contraen. La parte sur de la SPA está más cerca del polo, así que el modelo le atribuye un estrechamiento mayor. «Tirón hacia el polo» describe aquí un cambio de la superficie del cuerpo durante la relajación.</p>
+<p>En la posición actual del modelo, sin este mecanismo la SPA sería redonda. Hay que comprobar cómo encaja este supuesto de partida con la falta de uniformidad del espesor de la corteza, que ya afecta a los límites de la región calentada. C-1.4.15 concentra la prueba polar; aquí se requiere un ajuste cuantitativo al contorno de la cuenca.</p>
+<p>La secuencia temporal</p>
+<p>El calentamiento que creó la firma de la SPA se asigna en el modelo a la etapa de unión y a la fuente de calor terrestre. Durante la unión, el cuerpo ya había avanzado hacia una forma más redonda, pero seguía achatado. Tras la liberación comenzó la liberación del achatamiento, y la actividad de la SPA se extinguió junto con el cambio del estado del cuerpo.</p>
+<p>El enfriamiento prolongado del interior de la Luna es otra parte de la historia. No establece por sí mismo que el calentamiento que dio forma a la SPA continuara con la misma intensidad tras el desprendimiento. El modelo exige separar la duración del aporte de calor, la duración del flujo, la duración del hundimiento de la región y la duración del cambio general de forma del cuerpo.</p>
+<p>El fin de la actividad de las aberturas requiere también un reparto regional. En las descripciones de contexto se distinguió entre el sellado de las aberturas cercanas y una actividad residual de aberturas laterales o lejanas, que pudo seguir dispersando material pequeño. Por eso la extinción de la fuente de presión terrestre no se presenta como un sellado simultáneo de todas las aberturas.</p>
+<p>En una descripción posterior del proceso se destacó una extinción gradual de la elongación, y se le propuso un carácter exponencial que continúa hasta hoy. Para convertirlo en una predicción hay que definir qué decae —elongación, achatamiento, tensión o velocidad de movimiento— y cuál es el tiempo de relajación. La expresión «hasta hoy» no se usa aquí como medición de un cambio de forma actual; hay que distinguir un proceso que sigue activo de un residuo de una forma temprana.</p>
+<p>En la misma descripción, el calentamiento terrestre llegó al material situado en la línea de corrotación y más allá. Es una descripción de la posición del material calentado en el modelo. El radio de corrotación no determina por sí mismo el límite térmico de la región calentada.</p></div>
+</section>
+<section>
+<span class="lab">05 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<p>Calentamiento desde abajo. Durante la unión hay un calentamiento antipodal, opuesto a las aberturas y al punto de contacto. La región de calentamiento se desarrolla ya en las primeras etapas del cuerpo.</p>
+<p>Levantamiento y movimiento lateral. El material del manto sube. La corteza caliente se desplaza hacia los lados, y la región central se vuelve delgada. El espesor y la composición del sustrato afectan a la extensión de la respuesta en cada dirección.</p>
+<p>Cambio continuo del material. El calentamiento cambia el volumen, los huecos y el inventario de volátiles. El material puede quedar bajo una cubierta; en el centro se mantiene la posibilidad de una salida local y de un transporte de material hacia el oeste y el oeste-noroeste.</p>
+<p>Extinción y hundimiento. La región caliente se enfría y se contrae. El movimiento de la corteza y el cierre de huecos dejan cambios que no se deshacen con el enfriamiento. Se forma una depresión cuya profundidad máxima no se explica solo con el cálculo de la corteza.</p>
+<p>Cambio de forma del cuerpo. La liberación del achatamiento cambia las áreas y el contorno. El modelo atribuye a la contracción en la región polar parte del estrechamiento hacia el sur. Esta etapa requiere un cálculo aparte del cambio térmico local.</p>
+</section>
+<section>
+<span class="lab">06 · TABLA</span>
+<h2>Tabla: la altura observada frente a lo que da la corteza sola</h2>
+<p>El cálculo de la corteza usa la diferencia de espesor entre cada dominio y la región de referencia, y el contraste de densidad entre la corteza y el manto. En un modelo isostático local sencillo:</p>
+<p>$h_{\mathrm{crust}}=(t-t_{\mathrm{ref}})\frac{\rho_m-\rho_c}{\rho_m}$</p>
+<p>donde $t$ es el espesor de la corteza en el dominio examinado, $t_{\mathrm{ref}}$ su espesor en la región de referencia, y $\rho_c$ , $\rho_m$ son las densidades de la corteza y del manto. El residuo es:</p>
+<p>$h_{\mathrm{residual}}=h_{\mathrm{observed}}-h_{\mathrm{crust}}$</p>
+<p>La tabla siguiente se toma del artículo 8, §B2, tal como está. Todas sus alturas se miden respecto al terreno del dominio de 39.6°–50°, fuera del círculo de trabajo de la cuenca. Todos los valores están en kilómetros.</p>
+<div class="tw"><table class="lab"><tr><th>Anillo desde el centro de la SPA</th><th>Altura observada</th><th>Lo que da la corteza sola</th><th>Residuo</th></tr><tr><td>0°–5°</td><td>−7.0</td><td>−5.3 a −5.9</td><td>−1.1 a −1.8</td></tr><tr><td>5°–10°</td><td>−6.9</td><td>−5.3 a −5.9</td><td>−1.0 a −1.6</td></tr><tr><td>10°–15°</td><td>−6.4</td><td>−5.2 a −5.9</td><td>−0.6 a −1.2</td></tr><tr><td>15°–20°</td><td>−6.5</td><td>−5.3 a −6.0</td><td>−0.5 a −1.2</td></tr><tr><td>20°–25°</td><td>−5.1</td><td>−4.2 a −4.8</td><td>−0.3 a −0.9</td></tr><tr><td>25°–30°</td><td>−4.0</td><td>−3.3 a −3.8</td><td>−0.2 a −0.7</td></tr><tr><td>30°–35°</td><td>−2.7</td><td>−1.9 a −2.2</td><td>−0.5 a −0.8</td></tr><tr><td>35°–39.6°: borde</td><td>−0.8</td><td>−0.5</td><td>−0.2 a −0.3</td></tr></table></div>
+<p>Los intervalos representan cuatro modelos de corteza de GRAIL. Describen el cambio que produce la elección del modelo; no son intervalos de confianza estadísticos. Los cuatro no deben verse como cuatro mediciones independientes de las mismas alturas.</p>
+<p>Las tres filas interiores muestran la transición del residuo central a un residuo menor: <bdi dir="ltr">1.1–1.8,</bdi> después <bdi dir="ltr">1.0–1.6,</bdi> y después <bdi dir="ltr">0.6–1.2</bdi> km en valor absoluto. Más hacia fuera continúa la tendencia general decreciente, pero no es uniforme en todos los anillos. En particular, en el anillo de 30°–35° hay un aumento local del residuo.</p>
+<p>La altura de −7.0 km de la primera fila se refiere al entorno fuera de la cuenca. El nivel del suelo de unos −4.8 km se dio respecto a otra altura de referencia. Los 6 km frente al borde medio y los 9 km frente a las crestas altas usan también otras comparaciones. Cada cifra debe ir unida a su definición y a su máscara de medición.</p>
+<p>En el modelo, la disminución gradual del residuo forma parte del patrón de calentamiento y hundimiento. Se formula como una rampa: una transición espacial que puede ser pronunciada en parte y suave en parte. Los anillos anchos presentan el perfil como escalones en la tabla, pero no establecen que en el terreno exista un límite brusco. La predicción de una rampa paralela en la densidad y en el espesor de la corteza es otra prueba, que debe hacerse en los mismos centros y con la misma definición de distancia.</p>
+</section>
+<section>
+<span class="lab">07 · CONSIDERADO Y DESCARTADO</span>
+<h2>Lo que consideramos y descartamos, y por qué</h2>
+<p>Medir todas las alturas juntas</p>
+<p>La medición inicial incluía también los suelos de cráteres profundos. Para el perfil de la cuenca se eligieron las llanuras entre ellos, para que la profundidad local de un cráter posterior no determine la profundidad de la depresión regional. El mapa completo y el perfil con máscara se mantienen como dos descripciones con propósitos distintos.</p>
+<p>Usar la palabra «poco profundo» sin definirla</p>
+<p>En la discusión sobre suelos y bordes quedó claro que la expresión «poco profundo» puede mezclar el nivel del suelo, la altura del borde y la profundidad del cráter. La corrección es indicar cada vez qué diferencia se mide. Las conclusiones sobre un solo cráter no sustituyen una medición de toda la cuenca.</p>
+<p>También se examinó la posibilidad de identificar una abertura activa por un suelo poco profundo. Más tarde se planteó explícitamente el problema de que el material expulsado que cae cerca de una abertura puede crear una superficie poco profunda sin que el lugar al que llegó haya sido él mismo una fuente de expulsión. La poca profundidad por sí sola no basta, por tanto, para clasificar algo como mar o como abertura.</p>
+<p>En la lista de mares mencionada en el suplemento se dieron 34 sitios elegidos por observación, sin usar de antemano como condición de selección la existencia de una cúpula bajo la superficie. Esta distinción es necesaria si más adelante se quiere poner a prueba un vínculo entre mares y cúpulas. No convierte la clasificación visual en una prueba del origen del material.</p>
+<p>El enfriamiento como única explicación de una depresión permanente</p>
+<p>La estimación térmica muestra cuánto puede acortarse una columna caliente al enfriarse. Si la temperatura y la presión vuelven a sus valores iniciales y las demás propiedades del material no han cambiado, la expansión y la contracción reversibles por sí solas no dejan una depresión permanente. En ese caso hace falta un cambio que persista: movimiento de material, un cambio de composición o de estructura, cierre de huecos o una respuesta mecánica sostenida. Un enfriamiento hasta un estado final más frío que el inicial requiere una prueba aparte de hundimiento térmico. El modelo actual incluye también el movimiento lateral de la corteza y un balance de huecos y volátiles.</p>
+<p>Una afirmación tajante de que no hubo salida</p>
+<p>En la discusión sobre la extensión de los mares se propuso al principio que todo el calentamiento quedó bajo la cubierta. Más tarde se aceptó la posibilidad de que material profundo saliera en el centro y fluyera hacia fuera. La formulación actual combina un calentamiento amplio bajo la superficie con la posibilidad de una salida local. La fracción de cobertura expuesta hoy no decide por sí sola entre distintas historias de flujo.</p>
+<p>Un solo centro para todos los fenómenos</p>
+<p>El centro del contorno, el mínimo de cráteres, el centro de la cúpula y la región delgada representan magnitudes distintas. Se mantiene la distinción entre ellos. La influencia de los mares en la identificación del mínimo de cráteres se examinó también en la discusión más reciente y se retiró de la explicación elegida allí; no es una decisión sobre su papel en cualquier otra medida. Las pruebas de recuento y sus limitaciones se detallan en C-1.4.01 y C-1.4.14.</p>
+<p>Igualar la profundidad residual al efecto de la masa profunda</p>
+<p>El residuo del artículo 8 se obtiene de la diferencia entre la topografía y un cálculo basado en la corteza. El descenso en el estudio de la masa profunda se obtiene de un modelo de la estructura profunda y de las tensiones. Una posible semejanza entre los órdenes de magnitud justifica una comparación; no convierte las dos magnitudes en el mismo resultado.</p>
+<p>Una cúpula que quedó y una colina interior</p>
+<p>En una descripción temprana se propuso que la parte exterior se enfrió primero, que el centro se enfrió más tarde y que tras el hundimiento quedó una colina. También se describió un relieve interior irregular, cuya forma en la etapa de cúpula estaba estirada y era más lisa hacia arriba. Son ideas sobre el orden de enfriamiento y la conservación del relieve, y hay que determinar su lugar respecto a la descripción actual de una depresión central. No se convierten aquí en una afirmación sobre una colina concreta o su profundidad sin identificar el rasgo.</p>
+<p>En otra descripción se propuso que el calentamiento borró cúpulas bajo la superficie bajo algunos de los mares locales dentro de la SPA. La idea atribuye al calentamiento también un cambio de estructuras más pequeñas dentro de la región. Estas cúpulas locales deben distinguirse del levantamiento amplio que el modelo atribuye a la cuenca, e identificarse para cada una una profundidad y una escala.</p>
+<p>Una observación de mapa mencionada en el archivo y el contexto que le falta</p>
+<p>Dos registros idénticos del 13.9.2026 describieron un mapa en el que el ancho de la imagen, de borde a borde, representaba la circunferencia de la Luna. Una línea azul claro se marcó como el eje largo de un patrón elíptico y como la base del hemisferio en la etapa 2; una línea negra marcaba una región descrita como del 24%. Se describieron tonos rojos y amarillos a los lados de la elipse, y tonos verdes y amarillos a lo largo de la línea azul claro.</p>
+<p>La idea propuesta era comparar la geometría de las etapas de formación del cuerpo con un patrón espacial en el mapa. El mapa y la leyenda no están adjuntos al suplemento, así que se trata de la descripción de una observación del archivo, no de una nueva medición de la SPA. Hay que identificar qué magnitud se mostró en color, qué significa el 24% y cuál es el vínculo entre el patrón y la cuenca. Los dos registros se mantienen como dos mensajes que contienen una sola idea.</p>
+<p>Oxígeno, escape de volátiles y hundimiento de material</p>
+<p>Una discusión temprana propuso un vínculo entre el calentamiento prolongado, el escape de gas, la transferencia de oxígeno y el hundimiento de la masa. En esta descripción, el material que estaba alto en la región central captó oxígeno y lo llevó consigo al hundirse; al mismo tiempo se propuso que el centro quedó pobre en oxígeno tras el enfriamiento.</p>
+<p>Es una dirección química para poner a prueba, no el hallazgo de un mínimo de oxígeno medido en la cuenca. Hay que definir si se trata de oxígeno gaseoso, de oxígeno ligado a minerales, del estado de oxidación del hierro o de otra magnitud. Hay que explicar cómo encajan en un solo balance la captación, la transferencia y el empobrecimiento final. La idea se mantiene en C-1.4.04 y C-1.4.17 como una pregunta sobre la composición del material y su efecto en la densidad.</p>
+<p>La expectativa de una mezcla uniforme y un surco que se ahonda</p>
+<p class="chk">Durante la discusión se propuso la expectativa de que un impacto mezclaría el material de forma uniforme. Se reformuló como una pregunta comprobable: ¿qué mezcla predice un escenario concreto, en qué materiales, a qué profundidades y a qué escala? La conservación de diferencias de composición es un dato que hay que explicar, pero no es por sí sola una prueba que decida el origen de la cuenca.</p>
+<p>En una nota aparte sobre dos hipótesis no identificadas en el suplemento se propuso esperar más movimiento de material y un surco que se sigue ahondando. La idea se mantiene como prueba de balance de masa y de un rasgo de trayectoria. Hasta que se definan las dos hipótesis, el surco no debe atribuirse a un mecanismo concreto ni dibujarse su dirección.</p>
+<p>Se mantuvo también la propuesta de comprobar si los márgenes interiores se hundieron con la superficie, frente a rasgos formados en el levantamiento. Comprobarlo exige reconstruir el movimiento de las capas y las alturas anteriores. La forma actual de un borde no determina por sí sola la dirección de su movimiento pasado.</p>
+</section>
+<section>
+<span class="lab">08 · PREDICCIONES · ABIERTO</span>
+<h2>Lo que el modelo predice y lo que queda abierto</h2>
+<p>Un balance cerrado de masa y de volumen</p>
+<p>El primer requisito es calcular la contribución de cada proceso al cambio de altura: cuánta corteza salió del centro y adónde fue, cuánto material salió de la columna, qué parte del volumen de huecos se cerró y cuál fue la respuesta en profundidad. Hay que separar las contribuciones ya incluidas en el modelo de espesor y densidad de la corteza de las que quedan en el residuo. El exceso de masa profundo debe encajar en el mismo balance.</p>
+<p>El modelo predice un vínculo espacial entre el adelgazamiento del centro y el material desplazado hacia los lados. Hay que comprobar si los cambios de espesor alrededor de la cuenca coinciden en cantidad, composición y dirección con el material que salió de ella. La prueba de la corteza que falta y del engrosamiento a su alrededor se detalla en C-1.4.11.</p>
+<p>La altura de la región caliente</p>
+<p>La discusión del 7.12.2026 dio una estimación según la cual una contracción de alrededor del 1%, con una caída de temperatura de unos 1,000 grados, puede dar un acortamiento de 1.5 km en una columna de unos 150 km de altura. Es una estimación condicional de la altura de la columna calentada.</p>
+<p>Para usarla hay que establecer si el 1% es un cambio de longitud vertical o un cambio de volumen, cuáles son los límites del movimiento lateral y cuáles son los límites de la columna. La pregunta es hasta qué altura llegó el calentamiento desde abajo y qué quedó por encima. La estimación no establece por sí misma que la fusión llegara a la superficie.</p>
+<p>Cierre de huecos</p>
+<p>El artículo 8, §B2, dio una estimación de una columna de <bdi dir="ltr">9–15</bdi> km de espesor y un cambio del 12% en los huecos para explicar el residuo. Antes de usarla en el balance hay que definir el denominador: si es una fracción del volumen total, un cambio en puntos porcentuales de porosidad o una fracción de los huecos que existían. También hay que definir la porosidad inicial y la final.</p>
+<p>La predicción es un cierre más importante en la región fuertemente calentada que en los márgenes, según la composición y las propiedades del material. Debe ponerse a prueba frente a ambas reconstrucciones de porosidad y frente a varias regiones de control. Un perfil de porosidad actual en función de la profundidad no es por sí solo una historia del cierre de huecos en el tiempo.</p>
+<p>La ubicación de la rampa y los centros de los fenómenos</p>
+<p>Hace falta una comparación entre la profundidad residual, el espesor de la corteza, la densidad, la composición del material y el déficit de cráteres. En el modelo se espera una transición bajo la superficie por debajo de la transición entre el núcleo y el anillo vecino. La prueba debe hacerse alrededor de B y también alrededor de los centros de trabajo anteriores, para establecer qué patrón se mantiene cuando cambia el centro de medición.</p>
+<p>La ubicación del pico del residuo debe compararse también con el centro del exceso de masa profundo. La coincidencia o el desplazamiento solo pueden distinguir entre reconstrucciones después de haberse calculado la predicción de cada una. Un desplazamiento hacia el calentamiento es una dirección de prueba del modelo, y no es por sí solo una demostración del mecanismo.</p>
+<p>Estrechamiento hacia el sur</p>
+<p>La prueba del estrechamiento exige reconstruir la deformación del contorno desde la forma temprana hasta la forma actual. La discusión propuso usar, como paso geométrico, una correspondencia afín con conservación del volumen de un cuerpo achatado con simetría axial a una esfera: un cambio de escala uniforme a lo largo de cada eje principal. En esta correspondencia concreta, el factor de área en el polo es:</p>
+<p>$\left(\frac{c}{a}\right)^{2/3}$</p>
+<p>Y en el ecuador:</p>
+<p>$\left(\frac{a}{c}\right)^{1/3}$</p>
+<p>Aquí $a$ es el semieje ecuatorial y $c$ el semieje polar. Son factores de área de una correspondencia definida; no son un cálculo del flujo de material ni de todo el contorno.</p>
+<p>Los valores dados para la discusión son 1.8:1.4:1 en el pico del achatamiento y 1.04 en la liberación. El primero describe tres ejes distintos. Hay que establecer qué etapa deformó la SPA y en qué grado, y usar la forma de partida de esa etapa. El cálculo del cambio tras la liberación debe partir del estado de liberación. El resultado debe compararse por separado con los contornos de gravedad y topográficos y con los anillos reconstruidos.</p>
+<p>El suplemento conservó también una observación según la cual los valores medidos eran sistemáticamente menores que la columna de predicción ligada al achatamiento. Es un requisito para poner a prueba la intensidad de la deformación, no una justificación para elegir una nueva razón de ejes sin los datos. La tabla original, la magnitud predicha y la incertidumbre deben formar parte de la comparación.</p>
+<p>La inclinación de suelos y paredes como prueba de dirección</p>
+<p>Se propuso otra prueba de la configuración temprana del cuerpo: buscar diferencias en la dirección del suelo y de las paredes dentro de regiones definidas como anillos interior y exterior respecto a la Tierra. La predicción dada es:</p>
+<div class="tw"><table class="lab"><tr><th>Dominio en la descripción temprana</th><th>Nivel del suelo dentro del cráter</th><th>Dirección propuesta de la inclinación de las paredes</th></tr><tr><td>El anillo orientado hacia fuera, del ecuador hacia el espacio</td><td>Más alto en el lado lejano a la Tierra y más bajo en el lado cercano</td><td>Las dos paredes discutidas se inclinan hacia fuera, hacia el lado lejano</td></tr><tr><td>El anillo orientado hacia dentro, hacia la Tierra</td><td>Más alto en el lado cercano y más bajo en el lado lejano</td><td>Inclinación hacia la Tierra</td></tr></table></div>
+<p>Son predicciones de dirección, no resultados de medición. Se requieren los límites de los anillos, la definición de cercano y lejano, el eje de rotación y la forma del cuerpo en la etapa correspondiente. Hay que calcular juntos el efecto de la gravedad de ambos cuerpos y la rotación, y separar la inclinación de un cráter respecto al sustrato local de una pendiente amplia del sustrato. El vínculo con la SPA dependerá de su posición dentro de la reconstrucción.</p>
+<p>La salida, la cubierta y la duración de la actividad</p>
+<p>Si hubo una salida en el centro, se exige al modelo que muestre el volumen de material que emergió, el camino de su movimiento hacia el oeste y el oeste-noroeste y el lugar donde se conservó. Si parte del material quedó cubierto, las propiedades de la cubierta deben explicar la conservación de los volátiles junto con la evacuación del calor y el flujo de material.</p>
+<p>Hace falta además una separación en el tiempo entre el calentamiento, el cambio de la corteza, el cierre de huecos, el hundimiento y la liberación del achatamiento. Un cálculo que no consiga explicar juntos el residuo, la composición y la forma, bajo la misma secuencia de acontecimientos, exigirá un cambio en el mecanismo propuesto.</p>
+<p>Fuentes de la entrada</p>
+<p>Fuente interna: la carta de la entrada C-1.4.16, la versión existente de la entrada, la discusión completa del 7.12.2026 y el archivo adjunto, así como el suplemento, que comprende 31 mensajes en la parte A y 116 mensajes de contexto en la parte B. Según el suplemento, el conjunto de archivo centrado en los números de la entrada son 64 mensajes, incluidos los 31 añadidos ahora. Son recuentos de mensajes, no de mediciones o hallazgos independientes. De ellos se tomaron los resultados del artículo 8, en particular §B2, §B3, §B6 y §B8, junto con las ideas del modelo. El informe sobre 1,457 cráteres es una fuente metodológica aparte conservada en el archivo.</p>
+<div class="tw"><table class="lab"><tr><th>Marcador</th><th>Fuente científica</th><th>DOI</th></tr><tr><td>L1</td><td>Elliptical structure of the lunar South Pole-Aitken basin — 2009</td><td>10.1016/j.icarus.2009.05.032</td></tr><tr><td>L2</td><td>Geologic History of the Northern Portion of the South Pole-Aitken Basin on the Moon — 2018</td><td>10.1029/2018JE005590</td></tr><tr><td>L3</td><td>Distribution and modes of occurrence of lunar anorthosite — 2003</td><td>10.1029/2002JE001890</td></tr><tr><td>L4</td><td>Deep Structure of the Lunar South Pole-Aitken Basin — 2019</td><td>10.1029/2019GL082252</td></tr><tr><td>L5</td><td>Southward impact excavated magma ocean at the lunar South Pole–Aitken basin — 2025</td><td>10.1038/s41586-025-09582-y</td></tr><tr><td>L6</td><td>Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event — 2025</td><td>10.1016/j.epsl.2024.119123</td></tr><tr><td>L7</td><td>Isotopic evidence for volatile loss driven by South Pole-Aitken basin–forming impact — 2026</td><td>10.1073/pnas.2515408123</td></tr><tr><td>L8</td><td>Thickness of Lunar Mare Basalts: New Results Based on Modeling the Degradation of Partially Buried Craters</td><td>10.1029/2018JE005872</td></tr><tr><td>L9</td><td>Lunar floor-fractured craters: Classification, distribution, origin and implications for magmatism and shallow crustal structure</td><td>10.1029/2012JE004134</td></tr><tr><td>L10</td><td>South Pole–Aitken massive impact 4.25 billion years ago revealed by Chang’e-6 samples — 2025</td><td>10.1093/nsr/nwaf103</td></tr><tr><td>L11</td><td>Large mineralogically distinct impact melt feature at Copernicus crater — Evidence for retention of compositional heterogeneity</td><td>10.1002/grl.50255</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_spashape_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section>
+<span class="lab">10 · ENLACES</span>
+<h2>Enlaces</h2>
+<ul>
+<li><strong>Entradas:</strong> <a href="enc_spaintro_es.html">C-1.4.13 · SPA: la cuenca, el enigma y la lectura aceptada</a> · <a href="enc_spacrust_es.html">C-1.4.11 · La corteza que falta en SPA: alisada, empujada, fundida</a> · <a href="enc_spapores_es.html">C-1.4.10 · Porosidad de SPA: calentamiento desde abajo y los huecos que quedaron en profundidad</a> · <a href="enc_spamass_es.html">C-1.4.04 · La masa densa: hierro concentrado en el lugar</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper08_es.html">Artículo 8 · South Pole–Aitken</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Ivanov, M. A., Hiesinger, H., van der Bogert, C. H., Orgel, C., Pasckert, J. H., &amp; Head, J. W. (2018). Geologic history of the northern portion of the South Pole–Aitken basin on the Moon. Journal of Geophysical Research: Planets, 123, 2585–2612. <a href="https://doi.org/10.1029/2018JE005590" rel="noopener">doi.org/10.1029/2018JE005590</a></li><li>James, P. B., Smith, D. E., Byrne, P. K., Kendall, J. D., Melosh, H. J., &amp; Zuber, M. T. (2019). Deep structure of the lunar South Pole–Aitken basin. Geophysical Research Letters, 46, 5100–5106. <a href="https://doi.org/10.1029/2019GL082252" rel="noopener">doi.org/10.1029/2019GL082252</a></li><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Andrews-Hanna, J. C., et al. (2025). Southward impact excavated magma ocean at the lunar South Pole–Aitken basin. Nature. <a href="https://doi.org/10.1038/s41586-025-09582-y" rel="noopener">doi.org/10.1038/s41586-025-09582-y</a></li><li>Bernhardt, H., Walsh, J. M., Schröder, L. M., Clark, J. D., Henriksen, M. R., &amp; Edwards, C. S. (2025). Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event. Earth and Planetary Science Letters, 650, 119123. <a href="https://doi.org/10.1016/j.epsl.2024.119123" rel="noopener">doi.org/10.1016/j.epsl.2024.119123</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
