@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>El efecto de la diferenciación sobre el estado final — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada B-1.20 de la Enciclopedia del modelo LEF: cuanto más diferenciada estaba la Tierra en el momento de la liberación, más corto el día y más cerca la línea: de 6.44 horas y 17,569 km sin diferenciación, a 5.27 horas y 15,382 km con un núcleo tres veces más denso. El modelo adopta el punto medio: 5.77 horas, 16,331 km." name="description"/>
+<link href="https://lef-model.com/enc_sortend_es.html" rel="canonical"/><link href="https://lef-model.com/enc_sortend_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sortend_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sortend_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sortend_en.html" hreflang="x-default" rel="alternate"/><meta content="a7c5ddde08e68ebc" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">B-1.20</span> · <a href="LEF_enc_sortend_ES.pdf">PDF</a> · <a href="enc_sortend_he.html" hreflang="he">עברית</a> · <a href="enc_sortend_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · LA CAJA DE HERRAMIENTAS · CONCEPTO BÁSICO</p>
+<h1>El efecto de la diferenciación sobre el estado final: qué tan diferenciada estaba la Tierra en el momento de la liberación</h1>
+<p>Entrada de concepto · B-1.20 · Basada en el artículo 2</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF → La caja de herramientas → 1. La fuerza que eleva → El efecto de la diferenciación sobre el estado final · En la historia: <a href="enc_story_en.html#c6">Etapa 0 (A-06)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · QUÉ ES</span>
+<h2>Qué es</h2>
+<p>Dos cuerpos pueden tener la misma masa, el mismo radio y el mismo momento angular, y aun así girar a velocidades distintas. La diferencia está dentro: en un cuerpo en el que hay más masa cerca del eje, el momento de inercia es menor, y gira más deprisa. Esta entrada pregunta qué tan diferenciada estaba la Tierra en el momento en que se liberó la Luna, y qué diferencia supone. Cuanto más se había hundido el hierro hacia el centro, más corto era el día, y más cerca la línea de corrotación, cuya posición fija el día. Para comprobarlo, el artículo 2 calculó cinco estados, desde un cuerpo sin diferenciar hasta un cuerpo cuya capa interior es tres veces más densa que la exterior. El estado que adopta el modelo está en el medio: una capa interior el doble de densa.</p>
+<ul>
+<li><strong>Término — la razón de densidad:</strong> cuántas veces más densa es la capa interior que la exterior. 1, un cuerpo uniforme; 2, un interior el doble de denso; 3, una diferenciación avanzada. Es un número que describe la estructura, no un porcentaje de diferenciación completada.</li>
+<li><strong>Término — el estado final:</strong> el estado de la Tierra en el momento de la liberación: cómo está repartida la masa, cuál es el día y dónde está la línea de corrotación. «Final» es el final de la etapa de la pera; la Tierra sigue enfriándose y diferenciándose también después.</li>
+</ul>
+<p>La entrada trata de las preguntas: cómo cambia el grado de diferenciación el día y la línea; cuál es el intervalo posible; y por qué el modelo eligió el valor medio.</p>
+<p>La entrada no trata del desfase en sí (véase la entrada <a href="enc_offset_es.html">B-1.19</a>), de la diferenciación como proceso (véase la entrada <a href="enc_sorting_es.html">B-1.10</a>), del momento de inercia (véase la entrada <a href="enc_inertia_es.html">B-1.15</a>), ni de la línea de corrotación (véase la entrada <a href="enc_corotation_en.html">B-2.02</a>).</p>
+</section>
+<section>
+<span class="lab">02 · QUÉ SE MIDE</span>
+<h2>Qué se mide</h2>
+<ul>
+<li><strong>La Tierra actual:</strong> según el modelo sísmico de referencia PREM, el límite entre núcleo y manto está a unos 3,480 km del centro, cerca del 55% del radio (6,371 km). La densidad del núcleo (unos 9,900 a 13,100 kg/m³) es de dos a tres veces la del manto (unos 3,300 a 5,500). El factor de momento de inercia es 0.3307 (Dziewonski y Anderson, 1981; Williams, 1994).</li>
+<li>En un cálculo sencillo de dos capas, una capa interior que llega al 55% del radio ocupa solo cerca de una sexta parte del volumen (16.6%). Cuando es el doble de densa, ya contiene cerca del 28.5% de la masa.</li>
+<li><strong>Otros cuerpos completan la escala. La Luna:</strong> 0.3931, casi uniforme, un núcleo de solo unos <bdi dir="ltr">300–400</bdi> km (Williams et al., 2014; Sossi et al., 2024). Marte: unos 0.364, un núcleo ancho, de unos 1,835 km (cerca del 54% del radio, como en la Tierra), pero menos denso (Le Maistre et al., 2023). Calisto, una luna de Júpiter: unos 0.355, un cuerpo que se considera solo parcialmente diferenciado (Anderson et al., 2001).</li>
+<li>El reloj de hafnio–wolframio muestra que el metal se separó pronto del silicato, en las primeras decenas de millones de años (Kleine et al., 2009; véase la entrada C-1.5.07).</li>
+<li>No hay una medición directa del grado de diferenciación de la Tierra en la época de la formación de la Luna.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · LA CIENCIA ACEPTADA</span>
+<div class="sci"><h2>La ciencia aceptada</h2>
+<ul>
+<li>Según el modelo aceptado, el núcleo de la Tierra se construyó en su mayor parte pronto, y existía en el momento de la colisión gigante que creó la Luna. La semejanza entre la Luna y el manto terrestre en wolframio y en metales afines al hierro suele leerse como una señal de ello (Sossi et al., 2024).</li>
+<li><strong>El momento de inercia de un cuerpo de dos capas lo fijan dos números:</strong> hasta qué radio llega la capa interior, y cuántas veces más densa es. Cuanto más densa es la capa interior, menor es el factor, con cualquier radio interior, no solo con el 55%.</li>
+<li><strong>El mismo momento angular y la misma masa:</strong> el día cambia en proporción directa al factor. La línea de corrotación cambia con el día elevado a dos tercios, así que se mueve menos que el día: un día un 10% más corto acerca la línea cerca de un 6.8%.</li>
+<li>Un cuerpo que se está diferenciando también cambia su achatamiento, y el achatamiento cambia el momento de inercia. Por eso un cálculo preciso resuelve juntos las capas, la densidad, la forma y la rotación (Kong, Zhang y Schubert, 2010; Reuver et al., 2016).</li>
+<li><strong>La historia:</strong> ya en 1963 Wise propuso que la formación del núcleo redujo el momento de inercia y aceleró a la Tierra hasta la fisión (véase la entrada <a href="enc_centrifugal_es.html">B-1.12</a>).</li>
+<li>La rotación afecta al propio hundimiento del metal. En simulaciones y experimentos de laboratorio, una rotación rápida cambia la caída de gotas de metal en un océano de magma —según la latitud y el tamaño de las gotas— y a veces las deja suspendidas (Moeller y Hansen, 2013; Kriaa, Landeau y Le Bars, 2024).</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · EL MODELO LEF</span>
+<div class="lefm"><h2>El modelo LEF</h2>
+<ul>
+<li><strong>El núcleo se organiza durante la pera, y a alta velocidad:</strong> no hay razón para que, con una rotación tan rápida, el núcleo no se organice. El cálculo de la organización del núcleo es un artículo en sí mismo.</li>
+<li><strong>Esta organización compensa el frenado de la pera:</strong> el núcleo se organiza al mismo tiempo, así que el día debería estar alrededor de 5.7 horas, porque aquí hubo a la vez alargamiento y contracción (véase la entrada <a href="enc_offset_es.html">B-1.19</a>).</li>
+<li><strong>Pero la Tierra de la época de la pera no estaba completamente diferenciada:</strong> es posible que participaran tanto parte del manto como parte del núcleo. El núcleo de la Tierra, y toda la Tierra, no estaban diferenciados como hoy; así que las capas de la Luna no pueden definirse con las capas de la Tierra actual. También la Luna se congeló antes de haberse diferenciado por completo (véase la entrada <a href="enc_sorting_es.html">B-1.10</a>).</li>
+<li>Por eso las capas de la Tierra actual no deben copiarse al momento de la liberación, ni en la Tierra ni en la Luna. Los nombres «núcleo» y «manto» describen el papel de la capa en aquel momento.</li>
+<li><strong>La línea se mueve con la diferenciación, y cambia las reglas del juego:</strong> la línea de corrotación es una línea divisoria, pero puede moverse con las circunstancias, la bailarina o la diferenciación. Es un actor activo, no una línea pasiva: hace que la Luna se desprenda, y separa la masa que tiraba de la pera. Si la línea hubiera estado algo más lejos, la Luna habría vuelto con toda su masa a la Tierra, añadiendo continentes gigantes.</li>
+<li><strong>El estado adoptado:</strong> una capa interior hasta el 55% del radio, el doble de densa que la exterior. Esto da un factor de momento de inercia de 0.360, cercano al 0.355 que exige el momento angular en el momento de la liberación (artículo 2). Es decir: a medio camino entre un cuerpo uniforme y la Tierra actual, y cerca de Marte y de Calisto.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<h3>1. El mismo comienzo</h3>
+<p>Todos los estados parten del mismo cuerpo progenitor: uniforme, que gira una vez cada 5.5 horas, con el mismo momento angular.</p>
+<h3>2. El mismo balance</h3>
+<p>En todos los estados se construye la misma pera, y pasa a ella el mismo momento angular. Sin diferenciación, frena a la Tierra de 5.5 a 6.44 horas (véase la entrada <a href="enc_offset_es.html">B-1.19</a>).</p>
+<h3>3. Una diferenciación distinta</h3>
+<p>Lo que cambia entre los estados es cuánto se había hundido el hierro hasta el momento de la liberación. Cuando la masa se desplaza hacia dentro, el momento de inercia disminuye y la Tierra se acelera, como una bailarina que recoge los brazos. Con un núcleo el doble de denso la aceleración devuelve el día a 5.77 horas; con un núcleo 2.5 veces más denso casi anula todo el frenado: el día vuelve a unas 5.5 horas.</p>
+<h3>4. La línea</h3>
+<p>La línea se mueve con el día: de unos 17,600 km sin diferenciación a unos 15,400 km con la diferenciación más avanzada, un intervalo de unos 2,200 km, más de un tercio del radio de la Tierra. En el estado adoptado la línea está unos 1,240 km más cerca que sin diferenciación.</p>
+<h3>5. La pera y la línea se encuentran desde ambas direcciones</h3>
+<p>La pera se alarga hacia fuera, y la línea se acerca hacia dentro. Incluso una pera que casi ha dejado de alargarse puede encontrarse con la línea, si la diferenciación acorta lo suficiente el día (véase abajo).</p>
+<h3>6. No es una secuencia en el tiempo</h3>
+<p>Las filas de la tabla son estados posibles en el momento de la liberación, no etapas en el tiempo. Responden a la pregunta «qué pasaría si»: qué habría ocurrido si la Tierra hubiera estado más o menos diferenciada. Para convertirlas en una historia en el tiempo, hay que calcular también el ritmo de la diferenciación.</p>
+</section>
+<section>
+<span class="lab">06 · TABLA</span>
+<h2>Tabla: el día y la línea según el grado de diferenciación</h2>
+<div class="tw"><table class="lab"><tr><th>Capa interior más densa por un factor de</th><th>Factor de momento de inercia</th><th>Día en el momento de la liberación</th><th>La línea de corrotación</th><th>La línea respecto a un cuerpo sin diferenciar</th><th>Qué es</th></tr><tr><td>1</td><td>0.400</td><td>6.44 horas</td><td>17,569 km</td><td>—</td><td>sin diferenciar: la pera sola</td></tr><tr><td>1.5</td><td>0.379</td><td>6.08 horas</td><td>16,907 km</td><td>−662 km</td><td>diferenciación parcial</td></tr><tr><td>2</td><td>0.360</td><td>5.77 horas</td><td>16,331 km</td><td>−1,238 km</td><td>el estado adoptado</td></tr><tr><td>2.5</td><td>0.344</td><td>5.51 horas</td><td>15,827 km</td><td>−1,742 km</td><td>el núcleo anula casi todo el frenado</td></tr><tr><td>3</td><td>0.330</td><td>5.27 horas</td><td>15,382 km</td><td>−2,187 km</td><td>diferenciación avanzada, cerca de la Tierra actual</td></tr></table></div>
+<p>La tabla se lee de arriba abajo: cuanto más densa es la capa interior, menor es el momento de inercia, más corto el día en el momento de la liberación y más cerca la línea. En todas las filas la capa interior llega al 55% del radio (artículo 2).</p>
+<p>La columna del factor se volvió a comprobar con la fórmula de dos capas, y es exacta. El día y la línea se calculan en el artículo 2 en una solución en la que las capas, la forma achatada y la rotación se resuelven juntas. Un cálculo esférico sencillo, en el que el día es simplemente proporcional al factor, da días algo más largos: 5.80 horas en lugar de 5.77 en el estado adoptado (unos 2 minutos), y 5.32 en lugar de 5.27 en el extremo denso. Esta pequeña diferencia es la contribución de la forma.</p>
+<p>La línea se calcula aquí alrededor de la masa final de la Tierra, como alrededor de un punto. Si el sistema se calcula como dos cuerpos (la Tierra y la Luna juntas), la línea en el estado adoptado se desplaza a 16,399 km (artículo 2). El achatamiento de la Tierra rápida añade cerca de otros 30 km hacia fuera. Ambas correcciones son menores que la diferencia entre las filas.</p>
+</section>
+<section>
+<span class="lab">07 · ESTRUCTURA</span>
+<h2>Diferenciación, forma y tamaño del núcleo</h2>
+<ul>
+<li><strong>Dos números, no uno:</strong> la misma razón de densidad da un resultado distinto cuando se cambia el tamaño de la capa interior. En un cálculo esférico sencillo, con una densidad el doble: una capa hasta el 50% del radio, un día de unas 5.90 horas y una línea a unos 16,580 km; hasta el 55%, unas 5.80 horas y unos 16,380 km; hasta el 60%, unas 5.71 horas y unos 16,210 km. Es decir, el cambio de tamaño del núcleo en este intervalo desplaza la línea unos 370 km.</li>
+<li><strong>El mismo factor, estructuras distintas:</strong> el factor 0.360 resulta tanto de una capa ancha el doble de densa (55% del radio), como de un núcleo más estrecho y más denso: tres veces más denso hasta cerca del 41% del radio, o cuatro veces hasta cerca del 35%. La rotación «ve» solo el factor; no sabe cuál de estas estructuras había. Así que el 55% es una representación cómoda, no una afirmación de que el núcleo ya hubiera alcanzado entonces el límite actual.</li>
+<li><strong>Diferenciación desde varias direcciones:</strong> la densidad de la capa interior puede crecer, la capa puede crecer en radio, y la forma achatada cambia con ellas. Cada una de estas cosas reduce el momento de inercia de una manera distinta, y el resultado en el día y en la línea es parecido.</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · ESCALA</span>
+<h2>Tabla: el estado final de LEF a escala del sistema solar</h2>
+<div class="tw"><table class="lab"><tr><th>Cuerpo</th><th>Factor de momento de inercia</th><th>Radio del núcleo respecto al cuerpo</th><th>Qué significa</th></tr><tr><td>Esfera uniforme (referencia)</td><td>0.400</td><td>—</td><td>sin diferenciar en absoluto</td></tr><tr><td>La Tierra hoy</td><td>0.3307</td><td>cerca de 0.55</td><td>muy diferenciada</td></tr><tr><td>La Tierra en LEF en el momento de la liberación</td><td>0.360</td><td>0.55 (tal como se representa)</td><td>diferenciación intermedia: densidad el doble</td></tr><tr><td>La Luna</td><td>0.3931</td><td>cerca de <bdi dir="ltr">0.17–0.23</bdi></td><td>casi uniforme, núcleo pequeño</td></tr><tr><td>Marte</td><td>unos 0.364</td><td>cerca de 0.54</td><td>un núcleo ancho de densidad moderada</td></tr><tr><td>Calisto (Júpiter)</td><td>unos 0.355</td><td>desconocido</td><td>parcialmente diferenciado</td></tr></table></div>
+<p>La tabla está ordenada según la distancia al Sol, tras la fila de referencia. Los números de los distintos cuerpos no se definen exactamente igual, y la comparación es de orden de magnitud y de concepto. El estado que adopta el modelo se sitúa dentro del intervalo de los cuerpos reales del sistema solar, no en su borde (véase la entrada <a href="enc_inertia_es.html">B-1.15</a>).</p>
+</section>
+<section>
+<span class="lab">09 · PUNTA · LÍNEA</span>
+<h2>La punta de la pera y la línea: un encuentro desde ambas direcciones</h2>
+<ul>
+<li><strong>Una razón sencilla:</strong> la distancia de la punta de la pera al centro, dividida por la distancia de la línea. Mientras la razón sea menor que 1, la punta está dentro; cuando llega a 1, se encuentran.</li>
+<li><strong>La razón crece de dos maneras:</strong> la pera se alarga (el numerador crece), o la diferenciación acorta el día y la línea se acerca (el denominador disminuye). Ambas cosas pueden ocurrir a la vez; esto es lo que se quiere decir aquí con «la línea se mueve con la bailarina o con la diferenciación».</li>
+<li><strong>Un ejemplo numérico, solo ilustrativo:</strong> una punta a una distancia de 17,000 km. En un cuerpo sin diferenciar la línea está a 17,569 km, y la punta está dentro. En el estado adoptado la línea está a 16,331 km, y la misma punta ya está fuera. La diferenciación pasó la punta al otro lado de la línea sin que la pera se moviera.</li>
+<li><strong>La otra cara de la misma moneda:</strong> si la Tierra hubiera estado menos diferenciada, la línea habría estado más lejos. Según el modelo, una pera que deja de alargarse antes de alcanzar la línea no libera una luna: el material vuelve a la Tierra, y con él lo que podrían haber sido continentes gigantes.</li>
+</ul>
+</section>
+<section>
+<span class="lab">10 · CONSIDERADO Y DESCARTADO</span>
+<h2>Lo que consideramos y descartamos, y por qué</h2>
+<ul>
+<li><strong>«La Tierra ya estaba tan diferenciada como hoy en la época de la pera», no adoptado:</strong> no estaba tan diferenciada. El estado adoptado está en el medio.</li>
+<li><strong>«La Tierra no estaba diferenciada en absoluto», no adoptado:</strong> el núcleo se organiza durante la pera, a alta velocidad. La fila sin diferenciar se mantiene en la tabla como fila de control.</li>
+<li><strong>«Las filas son etapas en el tiempo», no es correcto:</strong> son estados posibles para una comprobación de sensibilidad (artículo 2).</li>
+<li><strong>«Una densidad el doble significa que la diferenciación estaba a medias», no es correcto:</strong> una razón de densidad describe la estructura, no un porcentaje de hierro que ya se ha hundido. Cuánto hierro se había separado es otra cuestión, que hay que calcular aparte.</li>
+<li><strong>«El valor medio es el más probable», no es así como se eligió:</strong> el medio es un punto de trabajo que permite comprobar ambas direcciones. La elección se apoya en el requisito de momento angular (0.355) y en que la diferenciación era parcial, no en la probabilidad.</li>
+<li><strong>«El radio del núcleo de aquella época puede deducirse de la tabla», no:</strong> el mismo factor resulta de varias estructuras (véase «Diferenciación, forma y tamaño del núcleo»).</li>
+<li>«La pera se acorta a medida que la línea se acerca, así que el día en el extremo denso es más corto que la razón sencilla»: comprobado y no adoptado como explicación. La diferencia entre la tabla y el cálculo esférico sencillo se explica por la solución acoplada de forma y capas del artículo 2.</li>
+<li><strong>«El achatamiento desplaza la línea cientos de kilómetros», comprobado y descartado:</strong> en el cálculo, el achatamiento de la Tierra de 5.77 horas desplaza la línea solo unos 30 km.</li>
+</ul>
+</section>
+<section>
+<span class="lab">11 · PREDICCIONES · ABIERTO</span>
+<h2>Qué predice el modelo y qué queda abierto</h2>
+<ul>
+<li>El día en el momento de la liberación estaba entre 5.27 y 6.44 horas, y probablemente era de unas 5.77.</li>
+<li>La Luna se liberó entre unos 15,400 y unos 17,600 km del centro, y probablemente a unos 16,300.</li>
+<li><strong>Comprobación:</strong> un cálculo independiente de dos capas debería reproducir la columna del factor y la dirección del día y de la línea. Se comprobó en esta entrada, y la tabla pasó la comprobación.</li>
+<li><strong>Comprobación:</strong> si todas las estructuras posibles (densidad de 1.5 a 2.5 veces, núcleo hasta el 50%–60% del radio) dan el mismo encuentro entre la pera y la línea, la conclusión del modelo no depende de la elección exacta. Si el encuentro solo ocurre en un punto estrecho, el escenario es igual de estrecho.</li>
+<li><strong>Requisito:</strong> un cálculo de la organización del núcleo en un cuerpo que gira una vez cada 5.5 horas: si el hierro se hunde lo bastante deprisa para alcanzar una densidad el doble durante la pera, aunque la rotación pueda frenar el hundimiento (artículo 14, tema 2; es un artículo en sí mismo).</li>
+<li><strong>Requisito:</strong> una vez que empieza la diferenciación, la energía del hierro que se hunde calienta el interior y acelera el hundimiento. El modelo tiene que mostrar que la liberación ocurrió cuando la Tierra estaba a medio camino, y no después de que la diferenciación ya hubiera llegado al final.</li>
+<li><strong>Abierto:</strong> cómo encaja una diferenciación parcial durante la pera con el reloj de hafnio–wolframio, que muestra una separación temprana del metal (véase la entrada <a href="enc_hfw_en.html">C-1.5.07</a>).</li>
+<li><strong>Lo que aún hay que calcular:</strong> una comparación sencilla, que acorta el día solo por la razón de los factores (0.360 frente a 0.400), da unas 5.80 horas. El cálculo acoplado del artículo 2 da 5.77, porque cuando la Tierra gira más deprisa la línea se acerca, el material llevado a ella se lleva menos momento angular, y la rotación se acelera un poco más. Una reproducción del cálculo acoplado (7.12) da unas 5.76 horas, en buena concordancia. Para que cualquiera pueda reproducirlo con exactitud, hay que publicar las ecuaciones y los datos sin redondear. Tampoco es posible fijar a la vez la forma de la pera y su momento angular y al mismo tiempo cambiar la velocidad de giro común.</li>
+<li><strong>Lo que dice la razón de densidad:</strong> una razón de densidad de 2 y un factor de unos 0.360 no demuestran por sí solos que la diferenciación química fuera parcial: un núcleo y un manto que ya se han separado químicamente también pueden dar ese factor. El modelo tiene que decir qué material aún no se había separado, y distinguirlo de una organización posterior de la estructura.</li>
+<li><strong>Qué lo refutaría:</strong> un cálculo o una simulación que muestre que en las condiciones de la Tierra temprana no pudo formarse durante la pera una distribución de densidad que dé un factor de unos 0.360, o que tal diferenciación desplaza la línea de corrotación de modo que la liberación no es posible.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_sortend_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section>
+<span class="lab">13 · ENLACES</span>
+<h2>Enlaces</h2>
+<ul>
+<li><strong>Conceptos relacionados:</strong> <a href="enc_offset_es.html">B-1.19 · El desfase: elevación y diferenciación actúan juntas</a> · <a href="enc_inertia_es.html">B-1.15 · El momento de inercia</a> · <a href="enc_sorting_es.html">B-1.10 · La diferenciación</a> · <a href="enc_corotation_en.html">B-2.02 · La línea de corrotación</a> · C-1.5.07 · Hafnium–Tungsten: A Clock That Stopped Early · <a href="enc_centrifugal_es.html">B-1.12 · La fuerza centrífuga</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper02_es.html">Artículo 2 · Mecanismo LEF en principio</a></li><li><a href="paper14_es.html">Artículo 14 · Temas de investigación</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Dziewonski, A. M., &amp; Anderson, D. L. (1981). Preliminary reference Earth model (PREM). Physics of the Earth and Planetary Interiors, 25, 297–356. <a href="https://doi.org/10.1016/0031-9201(81)90046-7" rel="noopener">doi.org/10.1016/0031-9201(81)90046-7</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Sossi, P. A., Nakajima, M., &amp; Khan, A. (2024). Composition, structure and origin of the Moon. Treatise on Geochemistry, 3rd ed. (arXiv:2408.16840). <a href="https://arxiv.org/abs/2408.16840" rel="noopener">arxiv.org/abs/2408.16840</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Anderson, J. D., Jacobson, R. A., McElrath, T. P., et al. (2001). Shape, mean radius, gravity field, and interior structure of Callisto. Icarus, 153, 157–161. <a href="https://doi.org/10.1006/icar.2001.6664" rel="noopener">doi.org/10.1006/icar.2001.6664</a></li><li>Kleine, T., et al. (2009). Hf–W chronology of the accretion and early evolution of asteroids and terrestrial planets. Geochimica et Cosmochimica Acta, 73, 5150–5188. <a href="https://doi.org/10.1016/j.gca.2008.11.047" rel="noopener">doi.org/10.1016/j.gca.2008.11.047</a></li><li>Kong, D., Zhang, K., &amp; Schubert, G. (2010). Shapes of two-layer models of rotating planets. Journal of Geophysical Research: Planets, 115, E12003. <a href="https://doi.org/10.1029/2010JE003720" rel="noopener">doi.org/10.1029/2010JE003720</a></li><li>Reuver, M., de Meijer, R. J., ten Kate, I. L., &amp; van Westrenen, W. (2016). Boundary conditions for the formation of the Moon. Netherlands Journal of Geosciences, 95(2), 131–139. <a href="https://doi.org/10.1017/njg.2015.24" rel="noopener">doi.org/10.1017/njg.2015.24</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Moeller, A., &amp; Hansen, U. (2013). Influence of rotation on the metal rain in a Hadean magma ocean. Geochemistry, Geophysics, Geosystems, 14(4), 1226–1244. <a href="https://doi.org/10.1002/ggge.20087" rel="noopener">doi.org/10.1002/ggge.20087</a></li><li>Kriaa, Q., Landeau, M., &amp; Le Bars, M. (2024). Influence of planetary rotation on metal-silicate mixing and equilibration in a magma ocean. Physics of the Earth and Planetary Interiors, 352, 107168. <a href="https://doi.org/10.1016/j.pepi.2024.107168" rel="noopener">doi.org/10.1016/j.pepi.2024.107168</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
