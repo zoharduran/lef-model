@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Temperatura, viscosidad, tiempo — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada B-1.07 de la Enciclopedia del modelo LEF: temperatura, viscosidad y tiempo — qué fluye y qué se conserva, desde el magma de los mares lunares hasta la corteza que guarda los cráteres, y por qué la cara visible siguió blanda." name="description"/>
+<link href="https://lef-model.com/enc_viscosity_es.html" rel="canonical"/><link href="https://lef-model.com/enc_viscosity_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_en.html" hreflang="x-default" rel="alternate"/><meta content="3c9da0029614c359" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">B-1.07</span> · <a href="LEF_enc_viscosity_ES.pdf">PDF</a> · <a href="enc_viscosity_he.html" hreflang="he">עברית</a> · <a href="enc_viscosity_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · LA CAJA DE HERRAMIENTAS · CONCEPTO BÁSICO</p>
+<h1>Temperatura, viscosidad, tiempo: qué fluye y qué se conserva</h1>
+<p>Entrada de concepto · B-1.07 · Basada en los artículos 3, 5, 6, 7, 8, 11 y 13</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF → La caja de herramientas → 1. La fuerza que eleva → Temperatura, viscosidad, tiempo · En la historia: de la <a href="enc_story_en.html#c6">Etapa 0 (A-06)</a> a la <a href="enc_story_en.html#c16">Etapa 8 (A-16)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · QUÉ ES</span>
+<h2>Qué es</h2>
+<p>La viscosidad es la resistencia de un material a fluir. El agua tiene una viscosidad muy baja, la miel una mayor, y el material que forma el manto de la Tierra una enorme. En física, la viscosidad se mide en pascales·segundo (Pa·s). Esta propiedad depende de forma extremadamente fuerte de la temperatura: el material caliente es blando y fluye, mientras que el material frío es duro y rígido. Pero la viscosidad depende también del tiempo de que dispone el proceso: un material que nos parece completamente sólido fluye despacio, si se espera lo suficiente. Estas tres variables —temperatura, viscosidad y tiempo— son las que determinan, en el modelo LEF, qué parte del material fluye, qué parte conserva su forma y qué relieves se conservan hasta hoy.</p>
+</section>
+<section>
+<span class="lab">02 · CÓMO FUNCIONA</span>
+<h2>Cómo funciona</h2>
+<p>Todo material de la naturaleza puede situarse en una única escala continua de viscosidad. En la parte baja de la escala está el material fundido e incandescente, que fluye en pocos segundos. Más arriba está el material que fluye en años, miles de años o millones de años. Y en lo alto está el material frío y duro, que no se mueve ni siquiera al cabo de millones de años. El mismo material puede moverse por la escala: cuando se calienta baja por ella y se vuelve fluido y móvil, y cuando se enfría sube y se vuelve duro. Así que la pregunta física es siempre doble: qué tan caliente está el material, y cuánto tiempo tiene.</p>
+</section>
+<section>
+<span class="lab">03 · QUÉ SE MIDE</span>
+<h2>Qué se mide</h2>
+<ul>
+<li>El magma basáltico lunar, cerca de su punto de fusión (unos 1,200 grados), tiene una viscosidad de solo alrededor de 1 Pa·s: líquido y fluido igual que un aceite ligero (según mediciones hechas en muestras de las misiones Apolo).</li>
+<li><strong>El manto de la Tierra fluye:</strong> la península escandinava y el norte de Canadá siguen elevándose hoy, a un ritmo de casi un centímetro al año, unos diez mil años después de que se fundieran los gruesos mantos de hielo que los presionaban. A partir de este ritmo de elevación se calculó la viscosidad del manto terrestre: unos 10²¹ Pa·s (Haskell 1935; Peltier 1981).</li>
+<li><strong>Una escala cotidiana:</strong> agua, unos 10⁻³ Pa·s; miel, unos 10 Pa·s; hielo de glaciar, unos 10¹³ Pa·s; manto superior terrestre, 10²⁰–10²¹ Pa·s; manto inferior, unos 10²² Pa·s; y la capa exterior fría (la litosfera), 10²³ Pa·s y más.</li>
+<li>Un aumento de unos 100 grados en la temperatura del manto reduce su viscosidad aproximadamente diez veces.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">04 · LA CIENCIA ACEPTADA</span>
+<div class="sci"><h2>La ciencia aceptada</h2>
+<ul>
+<li>La viscosidad depende estrechamente de la temperatura y del contenido de agua; el manto de un planeta fluye despacio a lo largo de períodos largos; los cráteres solo se conservan con el tiempo en una corteza rígida; y el magma caliente fluye con facilidad.</li>
+<li>La física de la viscosidad y los valores medidos en laboratorio y en geofísica se toman de la literatura aceptada.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">05 · EL MODELO LEF</span>
+<div class="lefm"><h2>El modelo LEF</h2>
+<ul>
+<li>En el modelo LEF las mismas leyes de la viscosidad gobiernan todo el curso de la construcción: qué material fluye hacia la pera, qué relieves se conservan en la corteza que sube con el cuerpo, cuándo la cara visible de la Luna siguió blanda y cuándo se congeló.</li>
+<li>La novedad de LEF es la construcción de la escala completa de viscosidad del modelo, en la que cada etapa y cada capa del cuerpo en desarrollo tiene un lugar definido y un significado físico claro.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<h3>1. La escala de viscosidad del modelo</h3>
+<div class="tw"><table class="lab"><tr><th>Qué</th><th>Viscosidad (Pa·s)</th><th>Qué significa</th></tr><tr><td>El magma de los mares lunares, cerca de la fusión</td><td>alrededor de 1</td><td>Fluye como un aceite ligero; por eso los suelos de los mares son lisos</td></tr><tr><td>La capa de contacto en el momento de la liberación</td><td>10¹³–10¹⁷</td><td>La liberación tarda entre 250 años y 2.5 millones de años</td></tr><tr><td>El material que alimenta la punta</td><td>unos 10¹⁹</td><td>Fluye con facilidad; la presión perdida por fricción es despreciable</td></tr><tr><td>El interior de la Luna cuando decayó el achatamiento</td><td>10¹⁹–10²⁰ o menos</td><td>Se acerca a un estado parcialmente fundido; la forma cambia en cientos de años</td></tr><tr><td>El interior de la Luna en la etapa unida</td><td>10²¹–10²²</td><td>Ajusta su forma en mil a diez mil años</td></tr><tr><td>La corteza</td><td>10²³ y más</td><td>Conserva un cráter de 100 km de ancho durante 10 millones de años</td></tr></table></div>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 360"><line stroke="#ece7da" x1="53.9" x2="53.9" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="53.92857142857143" y="332">10⁻³</text><line stroke="#ece7da" x1="95.7" x2="95.7" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="95.71428571428571" y="332">10⁰</text><line stroke="#ece7da" x1="137.5" x2="137.5" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="137.5" y="332">10³</text><line stroke="#ece7da" x1="179.3" x2="179.3" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="179.28571428571428" y="332">10⁶</text><line stroke="#ece7da" x1="221.1" x2="221.1" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="221.07142857142858" y="332">10⁹</text><line stroke="#ece7da" x1="262.9" x2="262.9" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="262.85714285714283" y="332">10¹²</text><line stroke="#ece7da" x1="304.6" x2="304.6" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="304.64285714285717" y="332">10¹⁵</text><line stroke="#ece7da" x1="346.4" x2="346.4" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="346.42857142857144" y="332">10¹⁸</text><line stroke="#ece7da" x1="388.2" x2="388.2" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="388.2142857142857" y="332">10²¹</text><line stroke="#ece7da" x1="430.0" x2="430.0" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="430.0" y="332">10²⁴</text><circle cx="53.9" cy="37" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="42">Agua</text><circle cx="95.7" cy="67" fill="#b5562e" r="7"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="72">Magma basáltico de los mares lunares</text><circle cx="109.6" cy="97" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="102">Miel</text><circle cx="276.8" cy="127" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="132">Hielo de glaciar</text><rect fill="#b5562e" height="14" rx="7" width="55.7" x="276.8" y="150"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="162">Capa de contacto en la liberación</text><circle cx="360.4" cy="187" fill="#b5562e" r="7"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="192">El material de alimentación</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="360.4" y="210"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="222">Interior de la Luna (decaimiento del achatamiento)</text><rect fill="#2a5d8f" height="14" rx="7" width="27.9" x="374.3" y="240"></rect><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="252">Manto terrestre hoy</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="388.2" y="270"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="282">Interior de la Luna (etapa unida)</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="416.1" y="300"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="312">La corteza</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="235.0" y="352">Viscosidad (Pa·s, escala logarítmica: cada marca es un factor de 1,000)</text></svg><figcaption>La escala de viscosidad. En azul, materiales conocidos y mediciones de la Tierra; en rojo, los valores del modelo. Desde el magma de los mares, que fluye como un aceite ligero, hasta la corteza, que no se mueve en millones de años: una diferencia de mil millones de miles de millones de veces.</figcaption></figure>
+<h3>2. El tiempo decide si un material es «sólido» o «líquido»</h3>
+<p>Todo material responde a una fuerza aplicada de dos maneras, según el tiempo que actúe: si la fuerza actúa poco tiempo, el material se comporta como un sólido elástico y recupera su forma; si la fuerza dura lo suficiente, el material cede y fluye. El tiempo que separa el comportamiento sólido del fluido depende de la viscosidad:</p>
+<div class="tw"><table class="lab"><tr><th>Viscosidad (Pa·s)</th><th>Pasa de sólido a fluido al cabo de</th></tr><tr><td>10¹³</td><td>unos minutos</td></tr><tr><td>10¹⁷</td><td>unas dos semanas</td></tr><tr><td>10¹⁹</td><td>unos 4.5 años</td></tr><tr><td>10²¹</td><td>unos 450 años</td></tr><tr><td>10²³</td><td>unos 45,000 años</td></tr></table></div>
+<p>De ello se deduce que incluso la corteza más dura y rígida acaba «fluyendo», pero esto solo ocurre a lo largo de decenas de miles de años y más.</p>
+<h3>3. Cuánto tiempo se conserva un cráter</h3>
+<p>Un cráter de 100 km de diámetro se hunde y se difumina despacio, a un ritmo fijado por la viscosidad del material y la intensidad de la gravedad local:</p>
+<div class="tw"><table class="lab"><tr><th>Viscosidad (Pa·s)</th><th>En la Luna hoy</th><th>En la punta de la pera (gravedad mayor)</th></tr><tr><td>10¹⁹</td><td>unos 4,000 años</td><td>unos 800 años</td></tr><tr><td>10²¹</td><td>unos 400,000 años</td><td>unos 80,000 años</td></tr><tr><td>10²³</td><td>unos 40 millones de años</td><td>unos 8 millones de años</td></tr></table></div>
+<p>Por eso la corteza exterior que subió junto con el cuerpo hasta la punta de la pera debía tener una viscosidad de 10²³ Pa·s o más; de lo contrario, los cráteres marcados en ella se habrían hundido y borrado ya durante el ascenso.</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><line stroke="#ece7da" x1="90.0" x2="90.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="90.0" y="278">10¹⁹</text><line stroke="#ece7da" x1="217.5" x2="217.5" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="217.5" y="278">10²⁰</text><line stroke="#ece7da" x1="345.0" x2="345.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="345.0" y="278">10²¹</text><line stroke="#ece7da" x1="472.5" x2="472.5" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="472.5" y="278">10²²</text><line stroke="#ece7da" x1="600.0" x2="600.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="600.0" y="278">10²³</text><line stroke="#ece7da" x1="90" x2="600" y1="260.0" y2="260.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="264.0">100 años</text><line stroke="#ece7da" x1="90" x2="600" y1="221.7" y2="221.7"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="225.66666666666669">1,000 años</text><line stroke="#ece7da" x1="90" x2="600" y1="183.3" y2="183.3"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="187.33333333333334">10 mil</text><line stroke="#ece7da" x1="90" x2="600" y1="145.0" y2="145.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="149.0">100 mil</text><line stroke="#ece7da" x1="90" x2="600" y1="106.7" y2="106.7"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="110.66666666666669">1 millón</text><line stroke="#ece7da" x1="90" x2="600" y1="68.3" y2="68.3"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="72.33333333333331">10 millones</text><line stroke="#ece7da" x1="90" x2="600" y1="30.0" y2="30.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="34.0">100 millones</text><line stroke="#2a5d8f" stroke-width="2.5" x1="90.0" x2="600.0" y1="198.2" y2="44.9"></line><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="594.0" y="36.85774682525985">En la Luna hoy</text><line stroke="#b5562e" stroke-width="2.5" x1="90.0" x2="600.0" y1="225.3" y2="72.0"></line><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="594.0" y="87.95707262887277">En la punta de la pera</text><line stroke="#1d2430" stroke-dasharray="5 4" x1="90" x2="600" y1="68.3" y2="68.3"></line><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="11.5" font-weight="700" text-anchor="start" x="96" y="62.333333333333314">Tiempo del ascenso: al menos 10 millones de años</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="345.0" y="300">Viscosidad de la corteza (Pa·s)</text></svg><figcaption>Cuánto tiempo se conserva un cráter de 100 km de ancho, según la viscosidad de la corteza (ambos ejes logarítmicos). Solo una corteza con una viscosidad de 10²³ Pa·s o más lo conserva durante el ascenso, que duró al menos 10 millones de años.</figcaption></figure>
+<h3>4. La Tierra como fuente de calor</h3>
+<p>Durante todo el tiempo en que la Luna estuvo unida a la pera, su cara visible miraba a una Tierra incandescente —a una temperatura de unos 2,000 kelvin— que llenaba cerca de una quinta parte de su cielo. Esta enorme radiación térmica mantenía la superficie de la cara visible a unos 1,345 kelvin (unos 1,070 grados Celsius), cerca de la temperatura de fusión del basalto: la cara visible no podía congelarse, y sus aberturas seguían abiertas y activas. La cara oculta, en cambio, miraba al espacio frío y se congeló. Así, la temperatura fijó la viscosidad, y la viscosidad fijó qué relieves se conservarían: en la cara oculta, muchos cráteres; en la cara visible, mares lisos.</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 300"><defs><radialgradient id="eg"><stop offset="0" stop-color="#f6b26b"></stop><stop offset="1" stop-color="#c0392b"></stop></radialgradient></defs><circle cx="150" cy="150" fill="url(#eg)" r="110"></circle><text direction="ltr" fill="#fff" font-family="Heebo" font-size="14" font-weight="700" text-anchor="middle" x="150" y="145">La Tierra</text><text direction="ltr" fill="#fff" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="150" y="165">unos 2,000 K</text><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="100" y2="120.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="130" y2="138.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="160" y2="156.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="190" y2="174.0"></line><path d="M480 70 A80 80 0 0 0 480 230 Z" fill="#e8743b"></path><path d="M480 70 A80 80 0 0 1 480 230 Z" fill="#9db7cf"></path><circle cx="480" cy="150" fill="none" r="80" stroke="#1d2430" stroke-width="2"></circle><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="145">La cara visible</text><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="163">unos 1,345 K</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="518" y="145">La cara oculta</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="518" y="163">congelada</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="262">Blanda: aberturas abiertas, mares lisos</text><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="560" y="262">Dura: guarda cráteres</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11.5" font-weight="400" text-anchor="middle" x="335" y="290">Esquemático: la radiación térmica de la Tierra mantenía la cara visible cerca de la temperatura de fusión</text></svg><figcaption>La Tierra como fuente de calor. Durante la unión, la radiación térmica de una Tierra de unos 2,000 K mantenía la cara visible de la Luna a unos 1,345 K, cerca del punto de fusión. La cara visible siguió blanda, con sus aberturas abiertas; la cara oculta miraba al espacio, se congeló y guardó sus cráteres.</figcaption></figure>
+<h3>5. Una corteza dura sobre una base blanda</h3>
+<p>El modelo requiere a la vez una corteza exterior dura, que conserva los cráteres que tiene encima, y una base blanda bajo ella, sobre la que puede deslizarse pera arriba. Lo que ablanda la base es el agua atrapada en el material: lubrica el límite entre el sial y el sima y reduce drásticamente la viscosidad.</p>
+<h3>6. Los mares se congelaron como un lago</h3>
+<p>En el momento de la liberación los mares estaban incandescentes y tenían una viscosidad muy baja; por eso sus suelos son lisos, como la superficie de un lago helado. Los mares se enfriaron y congelaron poco a poco, desde sus márgenes exteriores hacia dentro, y pasaron por tres etapas físicas: líquido, una papilla semisólida y un sólido rígido. El material que regresa y aterrizó sobre un mar líquido fue tragado por completo; el que aterrizó sobre una papilla semisólida quedó untado sobre ella; y el que aterrizó después de que se solidificara dejó en él un cráter nítido. A medida que el mar se enriquecía en hierro, su viscosidad aumentaba, y el material que lanzaba llegaba a distancias más cortas.</p>
+<h3>7. Los cuerpos pesados se hunden despacio</h3>
+<p>Un cuerpo pesado dentro de un material blando se hunde a un ritmo dictado por la viscosidad. Un cuerpo de 50 km de radio se hunde una distancia de 300 km: en unos 250 mil años con una viscosidad de 10¹⁹ Pa·s; en unos 25 millones de años con 10²¹ Pa·s; en unos 250 millones de años con 10²² Pa·s; y en unos 2.4 mil millones de años con 10²³ Pa·s. En el material caliente la diferenciación interna avanza deprisa; en el material frío casi se detiene.</p>
+<h3>8. La ventana de nacimiento</h3>
+<p>Una luna solo nace cuando el planeta joven está caliente, tiene una viscosidad baja, aún no ha completado su diferenciación interna y gira deprisa. La ventana de oportunidad se cierra cuando el planeta se enfría, su viscosidad aumenta, el agua escapa de él y el material se diferencia en capas.</p>
+<h3>9. La forma se congela</h3>
+<p>Tras la liberación la Luna se enfrió gradualmente, y la viscosidad de su interior subió hacia 10²³ Pa·s. Su tiempo de respuesta mecánica se alargó a cientos de miles de años, de modo que su forma exterior ya no podía seguir el frenado de su rotación, y se congeló en su sitio. Es el abultamiento fósil que se mide en la Luna hasta hoy.</p>
+</section>
+<section>
+<span class="lab">07 · ECUACIONES CLAVE</span>
+<h2>Fórmulas clave</h2>
+<div class="eqs">
+<p>El tiempo tras el cual un material deja de responder como un sólido elástico y empieza a fluir bajo carga (el tiempo de Maxwell: un tiempo de relajación, no de fusión; μ, el módulo de cizalla):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>M</mi></msub><mo>=</mo><mfrac><mi>η</mi><mi>μ</mi></mfrac><mspace width="2em"></mspace><mo stretchy="false">(</mo><mi>μ</mi><mo>≈</mo><mn>7</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>10</mn></msup><mtext> Pa</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau_M=\frac{\eta}{\mu}\qquad(\mu\approx7\times10^{10}\ \text{Pa})</annotation></semantics></math></span></div></div>
+<p>El tiempo de relajación de una depresión de anchura λ (ρ, densidad; g, gravedad):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mtext> </mtext><mi>η</mi></mrow><mrow><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau\approx\frac{4\pi\,\eta}{\rho\,g\,\lambda}</annotation></semantics></math></span></div></div>
+<p>La velocidad de sedimentación de un cuerpo denso de radio r (ley de Stokes; Δρ, la diferencia de densidad):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><mtext> </mtext><mi>η</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v=\frac{2\,\Delta\rho\,g\,r^2}{9\,\eta}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">08 · EN LA REALIDAD</span>
+<h2>La huella en la realidad</h2>
+<ul>
+<li><strong>Los suelos de los mares son lisos y casi sin cráteres grandes:</strong> estaban líquidos cuando la mayor parte del material que regresa aterrizó sobre ellos.</li>
+<li><strong>La cara oculta está abarrotada de cráteres:</strong> se congeló pronto y conservó el relieve de los cráteres.</li>
+<li><strong>El abultamiento fósil de la Luna:</strong> una forma geométrica que se congeló cuando el interior de la Luna se enfrió y endureció.</li>
+<li><strong>La Tierra sigue fluyendo:</strong> la elevación continua del terreno en las regiones donde se fundieron los glaciares.</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · EN LA HISTORIA</span>
+<h2>Dónde actúa en la historia</h2>
+<p>Etapa 0 (<a href="enc_story_en.html#c6">A-06</a>): una Tierra caliente, blanda y bien mezclada. Etapas 1–3 (de <a href="enc_story_en.html#c7">A-07</a> a <a href="enc_story_en.html#c9">A-09</a>): el material blando fluye hacia la pera, y la corteza dura sube con el cuerpo y conserva los cráteres. Etapa 4: el cuerpo se achata y se redondea; su interior es lo bastante blando para cambiar de forma. Etapa 5 (<a href="enc_story_en.html#c12">A-12</a>): la liberación; la capa de contacto se estira y se abre. Tras la liberación: los mares se congelan, y la forma lunar se congela.</p>
+</section>
+<section>
+<span class="lab">10 · QUÉ RESUELVE</span>
+<h2>Qué problemas resuelve</h2>
+<ul>
+<li><strong>Cómo sobrevivieron al ascenso los cráteres formados en la Tierra:</strong> la corteza exterior era lo bastante rígida.</li>
+<li><strong>Por qué la cara visible es lisa y la oculta está abarrotada de cráteres:</strong> la radiación térmica de la Tierra mantuvo la cara visible blanda y líquida.</li>
+<li><strong>Cómo cambió de forma la Luna y aun así conservó sus cráteres:</strong> un interior blando y flexible bajo una corteza exterior rígida.</li>
+<li><strong>Por qué se abre y se cierra la ventana de oportunidad para el nacimiento de una luna:</strong> la viscosidad aumenta a medida que el planeta se enfría y se diferencia.</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICCIONES · PRUEBAS</span>
+<h2>Predicciones, pruebas y qué lo refutaría</h2>
+<ul>
+<li><strong>Capas:</strong> una corteza exterior muy viscosa sobre un medio más blando permite que se conserve la forma de la superficie y que a la vez haya movimiento interno.</li>
+<li><strong>Diferencias entre regiones:</strong> las regiones expuestas a más calor o que siguieron blandas durante más tiempo conservarán menos cráteres tempranos: la cara visible frente a la oculta, y el lado delantero frente al trasero.</li>
+<li><strong>Una forma fósil:</strong> se conserva una forma global «congelada» cuando la viscosidad aumenta más deprisa que el ritmo de cambio de las fuerzas y de la rotación.</li>
+<li><strong>Cómo comprobarlo:</strong> un modelo termomecánico combinado; mediciones de la viscosidad de silicatos con agua a alta presión y temperatura; comparar la profundidad y el perfil de cráteres en regiones que se enfriaron en momentos distintos.</li>
+<li><strong>Qué lo refutaría:</strong> que resulte que no hay una ventana de tiempo en la que el material interior se mueva, la zona de contacto siga blanda y la superficie ya conserve cráteres, las tres cosas a la vez.</li>
+</ul>
+</section>
+<section>
+<span class="lab">11 · LABORATORIO</span>
+<h2>Laboratorio: pruébelo usted mismo</h2>
+<div class="callout"><span class="tag">Laboratorio · Miel fría y miel templada</span>
+<p>Ponga dos cucharaditas de miel en la nevera, y deje otras dos cucharaditas de miel en la encimera a temperatura ambiente. Al cabo de una hora, incline las cuatro cucharas a la vez y mida cuánto tarda la miel en gotear de cada una. La miel fría fluye varias veces más despacio que la templada: exactamente el mismo material y la misma cantidad, con solo la temperatura distinta. Ahora ponga una cucharada de miel fría en un plato inclinado y déjela toda la noche: por la mañana verá que también la miel fría ha corrido y se ha extendido. Lo que a primera vista parece sólido y casi rígido acaba fluyendo, si se espera lo suficiente.</p></div>
+</section>
+<section>
+<span class="lab">12 · HISTORIA</span>
+<h2>Breve historia de la idea</h2>
+<p>En el artículo 3 se estableció que la corteza exterior debe tener una viscosidad de 10²³ Pa·s o más para conservar los cráteres, sobre un interior caliente y móvil. En el artículo 5 se calculó que el calor de la Tierra mantenía la cara visible cerca del punto de fusión, y se estableció que una abertura es una región de fluido cuyo límite se define por una diferencia de viscosidad, y no un tubo sólido. En el artículo 7 se fijaron los valores de viscosidad del interior de la Luna antes y después de la liberación. El 23.11.2026 se reunieron todos los valores en una única escala uniforme, y se añadieron los cálculos del tiempo de transición de sólido a fluido y del tiempo de relajación de los cráteres.</p>
+</section>
+<section>
+<span class="lab">13 · DE UN VISTAZO</span>
+<h2>Tabla resumen</h2>
+<div class="tw"><table class="lab"><tr><th>Parámetro</th><th>Valor</th><th>Fuente</th></tr><tr><td>Magma basáltico lunar cerca de la fusión</td><td>alrededor de 1 Pa·s</td><td>Muestras Apolo (artículo 5 G.3)</td></tr><tr><td>El material que alimenta la punta</td><td>unos 10¹⁹ Pa·s</td><td>Artículo 3 §A.13</td></tr><tr><td>El interior de la Luna en la etapa unida</td><td>10²¹–10²² Pa·s</td><td>Artículo 7 C.7</td></tr><tr><td>La corteza</td><td>10²³ Pa·s y más</td><td>Artículo 3 §B.3</td></tr><tr><td>Viscosidad del manto terrestre hoy</td><td>unos 10²¹ Pa·s</td><td>Haskell 1935; Peltier 1981</td></tr><tr><td>Superficie de la cara visible durante la unión</td><td>unos 1,345 K</td><td>Artículo 5 H.4</td></tr><tr><td>Cráter de 100 km en una corteza de 10²³</td><td>se conserva unos 8–40 millones de años</td><td>cálculo, 23.11.2026</td></tr></table></div>
+</section>
+<section>
+<span class="lab">14 · ENLACES</span>
+<h2>Enlaces</h2>
+<ul>
+<li><strong>En la historia:</strong> <a href="enc_story_en.html#c6">A-06</a> · Etapa 0; <a href="enc_story_en.html#c7">A-07</a> · Etapa 1; <a href="enc_story_en.html#c12">A-12</a> · Etapa 5.</li>
+<li><strong>Conceptos relacionados:</strong> <a href="enc_hotfast_es.html">B-1.01 · Una Tierra caliente, blanda y rápida</a> · <a href="enc_foam_es.html">B-1.03 · El magma espumado</a> · <a href="enc_feedrate_es.html">B-1.05 · El ritmo de alimentación</a> · <a href="enc_thermalq_es.html">B-1.06 · La historia térmica y Q</a> · <a href="enc_corotation_en.html">B-2.02 · La línea de corrotación</a>.</li>
+<li><strong>Pruebas:</strong> una solución térmica y de flujo combinada, una corteza dura sobre una interfaz blanda a la vez; mediciones de viscosidad de material húmedo a altas presiones.</li>
+</ul>
+</section>
+<section>
+<span class="lab">15 · CONTINUACIÓN</span>
+<h2>Una puerta hacia delante</h2>
+<p>Aquí termina el capítulo «La fuerza que eleva». El capítulo siguiente trata de la línea y el balance: el lugar donde se libera el cuerpo, y cuánto momento angular se lleva consigo: <a href="enc_darwingap_en.html">B-2.01 · La brecha de velocidad de Darwin</a>.</p>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_viscosity_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper03_es.html">Artículo 3 · Mecanismo LEF en la práctica</a></li><li><a href="paper05_es.html">Artículo 5 · Los mares</a></li><li><a href="paper06_es.html">Artículo 6 · Los cráteres</a></li><li><a href="paper07_es.html">Artículo 7 · Los polos</a></li><li><a href="paper08_es.html">Artículo 8 · South Pole–Aitken</a></li><li><a href="paper11_es.html">Artículo 11 · El nacimiento de las lunas</a></li><li><a href="paper13_es.html">Artículo 13 · Los requisitos</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Haskell, N. A. (1935). The motion of a viscous fluid under a surface load. Physics, 6, 265–269. <a href="https://doi.org/10.1063/1.1745329" rel="noopener">doi.org/10.1063/1.1745329</a></li><li>Peltier, W. R. (1981). Ice age geodynamics. Annual Review of Earth and Planetary Sciences, 9, 199–225. <a href="https://doi.org/10.1146/annurev.ea.09.050181.001215" rel="noopener">doi.org/10.1146/annurev.ea.09.050181.001215</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo, 23.11.2026» se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
