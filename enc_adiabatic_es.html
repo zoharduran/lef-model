@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>La aproximación adiabática — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada B-4.08 de la Enciclopedia del modelo LEF: la superficie de Laplace, la precesión y la aproximación adiabática — cuándo sigue la órbita a un plano en movimiento, y por qué esto por sí solo no explica la caída de la inclinación de 22.5° a 5.145°. Un eje inicialmente derecho, la ley de amortiguación de LEF, y una tabla que la compara con otras leyes." name="description"/>
+<link href="https://lef-model.com/enc_adiabatic_es.html" rel="canonical"/><link href="https://lef-model.com/enc_adiabatic_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_en.html" hreflang="x-default" rel="alternate"/><meta content="1471880014c2af83" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">B-4.08</span> · <a href="LEF_enc_adiabatic_ES.pdf">PDF</a> · <a href="enc_adiabatic_he.html" hreflang="he">עברית</a> · <a href="enc_adiabatic_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · LA CAJA DE HERRAMIENTAS · LA ÓRBITA</p>
+<h1>La aproximación adiabática: un plano que gira despacio, y una órbita que lo sigue</h1>
+<p>Entrada de concepto · B-4.08 · Basada en el artículo 4</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF → La caja de herramientas → 4. La órbita → La aproximación adiabática · En la historia: <a href="enc_story_en.html#c8">Etapa 2 (A-08)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · QUÉ ES</span>
+<h2>Qué es</h2>
+<p>El plano de la órbita de la Luna no está quieto. Las fuerzas lo tuercen, y el eje de la órbita rodea despacio una dirección central, como el eje de una peonza inclinada que rodea la vertical. Este movimiento lento se llama precesión. Cerca de la Tierra domina el abultamiento ecuatorial, y la órbita precesa alrededor del ecuador. Lejos, domina el Sol, y la órbita precesa alrededor del plano de la órbita de la Tierra alrededor del Sol. Cuando el ecuador y la eclíptica no están en el mismo plano, el plano central se curva entre ellos con la distancia. La «aproximación adiabática» dice: si este plano cambia despacio respecto a la precesión, la órbita lo sigue. Esta entrada explica cuándo puede usarse esta aproximación, qué dice, y qué no dice: por sí sola no explica la caída de la inclinación.</p>
+<ul>
+<li><strong>Término — precesión:</strong> la rotación lenta del eje de la órbita alrededor de una dirección central.</li>
+<li><strong>Término — la superficie de Laplace:</strong> el plano alrededor del cual precesa la órbita a cada distancia. Cerca, el ecuador; lejos, el plano del Sol; entre ambos se curva, si hay un ángulo entre los dos.</li>
+<li><strong>Término — el plano de la eclíptica:</strong> el plano de la órbita de la Tierra alrededor del Sol.</li>
+<li><strong>Término — la inclinación axial de la Tierra:</strong> el ángulo entre el eje de rotación y la perpendicular a la eclíptica, que es también el ángulo entre el ecuador y la eclíptica.</li>
+<li><strong>Término — la ley de amortiguación:</strong> la ley según la cual la inclinación orbital disminuye a medida que la Luna se aleja. Es distinta del seguimiento adiabático.</li>
+</ul>
+<p>Esta entrada trata de las preguntas: qué es la superficie de Laplace; cuándo «sigue» la órbita a ella; dónde empezó la Luna respecto a la transición; y cómo disminuye la inclinación con la distancia.</p>
+<p>Esta entrada no trata del estado de liberación (véase la entrada <a href="enc_releasestate_es.html">B-4.07</a>), de la latitud de 22.5° (véase la entrada <a href="enc_paleolat_en.html">B-4.11</a>), del ritmo de alejamiento (véase la entrada <a href="enc_recessrate_en.html">B-4.09</a>) ni del interruptor del océano de magma (véase la entrada <a href="enc_mocap_es.html">B-1.22</a>).</p>
+</section>
+<section>
+<span class="lab">02 · QUÉ SE MIDE</span>
+<h2>Qué se mide</h2>
+<ul>
+<li>El plano de la órbita de la Luna está inclinado hoy 5.145° respecto al plano de la eclíptica, y precesa a su alrededor una vez cada 18.6 años (NASA).</li>
+<li>El eje de rotación de la Tierra está inclinado hoy 23.44° respecto a la perpendicular a la eclíptica —es decir, el ecuador está inclinado 23.44° respecto a la eclíptica— y precesa una vez cada unos 26,000 años (USNO).</li>
+<li>Los satélites cercanos a la Tierra precesan alrededor del ecuador, por su abultamiento. Las lunas lejanas de los planetas gigantes precesan alrededor del plano del Sol.</li>
+<li><strong>El abultamiento de la Tierra se mide con el coeficiente J₂:</strong> hoy unos 0.00108. Crece con el cuadrado de la velocidad de rotación: con un día de 5.77 horas, unos 0.0186 (NASA; cálculo).</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · LA CIENCIA ACEPTADA</span>
+<div class="sci"><h2>La ciencia aceptada</h2>
+<ul>
+<li>La superficie de Laplace describe el plano alrededor del cual precesa una órbita, bajo la influencia combinada del abultamiento del planeta y del Sol. La distancia a la que ambas influencias son iguales —el «radio de Laplace»— depende del abultamiento del planeta, de su radio y de su distancia al Sol (Tremaine et al., 2009).</li>
+<li>Hay dos convenciones para esta distancia, que difieren en un factor de 2 elevado a un quinto, cerca de un 15%. Así que «14.8 radios» y «17 radios» pueden describir el mismo lugar (Tremaine et al., 2009; Saillenfest y Lari 2021).</li>
+<li>Cuando el plano cambia despacio respecto al tiempo de precesión, hay una magnitud que se conserva aproximadamente, y la órbita sigue al plano (Goldreich 1965). No es una conservación exacta del ángulo en cada órbita. El umbral de inestabilidad de unos 68.9° (Tremaine et al., 2009) se refiere a la inclinación del eje del planeta, no a la inclinación de la órbita de la Luna.</li>
+<li>El seguimiento por sí solo no reduce la inclinación. Lo que la reduce es la marea, y el ritmo de disminución depende del modelo de marea. En el cálculo sencillo de una marea solo en la Tierra (retraso temporal constante, eje fijo, órbita circular), cuando la Tierra gira mucho más deprisa que la órbita, la inclinación cae despacio: el cambio relativo de la inclinación es un cuarto del cambio relativo de la distancia (Correia et al., 2011).</li>
+<li>En los modelos de impacto, la Luna empieza en el plano ecuatorial. En los escenarios en los que la Tierra está muy inclinada, la transición del plano de Laplace y las resonancias pueden producir una gran inclinación y cambiarla (Ćuk et al., 2016; 2021).</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · EL MODELO LEF</span>
+<div class="lefm"><h2>El modelo LEF</h2>
+<ul>
+<li><strong>El eje de la Tierra al principio:</strong> el modelo supone que al principio el eje de la Tierra era perpendicular al plano de la eclíptica: un estado inicial sencillo y ordenado. Esto significa: al principio el ecuador y la eclíptica están en el mismo plano, y la superficie de Laplace no se curva. Los 22.5° se miden respecto a un único plano, y la superficie de Laplace solo empieza a desempeñar un papel cuando el eje de la Tierra se inclina.</li>
+<li><strong>La Luna empieza en lo profundo de la zona ecuatorial:</strong> con un día de 5.77 horas, el radio de Laplace es de unos 15 a 17 radios terrestres, según la convención, unos 95,000 a 109,000 km. La liberación, a 17,496 km, está a cerca de una sexta parte del camino (artículo 4; cálculo).</li>
+<li><strong>La transición depende de la estructura:</strong> para saber dónde está la transición, hay que saber cuánto se abulta la Tierra, no solo a qué velocidad gira. Cuánto se abulta depende del núcleo, la forma y el enfriamiento (artículo 4; véase la entrada B-1.17). Y a medida que la rotación se frena, el abultamiento se reduce y la transición se mueve hacia dentro.</li>
+<li><strong>La aproximación no lo fija todo:</strong> el cálculo reducido no fija una distancia de transición exacta, y no «transfiere» el ángulo ecuatorial a un ángulo respecto a la eclíptica uno a uno. La evolución conjunta del eje de la Tierra y de la órbita de la Luna es trabajo futuro (artículo 4).</li>
+<li><strong>La ley de amortiguación de LEF:</strong> la inclinación disminuye con la distancia de modo que su tangente disminuye como el inverso de la raíz cuadrada de la distancia. De 22.5° a unos 18,200 km, a 5.145° a 384,400 km (artículo 4). Es la suposición del cálculo reducido del modelo, no un resultado de la aproximación adiabática.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<h3>1. Al principio, un solo plano</h3>
+<p>La Luna se libera a unos 17,500 km, inclinada 22.5°. Según la suposición del modelo, el eje de la Tierra está derecho, y el ecuador y la eclíptica están en el mismo plano, y la inclinación se mide respecto a él.</p>
+<h3>2. Alejamiento lento</h3>
+<p>La marea empuja la Luna hacia fuera, despacio. En cada órbita la distancia crece un poco, y la inclinación disminuye un poco, según la ley de amortiguación.</p>
+<h3>3. El eje de la Tierra se inclina</h3>
+<p>Para llegar a los 23.44° actuales, el eje de la Tierra tiene que inclinarse. Desde el momento en que hay un ángulo entre el ecuador y la eclíptica, la superficie de Laplace empieza a curvarse entre ellos.</p>
+<h3>4. El seguimiento</h3>
+<p>Si el plano gira despacio respecto a la precesión —la órbita completa muchos ciclos de precesión mientras el plano se mueve un poco—, la órbita lo sigue, como una peonza que sigue rodeando un soporte que se inclina despacio.</p>
+<h3>5. Lejos, domina el Sol</h3>
+<p>Más allá del radio de Laplace la órbita precesa alrededor del plano de la eclíptica, como hoy.</p>
+<h3>6. Lo que sigue abierto</h3>
+<p>La aproximación dice qué ocurre cuando todo es lento y suave. Para saber qué ocurrió realmente —con la inclinación del eje de la Tierra, la línea de los nodos, la excentricidad y el ritmo— hace falta una integración completa.</p>
+</section>
+<section>
+<span class="lab">06 · TABLA</span>
+<h2>Tabla: la inclinación en función de la distancia: la ley de amortiguación de LEF comparada con otras leyes</h2>
+<div class="tw"><table class="lab"><tr><th>Distancia de la Luna</th><th>En radios terrestres</th><th>LEF: tangente, potencia un medio</th><th>Seno, potencia un medio</th><th>Marea solo en la Tierra: seno, potencia un cuarto</th></tr><tr><td>18,163 km (la órbita inicial)</td><td>2.85</td><td>22.50°</td><td>22.50°</td><td>22.50°</td></tr><tr><td>30,000 km</td><td>4.71</td><td>17.86°</td><td>17.32°</td><td>19.73°</td></tr><tr><td>60,000 km</td><td>9.42</td><td>12.84°</td><td>12.15°</td><td>16.49°</td></tr><tr><td>Unos 109,000 km (radio de Laplace, una convención)</td><td>17.1</td><td>9.60°</td><td>8.99°</td><td>14.15°</td></tr><tr><td>200,000 km</td><td>31.4</td><td>7.12°</td><td>6.62°</td><td>12.13°</td></tr><tr><td>384,400 km (hoy)</td><td>60.3</td><td>5.14°</td><td>4.77°</td><td>10.28°</td></tr></table></div>
+<p>La tabla se lee de arriba abajo: cuanto más lejos la Luna, menor la inclinación. La primera columna es la ley de LEF: llega a 5.14° a la distancia actual, el valor observado (artículo 4). Las otras dos columnas muestran cuánto depende el resultado de la ley: una ley de seno con la misma potencia da 4.77°, y el cálculo sencillo de una marea solo en la Tierra da una caída mucho más lenta: 10.28°. Es decir, llegar a 5.145° exige una amortiguación más fuerte que la que da la marea solo en la Tierra (cálculo).</p>
+</section>
+<section>
+<span class="lab">07 · CONSIDERADO Y DESCARTADO</span>
+<h2>Lo que consideramos y descartamos, y por qué</h2>
+<ul>
+<li><strong>«La aproximación adiabática conserva el ángulo exactamente»: no es correcto.</strong> Conserva una magnitud de forma aproximada, no el ángulo en cada órbita.</li>
+<li><strong>«La aproximación adiabática explica la caída de 22.5° a 5.145°»: no.</strong> El seguimiento mantiene el ángulo respecto a un plano en movimiento. La caída viene de la ley de amortiguación, que tiene que derivarse por separado.</li>
+<li><strong>«La superficie de Laplace se curva desde el principio»: no según la suposición del modelo.</strong> Cuando el eje de la Tierra está derecho, el ecuador y la eclíptica son el mismo plano.</li>
+<li><strong>«La transición ocurre exactamente a 14.8 radios terrestres»: no está fijado.</strong> 14.8 y 17 son dos convenciones, y la distancia depende del abultamiento y del tiempo.</li>
+<li>«La ley del seno en lugar de la tangente»: no adoptada en el modelo. Pero el argumento de que «el seno solo vale para ángulos pequeños» no es correcto: la elección entre seno y tangente viene de la ecuación del movimiento; en ángulos pequeños ambos equivalen al propio ángulo.</li>
+<li><strong>«El eje de la Tierra está inclinado 23.44° respecto al plano de la eclíptica»: formulación errónea.</strong> Los 23.44° se miden desde la perpendicular a la eclíptica; desde el propio plano el ángulo es de unos 66.56°.</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · PREDICCIONES · ABIERTO</span>
+<h2>Lo que el modelo predice y lo que queda abierto</h2>
+<ul>
+<li>La Luna de LEF empieza con 22.5°, en un solo plano con el ecuador y la eclíptica, en la zona dominada por el ecuador.</li>
+<li><strong>Requisito — la ley de amortiguación:</strong> derivar la ley de la tangente con potencia un medio a partir de un modelo de marea explícito —en la Tierra y en la Luna— y mostrar por qué reduce la inclinación más deprisa que el cálculo sencillo de una marea solo en la Tierra (potencia un cuarto, unos 10.3° hoy). Prueba de refutación: si en todo intervalo razonable de materiales la inclinación se mantiene por encima de unos 8°, la ley de LEF no se cumple.</li>
+<li><strong>Requisito — el eje de la Tierra:</strong> si empezó derecho, hay que explicar qué lo inclinó hasta 23.44°. Desde exactamente 0°, el par que lo inclina casi desaparece; hace falta una perturbación inicial o una resonancia.</li>
+<li><strong>Abierto:</strong> una integración completa que incluya el abultamiento de la Tierra, el Sol y los ejes de ambos cuerpos (artículo 14, tema 24).</li>
+<li><strong>Abierto:</strong> dónde exactamente pasó la Luna el radio de Laplace, y qué le hizo esto al eje de la Tierra.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_adiabatic_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section>
+<span class="lab">10 · ENLACES</span>
+<h2>Enlaces</h2>
+<ul>
+<li><strong>Conceptos relacionados:</strong> <a href="enc_releasestate_es.html">B-4.07 · El estado de liberación: velocidad, distancia, excentricidad</a> · <a href="enc_mocap_es.html">B-1.22 · El interruptor del océano de magma</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper04_es.html">Artículo 4 · La órbita</a></li><li><a href="paper14_es.html">Artículo 14 · Temas de investigación</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>U.S. Naval Observatory. The Seasons and the Earth's Orbit. <a href="https://aa.usno.navy.mil/faq/seasons_orbit" rel="noopener">aa.usno.navy.mil/faq/seasons_orbit</a></li><li>Tremaine, S., Touma, J., &amp; Namouni, F. (2009). Satellite dynamics on the Laplace surface. The Astronomical Journal, 137, 3706–3717. <a href="https://arxiv.org/abs/0809.0237" rel="noopener">arxiv.org/abs/0809.0237</a></li><li>Goldreich, P. (1965). Inclination of satellite orbits about an oblate precessing planet. The Astronomical Journal, 70, 5–9. <a href="https://doi.org/10.1086/109673" rel="noopener">doi.org/10.1086/109673</a></li><li>Saillenfest, M., &amp; Lari, G. (2021). Future destabilisation of Titan as a result of Saturn's tilting. Astronomy &amp; Astrophysics, 654, A83. <a href="https://doi.org/10.1051/0004-6361/202141467" rel="noopener">doi.org/10.1051/0004-6361/202141467</a></li><li>Correia, A. C. M., Laskar, J., Farago, F., &amp; Boué, G. (2011). Tidal evolution of hierarchical and inclined systems. Celestial Mechanics and Dynamical Astronomy, 111, 105–130. <a href="https://doi.org/10.1007/s10569-011-9368-9" rel="noopener">doi.org/10.1007/s10569-011-9368-9</a></li><li>Touma, J., &amp; Wisdom, J. (1998). Resonances in the early evolution of the Earth–Moon system. The Astronomical Journal, 115, 1653–1663. <a href="https://doi.org/10.1086/300312" rel="noopener">doi.org/10.1086/300312</a></li><li>Ćuk, M., Hamilton, D. P., Lock, S. J., &amp; Stewart, S. T. (2016). Tidal evolution of the Moon from a high-obliquity, high-angular-momentum Earth. Nature, 539, 402–406. <a href="https://doi.org/10.1038/nature19846" rel="noopener">doi.org/10.1038/nature19846</a></li><li>Ćuk, M., Lock, S. J., Stewart, S. T., &amp; Hamilton, D. P. (2021). Tidal evolution of the Earth–Moon system with a high initial obliquity. The Planetary Science Journal, 2, 147. <a href="https://doi.org/10.3847/PSJ/ac12d1" rel="noopener">doi.org/10.3847/PSJ/ac12d1</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
