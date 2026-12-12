@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Una simulación tridimensional — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada de prueba D-1.04 de la Enciclopedia del modelo LEF: una simulación tridimensional del cuerpo unido en la punta de la pera —estabilidad, orden de las etapas y liberación 40–210 km más allá de la línea—, con alimentación, enfriamiento y fractura en la misma línea de tiempo." name="description"/>
+<link href="https://lef-model.com/enc_sim3d_es.html" rel="canonical"/><link href="https://lef-model.com/enc_sim3d_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sim3d_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sim3d_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sim3d_en.html" hreflang="x-default" rel="alternate"/><meta content="0fc24cb83f75d4d3" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">D-1.04</span> · <a href="LEF_enc_sim3d_ES.pdf">PDF</a> · <a href="enc_sim3d_he.html" hreflang="he">עברית</a> · <a href="enc_sim3d_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · El campo de pruebas · Pruebas de presión y cálculos</p>
+<h1>Una simulación tridimensional: todas las etapas en un solo cálculo</h1>
+<p>Entrada de prueba · D-1.04 · Basada en los artículos 3 y 7 y en las decisiones del 23.11, el 25.11 y el 30.11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF ← El campo de pruebas ← 1. Pruebas de presión y cálculos necesarios ← Una simulación tridimensional · En la historia: de <a href="enc_story_en.html#c9">A-09</a> a <a href="enc_story_en.html#c13">A-13</a></p></div>
+</section>
+<section>
+<span class="lab">01 · LA PRUEBA</span>
+<h2>Qué es la prueba</h2>
+<p>Hasta ahora todas las partes del mecanismo se han probado por separado, en cálculos que pueden hacerse a mano: la presión (D-1.01), el espumado, el contacto, el redondeo, la liberación. Un cuerpo real las hace todas juntas, al mismo tiempo y en tres dimensiones. La prueba es una simulación tridimensional del cuerpo unido en la punta de la pera —desde el cuerpo pequeño hasta la liberación— que compruebe si es estable, si pasa por las etapas en el orden que predice el modelo, y si se libera donde dice el modelo.</p>
+</section>
+<section>
+<span class="lab">02 · UNA IMAGEN</span>
+<h2>Una imagen: una pelota aplastada que se infla</h2>
+<p>Una pelota blanda y aplastada está sobre un soporte redondeado y lo toca en una superficie ancha. Se infla despacio, y al mismo tiempo se gira el soporte y se gotea material sobre la pelota desde fuera. Cada una de estas acciones se entiende por sí sola. Qué pasa cuando actúan todas juntas solo puede mostrarlo un experimento real o una simulación.</p>
+</section>
+<section>
+<span class="lab">03 · POR QUÉ IMPORTA</span>
+<h2>Por qué importa para el modelo</h2>
+<p>Los cálculos de la serie se apoyan en aproximaciones: una esfera uniforme, una sola sección, un cuerpo redondeado. Cada una es razonable por sí sola, pero la estabilidad de un cuerpo grande y blando en una punta larga, en un campo que cambia todo el tiempo, es una pregunta que solo puede responder una solución completa. Es también el lugar donde se encuentran preguntas de varias entradas: cómo eran los cráteres bajo la gravedad del cuerpo unido (<a href="enc_cgravity_es.html">C-1.3.12 · g = 8.25</a>), qué hizo la atmósfera de vapor al material que aterrizaba (<a href="enc_cvapour_es.html">C-1.3.11 · La atmósfera de vapor</a>), y cómo funcionaba el quemador bajo SPA (<a href="enc_spaburner_es.html">C-1.4.02 · El quemador subterráneo</a>).</p>
+</section>
+<section>
+<span class="lab">04 · QUÉ PREDICE EL MODELO</span>
+<h2>Lo que predice el modelo</h2>
+<ul>
+<li><strong>Un cuerpo de masa lunar en la punta de la pera, grande y ligero:</strong> su volumen, cerca de 2.5 veces el actual (artículo 3); en la liberación su densidad es de unos 1,700 kg/m³ (artículo 7; 23.11.2026).</li>
+<li>El contacto se estrecha de 6,000 a 3,000 km y sigue siendo un disco ancho, no un cuello estrecho (artículo 3; <a href="enc_peel_es.html">B-4.01 · El despegue</a>).</li>
+<li><strong>El orden de las etapas:</strong> redondeo hacia fuera, achatamiento que alcanza su máximo en el momento de la liberación, y tras la liberación redondeo hacia dentro y aglomeración en los polos (23.11.2026; <a href="enc_rounding_es.html">B-3.10 · Redondeo hacia fuera, achatamiento, hacia dentro</a>; <a href="enc_cround_es.html">C-1.3.27 · El redondeo tras la liberación</a>).</li>
+<li><strong>La liberación:</strong> el centro de gravedad <bdi dir="ltr">40–210</bdi> km más allá de la línea, según el espesor del contacto: un rango, no un único número (25.11.2026; <a href="enc_reldist_es.html">B-4.03 · La distancia de liberación</a>).</li>
+<li>Desde fuera el sial, y con él el sima, suben por la pera y convergen sobre el cuerpo; las aberturas (los mares) lanzan material que vuelve a caer y los cubre: la anortosita.</li>
+</ul>
+</section>
+<section>
+<span class="lab">05 · QUÉ SE HA HECHO</span>
+<h2>Lo que ya se ha hecho</h2>
+<ul>
+<li>Las condiciones iniciales del cuerpo unido están completamente definidas en la serie (artículo 3 §A.5, §D.1).</li>
+<li><strong>Cálculos separados:</strong> la presión, la corteza rígida sobre una base móvil, el contacto viscoso, la distancia de liberación, la fuerza que tiraba hacia fuera (artículo 3; artículo 7; B-<bdi dir="ltr">4.01–4.03</bdi>).</li>
+<li>La carga de marea sobre el cuerpo a lo largo del camino, y la base que se estrecha (artículo 7 §C.6).</li>
+</ul>
+</section>
+<section>
+<span class="lab">06 · CÓMO HACERLO</span>
+<h2>Cómo se hace</h2>
+<ul>
+<li>Una simulación de hidrodinámica de partículas suavizadas (SPH) o una simulación de elementos finitos, con un contorno libre: la superficie del cuerpo se mueve.</li>
+<li>En el campo de la Tierra joven, en rotación y achatada, con la propia pera.</li>
+<li><strong>Alimentación, enfriamiento y fractura en la misma línea de tiempo:</strong> el material que llega desde dentro, el sial y el sima que suben desde fuera, la corteza que se endurece frente al espacio.</li>
+<li><strong>Sin datos de fuera:</strong> todo el estado inicial está definido en la serie.</li>
+</ul>
+</section>
+<section>
+<span class="lab">07 · QUÉ LO CONFIRMARÍA O REFUTARÍA</span>
+<h2>Qué lo confirmaría y qué lo refutaría</h2>
+<ul>
+<li><strong>Lo confirmaría:</strong> un cuerpo que se mantenga estable en la punta, pase por las etapas en el orden correcto y se libere dentro de <bdi dir="ltr">40–210</bdi> km más allá de la línea.</li>
+<li><strong>Lo refutaría:</strong> un cuerpo que se caiga de la punta, se rompa en pedazos o se libere en un lugar completamente distinto, en todo el rango razonable de los parámetros.</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · AÚN ABIERTO</span>
+<h2>Lo que sigue abierto</h2>
+<ul>
+<li><strong>Qué parámetros fijan la estabilidad:</strong> la viscosidad, el espesor de la corteza rígida, la anchura del contacto.</li>
+<li>Cuánto material subió desde fuera y cuánto vino desde dentro en cada etapa: la simulación debe tomarlo como entrada o encontrarlo.</li>
+<li>Si la simulación puede ejecutarse más allá de la liberación: el redondeo hacia dentro y la zanahoria a través de Imbrium (<a href="enc_trapp_es.html">D-1.03 · La presión atrapada en la separación</a>).</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICCIONES · PRUEBAS</span>
+<h2>Predicciones, pruebas y qué lo refutaría</h2>
+<ul>
+<li><strong>El lugar del desprendimiento como resultado:</strong> una simulación en la que el lugar del desprendimiento sea un resultado, no una condición inicial, dará un desprendimiento cerca de 210 km más allá de la línea.</li>
+<li><strong>Densidad:</strong> la simulación mostrará una trayectoria de densidad desde ~1,340 al principio hasta 1,700 en la liberación y 3,344 hoy, con un mecanismo de compactación y pérdida de volátiles.</li>
+<li><strong>Cráteres en los polos:</strong> el campo de deformación tras la liberación mostrará una concentración de cráteres en los polos que dependa de la latitud.</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · LABORATORIO</span>
+<h2>Laboratorio: calcúlelo usted mismo</h2>
+<div class="callout"><span class="tag">Laboratorio · Qué tamaño tenía el cuerpo</span>
+<p>¿Qué tamaño tenía el cuerpo? La misma masa en un volumen 2.5 veces mayor: el radio crece en la raíz cúbica de 2.5: 1,737 × 1.357 ≈ 2,357 km, y la densidad 3,344 / 2.5 ≈ 1,340 kg/m³. En la liberación, con 1,700: 1,737 × (3,344 / 1,700)^(1/3) ≈ 2,176 km. Es decir, la simulación empieza con un cuerpo 1.36 veces más ancho que la Luna actual, que se encoge por el camino (cálculo, 30.11.2026).</p></div>
+</section>
+<section>
+<span class="lab">10 · TABLA RESUMEN</span>
+<h2>Tabla resumen</h2>
+<div class="tw"><table class="lab"><tr><th>Magnitud</th><th>Valor</th><th>Fuente</th></tr><tr><td>Volumen del cuerpo en la punta</td><td>Cerca de 2.5 veces el actual</td><td>Artículo 3</td></tr><tr><td>Densidad en la liberación</td><td>Unos 1,700 kg/m³</td><td>Artículo 7</td></tr><tr><td>El contacto</td><td>6,000 → 3,000 km</td><td>Artículo 3</td></tr><tr><td>La liberación, más allá de la línea</td><td><bdi dir="ltr">40–210</bdi> km</td><td>B-4.03</td></tr><tr><td>Radio en la punta / en la liberación / hoy</td><td>Unos 2,357 / unos 2,176 / 1,737 km</td><td>Cálculo, 30.11.2026</td></tr></table></div>
+</section>
+<section>
+<span class="lab">11 · ENLACES Y CONTINUACIÓN</span>
+<h2>Enlaces y una puerta hacia delante</h2>
+<ul>
+<li><strong>En la historia:</strong> <a href="enc_story_en.html#c9">A-09</a> · etapa 3 · la pera; <a href="enc_story_en.html#c10">A-10</a> · etapa 4 · el redondeo; <a href="enc_story_en.html#c12">A-12</a> · etapa 5 · la liberación; <a href="enc_story_en.html#c13">A-13</a> · etapa 6 · el destino de la pera.</li>
+<li><strong>Conceptos relacionados:</strong> <a href="enc_shelltip_es.html">B-3.06 · La corteza creciente de la Luna se asienta en la punta; el material caliente fluye bajo ella y dentro de ella</a> · <a href="enc_rounding_es.html">B-3.10 · Redondeo hacia fuera, achatamiento, hacia dentro</a> · <a href="enc_peel_es.html">B-4.01 · El despegue</a> · <a href="enc_reldist_es.html">B-4.03 · La distancia de liberación</a>.</li>
+<li><strong>Misterios:</strong> <a href="enc_cvapour_es.html">C-1.3.11 · La atmósfera de vapor</a> · <a href="enc_cgravity_es.html">C-1.3.12 · g = 8.25</a> · <a href="enc_spaburner_es.html">C-1.4.02 · El quemador subterráneo</a> · <a href="enc_cround_es.html">C-1.3.27 · El redondeo tras la liberación</a>.</li>
+<li><strong>Una puerta hacia delante:</strong> la simulación examina la Luna. En la Tierra, la pera dejó una huella en el fondo del océano Pacífico: puede buscarse sin mirar la Luna en absoluto. <a href="enc_lithorec_en.html">D-1.05 · Reconstrucción estructural de la litosfera</a>.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_sim3d_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper03_es.html">Artículo 3 · Mecanismo LEF en la práctica</a></li><li><a href="paper07_es.html">Artículo 7 · Los polos</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
