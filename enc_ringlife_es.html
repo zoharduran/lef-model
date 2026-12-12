@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>El ciclo de vida de un anillo — La Enciclopedia del modelo LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrada C-4.3.03 de la Enciclopedia del modelo LEF: todo anillo tiene un único ciclo de vida: alimentación, declive, desaparición. Saturno está en la alimentación, Urano y Neptuno en el declive, y el anillo de Marte ha desaparecido; se espera que los anillos sin luna y sin alimentación desaparezcan." name="description"/>
+<link href="https://lef-model.com/enc_ringlife_es.html" rel="canonical"/><link href="https://lef-model.com/enc_ringlife_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_ringlife_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_ringlife_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_ringlife_en.html" hreflang="x-default" rel="alternate"/><meta content="bdd9ac1c8e4d31e8" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">EL MODELO LEF</a><span><a href="encyclopedia-es.html">La Enciclopedia</a> · <a href="encyclopedia-toc-es.html">Índice</a> · <span dir="ltr">C-4.3.03</span> · <a href="LEF_enc_ringlife_ES.pdf">PDF</a> · <a href="enc_ringlife_he.html" hreflang="he">עברית</a> · <a href="enc_ringlife_en.html" hreflang="en">English</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCICLOPEDIA LEF · El árbol de los misterios · El sistema solar · Los anillos</p>
+<h1>El ciclo de vida de un anillo: alimentación, declive, desaparición</h1>
+<p>Entrada de misterio · C-4.3.03 · Basada en los artículos 10 y 12 y en las decisiones del 25.10 y el 10.11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Posición en la jerarquía</span>
+<p style="margin:0">El modelo LEF ← El árbol de los misterios ← 4. El sistema solar ← 4.3 Los anillos ← El ciclo de vida de un anillo · En la historia (el paralelo en la Tierra): de <a href="enc_story_en.html#c12">A-12</a> a <a href="enc_story_en.html#c15">A-15</a></p></div>
+</section>
+<section>
+<span class="lab">01 · EL MISTERIO</span>
+<h2>El misterio</h2>
+<p>Marte no tiene hoy ningún anillo, pero hay señales de que tuvo uno en el pasado (Ćuk et al. 2020). Urano tiene anillos estrechos y finos, y algunos no tienen ninguna luna que los sujete: un hallazgo que la investigación aceptada no puede explicar. Saturno tiene un anillo masivo. ¿Son tres tipos distintos de anillo, o tres etapas en la vida del mismo anillo?</p>
+</section>
+<section>
+<span class="lab">02 · QUÉ SE MIDE</span>
+<h2>Qué se ha medido</h2>
+<ul>
+<li><strong>La línea respecto al límite de Roche para el hielo:</strong> Júpiter 0.82, Saturno 0.86, dentro de la zona de anillos; Urano 1.18, Neptuno 1.13, Marte 1.50, la Tierra 1.47, fuera de ella (artículo 12, B.5).</li>
+<li><strong>Urano:</strong> los anillos ε, ν y μ están ligados a lunas: ε a Cordelia y Ofelia, ν está entre Porcia y Rosalinda, y μ a Mab. Para los anillos ζ, 6, 5, 4, α, β, η, γ y δ no se ha encontrado ninguna luna que los sujete (artículo 12, F.3).</li>
+<li><strong>Neptuno:</strong> los anillos Adams y Le Verrier están ligados a las lunas Galatea y Despina; Galle y Lassell no tienen luna (artículo 12, F.3).</li>
+<li><strong>Marte:</strong> la inclinación de la órbita de Deimos encaja con un anillo antiguo (Ćuk et al. 2020). Según el modelo, el anillo desapareció hace <bdi dir="ltr">3,700–3,500</bdi> millones de años (artículo 10).</li>
+</ul>
+</section>
+<section>
+<span class="lab">03 · UNA IMAGEN</span>
+<h2>Una imagen: una hoguera</h2>
+<p>Una hoguera arde alta mientras se le añade leña. Cuando se deja de añadir, las llamas bajan, y luego solo quedan brasas. Una brasa sobre la que alguien todavía sopla sigue chisporroteando; las demás se apagan. Al final solo queda ceniza, y una mancha negra en el suelo.</p>
+</section>
+<section class="slbox">
+<span class="lab">04 · OTRAS EXPLICACIONES</span>
+<div class="sci"><h2>Otras explicaciones</h2>
+<ul>
+<li>Los anillos se vacían sin alimentación; las lunas pequeñas pueden sujetar anillos estrechos; Marte puede haber tenido un anillo.</li>
+<li>En la investigación aceptada cada anillo se examina por separado, y los anillos estrechos sin luna son una pregunta abierta.</li>
+<li>Las mediciones están tomadas de la literatura.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">05 · LA EXPLICACIÓN LEF</span>
+<div class="lefm"><h2>La explicación LEF</h2>
+<ul>
+<li>En el modelo LEF todo anillo tiene un único ciclo de vida —alimentación, declive, desaparición— y la etapa la fijan la alimentación y la posición de la línea (artículo 12, parte F).</li>
+<li>Lo nuevo: las tres etapas, y la predicción de que los anillos sin luna y sin alimentación desaparecerán.</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · EL MECANISMO</span>
+<h2>El mecanismo en palabras</h2>
+<h3>1. La etapa de alimentación</h3>
+<p>La línea está cerca de la superficie, la diferenciación está activa, y el material se fuga y queda atrapado dentro del límite de Roche. El anillo es masivo: el Saturno actual, y el Marte joven (artículo 12, F.2).</p>
+<h3>2. Marte: una alimentación que se detuvo</h3>
+<p>El anillo se alimentó mientras el suelo no estaba compactado y dejaba escapar los volátiles. Con el tiempo el suelo se compactó, por la caída de la velocidad de rotación y por un asentamiento prolongado; el confinamiento se reforzó hasta ser completo, la corteza se enfrió y se engrosó; y así se detuvo la alimentación del anillo, y se secó. Además, la rotación se frenó, y la línea se desplazó más allá del límite de Roche (artículo 12, B.5; C-3.2.01).</p>
+<h3>3. La etapa de declive: la línea se mueve</h3>
+<p>Cuando el planeta se frena —por una luna pesada, o por agua que escapó a través de la línea—, la línea se desplaza hacia fuera. El material que estaba en la línea o por encima de ella queda ahora por debajo: se frena y desciende al planeta. Si al mismo tiempo se detiene también la alimentación, el anillo se vacía (artículo 12, F.1; C-4.1.05).</p>
+<h3>4. Un anillo sin luna</h3>
+<p>Un anillo sin una luna a su lado es un anillo que desaparecerá: ha pasado la etapa de la luna, y no hay nadie que lo alimente, salvo que lo esté alimentando ahora mismo el suelo. Así ocurre con los anillos D, C y B de Saturno: existen solo porque el suelo los alimenta; y así con los anillos de Urano y Neptuno que no tienen luna: allí el suelo ya no alimenta, y se espera que desaparezcan (artículo 12, B.4; F.3).</p>
+<h3>5. Una luna que alimenta, y qué le pasa</h3>
+<p>La pregunta: ¿qué pasa con el material del anillo? ¿Se aleja al espacio, y estas lunas siempre se encogen hasta desaparecer? Una luna alimenta un anillo solo si está activa, o si se expulsa polvo de su superficie. Las lunas secas y tranquilas, como Fobos y Deimos, no alimentan un anillo. Y en Encélado la mayor parte de los granos de hielo de los chorros vuelven a caer sobre ella como nieve, y solo una pequeña parte alimenta el anillo E (artículo 12, B.4; D.4; Kempf et al. 2010).</p>
+<h3>6. La etapa de desaparición</h3>
+<p>La alimentación se detuvo, y lo que quedaba del anillo descendió al planeta. Lo que queda en el sistema es la luna que cruzó la línea, y la masa que aterrizó en el padre: en Marte, el polvo, y Fobos que desciende despacio (artículo 12, F.2; C-3.2.06).</p>
+<h3>7. Lejos: congelados</h3>
+<p>Las lunas lejanas no tienen anillos porque se congelaron. Como en el arco de nacimiento: cerca del Sol los planetas se secan, lejos de él se congelan, y el pico está en Saturno (artículo 12, B.5; B-6.02).</p>
+</section>
+<section>
+<span class="lab">07 · ECUACIONES CLAVE</span>
+<h2>Fórmulas clave</h2>
+<div class="eqs">
+<p>Razón entre la línea y el límite de Roche (por debajo de 1: en la zona de anillos):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>x</mi><mi>c</mi></msub><msub><mi>x</mi><mi>R</mi></msub></mfrac><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mi>P</mi><msup><mi>P</mi><mo>∗</mo></msup></mfrac><mo fence="true">)</mo></mrow><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{x_c}{x_R}=\left(\frac{P}{P^*}\right)^{2/3}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section>
+<span class="lab">08 · EN LA REALIDAD</span>
+<h2>La huella en la realidad</h2>
+<ul>
+<li>Saturno: un anillo masivo en la etapa de alimentación.</li>
+<li>Urano y Neptuno: anillos estrechos por debajo de la línea, en la etapa de declive.</li>
+<li>Marte: un anillo que desapareció, polvo en el suelo, y Fobos que desciende.</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · QUÉ LO REFUTARÍA</span>
+<h2>¿Qué refutaría la lectura, y qué sigue abierto?</h2>
+<ul>
+<li><strong>La refutaría:</strong> un anillo sin ninguna luna que lo alimente y sin alimentación desde el suelo, que conserve su masa a lo largo del tiempo geológico sin encogerse (artículo 12, parte L).</li>
+<li><strong>Abierto:</strong> si se encontrarán lunas pequeñas que sujeten los anillos estrechos de Urano; mediciones repetidas que muestren si estos anillos, y los de Galle y Lassell, están de verdad en declive (artículo 12, parte L); dónde exactamente aterrizó la masa del anillo de Marte (artículo 12, pregunta 4).</li>
+</ul>
+</section>
+<section>
+<span class="lab">PREDICCIONES · PRUEBAS</span>
+<h2>Predicciones, pruebas y qué lo refutaría</h2>
+<ul>
+<li><strong>La etapa según la línea:</strong> para cada anillo la etapa (alimentación, declive, desaparición) la fijarán la posición de la línea y la fuente del material; un anillo masivo y activo en una etapa que el modelo fija como desaparición refutaría la regla.</li>
+<li><strong>Marte:</strong> si Marte tuvo un anillo, se encontrará material silicatado fino procedente del anillo en sus alrededores o en la superficie de Deimos.</li>
+<li><strong>Distinguir estructura de masa:</strong> un cambio en los arcos de Neptuno se comprobará frente a un cambio en la masa total; el declive en el modelo es una caída de masa, no solo un cambio de forma.</li>
+</ul>
+</section>
+<section>
+<span class="lab">10 · LABORATORIO</span>
+<h2>Laboratorio: calcúlelo usted mismo</h2>
+<div class="callout"><span class="tag">Laboratorio · Dónde está la línea de Urano respecto al límite de Roche</span>
+<p>¿Dónde está la línea de Urano respecto al límite de Roche? x_c / x_R = (P / 13.4)^(2/3). Urano: 17.2 / 13.4 ≈ 1.28; elevado a 2/3 ≈ 1.18: la línea está más allá del límite. Neptuno: 16.1 / 13.4 ≈ 1.20 → 1.13. Marte hoy: 24.6 / 13.4 ≈ 1.84 → 1.50. Saturno: 10.6 / 13.4 ≈ 0.79 → 0.86: dentro de la zona de anillos (artículo 12, B.5).</p></div>
+</section>
+<section>
+<span class="lab">11 · TABLA RESUMEN</span>
+<h2>Tabla resumen</h2>
+<div class="tw"><table class="lab"><tr><th>Planeta</th><th>Anillos con luna</th><th>Anillos sin luna</th><th>La etapa</th></tr><tr><td>Saturno</td><td>A, F, G, E</td><td>D, C, B: alimentados desde el suelo</td><td>Alimentación</td></tr><tr><td>Júpiter</td><td>Todo el sistema: polvo de las lunas</td><td>—</td><td>Alimentación a través de lunas</td></tr><tr><td>Urano</td><td>ε, ν, μ</td><td>ζ, 6, 5, 4, α, β, η, γ, δ</td><td>Declive</td></tr><tr><td>Neptuno</td><td>Adams, Le Verrier</td><td>Galle, Lassell</td><td>Declive</td></tr><tr><td>Marte</td><td>—</td><td>El anillo antiguo</td><td>Desaparecido</td></tr></table></div>
+</section>
+<section>
+<span class="lab">12 · ENLACES Y CONTINUACIÓN</span>
+<h2>Enlaces y una puerta hacia delante</h2>
+<ul>
+<li><strong>En la historia:</strong> <a href="enc_story_en.html#c12">A-12</a> · etapa 5 · la liberación; <a href="enc_story_en.html#c14">A-14</a> · etapa 7 · el alejamiento (en la Tierra).</li>
+<li><strong>Conceptos relacionados:</strong> <a href="enc_birtharc_es.html">B-6.02 · El arco de nacimiento</a> · <a href="enc_twolines_es.html">B-6.03 · Dos líneas alrededor de cada planeta</a> · <a href="enc_threshold_es.html">B-6.04 · El día umbral de 13.4 horas</a>.</li>
+<li><strong>Misterios cercanos:</strong> <a href="enc_mring_es.html">C-3.2.01 · El anillo de vapor</a>: un anillo que Marte alimentó desde dentro · <a href="enc_mdust_es.html">C-3.2.06 · El polvo de Marte</a>: el anillo como molino · <a href="enc_waterline_es.html">C-4.1.05 · Cuánta agua escapó por la línea</a> · <a href="enc_saturnflow_es.html">C-4.3.02 · El flujo en equilibrio de Saturno</a>.</li>
+<li><strong>Pruebas:</strong> <a href="enc_pubdata_en.html">D-2.06 · Datos públicos</a>.</li>
+<li><strong>Una puerta hacia delante:</strong> un anillo desaparece, pero deja una huella en las lunas que pasaron por él. <a href="enc_ringmark_es.html">C-4.3.04 · La huella de un anillo en una luna</a>.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">RAW · LAS PALABRAS DEL AUTOR</span><h2>Las notas originales del autor</h2><p>Las notas originales del autor en las que se basa esta entrada se conservan en hebreo, sin editar. <a href="enc_ringlife_he.html#raw">Leerlas en la página en hebreo</a>.</p></section>
+<section id="sources">
+<span class="lab">FUENTES</span>
+<h2>Fuentes</h2>
+<h3>Artículos del modelo LEF</h3>
+<ul><li><a href="paper10_es.html">Artículo 10 · Marte: la protuberancia y el anillo</a></li><li><a href="paper12_es.html">Artículo 12 · Los anillos</a></li></ul>
+<h3>Literatura y datos externos</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ćuk, M., Minton, D. A., Pouplin, J. L. L., &amp; Wishard, C. (2020). Evidence for a past Martian ring from the orbital inclination of Deimos. The Astrophysical Journal Letters, 896, L28. <a href="https://arxiv.org/abs/2006.00645" rel="noopener">arxiv.org/abs/2006.00645</a></li><li>Kempf, S., Beckmann, U., &amp; Schmidt, J. (2010). How the Enceladus dust plume feeds Saturn’s E ring. Icarus, 206, 446–457. <a href="https://doi.org/10.1016/j.icarus.2009.09.016" rel="noopener">doi.org/10.1016/j.icarus.2009.09.016</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Los cálculos marcados como «cálculo» con una fecha se hicieron para esta entrada, a partir de los datos y las fuentes anteriores.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
