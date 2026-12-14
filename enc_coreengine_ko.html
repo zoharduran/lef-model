@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>핵 엔진과 행성의 자전 속도 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-4.1.07: 모든 행성은 빠르게 시작했다. 핵 엔진은 약 5억 년에 지어지고 그 뒤 쇠퇴한다 — 추위로, 또는 마름으로. 거대 행성에서 내부 열과 자전 속도는 같은 순서를 따른다. 목성, 토성, 해왕성, 천왕성." name="description"/>
+<link href="https://lef-model.com/enc_coreengine_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_coreengine_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_coreengine_en.html" hreflang="x-default" rel="alternate"/><meta content="db9c44c81365c493" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-4.1.07</span> · <a href="LEF_enc_coreengine_KO.pdf">PDF</a> · <a href="enc_coreengine_he.html" hreflang="he">עברית</a> · <a href="enc_coreengine_en.html" hreflang="en">English</a> · <a href="enc_coreengine_es.html" hreflang="es">Español</a> · <a href="enc_coreengine_ru.html" hreflang="ru">Русский</a> · <a href="enc_coreengine_ja.html" hreflang="ja">日本語</a> · <a href="enc_coreengine_zh.html" hreflang="zh">中文</a> · <a href="enc_coreengine_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_coreengine_fr.html" hreflang="fr">Français</a> · <a href="enc_coreengine_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 태양계 · 누가 위성을 낳았는가</p>
+<h1>핵 엔진과 행성의 자전 속도: 그때와 오늘</h1>
+<p>수수께끼 항목 · C-4.1.07 · 11.3, 12.4, 12.5의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_coreengine_KO.pdf">PDF로 읽기</a><a href="LEF_enc_coreengine_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 4. 태양계 → 4.1 누가 위성을 낳았는가 → 핵 엔진과 자전 속도 · 이야기 속에서(지구의 대응): <a href="enc_story_ko.html#c6">A-06</a></p></div>
+</section>
+<section><span class="lab">01 · 이것은 무엇인가</span><h2>이것은 무엇인가</h2>
+<p>모든 행성은 제 자전 속도를 지닌다. 목성은 열 시간 안에 한 번, 금성은 243일에 한 번 돈다. LEF 모델에서 모든 행성은 빠르게 시작했고, 각각의 자전은 그 핵 엔진에 따라 정해지고 느려진다. 뜨겁고 활동하는 핵은 자전을 붙들고, 식거나 마르는 핵은 약한 엔진이 된다. 이 항목은 이 질문을 위성의 나감과 떼어 다룬다. 그것은 위성의 탄생이 아니라, 배 모양체 이전 둥근 행성의 자전 속도를 다룬다.</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li><strong>오늘 하루의 길이(NASA):</strong> 수성 1,408시간. 금성 5,833시간, 반대 방향. 지구 23.93. 화성 24.62. 목성 9.93(9:55:30, 자기장의 전파 방출로). 토성 10.56(10:33:38, 고리의 파동으로, 카시니 데이터 — Mankovich 외 2019). 천왕성 17.24. 해왕성 16.11.</li>
+<li>안에서 나오는 제곱미터당 열(보이저 — Pearl &amp; Conrath 1991): 목성 5.44와트. 토성 2.01. 해왕성 0.43. 천왕성 0.04, 어쩌면 0(갱신된 측정, 2025: 0.078 ± 0.018. 그리고 카시니로 본 목성: 7.485 ± 0.16 — 순서는 지켜진다). 행성이 흡수하는 햇빛은 그 거리로 계산해 빼므로, 수는 내부 열만이다. 지구에서는 시추공에서 약 0.09가 재어진다.</li>
+<li><strong>액체로 활동하는 핵의 표시인 자기장:</strong> 목성, 토성, 지구에서 강함. 천왕성과 해왕성에 있음. 수성에서 매우 약함(지구의 약 1%). 금성에는 없음. 화성에는 전 지구 자기장이 없으나, 그 오래된 암석은 약 40억 년보다 전에 그것에 자기장이 있었음을 보인다.</li>
+<li><strong>행성의 자전 각운동량에 대한 위성의 궤도 각운동량:</strong> 지구 492%. 해왕성 2.1%(트리톤은 반대 방향으로 돈다). 토성 1.4%. 천왕성 1.1%. 목성 1.0%. 화성 0.0001%. 수성과 금성에는 위성이 없다(NASA 데이터로 계산).</li>
+<li><strong>기체 외피:</strong> 목성과 토성에서 질량의 85% 넘게. 천왕성과 해왕성에서 약 10%~20%뿐 — 행성 대부분은 얼음과 암석이다.</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li><strong>행성의 자전은 그것이 생길 때 정해진다:</strong> 모인 기체와 천체가 각운동량을 함께 가져왔다. 젊은 행성의 자기장은 둘레 원반과 결합해 그것을 제동했다(Batygin 2018). 그 뒤 자전은 조석을 통한 것 말고는 거의 바뀌지 않는다.</li>
+<li>각운동량은 외부 힘이 없는 한 보존된다. 천체의 안쪽 부분은 스스로 천체 전체의 각운동량을 바꿀 수 없다.</li>
+<li>식는 기체 거대 행성은 수축한다 — 그리고 수축하는 행성은 팔을 당기는 스케이터처럼 더 빨리 돈다.</li>
+<li>수성과 금성은 태양의 조석에 느려졌다. 각운동량은 태양 둘레 그 궤도로 넘어갔다.</li>
+<li>거대 행성의 내부 열과 그 자전 속도 사이의 연결은 설명되지 않는다. 둘은 별개의 것으로 여겨진다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li>자전 속도를 정하는 엔진은 외피의 수축이 아니라 핵이다. 앞서 정한 대로, 속도를 정하는 것은 핵 자체다.</li>
+<li><strong>모든 행성은 빠르게 시작한다:</strong> 그 시절의 행성들은 빠르게 도는 경향이 있었다. 소용돌이 덩어리(소용돌이 덩어리: 태양이 돌게 하는 무거운 핵 둘레에 모이는 질량의 무리. 핵은 가까운 물질을 끌어들여 함께 돌린다. 행성 궤도의 여러 소용돌이 덩어리가 하나의 행성으로 합쳐진다) — 각각 작은 핵을 지닌 — 가 합쳐졌고, 그 자전도 합쳐졌다(항목 <a href="enc_spinrate_ko.html">B-1.11</a> 참조).</li>
+<li><strong>엔진은 지어지고 그 뒤 쇠퇴한다:</strong> 엔진은 대략 첫 5억 년에 지어졌다 — 지구에서만이 아니라 모든 행성에서.</li>
+<li><strong>무엇이 엔진을 약하게 하는가:</strong> 핵이 태양의 열로 마르거나, 추위로 식는다. 추위는 에너지 없이 남는 상태다. 열은 에너지이며, 이 에너지는 쇠퇴할 수 있다.</li>
+<li><strong>거대 행성 사이의 순서:</strong> 목성은 솜이불에 싸여 태양에서 좋은 거리 — 너무 춥지도 너무 덥지도 않은 — 에 앉아 있으며, 그래서 그 핵은 가장 적게 식었다. 토성은 조금 더 바깥이지만, 그것도 어느 정도 보호된다. 천왕성과 해왕성은 그 핵이 식었기 때문에 느려졌다.</li>
+<li><strong>열린 요구 조건:</strong> 엔진이 약해지고 행성이 느려질 때 — 각운동량은 어디로 가는가? 빠져나가는 휘발 성분이 그 일부를 가져간다.</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 지어지는 엔진</h3>
+<p>처음에는 핵이 없다. 철은 행성에 흩어져 있고, 엔진은 약하다. 약 5억 년에 걸쳐 철이 가라앉고, 핵이 지어지며, 엔진이 강해진다. 분화 자체가 자전을 조금 빠르게 한다 — 팔을 당기는 발레리나처럼, 질량이 축에 가까이 옮겨진다. 강한 엔진은 제동하지 않는다. 그것은 브레이크에 맞서 자전을 붙든다.</p>
+<h3>2. 쇠퇴하는 엔진</h3>
+<p>지어지고 나면 엔진은 핵이 그 열을 잃으며 약해진다 — 추위로 식거나, 태양의 열로 마르며. 각 행성은 제 속도로: 태양과의 거리, 그 보호(기체 외피의 두께), 그 마름에 따라. 엔진이 약해지면 — 행성은 느려진다. 핵이 완전히 얼면 — 엔진은 멈춘다.</p>
+<h3>3. 태양과의 거리 순 행성</h3>
+<div class="tw"><table class="lab"><tr><th>행성</th><th>그때</th><th>핵에 무슨 일이 있었는가</th><th>오늘 재어진 표시</th><th>오늘</th></tr><tr><td>수성</td><td>빠름. 얼마나 빨랐는지는 알 수 없다 — 그것은 지구 크기쯤이었다(항목 <a href="enc_mercury_en.html">C-4.1.08</a> 참조)</td><td>태양의 열로 일찍 말랐다. 엔진은 거의 꺼졌다</td><td>매우 약한 자기장</td><td>1,408시간</td></tr><tr><td>금성</td><td>빠름. 얼마나 빨랐는지는 알 수 없다</td><td>태양의 열로 일찍 말랐다. 엔진은 꺼졌다</td><td>자기장 없음</td><td>5,833시간, 반대 방향</td></tr><tr><td>지구</td><td>5.5시간(항목 <a href="enc_spinrate_ko.html">B-1.11</a> 참조)</td><td>핵은 아직 뜨겁다. 주된 브레이크 — 달</td><td>강한 자기장. 내부 열 약 0.09 W/m²</td><td>23.93시간</td></tr><tr><td>화성</td><td><bdi dir="ltr">7~9</bdi>시간(항목 <a href="enc_myoung_ko.html">C-3.1.02</a> 참조)</td><td>짧게 산 엔진 — 다이나모는 지어진 지 곧 꺼졌다(핵 자체는 아직 대부분 액체다)</td><td>약 40억 년보다 전에만 전 지구 자기장이 있었다</td><td>24.62시간</td></tr><tr><td>목성</td><td><bdi dir="ltr">6.5~9.6</bdi>시간</td><td>가장 잘 보호됨 — 솜이불과 좋은 거리. 가장 적게 식었다</td><td>내부 열 5.44 W/m². 가장 강한 자기장</td><td>9.93시간</td></tr><tr><td>토성</td><td><bdi dir="ltr">6.0~10.5</bdi>시간</td><td>보호됨, 조금 더 바깥. 조금 식었다</td><td>내부 열 2.01</td><td>10.56시간</td></tr><tr><td>천왕성</td><td><bdi dir="ltr">6.7~13</bdi>시간</td><td>태양에서 멂 — 핵이 추위로 가장 많이 식었다. 얇은 기체 외피</td><td>내부 열 0.04(2025 갱신: 0.078 ± 0.018)</td><td>17.24시간</td></tr><tr><td>해왕성</td><td><bdi dir="ltr">5.9~8.6</bdi>시간</td><td>태양에서 멂 — 핵이 추위로 식었다. 얇은 기체 외피</td><td>내부 열 0.43</td><td>16.11시간</td></tr></table></div>
+<figure class="fig figpage" style="break-before:page;break-after:page;page-break-before:always;page-break-after:always"><img alt="" src="imgs/lef_g2_then_now.png" style="width:100%;height:auto;display:block"/><figcaption>그림: 태양과의 거리 순 행성의 자전 속도 — 그때(빨강: 지구와 화성은 모델의 수, 거대 행성은 범위)와 지금(파랑: 측정, NASA). 로그 눈금.</figcaption></figure>
+<p>거대 행성의 "그때"는 두 추정 사이의 범위다 — 부서짐 자전 속도의 3분의 1(모델에서 지구와 화성의 공통 인자), 그리고 회전 에너지와 비교한 방출 열 — 범위는 오늘보다 빠른 자전으로 제한했다.</p>
+<h3>4. 거대 행성: 같은 순서의 열과 속도</h3>
+<p>순서는 측정을 확인하기 전에 모델에서 정해졌다. 목성 &gt; 토성 &gt; 해왕성 &gt; 천왕성. 측정: 내부 열 5.44 &gt; 2.01 &gt; 0.43 &gt; 0.04 W/m², 그리고 하루 9.9 &lt; 10.6 &lt; 16.1 &lt; 17.2시간. 행성 킬로그램당으로도: 1 : 0.86 : 0.18 : 0.02. 핵이 뜨거울수록 행성은 빠르다. 천왕성과 해왕성은 크기가 거의 같으며, 더 뜨거운 해왕성이 더 빠르기도 하다.</p>
+<figure class="fig figpage" style="break-before:page;break-after:page;page-break-before:always;page-break-after:always"><img alt="" src="imgs/lef_g1_giants_heat_spin.png" style="width:100%;height:auto;display:block"/><figcaption>그림: 네 거대 행성 — 하루 길이에 맞선, 행성에서 나오는 내부 열. 핵이 뜨거울수록 행성은 빠르다. 내부 열: Pearl &amp; Conrath 1991(보이저). 하루: NASA, Mankovich 2019. 천왕성의 회색 선 — 오차 범위.</figcaption></figure>
+<h3>5. 위성은 행성을 거의 느리게 하지 않았다</h3>
+<p>각 행성에 그 위성이 지닌 각운동량을 오늘의 구조로 되돌려 주면: 지구는 오늘 4시간에 한 번 돌 것이다. 목성 — 9.93 대신 9.83시간. 토성 — 10.56 대신 10.42. 천왕성 — 17.24 대신 17.06. 화성 — 변화 없음. 지구에서만 위성이 주된 브레이크다. 나머지 모두에서 느려짐은 엔진에서 온다.</p>
+<figure class="fig figpage" style="break-before:page;break-after:page;page-break-before:always;page-break-after:always"><img alt="" src="imgs/lef_g5_moons_momentum.png" style="width:100%;height:auto;display:block"/><figcaption>그림: 행성 자전 각운동량에 대한 백분율로 나타낸 위성의 궤도 각운동량. 지구에서만 위성이 행성보다 많은 각운동량을 지닌다(492%). 거대 행성에서 1%~2%, 화성에서 0.0001%. 해왕성: 트리톤은 반대 방향으로 돈다.</figcaption></figure>
+<h3>6. 수성과 금성</h3>
+<p>수성과 금성은 오래전에 말랐다. 그것들에서 엔진은 일찍 꺼졌다. 오늘 그것들에서 나오는 적은 열은 잔해다. 그것들은 모두 중 가장 느리며, 태양의 조석이 그것들을 계속 느리게 했다(항목 <a href="enc_mervenus_ko.html">C-4.1.01</a> 참조).</p>
+</section>
+<section><span class="lab">예측 · 시험</span><h2>예측, 시험, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>열과 자전:</strong> 네 거대 행성 사이 내부 열의 순서는 갱신된 측정에서도 자전 속도의 순서와 계속 맞을 것이다</li>
+<li><strong>화성:</strong> 지진 측정은 화성에서 일찍 꺼진 다이나모를 지닌, 대부분 액체인 핵을 보일 것이다</li>
+<li><strong>젊은 행성:</strong> 젊은 행성은 비슷한 더 오래된 행성보다 빠르게 돌 것이다</li>
+<li><strong>무엇이 반증할까:</strong> 강한 내부 열과 느린 자전, 또는 약한 열과 빠른 자전의 거대 행성</li>
+</ul>
+</section>
+<section><span class="lab">07 · 링크</span><h2>링크</h2>
+<ul>
+<li><strong>관련 개념:</strong> <a href="enc_spinrate_ko.html">B-1.11 · 젊은 지구의 자전 속도와 그 감속</a> · <a href="enc_sorting_ko.html">B-1.10 · 분화</a> · <a href="enc_onemech_ko.html">B-1.08 · 중력과 자전은 질량과 함께 태어난다</a> · <a href="enc_mervenus_ko.html">C-4.1.01 · 수성과 금성</a> · <a href="enc_giantsinner_ko.html">C-4.1.02 · 거대 행성과 내부 천체</a> · <a href="enc_waterline_ko.html">C-4.1.05 · 선을 넘어 빠져나간 물의 양</a> · <a href="enc_mercury_en.html">C-4.1.08 · 수성: 증발한 거인</a>.</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Pearl, J. C., &amp; Conrath, B. J. (1991). The albedo, effective temperature, and energy balance of Neptune, as determined from Voyager data. Journal of Geophysical Research, 96(S01), 18921–18930. <a href="https://doi.org/10.1029/91JA01087" rel="noopener">doi.org/10.1029/91JA01087</a></li><li>Mankovich, C., Marley, M. S., Fortney, J. J., &amp; Movshovitz, N. (2019). Cassini ring seismology as a probe of Saturn's interior. I. Rigid rotation. The Astrophysical Journal, 871, 1. <a href="https://doi.org/10.3847/1538-4357/aaf798" rel="noopener">doi.org/10.3847/1538-4357/aaf798</a></li><li>Batygin, K. (2018). On the terminal rotation rates of giant planets. The Astronomical Journal, 155, 178. <a href="https://doi.org/10.3847/1538-3881/aab54e" rel="noopener">doi.org/10.3847/1538-3881/aab54e</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="coreengine" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
