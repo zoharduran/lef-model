@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>극 충돌구 사이의 간격 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-1.3.34: 가장 가까운 이웃까지 거리의 새 확인 — 극에서 거리가 더 짧고(36.6에 비해 34.6 km), 충돌구는 무작위 흩뿌림보다 질서 있으며, 두 극에서 같고, 선호 방향이 없다 — 모든 쪽에서 닫힐 때처럼." name="description"/>
+<link href="https://lef-model.com/enc_cspacing_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_cspacing_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_en.html" hreflang="x-default" rel="alternate"/><meta content="2ae4e2824a6c708b" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-1.3.34</span> · <a href="LEF_enc_cspacing_KO.pdf">PDF</a> · <a href="enc_cspacing_he.html" hreflang="he">עברית</a> · <a href="enc_cspacing_en.html" hreflang="en">English</a> · <a href="enc_cspacing_es.html" hreflang="es">Español</a> · <a href="enc_cspacing_ru.html" hreflang="ru">Русский</a> · <a href="enc_cspacing_ja.html" hreflang="ja">日本語</a> · <a href="enc_cspacing_zh.html" hreflang="zh">中文</a> · <a href="enc_cspacing_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_cspacing_fr.html" hreflang="fr">Français</a> · <a href="enc_cspacing_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 달 · 충돌구</p>
+<h1>극 충돌구 사이의 간격: 거리, 배열, 방향</h1>
+<p>수수께끼 항목 · C-1.3.34 · 11.27의 확인(Wang &amp; Wu 목록)과 11.6, 11.17의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_cspacing_KO.pdf">PDF로 읽기</a><a href="LEF_enc_cspacing_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 1. 달 → 1.3 충돌구와 극 → 극 충돌구 사이의 간격 · 이야기 속에서: <a href="enc_story_ko.html#c10">A-10</a>에서 <a href="enc_story_ko.html#c15">A-15</a>까지</p></div>
+</section>
+<section><span class="lab">01 · 수수께끼</span><h2>수수께끼</h2>
+<p>거기 표면이 닫힐 때 극의 충돌구가 붐볐다면, km²당 그 수만 커지는 것이 아니다 — 각 충돌구에서 가장 가까운 이웃까지의 거리도 짧아져야 한다. 그리고 극에서처럼 모든 방향에서 닫힘이 일어났다면, 가장 가까운 이웃은 방향을 선호하지 않아야 한다. 충돌구 세기는 이것을 시험하지 않는다. 거리 측정이 시험한다. 거리는 무엇을 말해 주는가?</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<p>이 항목의 모든 수는 이 항목을 위해 수행된 새 확인에서 온다. Wang &amp; Wu(2021) 목록, 지름 20 km 이상 충돌구, 달의 바다와 SPA 분지를 뺀 뒤. 극 모자 — 60° 이상. 띠 — ±15°(확인, 2026.11.27). 논문 7은 이 확인을 열린 과제로 정의했다.</p>
+<ul>
+<li><strong>충돌구 수:</strong> 모자에서 381만 3천 km² 위에 925개 — 100만 km²당 242.6. 띠에서 762만 2천 km² 위에 1,441개 — 189.1. 비 1.28.</li>
+<li><strong>가장 가까운 이웃까지의 중앙 거리:</strong> 모자에서 34.6 km, 띠에서 36.6 km — 비 0.946(<bdi dir="ltr">0.902~0.997</bdi>). 극의 거리가 더 짧다.</li>
+<li>밀도만으로는 0.883의 비가 기대될 것이다. 정확히 같은 넓이에서, 같은 마스크 구멍과 같은 밀도로 무작위 흩뿌림을 시뮬레이션하면: 모자에서 30.5 km(± 0.8), 띠에서 35.2 km(± 0.7) — 비 0.866.</li>
+<li><strong>측정된 거리 대 무작위 흩뿌림의 거리의 비:</strong> 모자에서 1.14, 띠에서 1.04. 북쪽 모자에서 1.14, 남쪽 모자에서 1.14. 극에서 충돌구는 무작위 흩뿌림보다, 그리고 띠보다 더 고르게 퍼져 있다.</li>
+<li><strong>지름 40 km 이상 충돌구:</strong> 거리 비 1.006(<bdi dir="ltr">0.908~1.079</bdi>), 밀도만으로는 0.86일 것이다. 지름 60 km 이상 충돌구: 0.991(<bdi dir="ltr">0.864~1.104</bdi>), 기대 0.828에 비해.</li>
+<li><strong>가장 가까운 이웃으로의 방향:</strong> 모자에서 — 33%는 자오선을 따라(그로부터 30° 안), 33%는 위선을 따라, 비 0.99(<bdi dir="ltr">0.85~1.17</bdi>). 60°~75° 띠에서 — 1.01. 위도 30°~60°에서 — 1.00. 띠에서 — 1.06(<bdi dir="ltr">0.94~1.21</bdi>). 어디서도 선호 방향이 없다.</li>
+<li><strong>겹침:</strong> 모자에서 충돌구의 56%가 반지름의 합보다 이웃에 가깝다 — 곧 테두리가 닿거나 겹친다. 띠에서 52%.</li>
+</ul>
+</section>
+<section><span class="lab">03 · 비유</span><h2>비유: 줄어드는 광장의 우산 든 군중</h2>
+<p>사람들이 넓은 광장에 흩어져 서 있고, 각자 펼친 우산을 들고 있다. 그 둘레로 울타리가 천천히, 모든 쪽에서 좁혀 오기 시작한다. 사람들은 서로 가까워진다 — 가장 가까운 이웃까지의 거리가 줄어든다. 그러나 큰 우산을 든 사람은 다른 사람만큼 가까이 갈 수 없다. 우산끼리 부딪친다. 끝에 군중은 더 빽빽하지만 더 질서 있기도 하다 — 거의 격자처럼. 그리고 울타리가 모든 쪽에서 좁혀 왔으므로, 사람들이 다른 방향보다 더 붐비는 방향은 없다.</p>
+</section>
+<section class="slbox"><span class="lab">04 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>가장 가까운 이웃까지의 거리는 점들이 무작위로 흩어졌는지, 뭉쳤는지, 질서 있는지 시험하는 잘 알려진 도구다(Clark &amp; Evans 1954). 충돌구로 조밀한 표면은 더 질서 있게 된다. 새 충돌구가 그것과 겹치는 오래된 것을 지우기 때문이다.</li>
+<li>받아들여진 연구에서는 극의 붐빔이 없으므로, 거기 거리가 더 짧을 이유가 없다.</li>
+<li>목록, 마스크, 가장 가까운 이웃 방법은 과학 문헌에서 가져온다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li>LEF 모델에서 거리가 더 짧은 것은 표면이 극 쪽으로 — 모든 자오선이 거기서 만나므로 모든 방향에서 — 닫혔기 때문이다(2026.11.17).</li>
+<li>그리고 물질은 그 전에 고른 흩뿌림으로 내려앉았다(2026.11.6).</li>
+<li>새로운 것: 확인 자체 — 거리, 배열, 방향 — 를 극 대 띠에서, 마스크 구멍을 고려한 시뮬레이션과 함께.</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 닫힘은 이웃을 가깝게 한다</h3>
+<p>편평화의 완화 동안 극의 표면이 닫힐 때, 충돌구는 지각의 단단한 타일 위에 실려 갔고, 그 사이의 틈이 줄었다(C-1.3.29). 기대되는 결과: 가장 가까운 이웃까지의 더 짧은 거리. 그리고 실제로 이것이 측정되었다 — 36.6에 비해 34.6 km.</p>
+<h3>2. 그러나 밀도만이 말하는 것보다 적게</h3>
+<p>밀도로부터 극의 거리는 12%~13% 짧아야 한다. 그것은 약 5%만 짧다. 그 차이는 배열에서 온다. 극에서 충돌구는 무작위 흩뿌림보다 질서 있다 — 띠의 1.04에 비해 1.14.</p>
+<h3>3. 왜 더 질서 있는가 — 두 해석</h3>
+<p>한 해석: 극에는 상대적으로 큰 충돌구가 더 많고(C-1.3.30), 큰 충돌구는 "자리를 차지한다" — 너무 가까이 내려앉은 충돌구는 그것을 지우거나 자신이 지워진다. 둘째 해석: 표면이 아주 조밀하면 포화에 이르고, 겹치는 충돌구가 지워진다 — 그리고 이것이 그것을 질서 있게 한다. 두 해석 모두 받아들여진 연구와 모델에 맞는다. 이 확인은 그 사이를 정하지 않는다.</p>
+<h3>4. 큰 충돌구 가운데 — 같은 거리</h3>
+<p>지름 40과 60 km 이상 충돌구 가운데서는, 극에서 더 붐비는데도 이웃까지의 거리가 극과 띠에서 거의 같다. 여기서는 크기가 정한다. 이 크기의 충돌구는 서로 거의 닿으며, 그 사이의 거리는 주로 그 크기로 정해진다.</p>
+<h3>5. 방향 없음 — 모든 쪽에서 닫힐 때처럼</h3>
+<p>극의 붐빔은 방향의 문제다. 극은 모든 자오선이 거기서 만나므로 모든 쪽에서 넓이를 받는다(2026.11.17). 닫힘이 한 방향으로만 일어났다면 이웃은 주로 그 방향으로 가까워졌을 것이다. 확인은 선호를 보이지 않는다. 자오선을 따라 33%, 위선을 따라 33%. 이것은 모든 쪽에서의 같은 닫힘에 맞는다.</p>
+<h3>6. 두 극 — 같은 배열</h3>
+<p>북과 남에서 정확히 같은 비 — 1.14 — 가 얻어진다. 모델이 북과 남 사이에서 대칭인 과정에 요구하는 대로(C-1.3.31).</p>
+</section>
+<section><span class="lab">07 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>무작위 흩뿌림에서 가장 가까운 이웃까지의 평균 거리(Clark &amp; Evans). 무작위 흩뿌림의 중앙값은 더 작다 — 0.5 대신 약 0.47 — 그러나 극과 띠 사이의 비는 어느 쪽이든 같으므로, 중앙값의 비교는 유효하게 남는다:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≈</mo><mfrac><mn>0.5</mn><msqrt><mi>ρ</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">r\approx\frac{0.5}{\sqrt{\rho}}</annotation></semantics></math></span></div></div>
+<p>밀도에서 기대되는 거리 비:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>r</mi><mtext>poles</mtext></msub><msub><mi>r</mi><mtext>belt</mtext></msub></mfrac><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>ρ</mi><mtext>poles</mtext></msub><msub><mi>ρ</mi><mtext>belt</mtext></msub></mfrac><mo fence="true">)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{r_{\text{poles}}}{r_{\text{belt}}}=\left(\frac{\rho_{\text{poles}}}{\rho_{\text{belt}}}\right)^{-1/2}</annotation></semantics></math></span></div></div>
+<p>두 점 사이 구 위의 거리, Δσ는 그 사이의 각:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>R</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">s=R\,\Delta\sigma</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<ul>
+<li>극에서 가장 가까운 이웃까지의 더 짧은 거리.</li>
+<li>극에서 더 고른 배열, 두 극에서 같음.</li>
+<li>선호 방향 없음 — 모든 쪽에서의 닫힘.</li>
+</ul>
+</section>
+<section><span class="lab">09 · 무엇이 반증하는가</span><h2>무엇이 해석을 반증하며, 무엇이 아직 열려 있는가?</h2>
+<ul>
+<li><strong>반증하는 것:</strong> 극에서 더 긴 거리. 또는 모자에서 한 방향에 대한 강한 선호.</li>
+<li><strong>열린 문제:</strong> 닫힘이 두 방향에서 같지 않을 수 있는 60°~75° 띠에 대해 모델이 무엇을 예측하는지 정확히 계산하기. Robbins 목록에서 확인을 되풀이하기. 크기에서 생긴 배열을 포화에서 생긴 배열과 가르기 — 실제 크기의 충돌구가 내려앉아 서로 지우는 시뮬레이션에서. 확인은 예비적이며, 결론이 아니라 확인으로 표시된다.</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 검증</span><h2>예측, 검증, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>검증:</strong> 포화 규칙성을 압축에서 가르기 위해, 충돌구 지름과 지움을 포함하는 영 모델.</li>
+<li><strong>반증하는 것:</strong> 압축 없이 포화만의 모델이 극의 밀도와 간격을 모두 재현한다면.</li>
+</ul>
+</section>
+<section><span class="lab">10 · 실험 상자</span><h2>실험 상자: 직접 계산해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 밀도는 거리에 대해 무엇을 말하는가</span><p>밀도만으로는 거리에 대해 무엇을 말하는가? 밀도 비는 242.6 / 189.1 ≈ 1.28. 흩뿌림이 비슷하면 거리는 밀도의 제곱근에 반비례해 변한다. 1.28^(−½) ≈ 0.88 — 극의 거리는 12% 짧아야 한다. 측정: 34.6 / 36.6 ≈ 0.95 — 5%만 짧다. 그리고 무작위 흩뿌림 공식으로, 100만 km²당 242.6의 밀도에서: 0.5 / √(242.6 × 10⁻⁶) ≈ 32 km — 측정된 34.6보다 작다.</p></div>
+</section>
+<section><span class="lab">11 · 요약 표</span><h2>요약 표</h2>
+<div class="tw"><table class="lab"><tr><th>척도</th><th>값</th><th>출처</th></tr><tr><td>충돌구: 모자 / 띠</td><td>925 / 1,441</td><td>확인, 2026.11.27</td></tr><tr><td>밀도: 모자 / 띠</td><td>100만 km²당 242.6 / 189.1 — 1.28</td><td>확인, 2026.11.27</td></tr><tr><td>이웃까지의 중앙 거리: 모자 / 띠</td><td>34.6 / 36.6 km — 0.946 (<bdi dir="ltr">0.902~0.997</bdi>)</td><td>확인, 2026.11.27</td></tr><tr><td>밀도로부터 / 마스크를 넣은 시뮬레이션으로부터의 기대</td><td>0.883 / 0.866</td><td>확인, 2026.11.27</td></tr><tr><td>무작위에 대한 측정: 모자 / 띠 / 북 / 남</td><td>1.14 / 1.04 / 1.14 / 1.14</td><td>확인, 2026.11.27</td></tr><tr><td>40 km 이상: 거리 비 / 기대</td><td>1.006 (<bdi dir="ltr">0.908–1.079</bdi>) / 0.86</td><td>확인, 2026.11.27</td></tr><tr><td>60 km 이상: 거리 비 / 기대</td><td>0.991 (<bdi dir="ltr">0.864–1.104</bdi>) / 0.828</td><td>확인, 2026.11.27</td></tr><tr><td>이웃의 방향, 자오선 대 위선: 모자 / 띠</td><td>0.99 (<bdi dir="ltr">0.85–1.17</bdi>) / 1.06 (<bdi dir="ltr">0.94–1.21</bdi>)</td><td>확인, 2026.11.27</td></tr><tr><td>닿거나 겹치는 테두리: 모자 / 띠</td><td>56% / 52%</td><td>확인, 2026.11.27</td></tr><tr><td>242.6에서 무작위 흩뿌림의 거리</td><td>약 32 km</td><td>계산, 2026.11.27</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 링크와 다음</span><h2>링크와 다음으로 가는 문</h2>
+<ul>
+<li><strong>이야기 속에서:</strong> <a href="enc_story_ko.html#c10">A-10</a> · 단계 4 · 둥글어짐; <a href="enc_story_ko.html#c12">A-12</a> · 단계 5 · 방출; <a href="enc_story_ko.html#c15">A-15</a> · 단계 8 · 오늘.</li>
+<li><strong>관련 개념:</strong> <a href="enc_rounding_ko.html">B-3.10 · 바깥으로 둥글게, 편평하게, 안쪽으로</a>.</li>
+<li><strong>가까운 수수께끼:</strong> <a href="enc_polescrowded_ko.html">C-1.3.23 · 붐비는 극</a> · <a href="enc_ctwolayer_ko.html">C-1.3.29 · 두 층의 지각</a> · <a href="enc_csizeclock_ko.html">C-1.3.30 · 기하학적 시계로서의 지름 순서</a> · <a href="enc_cnorthsouth_ko.html">C-1.3.31 · 북 대 남</a>.</li>
+<li><strong>검증:</strong> <a href="enc_pubdata_en.html">D-2.06 · 공개 자료</a>.</li>
+<li><strong>다음으로 가는 문:</strong> 극의 충돌구는 붐비고 질서 있다. 그러나 그것들은 띠의 것보다 얕기도 하다 — 왜인가? <a href="enc_cshallow_en.html">C-1.3.35 · 극의 얕은 충돌구</a>.</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper07_ko.html">논문 7 · 극지방</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wang, Y., Wu, B., Xue, H., Li, X., &amp; Ma, J. (2021). An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis. Journal of Geophysical Research: Planets, 126, e2020JE006728. <a href="https://doi.org/10.1029/2020JE006728" rel="noopener">doi.org/10.1029/2020JE006728</a></li><li>Clark, P. J., &amp; Evans, F. C. (1954). Distance to nearest neighbor as a measure of spatial relationships in populations. Ecology, 35, 445–453. <a href="https://doi.org/10.2307/1931034" rel="noopener">doi.org/10.2307/1931034</a></li><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1–2 km. Journal of Geophysical Research: Planets, 124, 871–892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="cspacing" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
