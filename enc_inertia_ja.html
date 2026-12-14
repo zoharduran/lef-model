@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>慣性モーメント — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-1.15：慣性モーメント、すなわち質量の分布に応じて、天体の自転を変えることがどれほど難しいか。バレリーナ効果：内側へ動く質量は自転を速め、外側へ動く質量は遅くする。洋梨体は遅くし、核は速め、両者の相殺が一日を定める。" name="description"/>
+<link href="https://lef-model.com/enc_inertia_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_inertia_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_inertia_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="x-default" rel="alternate"/><meta content="4d551c4ec918443b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-1.15</span> · <a href="LEF_enc_inertia_JA.pdf">PDF</a> · <a href="enc_inertia_he.html" hreflang="he">עברית</a> · <a href="enc_inertia_en.html" hreflang="en">English</a> · <a href="enc_inertia_es.html" hreflang="es">Español</a> · <a href="enc_inertia_ru.html" hreflang="ru">Русский</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 基本概念</p>
+<h1>慣性モーメント：バレリーナ効果</h1>
+<p>基本概念の項目 · B-1.15 · 論文1、2、11に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 1. 持ち上げる力 → 慣性モーメント · 物語の中では：<a href="enc_story_ja.html#c6">段階0（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>慣性モーメントは、天体の自転を変えることがどれほど難しいかを測る。それは質量の量だけでなく、質量が自転軸に対してどこにあるかにも依存する。軸からの距離は2乗で効くので、2メートル離れた1キログラムは、1メートル離れた1キログラムの4倍、自転にとって「重い」。外部のトルクがなければ天体の角運動量は保存される。そのため質量が内側へ動けば天体は速く回り、外側へ動けば遅くなる。これが「バレリーナ効果」である。踊り手やスケーターは、腕を引き寄せると速く回り、広げると遅くなる。</p>
+<p>LEFモデルでは、バレリーナ効果は中心的な道具である。洋梨体は質量を外へ動かして地球を遅くし、集中していく核は質量を内へ動かして地球を速める。二つの動きは同じ天体の中で同時に働き、慣性モーメントは両者を一つの収支に結びつけることを可能にする言葉である。</p>
+<ul>
+<li><strong>用語 — 慣性モーメント（I）：</strong>すべての質量のそれぞれに、自転軸からの距離の2乗を掛けて足し合わせたもの。それは質量の分布を記述し、天体が静止していても存在する。</li>
+<li><strong>用語 — 慣性モーメント係数（k）：</strong>Iを質量と半径の2乗の積で割った無次元の数。一様な球では0.4であり、質量が中心に集中しているとそれより小さく、外側にあると大きい。</li>
+<li><strong>用語 — 角運動量：</strong>天体の「回転の量」。慣性モーメントに自転速度を掛けたもの。外部のトルクがなければ保存される。</li>
+</ul>
+<p>この項目は次の問いを扱う。慣性モーメントとバレリーナ効果とは何か。形、密度、空隙はそれをどう変えるのか。それは惑星の内部について何を明らかにするのか。そしてそれは洋梨体と分化の間に若い地球の一日の長さをどう定めるのか。</p>
+<p>この項目は、相殺そのものとその計算（項目B-1.19とB-1.20を参照）、自転速度とその減速（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）、分化（項目<a href="enc_sorting_ja.html">B-1.10</a>を参照）、共回転線（項目<a href="enc_corotation_en.html">B-2.02</a>を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li><strong>惑星の慣性モーメント係数は、二種類の測定の組み合わせから推定される：</strong>自転軸の運動（歳差、すなわち軸のゆっくりした首振り、章動、秤動）と重力場である。こうして、太陽と月がそれに及ぼす既知のトルクに天体がどう応答するかが確かめられる（Williams, 1994）。太陽からの距離の順の値は下の表にある。</li>
+<li><strong>地球：</strong>0.3307。質量は中心の鉄の核に強く集中している。</li>
+<li><strong>水星：</strong>MESSENGERのデータから二つの異なる測定がある。電波追跡から0.333 ± 0.005（Genova et al., 2019）、レーザー高度計の測定から0.343 ± 0.006（Bertone et al., 2021）。方法の間の隔たりはまだ解決していない。</li>
+<li><strong>金星：</strong>0.337 ± 0.024。2021年に初めて、自転軸の歳差のレーダー測定から測定された（Margot et al., 2021）。</li>
+<li><strong>月：</strong>0.3931。一様な球に非常に近い。その核はごく小さい（Williams et al., 2014、GRAILとレーザーのデータ）。</li>
+<li><strong>火星：</strong>約0.364。インサイトの電波追跡から（Le Maistre et al., 2023）。</li>
+<li><strong>巨大惑星：</strong>木星は約0.264、土星は約0.218。ジュノーとカッシーニの重力場から内部モデルが予測する値である（Militzer and Hubbard, 2023）。天王星と海王星では係数はまだ測定されておらず、モデルは約<bdi dir="ltr">0.225–0.229</bdi>と約<bdi dir="ltr">0.234–0.239</bdi>を与える（Movshovitz and Fortney, 2022）。</li>
+<li><strong>フィギュアスケートではこの効果を直接見ることができる：</strong>腕を引き寄せるスケーターは、回転を何倍にも速める。</li>
+<li><strong>今日の地球におけるバレリーナ効果：</strong>融ける氷河と氷床は、軸の近く（極）から赤道に近い海洋へ水を動かす。慣性モーメントは増え、一日は長くなる。2000年以降、100年あたり約1.33ミリ秒で、20世紀のどの時期よりも大きい。高排出のシナリオでは、2100年までにこの効果は100年あたり2.62 ± 0.79ミリ秒に達し、月の潮汐による減速を上回るかもしれない（Kiani Shahvandi et al., 2024）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li><strong>定義：</strong>慣性モーメントは、質量のそれぞれに軸からの垂直距離の2乗を掛けて足し合わせたものである。そのため縁にある小さな質量が、軸の近くの大きな質量より自転に影響することがある。小さな質量をある距離から別の距離へ動かすと、それが起こす変化は、その質量に距離の2乗の差を掛けたものである。そのため惑星から上がっていく物質の計算では、それがどこから来てどこに着いたかの両方を知る必要がある（OpenStax, 2016）。</li>
+<li><strong>角運動量の保存：</strong>角運動量が保存されるのは外部のトルクがないときであって、必ずしも外部の力がないときではない。中心を通る線に沿って働く力は、角運動量を変えずに天体を動かすことができる。だからこそバレリーナ効果は、外部の重力のない宇宙でも働く。</li>
+<li><strong>速さと一日：</strong>慣性モーメントが10%減り、角運動量が保存されるなら、一日はちょうど10%短くなり、自転速度は11.1%増える（それは一日の逆数だからである）。I そのものではなく係数kについて言うときは、これは質量と半径が変わらない場合にだけ成り立つ。すべての距離が一様に10%増えると、Iは21%増え、一日は21%長くなる。</li>
+<li><strong>エネルギー：</strong>バレリーナが腕を引き寄せると、その回転エネルギーは増える。その増加分は、遠心力に逆らって腕を内側へ引くときに筋肉がする仕事から来る。惑星では重力がこの役を果たす。内側へ沈む鉄は重力エネルギーを放出し、その一部はより速い自転に、一部は熱になる。そのため自転の変化の計算には二つの収支が必要である。角運動量の収支とエネルギーの収支である。</li>
+<li><strong>係数が明らかにすること：</strong>惑星の質量は密度×半径の2乗に、慣性モーメントは密度×半径の4乗に依存する。そのため外側の層は慣性モーメントの中ではるかに重く効く。一様な球では、半径の内側半分は質量の12.5%を含むが、慣性モーメントの3.1%しか含まない。そして半径の外側20%は質量の48.8%と慣性モーメントの67.2%を含む。</li>
+<li><strong>情報の限界：</strong>質量と慣性モーメントは二つの数にすぎず、いくつもの異なる内部構造が両方を与えうる。核の大きさとその組成を知るには、それらをさらなる測定、すなわち潮汐応答、地震学、章動と組み合わせる。</li>
+<li><strong>密度、集中、分化は三つの異なるものである：</strong>平均密度は質量を体積で割ったもの。慣性モーメントは質量がどこにあるかを語る。分化は物質の間の分離である。一様な組成の球でさえ深部では圧縮されているので、「未分化」は正確に k = 0.4 を意味しない。その値は完全に一様な密度の球のものである。</li>
+<li><strong>歴史：</strong>早くも1963年にWiseは、核の形成が地球を分裂まで速めたと提案した。効果の大きさは初期状態と速さに依存するので、あらかじめわかる単一の数はない（項目<a href="enc_centrifugal_ja.html">B-1.12</a>を参照）。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 形 · 密度 · 穴</span><h2>形、密度、空隙</h2>
+<ul>
+<li><strong>同じ質量、同じ外半径 — 異なる形：</strong>中身の詰まった一様な球0.400、薄い一様な円板（それに垂直な軸のまわり）0.500、薄い球殻0.667、薄い輪1。質量が軸から遠くにあるほど、係数は大きい（OpenStax, 2016）。</li>
+<li><strong>円板とバレリーナ：</strong>バレリーナがどれだけ速くなるかは、変化の前と後の慣性モーメントの比に依存し、形そのものには依存しない。軸からのすべての距離が同じ比で縮むなら、球でも円板でも慣性モーメントはその比の2乗だけ減り、自転は同じだけ速くなる。</li>
+<li><strong>扁平さ：</strong>軸に平行に（極から下へ）動く物質は、慣性モーメントへの寄与を変えない。横へ、赤道の方へ広がる物質はそれを増やす。一様な扁平な球では、軸まわりの慣性モーメントは赤道半径だけに依存する。体積が保存されて赤道が広がるなら、慣性モーメントは増える。</li>
+<li><strong>穴のあいた板：</strong>穴をあけると質量が取り除かれるので、慣性モーメントは減る。同じ力で板はより速く回る。軸から遠い穴は、近い穴より大きくそれを減らす。しかしここにはいくつもの異なる実験があり、それぞれで結果は異なる。下の表を参照。</li>
+<li><strong>係数kと慣性モーメントは同じものではない：</strong>穴は常にIを減らすが、k、すなわち大きさに対する質量の分布は、穴の位置によって変わる。中心の穴は質量を軸から遠くに残し、kは増える（天体は殻や輪に似てくる）。縁の穴は残る質量を集中させ、kは減る。至るところに一様にある穴はkを変えない。</li>
+<li>回転する天体を去る物質は、その角運動量を持ち去る。天体と共に回っていた部分がきれいに離脱すると、残りの自転はほとんどそのままである。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>バレリーナ効果は初めからモデルの一部である：</strong>各段階で、自転速度と慣性モーメントの変化を確かめ、それがその段階に関係するかどうかを確かめなければならない。</li>
+<li><strong>双方向の循環：</strong>速く自転する天体では、自転そのものが物質を外へ広げ、広がった物質は自転を遅くする。若い地球では、速い自転が洋梨体を築くのを助け、伸びていく洋梨体は慣性モーメントを増やし、減速がさらなる伸長を抑える。</li>
+<li><strong>誰が誰を引き起こすのか：</strong>バレリーナでも、誰が誰を引き起こすのかは言えない。彼女が腕を広げるのか、回転が腕を広げるのか。それは見方の問題である。そして重力がなくても、腕を引き寄せると回転は速くなる。</li>
+<li><strong>何よりも先に自転：</strong>バレリーナと同じように、まだまとまっておらず完全にかけらであった地球でも、自転は分化の前、集中した重力ができる前から、それをまとめた。つまり角運動量は、物質がまだ散らばっているとき、核ができる前、天体が形をとる前からすでに存在し、自転は最初の瞬間から秩序づけに加わっている。</li>
+<li><strong>形と密度が決める：</strong>球ではなく円板のように平らなバレリーナは、遅くなる度合いが小さい。そして密度が低く空洞の多い天体は「バレリーナらしさが小さい」。穴のあいた板のように。最終的に決めるのは、変化の後の慣性モーメントと前の慣性モーメントの比である。軸の近くから質量を取り除くことは、縁から取り除くこととは異なる効果をもつ。</li>
+<li><strong>相殺：</strong>伸びていく洋梨体は質量を外へ動かして遅くし、秩序づいていく核は質量を内へ動かして速める。洋梨体だけなら共回転線を外へ動かしていたであろう。分化を考慮すると、バレリーナは相殺される。核は同時に秩序づくので、一日は約5.7時間であるはずだ。ここには伸長と収縮の両方があったからである（項目<a href="enc_offset_en.html">B-1.19</a>を参照）。</li>
+<li><strong>線はバレリーナと共に動く：</strong>共回転線は境界線であるが、状況、すなわちバレリーナや分化と共に動くことができる。それは受け身の線であるだけでなく、能動的な役者である。洋梨体が線に達したとき、線を越えた部分は離脱し、洋梨体を引いて伸ばし続ける質量は残らず、洋梨体は戻った。</li>
+<li><strong>線がもっと遠かったら何が起きたか：</strong>線がわずかに遠かったなら、月は、乾燥、分化、自転の減速のために、その質量のすべてと共に地球へ戻っていたであろう。それは巨大な大陸を加え、地球の顔を変えていたであろう。</li>
+<li>洋梨体の揺れは速かった。洋梨体は戻り、バレリーナの効果は相殺されたからである。</li>
+<li><strong>先端の遅れ：</strong>洋梨体の先端は、バレリーナのために地球の自転より遅れた可能性がある。そのため月の出発点は東により近く、西の環太平洋火山帯から非常に遠い。軸から遠ざかって角運動量を保つ物質は天体より遅く回るので、先端は遅れることがあり、蓄積した遅れは地図上の起源の場所をずらしうる。</li>
+<li>分化は自転を速めるのであって、減速の原因ではない（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. ほぼ一様な球</h3>
+<p>初め、地球は混ざっていて未分化である。質量はほぼ一様に広がり、kは0.4に近い。それは5.5時間に1回自転し、すでにすべての角運動量をもっている。</p>
+<h3>2. 洋梨体 — 腕が開く</h3>
+<p>自転と非対称な質量が一つの隆起を築き、内部の圧力がそれを養い、それは緯度22から外へ伸びる。外へ動く質量は慣性モーメントを増やす。角運動量は保存されるので、地球は遅くなる。洋梨体だけなら、一日を5.50時間から6.44時間へ延ばしていたであろう（論文2）。</p>
+<h3>3. 核 — 腕が閉じる</h3>
+<p>同時に鉄は中心へ沈み、核は自らを秩序づける。内側へ動く質量は慣性モーメントを減らし、放出された重力エネルギーの一部はより速い自転になる。核の集中（外側より2倍密な内側の層）を洋梨体に加えると、解放の瞬間の一日は洋梨体だけの場合より0.67時間短い。</p>
+<h3>4. 相殺</h3>
+<p>二つの過程は共に働き、ほとんど互いを打ち消す。解放の瞬間の一日は5.77時間で、5.5に比べてわずか約15分の延長である。そのため共回転線はほとんど動かず、中心から約16,300 kmにとどまる（項目B-1.19とB-2.02を参照）。</p>
+<h3>5. 解放</h3>
+<p>洋梨体の先端の物質は、付着している間も角運動量を運んでいた。離脱の瞬間、角運動量は生み出されるのではなく、再分配されるだけである。地球自身の自転、月自身の自転、そして互いのまわりの二つの運動に。</p>
+<h3>6. 解放の後</h3>
+<p>月は去り、その角運動量は軌道へ移る。地球はゆっくり分化し続け、その慣性モーメント係数は今日の値0.3307へ向かって減り続ける。</p>
+<h3>表：太陽系の慣性モーメント係数</h3>
+<div class="tw"><table class="lab"><tr><th>天体</th><th>慣性モーメント係数</th><th>数の背後にあるもの</th><th>それが意味すること</th></tr><tr><td>一様な球（基準）</td><td>0.400</td><td>数学的計算</td><td>質量は一様に広がっている</td></tr><tr><td>水星</td><td>0.333 ± 0.005 / 0.343 ± 0.006</td><td>MESSENGER：電波 / レーザー</td><td>大きさに比べて非常に大きな核。方法の間に隔たり</td></tr><tr><td>金星</td><td>0.337 ± 0.024</td><td>レーダーによる歳差、2021年</td><td>核がある。不確かさが大きい</td></tr><tr><td>今日の地球</td><td>0.3307</td><td>歳差と重力場</td><td>高度に分化している</td></tr><tr><td>月</td><td>0.3931</td><td>GRAILとレーザー</td><td>ほぼ一様。小さな核</td></tr><tr><td>火星</td><td>約0.364</td><td>インサイト</td><td>大きいが密度の低い核</td></tr><tr><td>木星</td><td>約0.264</td><td>ジュノーからのモデル</td><td>強く中心に集中</td></tr><tr><td>土星</td><td>約0.218</td><td>カッシーニからのモデル</td><td>最も集中している</td></tr><tr><td>天王星</td><td>約<bdi dir="ltr">0.225–0.229</bdi></td><td>モデル。測定されていない</td><td>強く集中</td></tr><tr><td>海王星</td><td>約<bdi dir="ltr">0.234–0.239</bdi></td><td>モデル。測定されていない</td><td>天王星よりわずかに集中が弱い</td></tr></table></div>
+<h3>表：同じ質量、同じ外半径 — 異なる形</h3>
+<div class="tw"><table class="lab"><tr><th>形</th><th>慣性モーメント係数</th><th>質量はどこにあるか</th></tr><tr><td>中身の詰まった一様な球</td><td>0.400</td><td>体積全体を満たす</td></tr><tr><td>薄い一様な円板</td><td>0.500</td><td>平面に広がる</td></tr><tr><td>薄い球殻</td><td>0.667</td><td>殻の上</td></tr><tr><td>薄い輪</td><td>1.000</td><td>すべて軸からの半径の位置に</td></tr></table></div>
+<h3>表：穴のあいた板 — 四つの異なる実験</h3>
+<div class="tw"><table class="lab"><tr><th>何を変えるか</th><th>慣性モーメントに何が起こるか</th></tr><tr><td>形を変えずに、どこでも同じ比で密度を下げる</td><td>Iと質量は共に減る。係数kは変わらない</td></tr><tr><td>同じ質量のまま、物質を中心から縁へ動かす</td><td>Iは増える。天体はより遅く回る（バレリーナ効果）</td></tr><tr><td>穴をあける — 質量を取り除く</td><td>Iは減る。穴が軸から遠いほど大きく</td></tr><tr><td>質量を保ったまま天体を膨らませる（泡）</td><td>Iは大きさの2乗で増える</td></tr></table></div>
+<h3>表：LEFモデルの若い地球、分化の程度による（内側の層は半径の55%まで）</h3>
+<div class="tw"><table class="lab"><tr><th>内側の層が密である倍率</th><th>慣性モーメント係数</th><th>解放の瞬間の一日</th><th>共回転線</th></tr><tr><td>1（未分化）</td><td>0.400</td><td>6.44時間</td><td>17,569 km</td></tr><tr><td>1.5</td><td>0.379</td><td>6.08時間</td><td>16,907 km</td></tr><tr><td>2（採用された状態）</td><td>0.360</td><td>5.77時間</td><td>16,331 km</td></tr><tr><td>2.5</td><td>0.344</td><td>5.51時間</td><td>15,827 km</td></tr><tr><td>3</td><td>0.330</td><td>5.27時間</td><td>15,382 km</td></tr></table></div>
+<p>最初の表は太陽からの距離の順に並んでいる。値はまったく同じ仕方で定義されているわけではない。月では固体部分の慣性モーメントが平均半径で規格化され、木星と土星では赤道半径で規格化され、巨大惑星ではモデルの予測である。それらの比較は概念の比較であって、最後の桁の比較ではない。</p>
+<p>最後の表は上から下へ読む。核が密であるほど慣性モーメントは小さく、解放の瞬間の一日は短く、共回転線は近い。係数の列は二層の式から計算した（私たちが再確認した）。一日と線は論文2で洋梨体と共に計算され、項目B-1.19に詳しい。一行目は分化のない洋梨体だけ、三行目はモデルが採用する状態である。</p>
+</section>
+<section><span class="lab">07 · 検討して退けたもの</span><h2>検討して退けたもの — そしてその理由</h2>
+<ul>
+<li><strong>「分化は自転を遅くする」 — 退けた：</strong>分化は質量を内へ動かし、自転を速める。</li>
+<li><strong>「一日は洋梨体だけから計算できる」 — 退けた：</strong>洋梨体だけでは一日が長すぎ、6.44時間になる。核との相殺がなければ描像は誤る（論文2）。</li>
+<li><strong>「バレリーナでは誰が誰を引き起こすかは明らかだ」 — 退けた：</strong>彼女が広げるのか、回転が彼女を広げるのか。それは見方の問題である。保存の式は形と自転を結びつけるが、誰が始めたかは語らない。それを定めるのは力と初期条件である。</li>
+<li><strong>「角運動量は外部の力がまったくないときだけ保存される」 — 訂正した：</strong>条件は外部のトルクがないことである。だからこそバレリーナは宇宙でも、重力が天体全体をその中心へ引いているときでも働く。</li>
+<li><strong>「密度が低い天体や平らな天体は常に応答が小さい」 — 訂正した：</strong>答えはどの実験をするかに依存する。穴をあけた板は質量と慣性モーメントを失うが、同じ質量のまま膨らむ天体はより大きな慣性モーメントを得る。効果の強さを定めるのは前と後の比である。</li>
+<li><strong>「角運動量が保存されるなら回転エネルギーも保存される」 — 退けた：</strong>慣性モーメントが10%減ると、回転エネルギーは11%増える。その増加分は内部の仕事から来る。バレリーナでは筋肉、沈む鉄では重力である。</li>
+<li><strong>「kを測れば、それだけで核の大きさがわかる」 — 退けた：</strong>kは一つの数である。小さく非常に密な核と、大きくそれほど密でない核が、同じ値を与えることがある。</li>
+<li><strong>「今日の惑星の係数は、それがいつ分化したかを語る」 — 退けた：</strong>それは今日の構造を記述する。歴史を復元するには、さらなる情報と進化の記述が必要である。</li>
+<li><strong>「月の角運動量は離脱の瞬間に生み出された」 — 退けた：</strong>洋梨体の先端の物質は付着している間も角運動量を運んでいた。離脱はそれを再分配するだけである。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>解放の瞬間の地球の慣性モーメント係数は約0.355〜0.360で、一様な球と今日の地球の間にあった。0.360という値は二層モデルのものであり、洋梨体を含めた系全体の係数は項目B-1.19で計算される。</li>
+<li><strong>共回転線は質量分布の変化のたびにわずかに動く：</strong>洋梨体では外へ、核では内へ。</li>
+<li><strong>緯度22：</strong>緯度22の物質は、赤道の同じ深さの物質より軸に近く、そのため赤道での寄与の約86%を与える。洋梨体の計算はこれを考慮しなければならない。</li>
+<li><strong>未解決：</strong>洋梨体の先端が自転から遅れたかどうか、そして何度遅れたか。確かめるには、外へ向かう道筋と戻る道筋の全体に沿って速さの差を計算し、それを地図に結びつけなければならない。要件：大陸と海洋の地図はそれ以来プレートの運動によって変わっているので、環太平洋火山帯との比較は、解放の時点での源の地域の位置の復元を通して行わなければならない。</li>
+<li><strong>未解決：</strong>形（扁平さ、洋梨体）と物質の穴（泡）がバレリーナ効果を定量的にどう変えるのか。完全な計算には、形、層、自転を一緒に解く必要がある（論文14、テーマ2）。</li>
+<li><strong>未解決：</strong>洋梨体の揺れ。慣性モーメントは一つの部分にすぎない。揺れの速さは、洋梨体を元に戻す力と、運動が減衰する速さにも依存する。</li>
+<li><strong>まだ計算しなければならないこと：</strong>二層モデルの係数は再現できる。表の一日、すなわち相殺のない洋梨体の6.44時間と解放時の5.77時間は、定まった中心と半径をもつ、洋梨体の質量分布と角運動量の完全な計算を必要とする。</li>
+<li><strong>熱にできないこと：</strong>核の熱は運動を駆動し、惑星の部分の間で角運動量を移すことはできるが、孤立した惑星に新しい角運動量を生むことはできない。そのため冷却だけでは減速の一般法則にはならない。</li>
+<li><strong>離脱と残り：</strong>きれいな離脱はそれだけでは残りを速めない。去る物質がその角運動量を持ち去るからである。地球を速めるのは、質量を内へ動かす、秩序づいていく核である。</li>
+<li><strong>何が反証となるか：</strong>洋梨体の伸長と核の秩序づけの完全な組み合わせから得られる一日が、月が去るのに必要な共回転線の位置と矛盾することを示す計算。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_inertia_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">10 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_spinrate_ja.html">B-1.11 · 若い地球の自転速度とその減速</a> · <a href="enc_sorting_ja.html">B-1.10 · 分化</a> · <a href="enc_centrifugal_ja.html">B-1.12 · 遠心力</a> · B-1.19 · 相殺 · <a href="enc_corotation_en.html">B-2.02 · 共回転線</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper01_ja.html">論文1 · モデル</a></li><li><a href="paper02_ja.html">論文2 · LEF機構：原理</a></li><li><a href="paper11_ja.html">論文11 · 月の誕生</a></li><li><a href="paper14_ja.html">論文14 · 研究テーマ</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ling, S. J., Sanny, J., &amp; Moebs, W. (2016). University Physics, Volume 1, chapters 10–11 (rotation; angular momentum). OpenStax, Rice University. <a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum" rel="noopener">openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Genova, A., Goossens, S., Mazarico, E., Lemoine, F. G., Neumann, G. A., Kuang, W., et al. (2019). Geodetic evidence that Mercury has a solid inner core. Geophysical Research Letters, 46(7), 3625–3633. <a href="https://doi.org/10.1029/2018GL081135" rel="noopener">doi.org/10.1029/2018GL081135</a></li><li>Bertone, S., Mazarico, E., Barker, M. K., Goossens, S., Sabaka, T. J., Neumann, G. A., &amp; Smith, D. E. (2021). Deriving Mercury geodetic parameters with altimetric crossovers from the Mercury Laser Altimeter (MLA). Journal of Geophysical Research: Planets, 126, e2020JE006683. <a href="https://doi.org/10.1029/2020JE006683" rel="noopener">doi.org/10.1029/2020JE006683</a></li><li>Margot, J.-L., Campbell, D. B., Giorgini, J. D., Jao, J. S., Snedeker, L. G., Ghigo, F. D., &amp; Bonsall, A. (2021). Spin state and moment of inertia of Venus. Nature Astronomy, 5, 676–683. <a href="https://doi.org/10.1038/s41550-021-01339-7" rel="noopener">doi.org/10.1038/s41550-021-01339-7</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Militzer, B., &amp; Hubbard, W. B. (2023). Relation of gravity, winds, and the moment of inertia of Jupiter and Saturn. The Planetary Science Journal, 4, 95. <a href="https://doi.org/10.3847/PSJ/acd2cd" rel="noopener">doi.org/10.3847/PSJ/acd2cd</a></li><li>Movshovitz, N., &amp; Fortney, J. J. (2022). The promise and limitations of precision gravity: application to the interior structure of Uranus and Neptune. The Planetary Science Journal, 3, 88. <a href="https://doi.org/10.3847/PSJ/ac60ff" rel="noopener">doi.org/10.3847/PSJ/ac60ff</a></li><li>Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S., &amp; Soja, B. (2024). The increasingly dominant role of climate change on length of day variations. Proceedings of the National Academy of Sciences, 121(30), e2406930121. <a href="https://doi.org/10.1073/pnas.2406930121" rel="noopener">doi.org/10.1073/pnas.2406930121</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
