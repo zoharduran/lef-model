@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>硅铝在硅镁之上滑动 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-3.04：硅铝在硅镁之上滑动——自转把硅铝层沿梨形体向上推，被困的水通过压力、软化和热量润滑了边界，而顶端天体的引力把它留住；月球背面的月壳就是这样建成的。" name="description"/>
+<link href="https://lef-model.com/enc_sialslide_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_sialslide_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_en.html" hreflang="x-default" rel="alternate"/><meta content="3384809a4a087f94" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-3.04</span> · <a href="LEF_enc_sialslide_ZH.pdf">PDF</a> · <a href="enc_sialslide_he.html" hreflang="he">עברית</a> · <a href="enc_sialslide_en.html" hreflang="en">English</a> · <a href="enc_sialslide_es.html" hreflang="es">Español</a> · <a href="enc_sialslide_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 梨形体及其顶端的天体</p>
+<h1>硅铝在硅镁之上滑动：旋转的桌子与湿桌布</h1>
+<p>基本概念条目 · B-3.04 · 依据论文1、3、8和13</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 3. 梨形体及其顶端的天体 → 硅铝在硅镁之上滑动 · 在故事中：<a href="enc_story_zh.html#c8">A-08</a>至<a href="enc_story_zh.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>年轻地球的外壳由两个不同的层构成。上面是硅铝层：轻的物质，富含硅（Si）和铝（Al）。它下面是硅镁层：较重的物质，富含硅（Si）和镁（Mg）。随着梨形体向外拉长，硅铝层随之上升，逐渐与它下面的硅镁层分开，并沿着梨形体滑向其顶端——滑向在那里建造的天体。硅镁层也随它一起攀升，两者都汇聚到那颗小卫星上；之后，返回物质——斜长岩——覆盖了它们。硅铝层与硅镁层之间的边界是"润滑"的，因此滑动很容易。</p>
+</section>
+<section><span class="lab">02 · 一个意象</span><h2>意象：旋转的桌子</h2>
+<p>想象一张铺着桌布的圆桌，开始绕它的轴旋转。只要桌子转得慢，桌布就留在原地。当旋转加快时，桌布开始向外、向边缘滑动——而且是作为一整张滑动，不会撕裂。如果在桌布和桌面之间有一层薄薄的水，桌布就滑得更容易。硅铝层正是这样在硅镁层之上滑动的：自转把它沿梨形体向外推，而困在两者之间的水润滑了道路。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<p>即使在今天，在地壳已经干燥得多的情况下，整片的岩层仍会在薄的滑动面上滑动：</p>
+<ul>
+<li><strong>落基山脉中的酋长山（蒙大拿州）：</strong>约15亿年的古老岩石位于约1亿年的年轻岩石之上。这片古老的岩层作为一整片，沿着一个单一的滑动面——刘易斯逆冲断层——滑移了约80千米，到达现在的位置。</li>
+<li><strong>瑞士阿尔卑斯山的格拉鲁斯逆冲断层：</strong><bdi dir="ltr">2.5–3</bdi>亿年的岩石位于<bdi dir="ltr">3,500–5,000</bdi>万年的岩石之上，分隔它们的面在山坡上表现为一条清晰锐利的线。该地因这一现象被列为世界遗产。</li>
+<li><strong>喜马拉雅山：</strong>印度次大陆沿着一个单一的巨大滑动面滑到西藏之下；2015年尼泊尔地震就是沿这个面的一次突然滑动。</li>
+</ul>
+<p>这一现象的物理学是已知并确立的：滑动面内的流体压力使摩擦大大降低，以至于巨大的岩层可以轻易地在其上滑动（Hubbert &amp; Rubey 1959）。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>整片的地壳岩层可以在薄的面上滑动；水和流体压力使滑动变得容易；水削弱物质的结构并降低其熔化温度。</li>
+<li>在公认的研究中，这些滑动发生在地球本身之内，距离为几十到几百千米。</li>
+<li>在润滑面上滑动的机制取自地质学文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，硅铝层沿着梨形体滑动了数千千米，从地球滑到在其顶端建造的天体上。</li>
+<li>LEF增加的是：主张自转驱动硅铝层沿梨形体上行，并且它汇聚到那颗小卫星上——位于斜长岩，即返回物质的下方。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 两层，以及一个薄弱的边界</h3>
+<p>硅铝层是由硅镁层形成的：硅镁层的一部分熔化，作为轻的液体上升并在它上方凝固。因此，两层之间的边界天生就是一个薄弱的面。</p>
+<h3>2. 水在内部</h3>
+<p>在那个早期时代，地表上还没有海洋：今天的大部分水混合在物质之中。在硅铝层之下，大部分水无法逃逸。它与气体一起从深处上升，并在硅铝层的底部被挡住，就像蒸汽泡在锅的密闭盖子下面积聚一样。</p>
+<h3>3. 三种润滑</h3>
+<ul>
+<li><strong>压力：</strong>被困的水和气体从下方推着硅铝层，减小了把它压在硅镁层上的力。</li>
+<li><strong>软化：</strong>水削弱了晶体，并使熔化温度降低了几百度，因此在硅铝层的底部形成了一个薄的、部分熔化的层。</li>
+<li><strong>热量：</strong>硅铝层从上方冷却并保持刚性，而硅镁层从下方被加热并保持柔软。刚性与柔软之间的过渡恰好沿着两层之间的边界。</li>
+</ul>
+<h3>4. 是什么驱动了滑动</h3>
+<p>自转的力把硅铝层沿着梨形体向上、向外推——沿着分异的方向。在梨形体持续拉长的同时，硅铝层随之上升，与此同时逐渐与它分开并滑向顶端。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><line stroke="#ece7da" x1="80" x2="640" y1="270.0" y2="270.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="274.0">0</text><line stroke="#ece7da" x1="80" x2="640" y1="210.0" y2="210.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="214.0">0.25</text><line stroke="#ece7da" x1="80" x2="640" y1="150.0" y2="150.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="154.0">0.5</text><line stroke="#ece7da" x1="80" x2="640" y1="90.0" y2="90.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="94.0">0.75</text><line stroke="#ece7da" x1="80" x2="640" y1="30.0" y2="30.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="34.0">1</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="80.0" y="288.0">0</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="220.0" y="288.0">0.25</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="360.0" y="288.0">0.5</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="500.0" y="288.0">0.75</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="640.0" y="288.0">1</text><line stroke="#5b6676" x1="80" x2="640" y1="270" y2="270"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="360.0" y="310.0">滑动面中的水压，相对于把两层压在一起的压力（P/σ）</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" transform="rotate(-90 20 150.0)" x="20" y="150.0">相对于干摩擦的摩擦</text><polyline fill="none" points="80.0,30.0 640.0,270.0" stroke="#2a5d8f" stroke-width="2.6"></polyline><circle cx="584.0" cy="246.0" fill="#b5562e" r="5"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="427.2" y="250.0">高水压：摩擦几乎消失</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="147.2" y="36.0">干燥</text></svg><figcaption>为什么润滑的边界使滑动变得容易：随着滑动面中的水压接近把两层压在一起的压力，摩擦沿直线下降（τ = μ·(σ − P)，Hubbert和Rubey 1959）。当被困的水推得几乎和上方的重量一样大时，摩擦几乎消失。</figcaption></figure>
+<h3>5. 是什么在顶端把它留住</h3>
+<p>当硅铝层到达梨形体顶端的天体时，天体的引力抓住它，把它压在自己的表面上。硅铝层在那里汇聚到小卫星上，后来，随着岩浆风暴增强，返回物质——斜长岩——一次又一次地覆盖了它。因此，测量到的是斜长岩，而在它下面有大量的硅铝。</p>
+<h3>6. 硅铝、硅镁，以及其上的斜长岩</h3>
+<p>背面的月壳由两个来源建成：沿梨形体滑上来的地球硅铝层——硅镁层也随之而来——以及从喷口喷出、一次又一次落回天体远端部分的物质。返回物质就是在表面测量到的斜长岩：在月球附着期间经由月海从地球内部出来的物质，从古老的月海中出来并返回月球。硅镁层是来自外部还是来自内部，仍然悬而未决（<a href="enc_sialgr_en.html">C-5.13 · 硅铝——花岗岩</a>）。</p>
+<h3>7. 容易滑动，难以分开</h3>
+<p>想一想中间夹着一薄层水的两块玻璃板：把它们侧向相互滑动非常容易，但垂直地把它们拉开却很难。润滑的边界就是这样起作用的：它让硅铝层沿梨形体轻易地向上滑动。天体本身直到释放的时刻，都是靠引力和宽阔接触区中物质的连续性而被维系在梨形体上的；这个意象只是说明侧向滑动与垂直分开之间的区别。</p>
+<h3>8. 为什么天体没有滑向赤道</h3>
+<p>天体的外壳非常刚性——刚性到一个直径100千米的环形坑在其中一千万年都没有下沉或软化。如此刚性的外壳不允许一个宽6,000千米的基部在表面上滑动，因此天体一直留在原地、在它的纬度上，直到释放的时刻。</p>
+<h3>9. 同样的过程——在月球上也有</h3>
+<p>在南极–艾特肯盆地，从下方到来的热量把该区域抬升成一个穹顶，软化了的月壳从其顶部滑向边缘，并在那里堆积成增厚月壳的环（论文8）。</p>
+<h3>10. 讨论是如何发展的</h3>
+<p>直到2026年11月30日，这里把滑动描述为硅铝层成为背面月壳的途径。2026年11月30日，在关于物质一章的工作中决定：硅铝层先上升并汇聚到小卫星上；返回物质——斜长岩——覆盖了它，而在表面测量到的正是斜长岩；斜长岩是从地球内部经由古老的喷口（月海）出来并返回月球的物质；硅镁层也攀升了。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>存在流体压力的面上的摩擦（σ——把两层压在一起的压力，P——流体压力，μ——摩擦系数）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>μ</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>σ</mi><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau=\mu\,(\sigma-P)</annotation></semantics></math></span></div></div>
+<p>旋转桌面上每千克物质所受的向外推力——随到转轴的距离增大：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi mathvariant="normal">Ω</mi><mn>2</mn></msup><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">a=\Omega^2\,r</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li><strong>背面的月壳很厚：</strong>攀升上来的硅铝层和硅镁层，以及它们之上一次又一次落下的返回物质——斜长岩。</li>
+<li>南极–艾特肯盆地周围增厚月壳的环——从穹顶滑向其边缘的月壳（论文8）。</li>
+<li>在地球表面上，地壳岩层至今仍在润滑的滑动面上持续滑动。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第2阶段（<a href="enc_story_zh.html#c8">A-08</a>）：穹顶升起，并带着两层一起。第3阶段（<a href="enc_story_zh.html#c9">A-09</a>）：硅铝层沿梨形体向上滑动。第4阶段（<a href="enc_story_zh.html#c10">A-10</a>）：硅铝层和硅镁层在天体上积聚，返回物质覆盖它们。第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：天体被包裹着硅铝层释放。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>来自地球的物质如何到达月球背面的月壳：</strong>它沿梨形体滑了上去。</li>
+<li><strong>为什么硅铝层在途中没有撕裂：</strong>它作为一整片连续而柔韧的岩层，在润滑的边界上滑动。</li>
+<li><strong>为什么顶端的天体没有滑向赤道：</strong>它的外壳太刚性了。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>成分检验：</strong>埋在背面斜长岩之下的硅铝层应当在成分上显示出来：覆盖层之下富含硅和铝的区域，将在深的环形坑中以及未来对背面的地震学研究中暴露出来。</li>
+<li><strong>覆盖层厚度检验：</strong>硅铝层之上斜长岩的厚度，必须与在背面测得的厚斜长岩月壳相符；仅有一层薄的覆盖是不够的。</li>
+<li><strong>滑动检验：</strong>一片宽阔岩层的滑动，需要一个薄弱的底层以及沿梨形体持续存在的力源：引力、自转和压力必须共同给出一个把硅铝层驱向顶端的梯度。地球上的逆冲岩片（格拉鲁斯、刘易斯）表明，长距离的滑动是可能的，尽管通常伴有变形。</li>
+<li><strong>什么会推翻它：</strong>证明背面的深部月壳不含任何来自地球的物质，或者一个计算表明，沿梨形体的力无法在所提出的时间和黏度下驱动硅铝层。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己试一试</h2>
+<div class="callout"><span class="tag">实验框 · 旋转盘子上的餐巾</span><p>把一张纸餐巾放在一个旋转的盘子上（或者一把旋转办公椅的座面上），在上面放几枚硬币。慢慢地转——餐巾留在原地。转快一些——餐巾开始向外滑动，连同上面的硬币一起。现在把盘子稍微弄湿，再把餐巾放回去：它会在慢得多的旋转下就滑动。水就是润滑剂。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>早在19世纪，阿尔卑斯山和落基山脉的地质学家就发现古老的岩石位于较年轻的岩石之上，却不明白如此巨大的岩层是如何移动的。1959年，Hubbert和Rubey表明，滑动面内的流体压力使这样的运动成为可能。在LEF模型中，同样的原理在大得多的尺度上起作用：年轻地球的硅铝层沿着梨形体向上滑动，由仍被困在物质中的水润滑。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>硅铝层 / 硅镁层的成分</td><td>硅和铝 / 硅和镁</td><td>论文3 §C.10</td></tr><tr><td>是什么驱动了滑动</td><td>自转的力，沿向外分异的方向</td><td>论文3 §B.3</td></tr><tr><td>水使熔化温度降低</td><td>几百度</td><td>修改清单第7条</td></tr><tr><td>天体基部的宽度</td><td>6,000千米</td><td>论文3 §C.5</td></tr><tr><td>刚性外壳的黏度</td><td>10²³ Pa·s及以上</td><td>论文3 §B.3</td></tr><tr><td>酋长山：滑动</td><td>约80千米</td><td>刘易斯逆冲断层</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c8">A-08</a> · 第2阶段；<a href="enc_story_zh.html#c9">A-09</a> · 第3阶段；<a href="enc_story_zh.html#c10">A-10</a> · 第4阶段；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_foam_zh.html">B-1.03 · 泡沫化岩浆</a> · <a href="enc_feedrate_zh.html">B-1.05 · 供给速率</a> · <a href="enc_viscosity_zh.html">B-1.07 · 温度、黏度、时间</a> · <a href="enc_bulgepear_zh.html">B-3.02 · 从隆起到梨形体</a> · <a href="enc_shelltip_en.html">B-3.06 · 正在形成的月壳位于顶端，热物质在其下方流动并流入其中</a> · <a href="enc_peel_en.html">B-4.01 · 剥离</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>硅铝层滑到了顶端。但在梨形体拉长之前，有一个穹顶仍然扁平、硅铝层向内汇聚的阶段。那时发生了什么——<a href="enc_flatstage_en.html">B-3.05 · 扁平阶段与汇聚的硅铝</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_sialslide_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper08_zh.html">论文8 · 南极–艾特肯</a></li><li><a href="paper13_zh.html">论文13 · 要求</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Hubbert, M. K., &amp; Rubey, W. W. (1959). Role of fluid pressure in mechanics of overthrust faulting. Geological Society of America Bulletin, 70, 115–166. <a href="https://doi.org/10.1130/0016-7606(1959)70[115:ROFPIM]2.0.CO;2" rel="noopener">doi.org/10.1130/0016-7606(1959)70[115:ROFPIM]2.0.CO;2</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
