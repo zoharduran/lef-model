@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>角动量收支 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-2.04：角动量收支——LEF从今天的角动量再加上太阳带走的约百分之一出发，只是把它从地球的自转转移到月球的轨道：梨形体转移了六分之一，潮汐转移了其余部分；释放时刻的收支为今天的1.007倍。" name="description"/>
+<link href="https://lef-model.com/enc_ambudget_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_ambudget_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_ambudget_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_ambudget_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_ambudget_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_ambudget_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_ambudget_en.html" hreflang="x-default" rel="alternate"/><meta content="0c47f4d372623256" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-2.04</span> · <a href="LEF_enc_ambudget_ZH.pdf">PDF</a> · <a href="enc_ambudget_he.html" hreflang="he">עברית</a> · <a href="enc_ambudget_en.html" hreflang="en">English</a> · <a href="enc_ambudget_es.html" hreflang="es">Español</a> · <a href="enc_ambudget_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 共转线与收支</p>
+<h1>角动量收支：同一份收支，从一侧转到另一侧</h1>
+<p>基本概念条目 · B-2.04 · 依据论文1和2</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 2. 共转线与收支 → 角动量收支 · 在故事中：<a href="enc_story_zh.html#c6">A-06</a>至<a href="enc_story_zh.html#c14">A-14</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>角动量是一个物理系统"旋转量"的度量：质量乘以切向速度再乘以到自转轴的距离。只要没有外力使系统加速旋转或制动，总角动量就是守恒的。在地月系统中，这一角动量分为两个分量：地球绕自身轴的自转，以及月球在绕地轨道上的运动。本条目的核心问题是：今天系统中存在的角动量，是否足以从地球中造出月球？LEF模型的回答是完全肯定的：不需要任何额外的角动量。模型从今天存在的角动量出发，再加上此后被太阳带走的仅约百分之一，然后只是把它从一个分量转移到另一个分量——起初借助梨形体，后来借助潮汐力。</p>
+</section>
+<section><span class="lab">02 · 一个意象</span><h2>意象：花样滑冰运动员</h2>
+<p>一位把双臂贴近身体原地旋转的花样滑冰运动员转得很快。当她把双臂向两侧张开时，她的旋转减慢；当她把双臂收回时，她又转快了。她的总旋转量根本没有改变——改变的只是质量相对于转轴的分布方式。梨形体就是地球向外伸出的那条"手臂"：它把物质带到远离自转轴的地方，作为回应，地球减慢了。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天地月系统的角动量：</strong><bdi dir="ltr">3.441×10³⁴</bdi> kg·m²/s。其中约83%储存在月球的轨道运动中，约17%储存在地球自身的自转中。</li>
+<li><strong>今天月球每年远离约3.8厘米，一天稳定地变长：</strong>潮汐力把角动量从地球的自转转移到月球的轨道。</li>
+<li>地球今天的转动惯量因子——一个表示质量向中心集中程度的数——为0.3307；对于均匀密度的球体，其值为0.4。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>角动量守恒；今天它的大部分在月球的轨道中；潮汐力逐渐把它从地球的自转转移到轨道。</li>
+<li>从表面分裂的经典假说需要今天角动量的2.7到4倍，因此被否定了（见B-2.01）。</li>
+<li>经典的撞击模型大致符合今天的角动量（Canup &amp; Asphaug 2001）。</li>
+<li>现代撞击模型从今天2–3倍的角动量出发，需要一个后来的机制来去除过剩部分（Ćuk &amp; Stewart 2012；Canup 2012）；后来的研究发现该机制的早期实现存在问题，同时提出了另一种去除过剩的机制（Wisdom &amp; Tian 2015）。</li>
+<li>角动量守恒原理以及对当前收支的计算取自经典物理学。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中没有过剩：释放时刻的收支仅为今天角动量的1.007倍。</li>
+<li>LEF的创新：直接从今天的收支推导出起始的一天，并把梨形体表述为把第一部分角动量从地球自转转移给月球的机制。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 起始的一天不是选定的——而是推导出来的</h3>
+<p>当把今天的全部角动量归还给一个年轻、炽热、尚未分异的地球的自身自转时，得到5.54小时的一天。再加上此后太阳潮汐从系统中带走的约百分之一——恰好得到5.5小时的一天。</p>
+<h3>2. 起始时的地球</h3>
+<p>一个密度均匀、等体积半径为6,517千米、被自转压扁至赤道半径6,721千米、每5.5小时绕轴自转一周的地球，拥有<bdi dir="ltr">3.466×10³⁴</bdi> kg·m²/s的角动量。</p>
+<h3>3. 输送的代价</h3>
+<p>只要月球的物质位于地球内部，它就携带<bdi dir="ltr">4.21×10³²</bdi>的角动量。当它在与地球一同旋转的情况下被梨形体运送到共转线时，它携带<bdi dir="ltr">5.83×10³³</bdi>——多出14倍，因为到自转轴的距离以平方进入计算。这一差额是从地球内部转移给它的：地球角动量的约六分之一（15.6%）传给了上升的物质。</p>
+<h3>4. 地球减慢</h3>
+<p>单靠输送过程会使一天从5.50小时延长到6.44小时，并把共转线外移到17,569千米。但与此同时，地球内部开始分异：核开始凝聚，重物质向中心汇聚，自身的自转略微加快——就像收拢双臂的滑冰运动员一样。在释放的时刻，一天稳定在5.77小时，共转线位于16,399千米。</p>
+<h3>5. 释放时刻的收支</h3>
+<div class="tw"><table class="lab"><tr><th>分量</th><th>角动量（kg·m²/s）</th><th>占总量的份额</th></tr><tr><td>地球的自转</td><td><bdi dir="ltr">2.88×10³⁴</bdi></td><td>83%</td></tr><tr><td>月球的轨道</td><td><bdi dir="ltr">5.9×10³³</bdi></td><td>17%</td></tr><tr><td>总计</td><td><bdi dir="ltr">3.466×10³⁴</bdi></td><td>今天的1.007倍</td></tr></table></div>
+<h3>6. 小小的过剩——符号正确</h3>
+<p>释放时刻的总收支，按简单的标量求和比今天大0.7%，按所检验角度下的矢量求和大<bdi dir="ltr">1.5–2.5</bdi>%。这恰好是物理上所要求的符号：此后太阳潮汐从系统中带走了约百分之一的角动量。比今天小的收支会推翻模型。</p>
+<h3>7. 地球的结构相符</h3>
+<p>释放时刻留在地球自转中的角动量，要求转动惯量因子为0.355。这一数值符合一个核正在形成的两层地球：0.360——介于均匀球体（0.4）与今天已分异的地球（0.3307）之间的一个自然的中间值。</p>
+<h3>8. 反转</h3>
+<p>在释放的时刻，83%的角动量储存在地球的自转中，17%在月球的轨道中。今天情况反过来了：17%在地球的自转中，83%在月球的轨道中。总收支没有改变；它只是从一侧转到了另一侧。梨形体转移了第一部分；潮汐力在39亿年中转移了其余部分：在共转线以上，潮汐隆起跑在月球前面，在轨道上把它向前拉，它向外移动，而地球减慢。</p>
+<div class="tw"><table class="lab"><tr><th>时刻</th><th>在地球的自转中</th><th>在月球的轨道中</th><th>一天</th></tr><tr><td>开始</td><td>几乎全部</td><td>—</td><td>5.5小时</td></tr><tr><td>释放</td><td>83%</td><td>17%</td><td>5.77小时</td></tr><tr><td>今天</td><td>17%</td><td>83%</td><td>24小时</td></tr></table></div>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 250"><rect fill="#2a5d8f" height="34" width="430.0" x="40" y="30"></rect><rect fill="#b5562e" height="34" width="0.0" x="470.0" y="30"></rect><text fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="255.0" y="52.0">100%</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="end" x="670.0" y="52.0">开始 · 5.5小时</text><rect fill="#2a5d8f" height="34" width="356.9" x="40" y="92"></rect><rect fill="#b5562e" height="34" width="73.1" x="396.9" y="92"></rect><text fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="218.4" y="114.0">83%</text><text fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="433.4" y="114.0">17%</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="end" x="670.0" y="114.0">释放 · 5.77小时</text><rect fill="#2a5d8f" height="34" width="73.1" x="40" y="154"></rect><rect fill="#b5562e" height="34" width="356.9" x="113.1" y="154"></rect><text fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="76.5" y="176.0">17%</text><text fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="291.5" y="176.0">83%</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="end" x="670.0" y="176.0">今天 · 24小时</text><rect fill="#2a5d8f" height="14" width="14" x="40" y="222"></rect><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="400" text-anchor="start" x="60.0" y="234.0">在地球的自转中</text><rect fill="#b5562e" height="14" width="14" x="260" y="222"></rect><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="400" text-anchor="start" x="280.0" y="234.0">在月球的轨道中</text></svg><figcaption>同一份角动量收支，在三个时刻。开始时几乎全部在地球的自转中；梨形体把第一部分转移给月球（释放时为17%）；潮汐在39亿年中转移其余部分——直到今天83%在轨道中。</figcaption></figure>
+<h3>9. 在赤道以外释放</h3>
+<p>当月球在偏离赤道的纬度上被释放时，它的轨道相对于自转轴是倾斜的，角动量的两个分量以矢量方式相加。以纬度25度为例，得到最终6.220小时的一天，约17,240千米的释放距离，以及占收支约15.83%的轨道。收支仍然完全闭合。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>自转角动量（k——转动惯量因子，a——赤道半径，ω——自转速率）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>I</mi><mtext> </mtext><mi>ω</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>I</mi><mo>=</mo><mi>k</mi><mtext> </mtext><mi>M</mi><mtext> </mtext><msup><mi>a</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">S=I\,\omega,\qquad I=k\,M\,a^2</annotation></semantics></math></span></div></div>
+<p>轨道角动量（a_m——轨道半长轴，e——偏心率）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>μ</mi><msqrt><mrow><mi>G</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>a</mi><mi>m</mi></msub><mtext> </mtext><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></msqrt><mo separator="true">,</mo><mspace width="2em"></mspace><mi>μ</mi><mo>=</mo><mfrac><mrow><mi>M</mi><mtext> </mtext><mi>m</mi></mrow><mrow><mi>M</mi><mo>+</mo><mi>m</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">H=\mu\sqrt{G\,(M+m)\,a_m\,(1-e^2)},\qquad \mu=\frac{M\,m}{M+m}</annotation></semantics></math></span></div></div>
+<p>在赤道以外释放时的矢量和（λ——两个矢量之间的夹角）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>L</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo><msup><mi>S</mi><mn>2</mn></msup><mo>+</mo><msup><mi>H</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mtext> </mtext><mi>S</mi><mtext> </mtext><mi>H</mi><mi>cos</mi><mo>⁡</mo><mi>λ</mi></mrow><annotation encoding="application/x-tex">L_0^2=S^2+H^2+2\,S\,H\cos\lambda</annotation></semantics></math></span></div></div>
+<p>收支：开始时的角动量 = 今天的角动量 + 被带走的部分（主要由太阳潮汐带走）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>=</mo><msub><mi>L</mi><mtext>today</mtext></msub><mo>+</mo><mi mathvariant="normal">Δ</mi><msub><mi>L</mi><mtext>out</mtext></msub></mrow><annotation encoding="application/x-tex">L_0=L_{\text{today}}+\Delta L_{\text{out}}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>释放时刻的收支为今天的1.007倍，符号正确；经典分裂需要2.74到约4倍。</li>
+<li>收支所要求的转动惯量因子（0.355）与一个核处于凝聚阶段的地球的数值（0.360）非常接近。</li>
+<li>月球至今仍在远离，一天在变长——这是由梨形体开始的同一转移方向的直接延续。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第0阶段（<a href="enc_story_zh.html#c6">A-06</a>）：年轻的地球储存着全部角动量，每5.5小时自转一周。第3阶段（<a href="enc_story_zh.html#c9">A-09</a>）：梨形体把物质向外运送，地球减慢。赛跑（<a href="enc_story_zh.html#c11">A-11</a>）：共转线随减慢而后退，核的汇聚又把它拉近。第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：释放——17%的角动量传给轨道。第7阶段（<a href="enc_story_zh.html#c14">A-14</a>）：潮汐转移其余部分，月球远离。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>使达尔文的假说垮台的反对意见——角动量不足：</strong>LEF模型从今天存在的收支出发，不需要任何追加。</li>
+<li><strong>为什么不需要在事后去除过剩的角动量：</strong>因为没有过剩。</li>
+<li><strong>为什么到释放时刻地球从5.5小时的一天减慢到5.77小时：</strong>因为它把自己角动量的六分之一给了梨形体所运送的物质。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>还有什么进入收支：</strong>3.466×10³⁴这一计算结果，是针对一个包含地球和月球质量的均匀、压扁的母体再现的。要使收支在千分之一的水平上闭合，还必须计入部分分异的结构、月球的自转、留在梨形体中的部分、半径的定义、角动量的方向以及外部力矩。对于在越过共转线210千米处的释放，轨道所继承的角动量升至约6.06×10³³。</li>
+<li><strong>在赤道以外释放：</strong>在纬度22.5°处，速度在17,287千米处相等。210千米是从这个面向外量起的——在约17,500千米处释放，速度略高于圆轨道速度，因此位于近地点：半长轴约18,160千米，偏心率约0.037（12月7日检验，与论文3一致）。如果210千米是从赤道面的共转线（16,399）量起的，释放就会位于远地点，轨道就会开始下降。</li>
+<li><strong>什么会推翻它：</strong>如果结果表明，在计入所有外部损失之后，月球形成时系统的角动量比今天小；或者一个自洽的计算表明，在这一收支下、以一个可能的转动惯量因子无法到达共转线并实现释放。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己试一试</h2>
+<div class="callout"><span class="tag">实验框 · 一把办公椅和两个瓶子</span><p>坐在一把可旋转的办公椅上，每只手各拿一瓶装满水的瓶子，把双臂贴近身体。请人转动你，并把双脚抬离地面。现在把双臂向两侧张开：旋转会立刻减慢。把双臂收回：旋转又会加快。瓶子代表梨形体上的物质——当它们远离自转轴时，它们就占据总旋转中更大的份额。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>达尔文在1879年提出，月球是从一个快速自转的地球分离出来的。几十年之内，这一提议就被放弃了，主要是因为角动量的计算：从表面直接分裂需要系统中现有角动量的数倍。经典撞击模型（2001年）大致符合今天的角动量；后来的模型（2012年）从高角动量出发，并增加了一个去除过剩的机制。在LEF模型中，把今天的收支归还给年轻的地球就得到起始的一天，而收支在释放时刻以1.007的比值闭合。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>今天的角动量</td><td><bdi dir="ltr">3.441×10³⁴</bdi> kg·m²/s</td><td>论文2 §A.6.3</td></tr><tr><td>今天轨道所占份额</td><td>约83%</td><td>论文2 §A.6.3</td></tr><tr><td>全部角动量都在自转中时的一天</td><td>5.54小时</td><td>论文1 C.2</td></tr><tr><td>起始的一天（包括太阳潮汐的约1%）</td><td>5.5小时</td><td>论文1 C.2</td></tr><tr><td>传给梨形体上物质的份额</td><td>15.6%</td><td>论文2 §A.6.2</td></tr><tr><td>仅输送后 / 释放时的一天</td><td>6.44 / 5.77小时</td><td>论文2 §A.4, B.1</td></tr><tr><td>释放时的收支</td><td>今天的1.007倍</td><td>论文2 §B.6</td></tr><tr><td>释放时的转动惯量因子</td><td>0.355（对比0.360）</td><td>论文2 §B.6</td></tr><tr><td>经典分裂（雅可比）</td><td>2.74倍，一天2.73小时</td><td>论文2 §A.6.5</td></tr><tr><td>检验：0.4 × M × a² × ω</td><td><bdi dir="ltr">3.466×10³⁴</bdi></td><td>计算，2026年11月24日</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c6">A-06</a> · 第0阶段；<a href="enc_story_zh.html#c9">A-09</a> · 第3阶段；<a href="enc_story_zh.html#c11">A-11</a> · 赛跑；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段；<a href="enc_story_zh.html#c14">A-14</a> · 第7阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_hotfast_zh.html">B-1.01 · 炽热、柔软、快速的地球</a> · <a href="enc_energy_zh.html">B-1.04 · 抬升的能量来源</a> · <a href="enc_thermalq_zh.html">B-1.06 · 热历史与Q</a> · <a href="enc_darwingap_zh.html">B-2.01 · 达尔文的速度差</a> · <a href="enc_corotation_zh.html">B-2.02 · 共转线</a> · <a href="enc_corolimit_zh.html">B-2.03 · 共转线作为梨形体大小的极限</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>收支闭合了，月球进入了轨道。但在离地球这么近的距离上，一个众所周知的极限应当起作用——潮汐会把靠近的天体撕碎的那个距离。一整颗卫星怎么能在这么近的地方诞生——<a href="enc_roche_en.html">B-2.05 · 洛希极限</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_ambudget_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Canup, R. M., &amp; Asphaug, E. (2001). Origin of the Moon in a giant impact near the end of the Earth's formation. Nature, 412, 708–712. <a href="https://doi.org/10.1038/35089010" rel="noopener">doi.org/10.1038/35089010</a></li><li>Ćuk, M., &amp; Stewart, S. T. (2012). Making the Moon from a fast-spinning Earth: A giant impact followed by resonant despinning. Science, 338, 1047–1052. <a href="https://doi.org/10.1126/science.1225542" rel="noopener">doi.org/10.1126/science.1225542</a></li><li>Canup, R. M. (2012). Forming a Moon with an Earth-like composition via a giant impact. Science, 338, 1052–1055. <a href="https://doi.org/10.1126/science.1226073" rel="noopener">doi.org/10.1126/science.1226073</a></li><li>Wisdom, J., &amp; Tian, Z. (2015). Early evolution of the Earth–Moon system with a fast-spinning Earth. Icarus, 256, 138–146. <a href="https://doi.org/10.1016/j.icarus.2015.05.006" rel="noopener">doi.org/10.1016/j.icarus.2015.05.006</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
