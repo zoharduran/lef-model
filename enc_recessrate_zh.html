@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>月球的远离速率 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-4.09：核心概念——为什么月球会远离，以及为什么速率如此强烈地取决于距离。在一个简单的潮汐定律中，速率按距离的5.5次方的倒数减小：在释放附近——每年数百千米；今天——3.8厘米。关于年龄之谜见C-1.6.04。" name="description"/>
+<link href="https://lef-model.com/enc_recessrate_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_recessrate_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_recessrate_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_recessrate_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_recessrate_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_recessrate_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_recessrate_en.html" hreflang="x-default" rel="alternate"/><meta content="16dc5ab64fc62442" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-4.09</span> · <a href="LEF_enc_recessrate_ZH.pdf">PDF</a> · <a href="enc_recessrate_he.html" hreflang="he">עברית</a> · <a href="enc_recessrate_en.html" hreflang="en">English</a> · <a href="enc_recessrate_es.html" hreflang="es">Español</a> · <a href="enc_recessrate_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 轨道</p>
+<h1>月球的远离速率：释放附近很快，今天每年3.83厘米</h1>
+<p>基本概念条目 · B-4.09 · 依据论文2和4</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 4. 轨道 → 月球的远离速率 · 在故事中：<a href="enc_story_zh.html#c8">第2阶段（A-08）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>月球正在远离地球。今天它每年远离约3.8厘米——大致相当于指甲生长的速度。原因是潮汐：地球自转得比月球绕它运行得快，因此月球在地球中引起的隆起跑在月球前面，并把它向前拉。角动量从地球的自转转移到月球的轨道：地球减慢，月球远离。重要的是要理解，这一速率非常强烈地取决于距离：当月球很近时，潮汐要强得多，远离也快得多。今天的远离速率并不是当年的远离速率。但速率还取决于地球对潮汐"响应"的程度——而这随时间而变化。本条目是核心概念；关于年龄之谜和时钟的问题，见条目C-1.6.04。</p>
+<ul>
+<li><strong>术语——角动量：</strong>系统的"旋转量"；它是守恒的，因此地球失去的——月球就得到。</li>
+<li><strong>术语——k₂/Q：</strong>一个描述地球对潮汐"响应"的程度以及它在每个周期中损失多少能量的数。它越大——月球远离得越快。Q大——响应弱。</li>
+<li><strong>术语——瞬时远离与平均远离：</strong>在一条偏心的轨道上，距离在每一圈中都会升降。本条目中的"远离速率"是轨道——半长轴——的平均增长，而不是轨道内部的振荡。</li>
+</ul>
+<p>本条目讨论的问题是：为什么月球会远离；为什么速率如此依赖距离；关于过去的速率我们知道什么；以及这对开端说明了什么。</p>
+<p>本条目不讨论年龄和时钟之谜（见条目<a href="enc_recess_en.html">C-1.6.04</a>）、潮汐本身（见条目<a href="enc_tide_zh.html">B-1.16</a>）、释放状态（见条目<a href="enc_releasestate_zh.html">B-4.07</a>）或途中下降的倾角（见条目<a href="enc_adiabatic_zh.html">B-4.08</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天的远离速率：</strong>每年3.83厘米，来自自1969年以来对阿波罗和月球车任务所留下的反射镜的激光测量（Williams &amp; Boggs 2016）。</li>
+<li><strong>地球的一天在变长：</strong>在过去2,700年中平均每世纪约1.8毫秒（来自历史上的日食）。这是总的变化；单靠潮汐会给出约2.3（Stephenson et al., 2016）。</li>
+<li>约24.6亿年前，月球位于约321,800千米处，一天约为17小时（来自西澳大利亚岩层的周期性，Lantink et al., 2022）。由此可知：从那时以来，月球平均每年远离约2.5厘米——比今天少。</li>
+<li>今天，地球几乎所有的潮汐摩擦都发生在海洋中——约3.7太瓦中的约3.5太瓦，其大部分在浅海，约四分之一到三分之一在深海。在地球的固体部分中只耗散了一点点（Egbert &amp; Ray 2000）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>在一个简单的潮汐定律中，当地球响应的强度恒定时，远离速率按距离5.5次方的倒数成比例减小。原因是：隆起本身随距离的立方缩小，它对月球的拉力再随四次方缩小，而一条宽的轨道"更难"移动。如果距离加倍，速率就下降约45倍。</li>
+<li>如果在这样的定律下把今天的速率倒推回去，月球会在约15亿年前就紧挨着地球——比它的年龄小得多。因此潮汐的强度并不是恒定的：今天它高于平均值，这是由于海洋共振，而海盆的形状使它随时间而变化（Farhat et al., 2022）。</li>
+<li><strong>在地球熔融的时期，响应取决于物质的状态：</strong>液态熔体像带有波和共振的流体那样响应，而正在冻结的物质会耗散大量能量（Farhat et al., 2025；Zahnle et al., 2015）。</li>
+<li>没有一个单一的恒定潮汐强度值能同时符合今天的速率和年龄。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>一块基石：</strong>月球的远离速度是模型的基石之一，因此它有自己的条目。</li>
+<li><strong>当年快，今天慢：</strong>月球当年远离得快，现在远离得慢。起初卫星远离得快——而在快速自转下，还要更快。月球当年比今天远离得更快，因为由于距离近，潮汐要强得多。</li>
+<li><strong>在每一个距离上速率都不一样：</strong>没有理由认为在20,000千米的距离上月球以与今天相同的速率——每年3.8厘米——远离。</li>
+<li><strong>从结尾和从开端：</strong>可以倒推计算——结尾是今天，开端由自转速率决定。方法是：建立一张自转速率变化的图，并由此推导出远离速率。在计算中：地球的角动量是转动惯量乘以自转速率——因此一旦也知道了转动惯量如何变化，自转图就给出远离图。</li>
+<li><strong>远离与分异，一直在进行：</strong>远离一直在进行，分异也一直在进行。可以把每一个都当作另一个不存在那样来计算，然后把两张图结合起来。分异至今仍在以缓慢的速率继续——就像远离速率一样。</li>
+<li><strong>从最初的轨道起：</strong>月球在稍稍越过共转线处被释放，最初的轨道周期比一天长——因此潮汐从第一刻起就把它向外推（论文4；论文14，课题26；见条目B-4.07）。</li>
+<li><strong>没有海洋的潮汐：</strong>潮汐本身主要与海洋无关；它在没有海洋的情况下也存在，而且更强。海洋与其下方地面的摩擦是一种附加。潮汐本身——拉伸——存在于每一个天体中；海洋是今天它被耗散的地方。</li>
+<li><strong>没有单一的Q：</strong>一个符合今天速率的恒定强度，只能把月球在约15亿年前带回到最初轨道的边缘（18,163千米）。要使这条路径持续模型的年龄，即38.73亿年，响应平均必须弱约2.5倍——Q约为30，而不是约12（论文4；论文14，课题25；计算）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 在共转线以外</h3>
+<p>月球在稍稍越过共转线处被释放。在那里，它绕行得比地球自转慢。</p>
+<h3>2. 隆起跑在前面</h3>
+<p>月球在地球中引起一个潮汐隆起。地球快速自转，把隆起向前带，带到月球的前方。隆起在轨道上把月球向前拉。</p>
+<h3>3. 角动量转移过去</h3>
+<p>向前的拉力给月球增加了轨道角动量，它升到一条更远的轨道上。同样多的角动量离开了地球的自转，地球减慢。</p>
+<h3>4. 近处——非常快</h3>
+<p>在小距离上潮汐非常强，而它对轨道的作用更强。在一个简单的潮汐定律中，在释放附近速率是每年数百千米——如果地球的响应与今天一样的话。</p>
+<h3>5. 远处——慢，但不是直线式的</h3>
+<p>每向外一步，潮汐就减弱，速率就下降。但地球的响应在变化：岩浆海、正在冻结的地壳、水的海洋以及共振。因此过去的速率有时比简单定律更慢——在过去25亿年中平均甚至比今天还慢。</p>
+<h3>6. 今天</h3>
+<p>每年3.83厘米——一个高于平均的速率，这是由于海洋。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：在一个简单的潮汐定律中按距离给出的速率</h2>
+<div class="tw"><table class="lab"><tr><th>月球的距离</th><th>远离速率</th><th>相对于今天</th></tr><tr><td>18,163千米（最初轨道的半长轴）</td><td>约每年750千米</td><td>约2,000万倍</td></tr><tr><td>20,000千米</td><td>约每年440千米</td><td>约1,100万倍</td></tr><tr><td>30,000千米</td><td>约每年47千米</td><td>约120万倍</td></tr><tr><td>60,000千米</td><td>约每年1千米</td><td>约27,000倍</td></tr><tr><td>100,000千米</td><td>约每年63米</td><td>约1,600倍</td></tr><tr><td>200,000千米</td><td>约每年1.4米</td><td>约36倍</td></tr><tr><td>384,400千米（今天）</td><td>每年3.83厘米</td><td>1</td></tr></table></div>
+<p>本表从上往下读，从释放到今天。这一计算是一个说明：一个简单的潮汐定律，采用今天地球响应的强度，一路保持恒定。它说明的是依赖关系——一个按距离5.5次方的倒数成比例减小的远离速率——而不是实际的历史，因为潮汐强度随时间而变化。20,000千米这一行回答了关于这个距离的问题：在那里，按同样的定律，速率比3.8厘米大数百万倍（计算）。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并排除了什么——以及为什么</h2>
+<ul>
+<li><strong>"月球一直以每年3.8厘米的速度远离"——被排除：</strong>速率强烈地取决于距离；在释放附近它大得无法比拟。</li>
+<li><strong>"一个单一的恒定潮汐强度值"——被排除：</strong>一个值符合今天的速率，另一个值符合年龄（论文4）。</li>
+<li><strong>"潮汐需要海洋"——被排除：</strong>潮汐是物质的一种拉伸，岩石天体和岩浆也会对它作出响应。</li>
+<li><strong>"海洋在今天只占摩擦的一小部分"——测量结果不支持这一点：</strong>今天几乎所有的潮汐耗散都在海洋中。"附加"适用于海洋出现之前的时期——而不是今天的数量。</li>
+<li><strong>"速率自开端以来一直在下降"——不准确：</strong>在释放附近它急剧下降；但在过去24.6亿年中平均约为每年2.5厘米——比今天少。历史中既有减速，也有加速。</li>
+<li><strong>"单靠自转图就足以得到远离"——单靠它不行：</strong>地球的角动量还取决于转动惯量，而转动惯量随分异而变化。因此需要两张图——而且必须在方程中把它们结合起来，而不只是把它们叠在一起。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>月球从最初的轨道开始远离，起初非常快。</li>
+<li><strong>要求：</strong>潮汐强度随时间变化的函数，从一天5.77小时开始，并符合三个点：今天的速率、24.6亿年前的距离（Lantink），以及模型的年龄（论文14，课题25）。</li>
+<li><strong>要求：</strong>一张从开端到今天的自转速率图，连同变化的转动惯量——并由它们得出远离图。</li>
+<li><strong>悬而未决：</strong>月球本身在炽热时耗散了多少潮汐（见条目<a href="enc_mocap_zh.html">B-1.22</a>）。</li>
+<li><strong>悬而未决：</strong>原始笔记（2026年11月7日）中的数字2.31是什么——哪个天体的自转速率，以什么为单位。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_recessrate_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>条目：</strong><a href="enc_recess_en.html">C-1.6.04 · 远离速率</a>：当年快，今天慢</li>
+<li><strong>相关概念：</strong><a href="enc_tide_zh.html">B-1.16 · 潮汐</a> · <a href="enc_releasestate_zh.html">B-4.07 · 释放状态：速度、距离、偏心率</a> · <a href="enc_adiabatic_zh.html">B-4.08 · 绝热近似</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper04_zh.html">论文4 · 轨道</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, J. G., Turyshev, S. G., &amp; Boggs, D. H. (2014). The past and present Earth–Moon system: the speed of light stays steady. Planetary Science, 3, 2. <a href="https://doi.org/10.1186/s13535-014-0002-5" rel="noopener">doi.org/10.1186/s13535-014-0002-5</a></li><li>Williams, J. G., &amp; Boggs, D. H. (2016). Secular tidal changes in lunar orbit and Earth rotation. Celestial Mechanics and Dynamical Astronomy, 126, 89–129. <a href="https://doi.org/10.1007/s10569-016-9702-3" rel="noopener">doi.org/10.1007/s10569-016-9702-3</a></li><li>Stephenson, F. R., Morrison, L. V., &amp; Hohenkerk, C. Y. (2016). Measurement of the Earth's rotation: 720 BC to AD 2015. Proceedings of the Royal Society A, 472, 20160404. <a href="https://doi.org/10.1098/rspa.2016.0404" rel="noopener">doi.org/10.1098/rspa.2016.0404</a></li><li>Lantink, M. L., Davies, J. H. F. L., Ovtcharova, M., &amp; Hilgen, F. J. (2022). Milankovitch cycles in banded iron formations constrain the Earth–Moon system 2.46 billion years ago. PNAS, 119, e2117146119. <a href="https://doi.org/10.1073/pnas.2117146119" rel="noopener">doi.org/10.1073/pnas.2117146119</a></li><li>Egbert, G. D., &amp; Ray, R. D. (2000). Significant dissipation of tidal energy in the deep ocean inferred from satellite altimeter data. Nature, 405, 775–778. <a href="https://doi.org/10.1038/35015531" rel="noopener">doi.org/10.1038/35015531</a></li><li>Farhat, M., Auclair-Desrotour, P., Boué, G., &amp; Laskar, J. (2022). The resonant tidal evolution of the Earth–Moon distance. Astronomy &amp; Astrophysics, 665, L1. <a href="https://www.aanda.org/articles/aa/abs/2022/09/aa43445-22/aa43445-22.html" rel="noopener">www.aanda.org/articles/aa/abs/2022/09/aa43445-22/aa43445-22.html</a></li><li>Farhat, M., Auclair-Desrotour, P., Boué, G., Lichtenberg, T., &amp; Laskar, J. (2025). Tides on lava worlds: Application to close-in exoplanets and the early Earth–Moon system. The Astrophysical Journal, 979, 133. <a href="https://arxiv.org/abs/2412.07285" rel="noopener">arxiv.org/abs/2412.07285</a></li><li>Zahnle, K. J., Lupu, R., Dobrovolskis, A., &amp; Sleep, N. H. (2015). The tethered Moon. Earth and Planetary Science Letters, 427, 74-82. <a href="https://doi.org/10.1016/j.epsl.2015.06.058" rel="noopener">doi.org/10.1016/j.epsl.2015.06.058</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
