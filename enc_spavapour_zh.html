@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>使金属蒸发的蒸汽 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.4.07：在SPA中，铁和钾的同位素偏重，钠和钾凝聚在玻璃珠上，赤铁矿由氧化性蒸汽形成——就在最贫氧的月幔旁边。长时间的热量驱走了氧的载体，氧去了别处。" name="description"/>
+<link href="https://lef-model.com/enc_spavapour_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_spavapour_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spavapour_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spavapour_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spavapour_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spavapour_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spavapour_en.html" hreflang="x-default" rel="alternate"/><meta content="23e22a51d276e3fb" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.4.07</span> · <a href="LEF_enc_spavapour_ZH.pdf">PDF</a> · <a href="enc_spavapour_he.html" hreflang="he">עברית</a> · <a href="enc_spavapour_en.html" hreflang="en">English</a> · <a href="enc_spavapour_es.html" hreflang="es">Español</a> · <a href="enc_spavapour_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · SPA盆地</p>
+<h1>使金属蒸发的蒸汽：什么留下，什么离开</h1>
+<p>谜题条目 · C-1.4.07 · 依据论文8以及10月6日和10月17日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.4 SPA盆地 → 使金属蒸发的蒸汽 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a>至<a href="enc_story_zh.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>受热的物质留下的证据不止一种。它的成分说明什么留在了其中。附近的沉积说明什么离开了它并到达了别处。它的同位素之间的比值即使在大部分物质留在原处时，也能保存一个小的变化。在SPA中，所有这些种类的证据都出现了：玄武岩样品中同位素偏重的铁和钾，玻璃珠边缘的钾和钠，以及月壤中被氧化的铁矿物。与此同时，在该区域之下采样的月幔源区处于特别还原的状态。[<bdi dir="ltr">1–4</bdi>]</p>
+<p>在这些之外还出现了一个进一步的问题：在地表图中，SPA之内有高浓度的钾和钍。通过热量损失物质的迹象如何与受热区域中钾的存在共存？究竟是什么失去了钾，又究竟是什么保存了它？</p>
+<p>在LEF模型中，SPA盆地是喷口对面和接触点对面对跖加热的产物。热量来自下方，作用了很长时间。模型区分了打开了通向太空逸出路径的热物质与留在覆盖之下的热物质。被暴露的钾可能离开了。在覆盖之下被固定的钾被保存了下来，测量可以探测到它的存在，即使物质并没有直接暴露于真空。</p>
+<p>这一区分组织了整个条目。必须确定什么蒸发了，什么从一处移到了另一处，什么通过凝聚返回，什么受到了保护。之后必须确定冷却时物质的体积发生了什么。物质的损失与收缩是两个分开的过程，两者在模型的解释中都有一席之地。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<p>样品中的同位素组成</p>
+<p>在嫦娥六号玄武岩样品中发现了以下比值：[1]</p>
+<div class="tw"><table class="lab"><tr><th>量</th><th>来自SPA之内的嫦娥六号</th><th>阿波罗和嫦娥五号样品</th></tr><tr><td>δ⁵⁶Fe</td><td><bdi dir="ltr">0.13–0.21</bdi>‰</td><td><bdi dir="ltr">0–0.11</bdi>‰</td></tr><tr><td>δ⁴¹K</td><td>0到+0.09‰</td><td>−0.29到−0.04‰</td></tr></table></div>
+<p>δ记法描述的是重同位素与轻同位素之间相对于一个标准的比值。这些值表明同位素组成的差异。它们不是对铁或钾损失百分比的直接测量。只有在选择了一个过程、一个初始成分和计算条件之后，才能推断损失的比例。</p>
+<p>玻璃珠中的钠和钾蒸气</p>
+<p>在嫦娥六号玻璃珠中，发现钠和钾向珠的边缘富集，同时FeO亏损，并出现了微小的金属铁颗粒。该研究把这一结构解释为钠和钾蒸气在熔融液滴上凝聚并与结合在铁上的氧反应的结果。重建的条件包括超过2,000开尔文的温度和约每秒10³–10⁴度的冷却速率。冷却速率是一个扩散模型的结果，用来解释珠的化学结构是如何被保存下来的。[2]</p>
+<p>月壤中被氧化的铁</p>
+<p>在嫦娥六号月壤中，识别出了微米级的赤铁矿α-Fe₂O₃和磁赤铁矿γ-Fe₂O₃颗粒，以及磁铁矿。该研究把它们的形成与富铁和富硫物质的反应联系起来，包括陨硫铁的蚀变，以及在蒸汽及其沉积阶段的局部氧化条件。这一发现基于样品中的矿物学识别。它不是这些矿物在整个盆地中的分布图。[3]</p>
+<p>月幔源区的氧化态</p>
+<p>在所考察的样品中，结果是：</p>
+<p>$\Delta IW=-1.93$</p>
+<p>对比：</p>
+<p>$\Delta IW=-0.80$</p>
+<p>在用于比较的正面样品的月幔源区中。这一量描述的是相对于铁与氧化铁之间平衡的氧化势。它表明来自SPA之内样品的源区更还原。它不是对物质中全部氧的称重。[4]</p>
+<p>地图中的钾和钍</p>
+<p>在系列较早的空间计算中，记录到受热区域之内K/Th比为<bdi dir="ltr">451–455</bdi>，而边缘为567。在2026年12月7日的计算中，基于2°像素的月球勘探者号GRS图，得到内部约466、外部约564。这是两个不同计算的已记录结果；在没有匹配区域定义和加权的情况下，不应互换使用。[7]</p>
+<p>在最新的计算中，钾和钍浓度在SPA之内高，外部较低。峰值位于坑缘内一条西向和西北向的带中。来自两个区域的像素聚集在以下关系周围：</p>
+<p>$K\approx346\,Th+154,\qquad r=0.75.$</p>
+<p>这条线预测内部比值457，外部594。因此，区域之间比值差异的主要部分源于两种浓度之间的关系。仅凭较低的比值不足以识别钾的损失。</p>
+<div class="tw"><table class="lab"><tr><th>最新计算中的区域</th><th>地图上测得的K/Th比</th><th>由直线得出的比值</th></tr><tr><td>SPA内部</td><td>约466</td><td>457</td></tr><tr><td>核心，0°–10°</td><td>452</td><td>437</td></tr><tr><td>30°–39.6°环</td><td>501</td><td>521</td></tr><tr><td>坑缘外</td><td>564</td><td>594</td></tr></table></div>
+<p>按方向的核查也没有显示出均匀的亏缺。在10°–30°环中，测得比值与由直线预期的比值之间的差为：[7]</p>
+<div class="tw"><table class="lab"><tr><th>方向</th><th>K/Th比的差</th></tr><tr><td>西</td><td>+16</td></tr><tr><td>西北</td><td>+26</td></tr><tr><td>北</td><td>+28</td></tr><tr><td>西南</td><td>+15</td></tr><tr><td>南</td><td>+21</td></tr><tr><td>东</td><td>+2</td></tr><tr><td>东南</td><td>+2</td></tr><tr><td>东北</td><td>+43</td></tr></table></div>
+<p>在0°–10°以内，记录到北方−16和东北方−36，其他方向为+7到+40。每个内部方向约有<bdi dir="ltr">10–13</bdi>个像素。这些差异相对于数据的散布很小。它们标出了需要核查的区域；它们本身并不能识别钾的损失。</p>
+<p>同一分析中记录的钍浓度，在10°–30°环中西方为2.20、西北方为2.65，而中心为1.69，单位为计算文件的单位。这里同样是含钍物质的一个空间峰值，而不是对它到达那里的路径的直接测量。[7]</p>
+<p>伽马测量看到了什么</p>
+<p>伽马射线谱主要反映最上面几十厘米。讨论中随附的<bdi dir="ltr">20–30</bdi>厘米范围表示采样深度的一个量级。对测量的贡献随深度逐渐变化；这里没有一个锐利的界限。[<bdi dir="ltr">5–6</bdi>]</p>
+<p>在模型中，薄覆盖层是物质历史的一个组成部分。它古老的厚度和性质仍需要定义。不应把它的厚度等同于仪器的采样深度。</p>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：覆盖层之下受热的物质</h2>
+<p>想象真空中加热装置内的一个物质表面。一部分是开放的。在另一部分上铺着一层限制气体逸出的薄覆盖层。两部分都接收热量，但从它们逸出的条件不同。</p>
+<p>从开放的部分，蒸汽可以进入周围并离开。在覆盖层之下，挥发性物质可以留在熔融物中，进入被困的气相，或者返回并凝聚。只要覆盖层限制向外的通过，即使物质很热，更大的量也可以留在同一区域。</p>
+<p>现在打开一台能够透过覆盖层探测物质的仪器。它会探测到被保存的物质。探测本身并不能说明它的表面在加热时是开放的。如果覆盖层在一处破裂后来又闭合，同一个表面可以既包含一个失去了物质的区域，又包含一个保存了物质的区域。</p>
+<p>这就是"塑料薄膜"意象在模型中的作用：区分可以被测量的存在与允许逸出的暴露。它是一层薄屏障的意象的名称。屏障的成分、连续性和存在的持续时间是要核查的要求。</p>
+<p>模型图——物质可能的路径：</p>
+</section>
+<section><span class="lab">04 · 其他解释与LEF</span><h2>其他解释与LEF的解释</h2>
+<p>研究的解释</p>
+<p>同位素研究允许用部分熔化和分离结晶来解释偏重的铁。对于钾，需要一个同位素组成更重的月幔源区。该研究提出形成SPA的事件之后通过蒸发损失了钾。在那项研究中，宇宙辐射和来自撞击体的物质加入不足以解释测得的特征。[1]</p>
+<p>玻璃研究讨论的是撞击期间的局部加热、蒸汽的产生、它们的凝聚和快速冷却。氧化铁研究提出了撞击过程之后局部氧化条件的形成。[<bdi dir="ltr">2–3</bdi>]</p>
+<p>关于SPA事件的研究解释也包括内部的加热和月幔中物质的移动。因此不应把它简化为仅在地表的一个短暂热脉冲。[1]</p>
+<p>LEF模型的解读</p>
+<p>在LEF模型中，热源是地球附着以及在喷口对面和接触点对面起作用的对跖加热。加热是长时间而集中的，它改变了深处和上层的物质。暴露条件决定了净损失在哪里产生。流动和凝聚路径决定了离开源区的物质在哪里被保存。</p>
+<p>模型赋予加热区域改变除水和最易挥发组分之外的中等挥发性物质的能力。铁的部分蒸发是这一解读中所提出的一个组成部分。要确立它，必须把它的贡献与熔化和结晶过程所解释的变化分开识别。</p>
+<p>这一解读中的新意</p>
+<p>新意在于一个地点、深度和时间的联合平衡：被暴露并失去了组分的物质；留在覆盖之下的物质；被熔融物携带的物质；以及到达另一处并在那里凝聚的蒸汽。每一组都留下不同的特征。这样就建立了一个区分改变了的源区、被保存的表面以及蒸汽通过后形成的沉积的解释。</p>
+<p>把这些特征联系起来需要地质和年代上的匹配。仅仅它们出现在来自同一地点的样品中，并不能确立它们形成于同一阶段。</p>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<p>A. 加热在一个附着的、旋转的天体中起作用</p>
+<p>对跖加热属于正在发育的月球通过梨形体附着于地球的阶段。在模型中，梨形体既在径向上把月球向外抬升，又通过附着把轨道运动所需的切向速度传给它。这是两个不同的力学角色。它们把加热过程放在一个移动、旋转并改变形状的系统中。</p>
+<p class="chk">热量通过附着区和喷口到达，并在天体内继续传到它们对面的区域。热传递路径和物质的移动需要分别描述：能量的传递本身并不能确立所有物质都沿同一路径通过。热源的细节见C-1.4.02。这里考察的是加热和逸出条件的化学结果。</p>
+<p>B. 水向外移动，但仍被困在接触区中</p>
+<p>在模型中，源自地球物质的水在分异期间倾向于与内部物质分离并向外推进。在接触区中，它遇到一个被坐在其上的月球封闭的炽热环境。到达物质的外层并不能保证一条通向太空的开放路径。因此，模型把水放在可以在接触区中富集、而不会立即从系统中消失的位置。</p>
+<p>在此之上还增加了一个接触区各部分之间来回运动的提议：压力变化和位移可以把可移动的物质驱入封闭区域。意象是反复挤压一种饱和的颗粒物质，驱动其中的液体。这一提议在这里作为一个有待用力学方式定义的机制描述保留。</p>
+<p class="chk">与钍的联系仍是一个确定的化学问题：接触区中水的富集和运动是否促进了钍的转移或富集，钍又是在哪个相中移动的？需要区分硅酸盐熔融物中的钍与在另一种流体中输送的钍。仅凭水的存在并不能确定输送钍的能力。</p>
+<p>被困的水也可以根据条件改变相态。这里被困的意思是净逸出受到限制。深部接触区和地表附近物质上的薄覆盖层是模型中两个不同的地方；在每一处都必须确定屏障是如何起作用的。</p>
+<p>C. 强烈而持续的加热也改变中等挥发性组分</p>
+<p>在热源之上的区域中，模型中发展出了广泛的熔化。加热强烈、在一个集中的区域中、长时间地起作用。水和特别易挥发的组分首先对条件的变化作出响应。后来，更难从物质中除去的组分也可以发生变化。所提出的结果是一个成分改变了的残余物，其中在加热条件下更具抵抗力的组分的相对份额增加了。</p>
+<p>必须区分"轻"一词的两种含义。挥发性描述一种组分进入气相的倾向。同位素差异描述同一元素质量不同的原子。物质可以失去某种元素的一小部分，而其同位素之间的比值仍显示出明显的变化。</p>
+<p>因此，铁的部分蒸发意味着大部分铁留了下来，其中一部分离开了。如果逸出的蒸汽富集轻同位素，残余物就变得更重。这一比例必须在适当的温度、压力和蒸汽成分条件下计算；仅凭加热的持续时间并不能确定它。</p>
+<p>D. 覆盖层把物质分到不同的路径上</p>
+<p class="chk">加热在一个广阔区域的地表之下起作用。当前的描述还允许中心的局部突破和深部物质的逸出。升起的物质可能向西和西北移动，因此并非所有升起的熔融物都必须留在它升起的地方之上。突破的范围和路径是模型中尚未确定的部分。</p>
+<p>由此在同一受热区域中产生了两种主要状态：</p>
+<p>炽热、暴露的物质：存在一条从中逸出的路径，它失去了一部分挥发性组分。</p>
+<p>炽热、被覆盖的物质：覆盖层限制逸出，组分可以留在熔融物中或被困的气体中，并在冷却时被固定。</p>
+<p class="chk">必须确定暴露的物质后来是否被覆盖，如果是——覆盖层形成之后，暴露阶段的特征是如何在其中被保存下来的。这一时间序列尚未确定。</p>
+<p>模型的最新立场是，也有一些地方钾被暴露并离开了。被保存并被固定的钾代表受到保护的物质。两种状态不一定在地表给出同样的特征。</p>
+<p>因此也要求事先定义覆盖层：它的成分是什么，它有多连续，气体能否通过它，它何时形成，被保存了多久。"薄覆盖层"这一概念只有在定义了这些性质之后才获得物理意义。</p>
+<p>E. 蒸汽通过、离开或返回</p>
+<p>物质中形成的蒸汽可以通过空隙和暂时的开口移动。在模型中，一条通道可以在压力下打开，后来随着热物质的移动或硬化而关闭。因此，并非每一条古老的逸出路径都必须作为开放的通道保留到今天。</p>
+<p>必须追踪三个去向：被困在源区中的物质；移到月球另一区域并在那里凝聚的物质；以及离开月球的物质。只有最后一个是从整个月球的损失。输送到另一个区域也可以使源地点亏损，尽管物质仍在天体之中。</p>
+<p class="chk">对于所提出的加热过程，去向之间的分配尚未被测量。机制需要一个平衡：有多少离开了源区，有多少在覆盖之下被保存，有多少到达了边缘或流动带，有多少损失到太空。</p>
+<p>F. 氧化条件沿路径变化</p>
+<p>模型提出，脱气以及与富铁物质的反应改变了加热区域中的氧化态。要把这与氧的损失联系起来，必须识别离开该区域的含氧化合物。当氧移到另一种化合物中并留在周围时，铁的化学状态也可以发生变化。</p>
+<p>在蒸汽路径的其他地方，可以存在更具氧化性的条件。铁的氧化物可以在那里形成并稳定下来。在模型中，深处被还原的物质和局部被氧化的物质是不同环境以及它们之间物质转移的产物。要把它们归于同一过程，必须表明路径、反应和时间顺序。</p>
+<p>G. 玻璃显示蒸汽能对熔融物质做什么</p>
+<p>在珠的研究中，钠和钾蒸气与液滴中的FeO反应。氧转移到钠和钾的氧化物中，形成了金属铁。这是蒸汽与熔融物之间反应及其结果在快速冷却中被保存的证据。[2]</p>
+<p>在LEF模型中，这类发现定义了一个可以在模型条件下考察的化学过程。把一个特定的珠归于对跖加热需要一个合适的加热和冷却历史。不应把发现每个珠的古老区域的年龄赋予它。</p>
+<p>H. 向西北的流动与携带磁化的物质</p>
+<p class="chk">在当前的解读中，上层物质在附着期间在一个尚未达到平衡形状的旋转天体上移动。模型提出向赤道的运动，以及南半球中向北流动的向西偏转。方向的组合给出一条通向西北的总体路径。它必须在附着天体的几何中、相对于那个阶段的自转轴来考察。</p>
+<p>沿这条路径，含钾和钍的物质以及含铁物质都可以被拖动。这些物质不一定来自同一深度，也不一定结合在同一种化合物中。必须区分铁的数量、含铁矿物的类型以及冷却后保存磁性的能力。</p>
+<p>在这一阶段，模型把钾和钍与硅酸盐熔融物联系起来。携带磁化的铁的来源单独考察。钾和钍浓度之间的关系作为化学解释的一个约束；它本身并不能确定源区的深度。</p>
+<p>西向和西北向的带在这里与后随一侧联系起来。各侧的术语是前导和后随。空间方向必须从对自转的重建中确定；仅凭标签不能取代重建。</p>
+<p>附着期间上层物质的移动是一个与释放之后随变平松弛而发生的SPA几何变化分开的过程。不应在保存磁性的物质被移动时把磁性留在原处。必须追踪携带它的物质。</p>
+<p>在模型的发展过程中就已经提出了一个意见：基于变平的预测在一个比较表中始终大于测量值。这一意见被保留为一项拟合要求：几何和运动的强度必须对照数据核查。本条目并不声称数值匹配已经完成。核查的细节属于C-1.4.15和C-1.4.16。</p>
+<p>I. 蒸汽逸出和冷却之后留下了什么</p>
+<p>在模型中，热量把月幔向上抬升，对热敏感的月壳滑向两侧。当物质冷却时它收缩了。收缩向加热中心增大，因为那里的热变化最强。这样就保持了通过物质逸出而损失的体积与通过冷却和空隙闭合而减少的体积之间的区分。</p>
+<p>物质及其成分改变了响应。在当前的讨论中，对中心的解释是月幔物质，它比相邻环中混有月壳的物质更多地保留了部分空隙。模型以此试图解释10千米深处中心计算出的4.4%孔隙度对10°–20°环中的3.2%。这些是来自深部结构重力反演的值，而不是对空隙的直接计数。[7]</p>
+<p>在上部，气体的通过可以造成或留下空隙。在深处，长时间的加热、压力和冷却可以改变和减少空隙。因此，每一个关于孔隙度的论断都需要一个深度剖面和一个时间顺序。剖面的细节见C-1.4.10；与永久凹陷的联系见C-1.4.16。</p>
+</section>
+<section><span class="lab">06 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>同位素变化的定义</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>δ</mi><mn>56</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><mo>=</mo><mrow><mo fence="true">[</mo><mfrac><mrow><msup><mo stretchy="false">(</mo><mn>56</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><msup><mi mathvariant="normal">/</mi><mn>54</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><msub><mo stretchy="false">)</mo><mi>s</mi></msub></mrow><mrow><msup><mo stretchy="false">(</mo><mn>56</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><msup><mi mathvariant="normal">/</mi><mn>54</mn></msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><msub><mo stretchy="false">)</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow></mfrac><mo>−</mo><mn>1</mn><mo fence="true">]</mo></mrow><mo>×</mo><mn>1000.</mn></mrow><annotation encoding="application/x-tex">\delta^{56}\mathrm{Fe} =\left[ \frac{(^{56}\mathrm{Fe}/^{54}\mathrm{Fe})_{s}} {(^{56}\mathrm{Fe}/^{54}\mathrm{Fe})_{\mathrm{std}}} -1 \right]\times1000.</annotation></semantics></math></span></div></div>
+<p>用f表示所考察元素剩余的比例，用\alpha表示逸出蒸汽的重轻同位素组成与留下物质的重轻同位素组成之比：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mfrac><msub><mi>R</mi><mrow><mi mathvariant="normal">v</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">r</mi></mrow></msub><msub><mi>R</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">e</mi></mrow></msub></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\alpha=\frac{R_{\mathrm{vapour}}}{R_{\mathrm{residue}}}.</annotation></semantics></math></span></div></div>
+<p>在一个蒸汽不返回的连续逸出模型中：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>δ</mi><mi>f</mi></msub><mo>+</mo><mn>1000</mn><mo>=</mo><mo stretchy="false">(</mo><msub><mi>δ</mi><mn>0</mn></msub><mo>+</mo><mn>1000</mn><mo stretchy="false">)</mo><msup><mi>f</mi><mrow><mi>α</mi><mo>−</mo><mn>1</mn></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\delta_f+1000=(\delta_0+1000)f^{\alpha-1}.</annotation></semantics></math></span></div></div>
+<p>在小变化的近似中：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi mathvariant="normal">Δ</mi><mi>δ</mi><mo>≈</mo><mn>1000</mn><mo stretchy="false">(</mo><mi>α</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>ln</mi><mo>⁡</mo><mi>f</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\Delta\delta\approx1000(\alpha-1)\ln f.}</annotation></semantics></math></span></div></div>
+<p>当\alpha&lt;1且f&lt;1时，乘积中的两个因子都是负的，结果是正的：残余物变得更重。对于原子在真空中的理想蒸发，使用以下近似：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>≈</mo><msqrt><mfrac><msub><mi>m</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>m</mi><mrow><mi mathvariant="normal">h</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">v</mi><mi mathvariant="normal">y</mi></mrow></msub></mfrac></msqrt><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\alpha\approx\sqrt{\frac{m_{\mathrm{light}}}{m_{\mathrm{heavy}}}}.</annotation></semantics></math></span></div></div>
+<p>蒸汽与液滴的反应</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">a</mi></mrow><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msub><mo>+</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">O</mi></mrow><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msub><mo>⟶</mo><msub><mrow><mi mathvariant="normal">N</mi><msub><mi mathvariant="normal">a</mi><mn>2</mn></msub><mi mathvariant="normal">O</mi></mrow><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msub><mo>+</mo><msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><mn>0</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2\mathrm{Na}_{(g)}+\mathrm{FeO}_{(l)} \longrightarrow \mathrm{Na_2O}_{(l)}+\mathrm{Fe}^{0}.</annotation></semantics></math></span></div></div>
+<p></p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi mathvariant="normal">K</mi><mrow><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></msub><mo>+</mo><msub><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">O</mi></mrow><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msub><mo>⟶</mo><msub><mrow><msub><mi mathvariant="normal">K</mi><mn>2</mn></msub><mi mathvariant="normal">O</mi></mrow><mrow><mo stretchy="false">(</mo><mi>l</mi><mo stretchy="false">)</mo></mrow></msub><mo>+</mo><msup><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow><mn>0</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">2\mathrm{K}_{(g)}+\mathrm{FeO}_{(l)} \longrightarrow \mathrm{K_2O}_{(l)}+\mathrm{Fe}^{0}.</annotation></semantics></math></span></div></div>
+<p>由空间关系：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≈</mo><mn>346</mn><mtext> </mtext><mi>T</mi><mi>h</mi><mo>+</mo><mn>154</mn></mrow><annotation encoding="application/x-tex">K\approx346\,Th+154</annotation></semantics></math></span></div></div>
+<p>得出：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mfrac><mi>K</mi><mrow><mi>T</mi><mi>h</mi></mrow></mfrac><mo>≈</mo><mn>346</mn><mo>+</mo><mfrac><mn>154</mn><mrow><mi>T</mi><mi>h</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\frac{K}{Th}\approx346+\frac{154}{Th}.}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 现实中的印记</span><h2>现实中的印记</h2>
+<p>区分样品与整个区域</p>
+<p>同位素差异、玻璃珠结构和被氧化的铁矿物是在样品中记录的。钾和钍图描述的是上层中更广阔的区域。把它们结合成一幅图景，需要知道每种方法考察的是哪种物质，以及它的历史是什么。[<bdi dir="ltr">1–5</bdi>]</p>
+<p>在模型中，加热中心被确认为B，即坐标为南纬45.4°、东经197.9°的环形坑最小值。盆地的几何中心位于南纬53°、东经191°。嫦娥六号着陆点距B 212千米。因此着陆点的样品不是所提出加热中心的直接样品，它们的结果不应被照搬到它周围的每一个环中。中心的定义在C-1.4.01和C-1.4.14中讨论。[7]</p>
+<p>所寻找的印记是被暴露的物质、其成分的变化以及输送或凝聚的产物可能被保存的地点之间的匹配。重点在于物质群体之间的匹配以及深度剖面，与水平图并重。</p>
+<p>被保存的钾与损失的钾</p>
+<p>模型要求把受保护的物质与因独立的地质原因被识别为在加热时暴露的物质进行比较。预测是，在失去了钾的物质中将保存相应的同位素组成变化，在适当条件下还有其与钍之比的变化。必须核查源自B附近深处的物质以及来自SPA以外背面的物质。</p>
+<p>地图上钾的高浓度可以代表在覆盖之下被保存的物质，或者被输送到该地的物质。为一个特定地点选择其中一条路径，需要该路径的证据。在B附近、外环和坑缘外发现的小的负偏差是核查的起点。正偏差也包括在同一核查中，以描述完整的图景。</p>
+<p>铁矿物与磁性</p>
+<p>在系列的场计算中，在T2015_449模型中、在25千米高度上，测量了场超过5 nT的面积比例。在穹顶中心周围的环中，0°–10°以内得到0.8%，10°–20°以内得到2%。在20°–40°环中，北方得到32%，西北42%，西方34%，而东方、东南方和南方为0%。东北和西南方向在这个表中没有报告。[7]</p>
+<p>记录的点值为穹顶中心3.8 nT，环形坑最小值1.9 nT，嫦娥六号着陆点0.9 nT，以及英吉尼海附近约22 nT的峰值。中心在磁性上很弱，但并不是每一点都是零场的区域。[7]</p>
+<p>在模型中，中心的强烈加热改变或抹去了较早的磁记录。物质的移动和适当条件下的冷却，使北部和西部带中可以有不同的记录。要把这与铁的氧化物联系起来，需要对矿物本身制图、识别磁载体以及适当的定年。钍峰与磁带之间的一般接近并不能保证两者的局部重叠。完整的核查属于C-1.4.08。</p>
+</section>
+<section><span class="lab">08 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<p>钾、覆盖层与暴露</p>
+<p>检验从根据地质定义被暴露的物质和受保护的物质开始，然后再用同位素结果对它们进行分类。如果在来源和年龄可比的群体中，没有发现暴露条件之间所需的差异，覆盖层既解释了同一区域中钾的保存又解释了其损失的提议就会被削弱。</p>
+<p>还需要一个通过覆盖层的计算。如果一个符合模型条件的覆盖层不能在所提出的加热持续时间内限制损失，覆盖层保存的组成部分就会失败。必须考察渗透性、裂缝的形成、气体压力和时间；仅对一个薄层的描述并不能完成检验。</p>
+<p>深度与逸出路径</p>
+<p>深处损失的提议需要一条把物质从源区除去的路径的连接。如果深部物质在整个相关阶段都是封闭的，就不能把通过逸出到太空的净损失归于它。在这种情况下，必须表明向天体内另一区域的转移，或者改变对特征归于这一过程的认定。</p>
+<p>铁</p>
+<p>对铁蒸发的检验是一个不能被样品的岩浆历史完全解释的同位素或化学贡献。如果岩浆解释说明了整个特征，并且没有蒸发的独立证据，偏重的铁就不能作为模型这一组成部分的单独证据。</p>
+<p>蒸汽与沉积的年龄</p>
+<p>如果铁的氧化物或玻璃珠被定年为与所提出的加热无关的后来过程，把它们定为那个早期阶段的直接产物就会被排除。这一发现将检验特征之间的联系。它本身并不会取消该区域中所有其他的加热过程。</p>
+<p>空间分布与物质平衡</p>
+<p>需要来自SPA以及其外可比区域的更多样品，以确定源区特征是局部的、区域性的还是整个背面普遍的。还需要一个损失、输送和凝聚的联合平衡。一个把物质归于边缘的提议必须与在那里发现的物质的数量和性质相符。</p>
+<p>所提出的向西北的流动通过物质的成分、其扩展方向和冷却历史来检验。如果磁载体与被输送的物质或它凝固时的条件没有联系，就需要对它们与蒸汽过程之间的联系作出不同的解释。</p>
+</section>
+<section><span class="lab">09 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 必须损失多少铁</span><p>必须损失多少铁才能使它重约0.11‰？在真空中的理想蒸发中，α ≈ √(54/56) ≈ 0.982，因此每损失1%使δ⁵⁶Fe升高约0.18‰。要得到0.11‰：ln f ≈ −0.11 / 18 ≈ −0.006——即约0.6%的铁。对于钾：α ≈ √(39/41) ≈ 0.975，0.17‰需要约0.7%。这是可能的最小损失——在理想蒸发中。在实际条件下，部分蒸汽返回，必须损失更多；在Tian等的模型中——约2%的钾。</p></div>
+</section>
+<section><span class="lab">10 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量或组成部分</th><th>数值或描述</th><th>状态</th></tr><tr><td>δ⁵⁶Fe：嫦娥六号 / 阿波罗和嫦娥五号</td><td><bdi dir="ltr">0.13–0.21</bdi>‰ / <bdi dir="ltr">0–0.11</bdi>‰</td><td>样品测量[1]</td></tr><tr><td>δ⁴¹K：嫦娥六号 / 阿波罗和嫦娥五号</td><td>0到+0.09‰ / −0.29到−0.04‰</td><td>样品测量[1]</td></tr><tr><td>研究情景中的钾损失</td><td>约2%</td><td>一个蒸发模型的结果[1]</td></tr><tr><td>玻璃珠：温度和冷却速率</td><td>超过2,000开尔文；约每秒10³–10⁴度</td><td>条件的重建和一个冷却模型[2]</td></tr><tr><td>赤铁矿和磁赤铁矿</td><td>微米级颗粒</td><td>样品中的矿物学识别[3]</td></tr><tr><td>ΔIW：SPA源区 / 正面比较源区</td><td>−1.93 / −0.80</td><td>氧化态估计[4]</td></tr><tr><td>较早计算中的K/Th：内部 / 边缘</td><td><bdi dir="ltr">451–455</bdi> / 567</td><td>系列的空间计算[7]</td></tr><tr><td>最新计算中的K/Th：内部 / 外部</td><td>约466 / 约564</td><td>空间计算，2026年12月7日[7]</td></tr><tr><td>K与Th之间的关系</td><td>K ≈ 346·Th + 154；r = 0.75</td><td>对地图的拟合[7]</td></tr><tr><td>理想例子中的损失：铁 / 钾</td><td>约0.6% / 约0.7%</td><td>取决于练习输入的计算</td></tr><tr><td>暴露的钾对覆盖之下的钾</td><td>开放处的损失和受保护处的保存</td><td>LEF模型的解读；需要对覆盖层进行核查</td></tr><tr><td>被困在接触区中的水</td><td>向外移动，但从系统中的逸出受到限制</td><td>模型中的一个组成部分；与钍的联系需要定义</td></tr><tr><td>加热之后的凹陷</td><td>物质的逸出、收缩和空隙的变化</td><td>模型中分开的机制</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_spavapour_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">12 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<p>相关概念：B-1.06——热历史与Q值；B-3.08——梨形体作为蒸汽喷口。</p>
+<p>补充条目：</p>
+<p>C-1.4.01和C-1.4.14——SPA中心缺少环形坑：来自下方的热将其抹去；SPA作为独立的空间对象。</p>
+<p>C-1.4.02——地下燃烧器：地球的热穿过附着的月球。</p>
+<p>C-1.4.03和C-1.4.16——两个焦点与两个环：周围的月壳决定了形状；SPA的形状与深度。</p>
+<p>C-1.4.04和C-1.4.06——致密质量：在原地富集的铁；嫦娥六号苏长岩中的金属：同位素将作出判定。</p>
+<p>C-1.4.05——失去挥发物的月幔：微小而持久的火焰。</p>
+<p>C-1.4.08——磁性与亮旋涡：被带到后随侧的铁。</p>
+<p>C-1.4.10——SPA的孔隙度：来自下方的加热与深处留下的空隙。</p>
+<p>C-1.4.15——SPA与南极。</p>
+<p>C-1.4.17——异常的底面。</p>
+<p>C-1.4.18——亏损的源区。</p>
+<p>C-1.5.09和C-1.5.12——挥发物与水：外干内含地球之水；贫氧的月幔：密闭罐中的钢丝绒。</p>
+<p>检验：D-2.06——公开数据：今天就能做的55项检验。</p>
+<p>通往下文之门：在分开了留下的物质、被暴露的物质和移到别处的蒸汽之后，下一个问题是它们之中哪一个携带磁记录，以及它何时获得了磁记录。C-1.4.08从化学继续到磁性。</p>
+<p>参考文献</p>
+<p>1. Isotopic evidence for volatile loss driven by South Pole-Aitken basin–forming impact. PNAS, 123(3), e2515408123, 2026. DOI: 10.1073/pnas.2515408123. 铁和钾同位素范围、对它们解释的区分以及研究模型中钾损失估计的来源。</p>
+<p>2. Atomic condensation of Na and K vapor followed by oxidation in lunar impact glass beads revealed by Chang’E-6. Earth and Planetary Science Letters, 684, 119980, 2026. DOI: 10.1016/j.epsl.2026.119980. 碱金属蒸气与液滴之间反应的来源。冷却速率也在进行该研究的机构对研究的描述中得到了核实。</p>
+<p>3. Discovery of crystalline Fe₂O₃ in returned lunar soils. Science Advances, 11(46), eady5169, 2025. DOI: 10.1126/sciadv.ady5169. 赤铁矿和磁赤铁矿识别以及该研究所提出的蒸汽机制的来源。</p>
+<p>4. A more reduced mantle beneath the lunar South Pole–Aitken basin. Nature Communications, 16, 6985, 2025. DOI: 10.1038/s41467-025-62341-5. ΔIW估计以及样品源区之间比较的来源。</p>
+<p>5. Elemental composition of the lunar surface: Analysis of gamma ray spectroscopy data from Lunar Prospector. Journal of Geophysical Research, 111, E12007, 2006. DOI: 10.1029/2005JE002656. 测量上层成分和制作元素图的方法。</p>
+<p>6. Lunar Prospector Gamma Ray Spectrometer——PDS/ODE系统中的仪器文档。在几十厘米深度上探测能力的文档。采样深度并不是对模型中所提出的古老覆盖层的测量。</p>
+<p>7. LEF模型材料：论文8——SPA，按信中引用的表述和编号；2026年12月7日的讨论文件；以及纳入条目的档案陈述。空间比值、方向数据、工作中心和磁性计算取自所提供的系列材料。它们不是本次改写中新的地图处理结果。</p>
+<p>铁和钾损失的例子保留了2026年11月27日计算框中的取整值。残余物公式及其符号在2026年12月7日的改写中得到了核查和更正。</p>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper08_zh.html">论文8 · 南极–艾特肯</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Tian, H.-C., et al. (2026). Isotopic evidence for volatile loss driven by South Pole–Aitken basin–forming impact. PNAS, 123(3), e2515408123. <a href="https://doi.org/10.1073/pnas.2515408123" rel="noopener">doi.org/10.1073/pnas.2515408123</a></li><li>Li, et al. (2026). Lunar transient atmosphere recorded in Chang’e-6 impact glass beads. Earth and Planetary Science Letters. <a href="https://doi.org/10.1016/j.epsl.2026.119980" rel="noopener">doi.org/10.1016/j.epsl.2026.119980</a></li><li>IGCAS &amp; Shandong University team (2025). Impact-formed hematite and maghemite in Chang’e-6 soil. Science Advances. <a href="https://doi.org/10.1126/sciadv.ady5169" rel="noopener">doi.org/10.1126/sciadv.ady5169</a></li><li>Zhang, et al. (2025a). A reduced lunar farside mantle from Chang’e-6 basalts. Nature Communications, 16. <a href="https://doi.org/10.1038/s41467-025-62341-5" rel="noopener">doi.org/10.1038/s41467-025-62341-5</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P=document.documentElement.lang||'en',T=P;
+if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
