@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>150 GPa的源区压力 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.02：年轻地球中心的压力为150 GPa——它是否足以支付从中心到共转线一路上物质的重量，以及为什么抬升在地球分异之前效果最好。" name="description"/>
+<link href="https://lef-model.com/enc_source150_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_source150_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_source150_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_source150_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_source150_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_source150_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_source150_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_source150_en.html" hreflang="x-default" rel="alternate"/><meta content="f29e6cba0f945951" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.02</span> · <a href="LEF_enc_source150_ZH.pdf">PDF</a> · <a href="enc_source150_he.html" hreflang="he">עברית</a> · <a href="enc_source150_en.html" hreflang="en">English</a> · <a href="enc_source150_es.html" hreflang="es">Español</a> · <a href="enc_source150_ru.html" hreflang="ru">Русский</a> · <a href="enc_source150_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>150 GPa的源区压力：来自深处的推力</h1>
+<p>基本概念条目 · B-1.02 · 依据论文1、3、13和14</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 150 GPa的源区压力 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a>、<a href="enc_story_zh.html#c7">第1阶段（A-07）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>年轻地球中心的压力为150吉帕（GPa）。这一压力来自位于中心之上的全部物质的重量，而这颗行星的快速自转使它略有减轻，因为在赤道周围，自转使向内的拉力减弱约7%；没有自转，压力约为162 GPa。年轻的地球仍是混合的，尚未分异，它被一个密封的外部包裹着，这个外部所处的外界温度低于内部——就像柚子的皮。深部压力本身来自物质的重量——是引力把它约束住——而外部调节它的释放。内部压力无处可逃，于是压向所有的壁，其中包括进入梨形体（见条目B-3.02），并由此到达其顶端。在压力冲破外部的地方，喷口（月海）打开了。在这个外部中，直到约20千米的深度，蒸汽打开了通向这些月海的通道（见条目B-5.05）。这些通道是独立的物质输送通路，是一个封闭天体内部压力的结果。这一概念所回答的问题是一个尖锐的定量问题：中心的压力是否足以支付从中心到共转线一路上全部物质的重量？</p>
+</section>
+<section><span class="lab">02 · 一个意象</span><h2>具体的意象：死海</h2>
+<p>在死海中，人几乎不费力就能浮在水面上；在淡水泳池中，同一个人会沉得深得多。人的身体没有变——变的是周围水的密度。死海的水因溶解了大量的盐而更重、更致密，因此它施加的向上浮力要强得多。</p>
+<p>在年轻的地球中，向上升起的轻熔融物质就是游泳者，周围的物质就是水。仍广泛分散在全部物质中的重铁，就像海水中的盐：只要它混合在周围，周围的物质就重而致密，轻物质很容易从中浮上来。但随着铁下沉并聚集到核中，它上方的周围物质就"变淡"、变轻——同样的轻物质在其中浮起来就越来越难。</p>
+</section>
+<section><span class="lab">02 · 第二个意象</span><h2>第二个意象：高压锅</h2>
+<p>热水能够建立起很高的压力——但只有当上面盖着一个密封的盖子时才行。在家用高压锅中，锅盖被牢牢锁住；热蒸汽试图膨胀，却找不到出路，于是锅内的压力上升。相反，在一个敞开的锅中，同样沸腾的水根本不会提高压力：蒸汽只是自由地膨胀并离开。</p>
+<p>在年轻地球的深处，没有刚性的盖子——被困的水上方是柔软、可塑、能够移动和被推开的物质。因此，深处的热水并不提高那里的压力；相反，它膨胀，抬起上方的物质，使整个地球胀大。真正的"高压锅"只存在于地表附近，在冷而刚硬的外壳之下——在那里它确实驱动着喷口的喷发。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天地球中的压力：</strong>今天地球中心的压力约为364 GPa；在约2,890千米深的核–幔边界，约为136 GPa（根据地震参考模型PREM）。今天，150 GPa的压力存在于核边界稍下方。</li>
+<li><strong>数量级：</strong>一吉帕大约相当于一万个大气压。150 GPa的压力约为我们在海平面呼吸的空气压力的一百五十万倍。</li>
+<li>一个与今天地球同样大小的均匀球体，在其中心会产生约172 GPa的压力——不到364 GPa的一半。当重的质量集中在中心时，中心压力要高得多。</li>
+<li>这些压力下熔融物质的密度：<ul><li>在核边界压力下，熔融的地幔物质（MgSiO₃）的密度达到约5,480 kg/m³，非常接近其周围固态晶体的密度（Petitgirard et al. 2015；密度是在室温下的压缩玻璃中测得的，炽热物质的性质由此经热校正推导出来）。</li><li><strong>水降低密度：</strong>在100–130 GPa的压力下，6%–11%（重量比）的含水量使熔融物质的密度降低约4%–7%（Karki, Ghosh &amp; Karato 2021；第一性原理计算机模拟）。</li></ul></li>
+</ul>
+<figure class="fig"><svg aria-label="压力标尺" role="img" style="direction:ltr" viewbox="0 0 680 300"><line stroke="#5b6676" x1="60" x2="640" y1="210" y2="210"></line><line stroke="#5b6676" x1="98.7" x2="98.7" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="98.66666666666666" y="230">0.0001</text><line stroke="#5b6676" x1="176.0" x2="176.0" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="176.0" y="230">0.001</text><line stroke="#5b6676" x1="253.3" x2="253.3" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="253.33333333333331" y="230">0.01</text><line stroke="#5b6676" x1="330.7" x2="330.7" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="330.6666666666667" y="230">0.1</text><line stroke="#5b6676" x1="408.0" x2="408.0" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="408.0" y="230">1</text><line stroke="#5b6676" x1="485.3" x2="485.3" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="485.3333333333333" y="230">10</text><line stroke="#5b6676" x1="562.7" x2="562.7" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="562.6666666666667" y="230">100</text><line stroke="#5b6676" x1="640.0" x2="640.0" y1="206" y2="214"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="640.0" y="230">1,000</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="350.0" y="254">压力（GPa）——每一刻度×10</text><line stroke="#5b6676" stroke-width="1.5" x1="99.1" x2="99.1" y1="56" y2="210"></line><circle cx="99.1" cy="210" fill="#5b6676" r="4"></circle><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="500" text-anchor="start" x="105.10046377452835" y="60">空气压力 · 0.0001</text><line stroke="#2a5d8f" stroke-width="1.5" x1="333.9" x2="333.9" y1="146" y2="210"></line><circle cx="333.9" cy="210" fill="#2a5d8f" r="4"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="500" text-anchor="start" x="339.8677009855694" y="150">最深海沟底部 · 0.11</text><line stroke="#2a5d8f" stroke-width="1.5" x1="573.0" x2="573.0" y1="116" y2="210"></line><circle cx="573.0" cy="210" fill="#2a5d8f" r="4"></circle><line stroke="#2a5d8f" stroke-dasharray="2 2" stroke-width="1" x1="552" x2="573.0" y1="116" y2="116"></line><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="500" text-anchor="end" x="548" y="120">今天的核边界 · 136</text><line stroke="#b5562e" stroke-width="3" x1="576.3" x2="576.3" y1="76" y2="210"></line><circle cx="576.3" cy="210" fill="#b5562e" r="6"></circle><line stroke="#b5562e" stroke-dasharray="2 2" stroke-width="1" x1="552" x2="576.3" y1="76" y2="76"></line><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="548" y="80">年轻地球的中心 · 150</text><line stroke="#2a5d8f" stroke-width="1.5" x1="606.1" x2="606.1" y1="36" y2="210"></line><circle cx="606.1" cy="210" fill="#2a5d8f" r="4"></circle><line stroke="#2a5d8f" stroke-dasharray="2 2" stroke-width="1" x1="552" x2="606.1" y1="36" y2="36"></line><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="500" text-anchor="end" x="548" y="40">今天地球的中心 · 364</text></svg><figcaption>压力的数量级（对数刻度：每一刻度×10）。空气压力、最深海沟的底部、今天的核边界、年轻地球的中心（150）以及今天地球的中心。</figcaption></figure>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>行星深处的压力由上方各物质层的重量决定。</li>
+<li>比周围轻的物质上浮，比周围重的物质下沉——岩浆和气泡就是这样上升的，核也是这样形成的。</li>
+<li>人们也公认，年轻的地球非常炽热，并有一个岩浆洋。</li>
+<li>在当前流行的解释中，物质从深处的上升止于地表。</li>
+<li>静水压力方程、均匀球体中心的压力、自转天体的势以及浮力原理——这些都取自经典物理学。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，物质的上升并不止于地表。在早期阶段，压力通过到处冒泡的方式在地表释放出来，后来则通过月海释放（见条目B-5.05）。</li>
+<li>计算一直延续到太空中：地球中心的压力是否足以支付一路上物质的重量，从中心到共转线——距中心约16,000千米的距离？</li>
+<li>LEF模型的创新之处在于：从中心到共转线的连续压力检验；确定3,864 kg/m³的临界密度阈值；把挥发物视为降低密度的因素（而不是提高压力的因素）；以及在两种力之间划分角色：自转和一侧的过剩质量造就梨形体，而内部压力则以来自深处的物质供给它。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 压力从哪里来</h3>
+<p>在每一个大型行星体内部，内部的物质在其上方所有层的重量下被压缩。在年轻地球的中心，这一重量产生150.26 GPa的压力。地球的快速自转使这一压力略有减轻，因为在赤道周围，离心力与引力方向相反。水和气体并不增加这一中心压力（正如高压锅的意象所表明的）：它们的物理作用完全不同。</p>
+<h3>2. 检验：从中心到共转线</h3>
+<p>要让物质从深处到达共转线，中心的压力必须支付一路上全部物质的重量。物理计算并不取决于路径的几何形状——这里没有管道，只有内部压力和它所推动的物质的重量。这条路分为两段：</p>
+<ul>
+<li><strong>深部——从中心到地表：</strong>密度为3,500 kg/m³的熔融物质。</li>
+<li><strong>外部——从地表到共转线：</strong>同样的物质被挥发物起泡之后，密度为1,500 kg/m³。</li>
+</ul>
+<p>一路上物质的重量为139.78 GPa，而中心可用的压力为150.26 GPa。这留下了10.49 GPa的压力余量——来自内部的推力肯定是足够的。条件是物质在一路上保持这一密度：即使在轻的外段，其底部的压力也达到约39 GPa，因此必须按那里的压缩来计算泡沫的密度。</p>
+<h3>3. 阈值：3,864</h3>
+<div class="tw"><table class="lab"><tbody><tr><th>深处物质的密度</th><th>所需的重量（GPa）</th><th>余量（GPa）</th></tr><tr><td>1,500</td><td>82.14</td><td>+68.12</td></tr><tr><td>3,000</td><td>125.37</td><td>+24.89</td></tr><tr><td>3,500</td><td>139.78</td><td>+10.49</td></tr><tr><td>4,000</td><td>154.19</td><td>−3.92</td></tr><tr><td>4,500</td><td>168.60</td><td>−18.33</td></tr></tbody></table></div>
+<figure class="fig"><svg aria-label="压力检验" role="img" style="direction:ltr" viewbox="0 0 680 360"><line stroke="#ece7da" x1="80" x2="640" y1="300.0" y2="300.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72" y="304.0">60</text><line stroke="#ece7da" x1="80" x2="640" y1="235.0" y2="235.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72" y="239.0">90</text><line stroke="#ece7da" x1="80" x2="640" y1="170.0" y2="170.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72" y="174.0">120</text><line stroke="#ece7da" x1="80" x2="640" y1="105.0" y2="105.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72" y="109.0">150</text><line stroke="#ece7da" x1="80" x2="640" y1="40.0" y2="40.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72" y="44.0">180</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="80.0" y="318">1,500</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="173.33333333333331" y="318">2,000</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="266.66666666666663" y="318">2,500</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="360.0" y="318">3,000</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="453.3333333333333" y="318">3,500</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="546.6666666666667" y="318">4,000</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="640.0" y="318">4,500</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="360.0" y="342">深处物质的密度（kg/m³）</text><text fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" transform="rotate(-90 24 170.0)" x="24" y="170.0">GPa</text><line stroke="#b5562e" stroke-width="2.5" x1="80.0" x2="640.0" y1="104.4" y2="104.4"></line><line stroke="#2a5d8f" stroke-width="2.5" x1="80.0" x2="640.0" y1="252.0" y2="64.7"></line><line stroke="#1d2430" stroke-dasharray="4 4" x1="521.3" x2="521.3" y1="104.4" y2="300"></line><circle cx="521.3" cy="104.4" fill="#1d2430" r="6"></circle><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="527.28" y="292">阈值3,864</text><line stroke="#2f7d57" stroke-width="3" x1="453.3" x2="453.3" y1="127.1" y2="104.4"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="445.3333333333333" y="115.83333333333331">余量10.49</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="start" x="98.66666666666667" y="94.4366666666667">源区提供的：150.26</text><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="start" x="98.66666666666667" y="267.78625166666666">一路上物质的重量</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="middle" x="584.0" y="76.5">到达不了</text><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="12" font-weight="600" text-anchor="middle" x="210.66666666666666" y="170.0">到达共转线</text></svg><figcaption>压力检验。红色——源区提供的：150.26 GPa。蓝色——一路上物质的重量，按深处物质的密度（外部为1,500）计算。两条线在3,864处相交：比这更轻的物质能到达共转线。绿色——在3,500处10.49 GPa的余量。</figcaption></figure>
+<p>能力的极限位于3,864 kg/m³的密度：比这一数值轻的物质可以一直爬升到共转线（在论文3的假设下，即物质在整个外段都是起泡的），而比它重的物质会在途中停下，到达不了共转线。</p>
+<h3>4. 倾斜的水箱</h3>
+<p>当一路上的物质具有年轻地球的平均密度（5,214 kg/m³）时，中心的压力恰好等于这些物质的重量。这种密度的物质会恰好处于平衡，不会从地表之上出来；只有比平均值轻的物质才获得压力余量。那么，为什么物质恰恰倾向于进入梨形体呢？想象一个宽阔的水箱，一侧是普通重力，另一侧是弱重力：水面不会保持水平，而会倾斜着稳定下来——在弱重力一侧高，在强重力一侧低。沿着梨形体，重力减弱，自转向外的拉力增强，直到在共转线上物质完全没有重量。因此，物质滑进梨形体，就像顺着山坡往下走——只不过在普通的斜坡上，它是因为重力而下行，而在这里，它是因为重力弱而外出。定量地说，阈值大约等于地球的平均密度减去路途外段物质密度的0.9倍。</p>
+<figure class="fig"><svg aria-label="倾斜的水箱" role="img" style="direction:ltr" viewbox="0 0 680 380"><path d="M110 230 L570 120 L570 300 L110 300 Z" fill="#cfe3f3"></path><line stroke="#2a5d8f" stroke-width="2.5" x1="110" x2="570" y1="230" y2="120"></line><path d="M110 70 L110 300 L570 300 L570 70" fill="none" stroke="#1d2430" stroke-width="2.5"></path><line stroke="#b5562e" stroke-width="2.5" x1="150" x2="150" y1="20" y2="90"></line><path d="M145 83 L150 90 L155 83" fill="none" stroke="#b5562e" stroke-width="2.5"></path><line stroke="#b5562e" stroke-width="2.5" x1="240" x2="240" y1="20" y2="75"></line><path d="M235 68 L240 75 L245 68" fill="none" stroke="#b5562e" stroke-width="2.5"></path><line stroke="#b5562e" stroke-width="2.5" x1="330" x2="330" y1="20" y2="60"></line><path d="M325 53 L330 60 L335 53" fill="none" stroke="#b5562e" stroke-width="2.5"></path><line stroke="#b5562e" stroke-width="2.5" x1="420" x2="420" y1="20" y2="47"></line><path d="M415 40 L420 47 L425 40" fill="none" stroke="#b5562e" stroke-width="2.5"></path><line stroke="#b5562e" stroke-width="2.5" x1="510" x2="510" y1="20" y2="35"></line><path d="M505 28 L510 35 L515 28" fill="none" stroke="#b5562e" stroke-width="2.5"></path><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="150" y="326">普通重力</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="510" y="326">弱重力</text><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="340" y="161.0">水面</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="150" y="270">低</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="510" y="160">高</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="340" y="356">重力弱的地方，水位就高——物质就是这样爬进梨形体的</text></svg><figcaption>倾斜的水箱。一侧是普通重力，另一侧是弱重力（箭头的长度）。水倾斜着稳定下来——在弱重力一侧高。沿着梨形体，重力减弱，自转向外甩，在共转线上物质没有重量；因此物质倾向于进入梨形体。示意图。</figcaption></figure>
+<h3>5. 内部压力能供给到多远</h3>
+<p>在论文3的检验中，外段的物质在从地表到共转线的整个路途上密度都是1,500 kg/m³。但气泡只在压力低的地方形成：在约4 GPa以上，水和熔融物质合并为单一的均匀流体，没有泡沫（在橄榄岩–水体系的一项实验中，这一边界位于约3.8 GPa和1,000度附近；对其他成分和温度会有所不同）。在地表附近，上方物质的重量达到几十GPa——那里的物质是湿的，但还没有起泡，因此更重。一项物质只在其上部起泡（含水5%，重量比）的计算给出如下数值：</p>
+<div class="tw"><table class="lab"><tbody><tr><th>压力供给到多远</th><th>深处物质的阈值（kg/m³）</th></tr><tr><td>直到梨形体顶端上的天体（距地心约9,000千米）</td><td>3,576</td></tr><tr><td>直到10,000千米</td><td>3,124</td></tr><tr><td>直到12,000千米</td><td>2,544</td></tr><tr><td>直到共转线（15,883千米）</td><td>2,187</td></tr></tbody></table></div>
+<p>因此，内部压力能很好地供给梨形体的顶端和月海。把天体本身带到共转线的，是梨形体，它把天体向外运送，同时还有硅铝，它从外部沿梨形体向上爬升，堆积在顶端（见"倾斜的水箱"）。起泡过程本身在下一个条目<a href="enc_foam_en.html">B-1.03</a>中讨论。</p>
+<h3>6. 年轻地球满足阈值的三种方式</h3>
+<p>实验室实验给出，深部压力下熔融物质的密度约为5,000–5,500 kg/m³，而水的存在只使这一密度降低几个百分点。LEF模型通过三个共同作用的因素的组合来满足密度阈值：</p>
+<ul>
+<li>尚未分异的地球。只要铁分散在全部物质中，周围的物质就重而致密（就像死海的水）。如果铁已经聚集在核中，它上方的周围物质就会变轻，阈值就会下降：</li>
+</ul>
+<div class="tw"><table class="lab"><tbody><tr><th>已有多少铁在核中</th><th>中心的压力</th><th>核顶部的压力</th><th>阈值</th></tr><tr><td>没有</td><td>150</td><td>150</td><td>3,864</td></tr><tr><td>四分之一</td><td>214</td><td>145</td><td>3,660</td></tr><tr><td>一半</td><td>243</td><td>133</td><td>3,383</td></tr><tr><td>全部</td><td>282</td><td>108</td><td>2,724</td></tr></tbody></table></div>
+<figure class="fig"><svg aria-label="分选" role="img" style="direction:ltr" viewbox="0 0 680 360"><line stroke="#ece7da" x1="90" x2="590" y1="300.0" y2="300.0"></line><text fill="#2a5d8f" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="304.0">2,500</text><line stroke="#ece7da" x1="90" x2="590" y1="213.3" y2="213.3"></line><text fill="#2a5d8f" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="217.33333333333334">3,000</text><line stroke="#ece7da" x1="90" x2="590" y1="126.7" y2="126.7"></line><text fill="#2a5d8f" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="130.66666666666669">3,500</text><line stroke="#ece7da" x1="90" x2="590" y1="40.0" y2="40.0"></line><text fill="#2a5d8f" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="44.0">4,000</text><text fill="#b5562e" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="start" x="598" y="304.0">100</text><text fill="#b5562e" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="start" x="598" y="239.0">150</text><text fill="#b5562e" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="start" x="598" y="174.0">200</text><text fill="#b5562e" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="start" x="598" y="109.0">250</text><text fill="#b5562e" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="start" x="598" y="44.0">300</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11" font-weight="400" text-anchor="middle" x="90" y="318">没有</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11" font-weight="400" text-anchor="middle" x="215.0" y="318">四分之一</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11" font-weight="400" text-anchor="middle" x="340.0" y="318">一半</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11" font-weight="400" text-anchor="middle" x="465.0" y="318">四分之三</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11" font-weight="400" text-anchor="middle" x="590.0" y="318">全部</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="342">已有多少铁在核中</text><polyline fill="none" points="90.0,63.6 215.0,98.9 340.0,146.9 465.0,201.0 590.0,261.2" stroke="#2a5d8f" stroke-width="2.5"></polyline><polyline fill="none" points="90.0,235.0 215.0,151.8 340.0,114.1 465.0,86.8 590.0,63.4" stroke="#b5562e" stroke-dasharray="6 4" stroke-width="2.5"></polyline><circle cx="90.0" cy="63.6" fill="#2a5d8f" r="5"></circle><text fill="#2a5d8f" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="90" y="83.57333333333332">3,864</text><circle cx="215.0" cy="98.9" fill="#2a5d8f" r="5"></circle><text fill="#2a5d8f" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="215.0" y="118.93333333333334">3,660</text><circle cx="340.0" cy="146.9" fill="#2a5d8f" r="5"></circle><text fill="#2a5d8f" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="340.0" y="166.94666666666666">3,383</text><circle cx="465.0" cy="201.0" fill="#2a5d8f" r="5"></circle><text fill="#2a5d8f" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="465.0" y="221.02666666666667">3,071</text><circle cx="590.0" cy="261.2" fill="#2a5d8f" r="5"></circle><text fill="#2a5d8f" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="590.0" y="281.17333333333335">2,724</text><circle cx="90.0" cy="235.0" fill="#b5562e" r="5"></circle><text fill="#b5562e" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="90" y="225.0">150</text><circle cx="215.0" cy="151.8" fill="#b5562e" r="5"></circle><text fill="#b5562e" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="215.0" y="141.8">214</text><circle cx="340.0" cy="114.1" fill="#b5562e" r="5"></circle><text fill="#b5562e" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="340.0" y="104.1">243</text><circle cx="465.0" cy="86.8" fill="#b5562e" r="5"></circle><text fill="#b5562e" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="465.0" y="76.80000000000001">264</text><circle cx="590.0" cy="63.4" fill="#b5562e" r="5"></circle><text fill="#b5562e" font-family="Heebo" font-size="11" font-weight="600" text-anchor="middle" x="590.0" y="53.400000000000006">282</text><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="100" y="28">上升物质的阈值（kg/m³）</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="580" y="28">中心的压力（GPa）</text></svg><figcaption>分异使抬升变得更难。蓝色——上升物质的阈值（kg/m³），随着核中的铁增多，从3,864降到2,724。红色虚线——中心的压力（GPa），从150升到282。上升的物质从核的上方出发，而那里的周围物质变轻了。</figcaption></figure>
+<p>随着分异的推进，中心的压力确实会上升——但上升的物质是从核的上方、从地幔中出发的，而那里的周围物质变轻了。因此，在地球仍被分散的铁"加盐"时，抬升机制效率最高。正因为如此，地球的大部分内部分异发生在月球已经升起之后，并在脱离之后很长时间内继续进行。</p>
+<ul>
+<li>泡沫与蒸汽。路途外段的物质越轻、越松散，深处的物质就可以越重而仍能到达共转线：当外段的密度为1,300 kg/m³（与顶端天体的密度相同）时，阈值升至4,044 kg/m³；在500 kg/m³（富含蒸汽的混合物）时，阈值达到4,764 kg/m³；而当外段几乎是纯气体时，阈值升至5,214 kg/m³。</li>
+<li>水偏爱熔体。水分子明显更倾向于进入熔融物质，而不是其周围的固态晶体，因此它们对上升物质密度的降低大于对其周围物质密度的降低。</li>
+</ul>
+<h3>7. 自转与分异</h3>
+<p>在5.5小时一天的情况下，自转并不把重物质向外推；它只是减弱向内的引力拉力——在赤道约减弱7%，在两极完全不减弱。重物质总是被推向中心。在早期阶段阻碍分异完成的，主要是热的和机械的混合：强烈的热量、混入物质中的水，以及一个快速自转天体内部持续不断的运动。</p>
+<h3>8. 并非所有压力都到达顶端的天体</h3>
+<p>压力在中心最高，并随着离开中心的距离而下降，因为在每一点上，它已经支付了该点与中心之间物质的重量。在梨形体顶端生长的天体并不"吸收"150 GPa的压力；它自身的重量在其中心只产生约3.4 GPa的压力——少四十倍。月球也不主要是由内部压力建成的：它的大部分是由硅铝建成的，硅铝从外部沿梨形体连续不断地向上流动，堆积在顶端。内部压力在旁边起作用——通过雨海和邻近的月海，它到达了月海，月海抛出了返回物质。</p>
+<h3>9. 为什么梨形体必须宽阔</h3>
+<p>一条狭窄的路径无法承载顶端的天体：承载它的结构必须抵抗地球的引力拉力和自转的侧向拉力而把它托住。只有半径超过约1,000千米的承重部分才能通过稳定性检验——而这样一个部分容纳了几乎一半的月球质量。在3,000千米宽的基部，仍剩余约6 GPa的压力余量。仅雨海就宽约1,100千米，而通过它输送物质的内部梨形体的基部要宽得多。在这个尺度上，没有管道，也没有通道：只有一个宽阔的梨形体，由自转和一侧的过剩质量造就，来自内部的压力则以物质供给它。</p>
+<h3>10. 压力在脱离的那一刻终止</h3>
+<p>当月球从梨形体的顶端脱离时，它一下子把梨形体的供给喷口暴露于太空，内部压力向外释放——就像从瓶子里拔出的软木塞。在那一刻，源自地球的压力不再到达月球，喷口的喷发停止，梨形体也停止伸长。月球本身保留了自己的引力、内部压力、热量和挥发物——因此，即使在地球的供给停止之后，它内部的局部活动仍可继续。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>中心的压力（平均密度5,214 kg/m³，半径6,517千米，一天5.5小时）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>s</mi></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msub><mi>ρ</mi><mi>p</mi></msub><mrow><mo fence="true">(</mo><mfrac><mrow><mi>G</mi><msub><mi>M</mi><mn>0</mn></msub></mrow><mi>R</mi></mfrac><mo>−</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mo>=</mo><mn>150.26</mn><mtext> GPa</mtext></mrow><annotation encoding="application/x-tex">p_s=\tfrac12\,\rho_p\left(\frac{GM_0}{R}-\omega_0^2R^2\right)=150.26\ \text{GPa}</annotation></semantics></math></span></div></div>
+<p>深段：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>d</mi></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo fence="true">(</mo><mfrac><mrow><mi>G</mi><msub><mi>M</mi><mn>0</mn></msub></mrow><mi>R</mi></mfrac><mo>−</mo><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mo>=</mo><mn>2.88173</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>7</mn></msup><mtext> J/kg</mtext></mrow><annotation encoding="application/x-tex">I_d=\tfrac12\left(\frac{GM_0}{R}-\omega_0^2R^2\right)=2.88173\times10^{7}\ \text{J/kg}</annotation></semantics></math></span></div></div>
+<p>外段：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>o</mi></msub><mo>=</mo><mi>G</mi><msub><mi>M</mi><mn>0</mn></msub><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>r</mi><mo>∗</mo></msub></mfrac><mo fence="true">)</mo></mrow><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mtext> </mtext><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mo fence="true">(</mo><msubsup><mi>r</mi><mo>∗</mo><mn>2</mn></msubsup><mo>−</mo><msup><mi>R</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow><mo>=</mo><mn>2.59450</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>7</mn></msup><mtext> J/kg</mtext><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>r</mi><mo>∗</mo></msub><mo>=</mo><mn>15</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>882.9</mn><mtext> km</mtext></mrow><annotation encoding="application/x-tex">I_o=GM_0\left(\frac1R-\frac1{r_*}\right)-\tfrac12\,\omega_0^2\left(r_*^2-R^2\right)=2.59450\times10^{7}\ \text{J/kg},\qquad r_*=15{,}882.9\ \text{km}</annotation></semantics></math></span></div></div>
+<p>所需的重量：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mtext>head</mtext></msub><mo>=</mo><msub><mi>ρ</mi><mi>d</mi></msub><mtext> </mtext><msub><mi>I</mi><mi>d</mi></msub><mo>+</mo><msub><mi>ρ</mi><mi>o</mi></msub><mtext> </mtext><msub><mi>I</mi><mi>o</mi></msub></mrow><annotation encoding="application/x-tex">p_{\text{head}}=\rho_d\,I_d+\rho_o\,I_o</annotation></semantics></math></span></div></div>
+<p>完整的平衡：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>s</mi></msub><mo>−</mo><msub><mi>p</mi><mtext>head</mtext></msub><mo>−</mo><msub><mi>p</mi><mtext>load</mtext></msub><mo>−</mo><mi mathvariant="normal">Δ</mi><msub><mi>p</mi><mtext>loss</mtext></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">p_s-p_{\text{head}}-p_{\text{load}}-\Delta p_{\text{loss}}&gt;0</annotation></semantics></math></span></div></div>
+<p>阈值：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi>d</mi><mo separator="true">,</mo><mi>max</mi><mo>⁡</mo></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>s</mi></msub><mo>−</mo><msub><mi>ρ</mi><mi>o</mi></msub><msub><mi>I</mi><mi>o</mi></msub></mrow><msub><mi>I</mi><mi>d</mi></msub></mfrac><mo>≃</mo><msub><mi>ρ</mi><mi>p</mi></msub><mo>−</mo><mn>0.9</mn><mtext> </mtext><msub><mi>ρ</mi><mi>o</mi></msub><mo>≃</mo><mn>3</mn><mo lspace="0em" rspace="0em" separator="true">,</mo><mn>864</mn><mtext> </mtext><msup><mtext>kg/m</mtext><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\rho_{d,\max}=\frac{p_s-\rho_o I_o}{I_d}\simeq\rho_p-0.9\,\rho_o\simeq3{,}864\ \text{kg/m}^3</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li><strong>月球的小核与持续分异的地球：</strong>抬升在铁仍然分散的阶段起作用；因此月球只得到了少量的铁，而地球在脱离之后很长时间内仍在继续建造它的金属核。</li>
+<li><strong>今天中心364 GPa的压力：</strong>这是分异的最终状态——在全部重铁聚集到地核之后。</li>
+<li><strong>喷发随脱离而停止：</strong>在分离的那一刻，地球的压力不再供给月球。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第0阶段（<a href="enc_story_zh.html#c6">A-06</a>）：深处的物质处于150 GPa的压力下，封闭在一个密封的外部之中。第1阶段（<a href="enc_story_zh.html#c7">A-07</a>）：压力推入梨形体，物质起泡并开始外出。这一机制一直运作到第5阶段（<a href="enc_story_zh.html#c12">A-12</a>），在那里压力在脱离的那一刻释放。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>驱动力是什么：</strong>不是突然的爆炸，也不是外来的撞击——而是地球自身的重量与浮力原理的结合。</li>
+<li><strong>为什么需要梨形体：</strong>只有一个宽阔、巨大、炽热的天体——由自转和一侧的过剩质量造就，并由内部压力从里面供给——才能把天体一直运送到共转线，并通过稳定性检验。</li>
+<li><strong>为什么需要水：</strong>水使上升物质起泡、变轻，使其密度降到3,864 kg/m³的临界阈值以下。</li>
+<li><strong>为什么月球在地球分异之前升起：</strong>浮力–抬升机制在铁仍分散于地幔中时效率最高。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>剩余压力：</strong>一项沿整个路途、采用真实物质密度、顶端天体的负荷和流动损失的计算，必须留下正的余量。如果在整个成分和温度范围内需求都超过源区压力——向共转线供给的情景就被排除了。</li>
+<li><strong>泡沫在哪里：</strong>模型必须预测挥发物的分离从哪里开始，以及它们在每一段中的体积；泡沫只出现在低压处，约4 GPa以下。</li>
+<li><strong>梨形体的稳定性：</strong>在供给期间，梨形体必须在自引力、自转和生长中天体的负荷下保持其形状。如果坍塌快于天体建造的速率，就会排除这一情景。</li>
+<li><strong>小的月核：</strong>抬升在铁分散时起作用，因此月球含金属铁很少，而地球在脱离之后继续建造它的核。</li>
+<li><strong>脱离之后的活动：</strong>地球的供给在脱离时停止；月球晚期的活动（例如约20.3亿年的嫦娥五号玄武岩）属于留在月球自身中的热量和挥发物。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己动手试一试</h2>
+<div class="callout"><span class="tag">实验框 · 盐水中的鸡蛋</span><p>在一个高玻璃杯里装满淡水，轻轻放进一个新鲜鸡蛋——鸡蛋会直接沉到杯底。现在往水里加几茶匙盐并充分搅拌——鸡蛋会升起来浮在水中。鸡蛋本身完全没有变化；变的是它周围的水，变得更重、更致密了。现在想象盐粒慢慢沉到杯底：水会变淡，鸡蛋又会沉下去。如果地球的铁已经聚集在核中，抬升机制恰恰会遇到这种情况。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>在计算的第一个版本（9月）中，年轻地球的半径为7,157千米，计算从隆起上天体的中心算到共转线——这一计算给出所需重量为68.6 GPa，可用压力为162 GPa。在当前版本（论文3）中，整个路途从地球中心量到共转线，它的两段都由同一个引力和自转场推导出来（以免把一种图景中方便的数值与另一种图景中不方便的数值组合在一起）：结果是150.26 GPa对139.78 GPa，压力余量10.49 GPa，密度阈值3,864 kg/m³。物理余量变窄了，但检验是完整的，并且完全自洽。2026年11月23日，又加入了对一个逐渐自行分异的地球的检验。同一天还检验了当泡沫只存在于低压处时压力能供给到多远：到梨形体的顶端——可以；到共转线——要通过运送天体的梨形体。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tbody><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>中心的压力</td><td>150.26 GPa</td><td>论文3 §A.9</td></tr><tr><td>年轻地球的平均密度</td><td>5,214 kg/m³</td><td>论文3</td></tr><tr><td>整个母体的共转线</td><td>15,882.9千米</td><td>论文3 §A.9</td></tr><tr><td>所需的重量（3,500 / 1,500）</td><td>139.78 GPa</td><td>论文3 §A.10</td></tr><tr><td>余量</td><td>10.49 GPa</td><td>论文3 §A.10</td></tr><tr><td>阈值</td><td>3,864 kg/m³</td><td>论文3 §A.10</td></tr><tr><td>对负荷的敏感性</td><td>每GPa 34.7 kg/m³</td><td>论文3 §A.10</td></tr><tr><td>顶端天体中的压力（其自身重量）</td><td>3.37 GPa</td><td>论文3 §C.1</td></tr><tr><td>承重部分的最小半径</td><td>约1,000千米（0.46个月球质量）</td><td>论文3 §A.13</td></tr><tr><td>完全分异的地球中的阈值</td><td>2,724 kg/m³</td><td>计算，2026年11月23日</td></tr><tr><td>压力供给到梨形体顶端时的阈值（含水5%）</td><td>约3,580 kg/m³</td><td>计算，2026年11月23日</td></tr><tr><td>今天中心的压力</td><td>约364 GPa</td><td>PREM</td></tr></tbody></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c6">A-06</a> · 第0阶段；<a href="enc_story_zh.html#c7">A-07</a> · 第1阶段；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_hotfast_zh.html">B-1.01 · 炽热、快速自转的地球</a> · <a href="enc_foam_en.html">B-1.03 · 泡沫化岩浆</a> · <a href="enc_energy_en.html">B-1.04 · 抬升的能量来源</a> · <a href="enc_feedrate_en.html">B-1.05 · 供给速率</a> · <a href="enc_corotation_en.html">B-2.02 · 共转线</a>。</li>
+<li><strong>检验：</strong>富水熔融物质在50–150 GPa下的密度（实验室和计算机）；在已分异的地球中、计入梨形体质量的压力检验。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>压力从下方推动，但只有足够轻的物质才能爬到共转线。是什么让物质变得如此之轻——<a href="enc_foam_en.html">B-1.03 · 泡沫化岩浆</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_source150_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper13_zh.html">论文13 · 要求</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Dziewonski, A. M., &amp; Anderson, D. L. (1981). Preliminary reference Earth model (PREM). Physics of the Earth and Planetary Interiors, 25, 297–356. <a href="https://doi.org/10.1016/0031-9201(81)90046-7" rel="noopener">doi.org/10.1016/0031-9201(81)90046-7</a></li><li>Petitgirard, S., et al. (2015). Fate of MgSiO₃ melts at core–mantle boundary conditions. PNAS, 112(46), 14186–14190. <a href="https://doi.org/10.1073/pnas.1512386112" rel="noopener">doi.org/10.1073/pnas.1512386112</a></li><li>Karki, B. B., Ghosh, D. B., &amp; Karato, S. (2021). Behavior and properties of water in silicate melts under deep mantle conditions. Scientific Reports, 11, 10588. <a href="https://doi.org/10.1038/s41598-021-90124-7" rel="noopener">doi.org/10.1038/s41598-021-90124-7</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算，2026年11月23日"的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
