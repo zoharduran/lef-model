@@ -11,3 +11,7 @@
 ## PDF buttons (Zohar, 14.12.2026)
 - Every entry (and the foreword and story pages) shows three buttons under the title: Read as PDF (pdf.html?f=FILE — in-site reader, pdf.js in /pdfjs), Download PDF, Contents. The entry itself still opens as HTML by default.
 - `_tools/langlinks_fix.py` adds the buttons to new pages; run it after every translation round.
+
+## PDF page flow (Zohar, 14.12.2026)
+- In every PDF a heading is never left alone at the bottom of a page, and a paragraph is not split across pages: each page starts with a new paragraph or heading. The print rules live in `<style id="printflow">` (source: `_tools/printflow.css.html`), injected into every entry page by `_tools/langlinks_fix.py`.
+- Make entry PDFs by printing the entry page in Chrome with print media and A4 (the printflow rules then apply).

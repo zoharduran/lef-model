@@ -88,11 +88,11 @@ for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-forewo
     pdf=m.group(1); L=pdf[-6:-4].lower(); rd,dl,tc=LBL.get(L,LBL['en'])
     if '<header class="hero">' in s:
         s=re.sub(r'<div class="pdfbtns">.*?</div>','',s,flags=re.S)
-        s=re.sub(r'<style id="pdfbtns-css">.*?</style>','',s,flags=re.S)
+        if CSS not in s: s=re.sub(r'<style id="pdfbtns-css">.*?</style>','',s,flags=re.S)
         row=f'<div class="pdfbtns"><a class="rd" href="pdf.html?f={pdf}">{rd}</a><a href="{pdf}" download>{dl}</a><a href="{tocof(L)}">{tc}</a></div>'
         s2,k=re.subn(r'(<header class="hero"><div class="in">.*?)(\s*</div></header>)',lambda mm:mm.group(1)+row+mm.group(2),s,count=1,flags=re.S)
         if k==1:
-            s=s2.replace('</head>',CSS+'</head>',1)
+            s=s2 if CSS in s2 else s2.replace('</head>',CSS+'</head>',1)
     elif '<div class="btns">' in s:
         s=re.sub(r'<a class="btn primary" href="pdf\.html\?f=[^"]*">[^<]*</a>','',s)
         s=re.sub(r'<div class="btns"><a class="btn primary"([^>]*)>',r'<div class="btns"><a class="btn"\1>',s,count=1)
@@ -100,3 +100,15 @@ for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-forewo
     if s!=o:
         open(f,'w',encoding='utf-8').write(s); pchanged+=1
 print('pdf buttons',pchanged)
+
+# ---- PDF page flow (Zohar, 14.12.2026): no heading left at the bottom of a page, no paragraph split across pages
+PRINTFLOW=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'printflow.css.html'),encoding='utf-8').read().strip() if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'printflow.css.html')) else None
+fchanged=0
+if PRINTFLOW:
+    for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-foreword-*.html')):
+        s=open(f,encoding='utf-8').read(); o=s
+        if PRINTFLOW in s: continue
+        s=re.sub(r'<style id="printflow">.*?</style>','',s,flags=re.S)
+        s=s.replace('</head>',PRINTFLOW+'</head>',1)
+        if s!=o: open(f,'w',encoding='utf-8').write(s); fchanged+=1
+print('printflow',fchanged)
