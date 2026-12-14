@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>从释放坐标到椭圆 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-4.06：在释放的时刻，距离和速度决定轨道。一个单一的数B给出椭圆的大小和形状；纬度使速度变慢并使平面倾斜——从22.5°释放给出22.5°的倾角。按纬度和按向外速度给出的表格。" name="description"/>
+<link href="https://lef-model.com/enc_releaseellipse_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_releaseellipse_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_releaseellipse_en.html" hreflang="x-default" rel="alternate"/><meta content="6d30366e580e56e3" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-4.06</span> · <a href="LEF_enc_releaseellipse_ZH.pdf">PDF</a> · <a href="enc_releaseellipse_he.html" hreflang="he">עברית</a> · <a href="enc_releaseellipse_en.html" hreflang="en">English</a> · <a href="enc_releaseellipse_es.html" hreflang="es">Español</a> · <a href="enc_releaseellipse_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 轨道</p>
+<h1>从释放坐标到椭圆：距离、速度和纬度决定轨道</h1>
+<p>基本概念条目 · B-4.06 · 依据论文4</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 4. 轨道 → 从释放坐标到椭圆 · 在故事中：<a href="enc_story_zh.html#c7">第1阶段（A-07）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>月球从梨形体上被释放的那一刻，它就是一个自由天体。从那一刻起，它的轨道由它的位置和速度决定——六个数：三个表示位置，三个表示速度。本条目解释如何从它们得到最初的轨道——一个环绕地球的椭圆。在简单的情况下，月球在释放时刻只做侧向运动，没有向内或向外的速度，椭圆的大小和形状由距离和一个单一的数决定：自转给予月球的速度的平方，与同一距离上圆轨道速度的平方之比。释放的纬度还决定另外两件事：自转给出多少速度，以及轨道以什么倾角离开。</p>
+<ul>
+<li><strong>术语——半长轴（a）：</strong>椭圆长直径的一半——最近距离与最远距离的平均值。它决定轨道周期。</li>
+<li><strong>术语——偏心率（e）：</strong>椭圆被拉长的程度。0——圆；接近1——一个长而窄的椭圆。</li>
+<li><strong>术语——近地点和远地点：</strong>轨道上离地球最近的点和最远的点。</li>
+<li><strong>术语——轨道倾角（i）：</strong>轨道平面与地球赤道平面之间的夹角。</li>
+<li><strong>术语——B：</strong>释放时刻侧向速度的平方与同一距离上圆速度的平方之比。B = 1——圆。</li>
+</ul>
+<p>本条目讨论的问题是：哪些数定义一条轨道；如何从释放的时刻计算轨道；以及为什么纬度会造成差异——在速度上和在平面上。</p>
+<p>本条目不讨论模型所采用的释放状态（见条目<a href="enc_releasestate_en.html">B-4.07</a>）、从附着到轨道的过渡（见条目<a href="enc_linetoorbit_zh.html">B-2.09</a>）、22.5°纬度本身（见条目<a href="enc_paleolat_en.html">B-4.11</a>）、洛希极限（见条目<a href="enc_roche_zh.html">B-2.05</a>）或轨道后来的演化（见条目B-4.08和B-4.09）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天月球的轨道：</strong>半长轴约384,400千米，偏心率0.0549——几乎是圆。平均而言，近地点约363,300千米，远地点约405,500千米；实际上由于太阳的拉力，它们每个月都在变化（NASA）。</li>
+<li>今天月球轨道的平面与地球绕太阳的轨道平面倾斜5.145°。</li>
+<li><strong>卫星的轨道正是这样确定的：</strong>发动机关闭时刻的位置和速度。一颗以略高于圆速度的速度释放的卫星进入一条释放点为最近点的椭圆；一颗从给定纬度发射并向东运动的卫星，进入一条倾角至少等于该纬度的轨道。</li>
+<li>月球激光测距和JPL星历（DE440）非常精确地给出了地球和月球的质量；两体计算使用两者质量之和（Park et al., 2021）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>在两体问题——两个相互吸引的质量——中，轨道是一条圆锥曲线：圆、椭圆、抛物线或双曲线，取决于能量（Murray &amp; Dermott 1999）。</li>
+<li>一个在释放时没有朝向或背离地球的速度、切向速度恰好等于圆轨道速度的天体，处于圆轨道上。比这慢——它开始下落，释放点是远地点。比这快——它远离，释放点是近地点。在圆速度的√2倍时它逃逸。</li>
+<li>轨道平面总是经过地心，并包含释放时刻的位置和速度。一个在给定纬度上向东运动的天体，进入一条倾角等于该纬度的轨道，释放点是它最北（或最南）的点。</li>
+<li>两体公式假定的是一个点的引力场。在一颗扁平的行星附近，尤其是在一个非球形天体附近，引力场是不同的，真实的轨道会偏离椭圆——这要通过数值计算来检验。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>一个决定大小和形状的数：</strong>B是自转给予月球的向东速度的平方与同一距离上圆速度的平方之比。B = 1——圆；B小于1——太慢，在远地点释放；B在1和2之间——太快，在近地点释放；B = 2——逃逸（论文4）。</li>
+<li><strong>没有向内或向外速度时的公式：</strong>半长轴 = 距离除以(2减B)；偏心率 = B与1之差的绝对值（论文4）。</li>
+<li><strong>纬度使速度变慢：</strong>位于某一纬度上的天体以较小的距离绕轴旋转——距离乘以纬度的余弦。因此，同样的到地心距离，在纬度22.5°处给出的速度较小：B = 0.854，椭圆被拉长（e = 0.146）（论文4）。</li>
+<li><strong>纬度使平面倾斜：</strong>从纬度22.5°向东释放，给出一条与赤道倾斜22.5°的轨道。释放点是轨道最北的点，而近地点——在地球的另一侧，在南方。</li>
+<li><strong>某一纬度上的圆距离：</strong>要在纬度22.5°处得到B = 1，就必须往外移——不是16,399千米，而是17,288千米。这就是论文4中"按纬度调整的共转线"。它是一个速度足以形成圆的距离，而不是完全意义上的共转线：在那里的圆轨道6.25小时转一圈，而不是5.77小时的一天。</li>
+<li><strong>22.5来自接触面：</strong>月球上标出的接触点给出22.5°的纬度（见条目<a href="enc_paleolat_en.html">B-4.11</a>）。</li>
+<li><strong>共转线是一个积极的角色：</strong>共转线起分隔作用，但它不是固定的——它随情况而移动，例如在自转减慢时（"芭蕾舞者"）或在物质分异时。它改变了游戏规则：当梨形体到达它时，月球脱离，而把梨形体向外拉的质量也离开了它。从那一刻起，就没有什么能继续拉长梨形体了，于是它回落。只要共转线没有挡住它的路，梨形体就在生长。而假如共转线再靠外一点，月球就会——由于干涸、分异和自转的减慢——带着它的全部质量回到地球之中，为地球增添巨大的大陆。</li>
+<li><strong>拴在绳上的软木塞：</strong>月球像一个仍被拴在绳上的软木塞那样脱离——绳使它保持转动，并把它带入轨道。在本条目的计算中，绳就是直到释放时刻的附着：它给月球以自转的速度。从释放的时刻起，只有引力决定轨道。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 释放时刻有什么</h3>
+<p>三样东西：月球质心到地心的距离；它的纬度；以及那一时刻地球的自转速率。在简单的情况下，月球随自转一起向东运动，没有向内或向外的速度。</p>
+<h3>2. 速度</h3>
+<p>向东的速度是自转速率乘以到转轴的距离。在某一纬度上，到转轴的距离较小——速度也较小。</p>
+<h3>3. 比较</h3>
+<p>这个速度与同一距离上圆轨道所需的速度相比较——围绕地球和月球的合计质量。两者平方之比就是B。</p>
+<h3>4. 椭圆</h3>
+<p>由B和距离得出椭圆的大小和形状，以及释放点是最远点还是最近点。由纬度得出平面：一个等于该纬度的倾角。</p>
+<h3>5. 如果还有一个向外的推力</h3>
+<p>如果在脱离的时刻月球还向外（或向内）运动，椭圆就被拉得更长，释放点也就不再是最近点或最远点——它位于两者之间的某处（见表）。</p>
+<h3>6. 某一纬度上的圆距离</h3>
+<p>要使速度在纬度22.5°处恰好是圆速度，月球必须更靠外——约17,300千米，而不是约16,400千米。</p>
+<h3>7. 释放之后</h3>
+<p>椭圆是最初时刻的图景。之后发生的事情——潮汐、地球的扁率和太阳——会改变它（见条目B-4.08和B-4.09）。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：在同一距离上按纬度给出的轨道</h2>
+<div class="tw"><table class="lab"><tr><th>纬度</th><th>B</th><th>偏心率</th><th>半长轴</th><th>近地点</th><th>远地点（释放点）</th><th>轨道倾角</th><th>轨道周期</th><th>相对于一天</th></tr><tr><td>0°</td><td>1.000</td><td>0</td><td>16,399千米</td><td>16,399千米</td><td>16,399千米</td><td>0°</td><td>5.77小时</td><td>1.00</td></tr><tr><td>10°</td><td>0.970</td><td>0.030</td><td>15,919千米</td><td>15,439千米</td><td>16,399千米</td><td>10°</td><td>5.52小时</td><td>0.96</td></tr><tr><td>22.5°</td><td>0.854</td><td>0.146</td><td>14,304千米</td><td>12,209千米</td><td>16,399千米</td><td>22.5°</td><td>4.70小时</td><td>0.81</td></tr><tr><td>30°</td><td>0.750</td><td>0.250</td><td>13,119千米</td><td>9,839千米</td><td>16,399千米</td><td>30°</td><td>4.13小时</td><td>0.72</td></tr><tr><td>45°</td><td>0.500</td><td>0.500</td><td>10,933千米</td><td>5,466千米</td><td>16,399千米</td><td>45°</td><td>3.14小时</td><td>0.54</td></tr></table></div>
+<p>本表从上往下读。所有各行都在离地心同样的距离上释放——16,399千米，即在一天5.77小时时赤道上的圆距离，吸引质量为地球和月球的合计（仅用地球质量时：16,332千米）。纬度越高，天体运动得比圆速度慢得越多。它进入一条释放点为最远点的椭圆，而近地点向内深入。在45°时，近地点已经在地球表面以下。最后一列很重要：只要轨道周期短于一天，月球就绕得比自转快，潮汐就把它向内拉。因此在纬度22.5°处，释放必须更靠外（见条目<a href="enc_releasestate_en.html">B-4.07</a>）。</p>
+</section>
+<section><span class="lab">07 · 表格</span><h2>表格：当脱离时刻还有一个向外的速度时</h2>
+<div class="tw"><table class="lab"><tr><th>向外速度（相对于圆速度）</th><th>每秒多少米</th><th>在赤道（B = 1）：偏心率</th><th>近地点–远地点</th><th>在22.5°（B = 0.854）：偏心率</th><th>近地点–远地点</th></tr><tr><td>0</td><td>0</td><td>0</td><td><bdi dir="ltr">16,399–16,399</bdi>千米</td><td>0.146</td><td><bdi dir="ltr">12,210–16,399</bdi>千米</td></tr><tr><td>5%</td><td>约250</td><td>0.050</td><td><bdi dir="ltr">15,618–17,262</bdi>千米</td><td>0.154</td><td><bdi dir="ltr">12,135–16,537</bdi>千米</td></tr><tr><td>10%</td><td>约500</td><td>0.100</td><td><bdi dir="ltr">14,908–18,221</bdi>千米</td><td>0.173</td><td><bdi dir="ltr">11,932–16,929</bdi>千米</td></tr><tr><td>20%</td><td>约990</td><td>0.200</td><td><bdi dir="ltr">13,666–20,499</bdi>千米</td><td>0.236</td><td><bdi dir="ltr">11,328–18,316</bdi>千米</td></tr><tr><td>30%</td><td>约1,490</td><td>0.300</td><td><bdi dir="ltr">12,615–23,427</bdi>千米</td><td>0.313</td><td><bdi dir="ltr">10,657–20,389</bdi>千米</td></tr></table></div>
+<p>本表从上往下读：月球在脱离时刻向外运动得越快，椭圆就被拉得越长——远地点移得更远，近地点移得更近。16,399千米处的圆速度约为每秒4,960米。公式：偏心率的平方 = B与1之差的平方，加上B乘以向外速度比值的平方。单靠一个向外的推力并不能使轨道变圆——它只会使轨道更加拉长。</p>
+</section>
+<section><span class="lab">08 · 考虑过并被否定的</span><h2>我们考虑过并排除了什么——以及为什么</h2>
+<ul>
+<li><strong>"赤道共转线在某一纬度上也适用"——被排除：</strong>在某一纬度上，自转给出的速度较小，圆距离更靠外（论文4）。</li>
+<li><strong>"按纬度调整的距离是一条完全意义上的共转线"——不准确：</strong>在那里速度足以形成圆，但轨道6.25小时转一圈而不是一天，并倾斜22.5°。在旋转参考系中，还剩下一个指向赤道的有效重力分量。</li>
+<li><strong>"最初的轨道无论如何都是圆"——被排除：</strong>只有当B恰好等于1且没有向外速度时才是；否则——是椭圆（论文4）。</li>
+<li><strong>"一个数决定整条轨道"——不准确：</strong>B和距离决定大小和形状。平面、近地点的方向和时间还需要纬度和位置。</li>
+<li>"在纬度22.5°处的任何释放都必须更靠外，月球才不会下落"——不准确：即使在16,399千米处也会得到一条束缚的椭圆，近地点为12,209千米。决定存活的是近地点相对于地表和洛希极限的位置，以及轨道周期相对于一天的长短。</li>
+<li><strong>"在脱离之后绳仍在转动月球"——在模型中并非如此：</strong>绳是直到释放为止的附着。释放之后，引力使轨道弯曲并保持角动量守恒，而不会强加一个共同的自转。</li>
+<li><strong>"古纬度可以从今天月球的倾角推导出来"——被排除：</strong>这是不同的平面、不同的时期；两者之间的过渡需要计算平面的演化（见条目<a href="enc_adiabatic_en.html">B-4.08</a>）。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>在一天5.77小时时，按纬度22.5°调整的共转线经过离中心约17,288千米处。</li>
+<li><strong>最初的轨道与地球赤道倾斜约22.5°。要求：</strong>表明这一倾角与今天的轨道相符，经由从地球赤道到地球绕太阳轨道平面的过渡（拉普拉斯平面过渡；Tremaine et al., 2009）。</li>
+<li><strong>要求：</strong>在纬度22.5°处把天体维持到释放的力。在这样的高度上，有效重力还会把天体拉向赤道——约为该点引力的40%。维持它的是附着（见条目<a href="enc_linetoorbit_zh.html">B-2.09</a>）。</li>
+<li><strong>悬而未决：</strong>一个短时间的牛顿积分，在快速自转地球和梨形体的扁平场中、以各种分离速度检验初始椭圆（论文14，课题24）。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_releaseellipse_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">11 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_linetoorbit_zh.html">B-2.09 · 从共转线到轨道：附着与轨道之间的边界</a> · <a href="enc_corotation_zh.html">B-2.02 · 共转线</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper04_zh.html">论文4 · 轨道</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Williams, J. G., Turyshev, S. G., &amp; Boggs, D. H. (2014). The past and present Earth–Moon system: the speed of light stays steady. Planetary Science, 3, 2. <a href="https://doi.org/10.1186/s13535-014-0002-5" rel="noopener">doi.org/10.1186/s13535-014-0002-5</a></li><li>Park, R. S., Folkner, W. M., Williams, J. G., &amp; Boggs, D. H. (2021). The JPL Planetary and Lunar Ephemerides DE440 and DE441. The Astronomical Journal, 161, 105. <a href="https://doi.org/10.3847/1538-3881/abd414" rel="noopener">doi.org/10.3847/1538-3881/abd414</a></li><li>Murray, C. D., &amp; Dermott, S. F. (1999). Solar System Dynamics. Cambridge University Press. <a href="https://doi.org/10.1017/CBO9781139174817" rel="noopener">doi.org/10.1017/CBO9781139174817</a></li><li>Tremaine, S., Touma, J., &amp; Namouni, F. (2009). Satellite dynamics on the Laplace surface. The Astronomical Journal, 137, 3706–3717. <a href="https://arxiv.org/abs/0809.0237" rel="noopener">arxiv.org/abs/0809.0237</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
