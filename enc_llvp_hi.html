@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>LLVP: दो प्रांत — LEF मॉडल विश्वकोश</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-hi.html"],.top .in>a[href="index-hi.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-hi.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-hi.html"]::before,.top .in>a[href="index-hi.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-hi.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-hi.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-hi.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-hi.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF मॉडल विश्वकोश की प्रविष्टि C-2.1.03: मैंटल के आधार पर दो मंद क्षेत्र — अफ़्रीकी ऊँचा, प्रशांत निचला, चौड़ा और सघन। किरीटीमाटी पर नाशपाती का आधार सभी पाँच मॉडलों में प्रशांत क्षेत्र के भीतर स्थित है; मॉडल में नाशपाती का भारी भाग उस पर डूबा, इसीलिए वह अधिक सघन है।" name="description"/>
+<link href="https://lef-model.com/enc_llvp_hi.html" rel="canonical"/><link href="https://lef-model.com/enc_llvp_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_llvp_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_llvp_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_llvp_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_llvp_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_llvp_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_llvp_en.html" hreflang="x-default" rel="alternate"/><meta content="ca579e39599562a3" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="hi">body{font-family:"Noto Sans Devanagari",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif Devanagari","Noto Sans Devanagari","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-hi.html">LEF मॉडल</a><span><a href="encyclopedia-hi.html">विश्वकोश</a> · <a href="encyclopedia-toc-hi.html">विषय-सूची</a> · <span dir="ltr">C-2.1.03</span> · <a href="LEF_enc_llvp_HI.pdf">PDF</a> · <a href="enc_llvp_he.html" hreflang="he">עברית</a> · <a href="enc_llvp_en.html" hreflang="en">English</a> · <a href="enc_llvp_es.html" hreflang="es">Español</a> · <a href="enc_llvp_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF विश्वकोश · रहस्यों का वृक्ष · पृथ्वी · भीतरी भाग</p>
+<h1>LLVP: दो प्रांत — वह पाली जिस पर नाशपाती छलकी</h1>
+<p>रहस्य-प्रविष्टि · C-2.1.03 · शोधपत्र 3, 9, 13 और 14 और 30.9, 8.10 तथा 17.10 के निर्णयों पर आधारित</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">पदानुक्रम में स्थान</span><p style="margin:0">LEF मॉडल → रहस्यों का वृक्ष → 2. पृथ्वी → 2.1 भीतरी भाग: नाशपाती के नीचे क्या बचता है → LLVP: दो प्रांत · कहानी में: <a href="enc_story_hi.html#c9">A-09</a> से <a href="enc_story_hi.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · रहस्य</span><h2>रहस्य</h2>
+<p>पृथ्वी के मैंटल के आधार पर, हमारे पैरों के लगभग 2,900 km नीचे, दो महाद्वीप-आकार के क्षेत्र हैं जिनमें भूकंप-तरंगें धीमी चलती हैं। वैज्ञानिक उन्हें LLVP कहते हैं — "बड़े निम्न-वेग प्रांत"। एक अफ़्रीका के नीचे है, और दूसरा प्रशांत महासागर के नीचे। वे एक जैसे नहीं हैं: अफ़्रीकी ऊँचा है, और प्रशांत निचला, चौड़ा और अधिक सघन। वे क्या हैं? और प्रशांत वाला ही भिन्न क्यों है?</p>
+</section>
+<section><span class="lab">02 · क्या मापा गया है</span><h2>क्या मापा गया है</h2>
+<ul>
+<li>दोनों क्षेत्र हज़ारों किलोमीटर चौड़े हैं और क्रोड-सीमा से लगभग 1,000 km तक ऊपर उठते हैं (Garnero &amp; McNamara 2008)। अधिकांश प्रेक्षण ऐसे पदार्थ की ओर संकेत करते हैं जो आसपास के मैंटल से संरचना में भिन्न है, केवल अधिक गर्म नहीं (शोधपत्र 3, §E.1)।</li>
+<li>अफ़्रीकी क्षेत्र प्रशांत से लगभग 1,000 km ऊँचा है; प्रशांत अधिक सघन है, और इसलिए निचला और अधिक स्थिर (Yuan &amp; Li 2022)।</li>
+<li>प्रशांत क्षेत्र के किनारे पर, हवाई के नीचे, क्रोड-सीमा पर बहुत निम्न वेग का एक विशेष रूप से बड़ा धब्बा है, जिसकी एक व्याख्या उच्च लौह-मात्रा है (Cottaar &amp; Romanowicz 2012)।</li>
+<li><strong>LEF स्थान-परीक्षण:</strong> किरीटीमाटी (1.9° N, 157.5° W) पर नाशपाती का आधार Cottaar &amp; Lekic (2016) के विश्लेषण के सभी पाँच भूकंपीय मॉडलों में प्रशांत क्षेत्र के भीतर स्थित है, SMEAN (−2.25%) और SMEAN2 (−2.36%) की समोच्च रेखा के गहरे भीतर, किनारों से <bdi dir="ltr">1,229–1,584</bdi> km, क्षेत्र के केंद्र से लगभग 1,500 km उत्तर, और हवाई के नीचे के धब्बे से लगभग 1,100 km (शोधपत्र 3, §E.4)।</li>
+<li>हाल में प्रस्तावित किया गया कि दोनों क्षेत्र थीया के अवशेष हैं, वह पिंड जो विराट-टक्कर मॉडल के अनुसार पृथ्वी से टकराया (Yuan et al. 2023)।</li>
+</ul>
+</section>
+<section><span class="lab">03 · एक छवि</span><h2>छवि: एक ट्रे जिस पर कटोरा उलटा जाता है</h2>
+<p>एक चौड़ी ट्रे पर गीली रेत के दो ढेर खड़े हैं। एक शुरू से वहाँ है, ऊँचा और हल्का। दूसरे पर आप भारी गीली रेत से भरा एक कटोरा उलटते हैं, और वह धँसता है और बगल में फैलता है — निचला और चौड़ा। जो बाद में ट्रे देखता है वह दो ढेर देखता है, पर उनमें से एक बताता है कि उस पर ऊपर से कुछ डाला गया।</p>
+</section>
+<section class="slbox"><span class="lab">04 · अन्य व्याख्याएँ</span><div class="sci"><h2>अन्य व्याख्याएँ</h2>
+<ul>
+<li>दोनों क्षेत्र विद्यमान हैं, वे गहरे और प्राचीन हैं, और एक-दूसरे से भिन्न हैं; प्रशांत अधिक सघन है; उसके किनारे पर ऐसा पदार्थ है जो लौह-समृद्ध हो सकता है।</li>
+<li>स्वीकृत शोध में उत्पत्ति खुली है: आदिम पदार्थ जिसने विभेदन पूरा नहीं किया, डूबती पर्पटी द्वारा एक साथ धकेले गए ढेर, या थीया के अवशेष।</li>
+<li>भूकंपीय मानचित्र और मापन साहित्य से लिए गए हैं।</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF व्याख्या</span><div class="lefm"><h2>LEF व्याख्या</h2>
+<ul>
+<li>LEF मॉडल में, अफ़्रीकी क्षेत्र वह पाली है जो अछूती रही, और प्रशांत क्षेत्र वह पाली है जिसके ऊपर नाशपाती खड़ी थी — और जिसके ऊपर लौटने पर नाशपाती का पदार्थ संकेंद्रित हुआ (शोधपत्र 13, R11; शोधपत्र 9, A.2)।</li>
+<li>कोई विदेशी पिंड नहीं: "पृथ्वी के मैंटल में कुछ भी विदेशी प्रवेश नहीं किया" (शोधपत्र 3, §E.3)।</li>
+<li>क्या नया है: दोनों क्षेत्र एक ही संरचना की दो पालियों के रूप में, और उनके बीच का अंतर नाशपाती के चिह्न के रूप में।</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · क्रियाविधि</span><h2>शब्दों में क्रियाविधि</h2>
+<h3>1. दो पालियाँ</h3>
+<p>युवा पृथ्वी का भीतरी भाग नाशपाती के अक्ष पर दो पालियों में खिंचा (C-2.1.02)। नाशपाती के नीचे की पाली, "पाली A", ने अपना कुछ पदार्थ दिया: चंद्रमा उसी से निकला। अपेक्षाकृत बड़ी मात्रा सतह के नीचे बची, और विभेदन के साथ पाली A LLVP बनी।</p>
+<h3>2. प्रशांत के ऊपर नाशपाती</h3>
+<p>नाशपाती का आधार किरीटीमाटी के निकट, प्रशांत क्षेत्र के ऊपर खड़ा था। आधार के स्थान की पहचान मानचित्रों की जाँच से पहले हुई, और पूर्वानुमान था कि वह ठीक LLVP के ऊपर बैठता है। परीक्षण सभी मॉडलों में सफल रहा (शोधपत्र 3, §E.4)।</p>
+<h3>3. पदार्थ ऊपर से लौटता है</h3>
+<p>मुक्ति के बाद नाशपाती भीतर लौटी। उसका भारी भाग — सघन पदार्थ के लगभग नौ चंद्र-द्रव्यमान, जो उसमें उठे अधिकांश लोहे को वहन करते थे — आधार के नीचे गहरे डूबा (शोधपत्र 3, §E.2)। यही प्रशांत पाली को अधिक सघन बनाता है: उस पर ऊपर से भारी पदार्थ डाला गया।</p>
+<h3>4. इसलिए प्रशांत निचला और चौड़ा है</h3>
+<p>जिस ढेर में भारी पदार्थ जुड़ता है वह धँसता है और बगल में फैलता है। अफ़्रीकी पाली, जिसे कोई वृद्धि नहीं मिली, हल्की और ऊँची रही (Yuan &amp; Li 2022 ने अंतर मापा; पठन मॉडल का है)।</p>
+<h3>5. किनारों पर लोहा</h3>
+<p>शोधपत्र 13 की आवश्यकता है कि प्रशांत क्षेत्र अफ़्रीकी से लोहे में अधिक समृद्ध हो (शोधपत्र 13, R11)। प्रशांत क्षेत्र के किनारे पर, हवाई के नीचे का बड़ा धब्बा, इससे मेल खाता है (Cottaar &amp; Romanowicz 2012)।</p>
+<h3>6. एक हल्के आरक्षण के साथ</h3>
+<p>यह पठन एक हल्के आरक्षण के साथ प्रस्तुत है, क्योंकि गहरे क्षेत्रों का यहाँ स्वतंत्र रूप से अध्ययन नहीं किया गया। स्वीकृत शोध में भी क्षेत्रों की प्रकृति अभी खुली है।</p>
+<h3>7. समय के साथ</h3>
+<p>प्रशांत महासागर के चारों ओर मैंटल में डूबती महासागरीय पर्पटी के अरबों वर्ष प्रशांत क्षेत्र को फिर से भरते हैं। अधोगमन ने प्रशांत क्षेत्र नहीं बनाया — वह उसे फिर से भरता है।</p>
+</section>
+<section><span class="lab">07 · मुख्य समीकरण</span><h2>मुख्य सूत्र</h2>
+<div class="eqs">
+<p>अवसादन-गति (स्टोक्स):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><msup><mi>a</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><mi>η</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v=\frac{2\Delta\rho\,g\,a^2}{9\eta}</annotation></semantics></math></span></div></div>
+<p>तरंग-गति में विचलन:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><msub><mi>V</mi><mi>S</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>S</mi></msub><mo>−</mo><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover></mrow><mover accent="true"><mi>V</mi><mo>ˉ</mo></mover></mfrac></mrow><annotation encoding="application/x-tex">\delta V_S=\frac{V_S-\bar V}{\bar V}</annotation></semantics></math></span></div></div>
+<p>क्रोड-सीमा के साथ दूरी:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>R</mi><mrow><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi></mrow></msub><mtext> </mtext><mi>θ</mi></mrow><annotation encoding="application/x-tex">s=R_{core}\,\theta</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · वास्तविकता में</span><h2>वास्तविकता में चिह्न</h2>
+<ul>
+<li>दो क्षेत्र, एक नाशपाती के आधार के नीचे और दूसरा उसके सामने।</li>
+<li>प्रशांत क्षेत्र सघन, निचला और चौड़ा; अफ़्रीकी ऊँचा और हल्का।</li>
+<li>प्रशांत क्षेत्र के किनारे पर संभवतः लौह-समृद्ध पदार्थ।</li>
+<li>जाँचे गए सभी मॉडलों में प्रशांत क्षेत्र के भीतर नाशपाती का आधार।</li>
+</ul>
+</section>
+<section><span class="lab">09 · क्या इसका खंडन करेगा</span><h2>क्या पठन का खंडन करेगा, और क्या अभी खुला है?</h2>
+<ul>
+<li><strong>खंडन करेगा:</strong> बेहतर मॉडलों में प्रशांत क्षेत्र की समोच्च रेखाओं के बाहर नाशपाती का आधार; दोनों क्षेत्रों के बीच संरचना और आकृति में पूर्ण समानता; या उनके भीतर एक गैर-पार्थिव घटक की दृढ़ पहचान (शोधपत्र 13, R11 और R14)।</li>
+<li><strong>खुला:</strong> दोनों क्षेत्रों की संरचना और समस्थानिक, जैसे उनसे उठते हॉटस्पॉटों के बेसाल्टों में दिखते हैं; प्रशांत वाला कितना लौह-समृद्ध है (शोधपत्र 14, विषय 89)।</li>
+</ul>
+</section>
+<section><span class="lab">पूर्वानुमान · थोरियम दर्पण</span><h2>पृथ्वी पर थोरियम का दर्पण-प्रतिबिंब</h2>
+<div class="box" style="border-top-color:#b23a2e"><span class="tag">पूर्वानुमान: थोरियम-भंडार के रूप में नाशपाती का ठूँठ</span><p>हम प्रस्ताव करते हैं कि नाशपाती का ठूँठ महासागर के नीचे भारी पदार्थ और थोरियम का सबसे सांद्रित भंडार है: उस पर छिद्रों द्वारा उत्सर्जित वह भारी पदार्थ रहा जो सिमा में डूबा, और थोरियम-समृद्ध मध्यवर्ती परत का एक भाग जो संपर्क के दोनों ओर फैला था। नियम सरल है: <strong>जहाँ चंद्रमा पर अधिक थोरियम है — वहाँ पृथ्वी पर, दर्पण-प्रतिबिंब में, अधिक थोरियम मिलेगा</strong>।</p>
+<p>जब निकट पक्ष के थोरियम मानचित्र को इम्ब्रियम (13.19° उ., 179.04° पू.; ×1.37 — शोधपत्र 9, C.3) के चारों ओर दर्पण-प्रतिबिंब के रूप में पृथ्वी पर स्थानांतरित किया जाता है, तो आधिक्य-क्षेत्र प्रशांत महासागर के मध्य में पड़ता है: 7 ppm से ऊपर के क्षेत्र का केंद्रक लगभग 7.1° उ., 179.0° प. पर; 9 ppm से ऊपर के क्षेत्र का लगभग 3.4° उ., 179.0° प. पर; और शिखर लगभग 0.9° उ., 179.7° प. पर — संपर्क के केंद्र (8.2° उ., 179.3° प.) के निकट। स्थानांतरण का हमारा पुनर्निर्माण शोधपत्र 9 से सेरेनिटैटिस और नेक्टारिस की स्थितियाँ लगभग 2° के भीतर पुनः प्राप्त करता है।</p>
+<p><strong>परीक्षण कैसे करें:</strong> थोरियम और यूरेनियम से भू-न्यूट्रिनो पहले से महाद्वीपों पर मापे जाते हैं (KamLAND, Borexino, SNO+, और 2026 से JUNO भी), पर महाद्वीपीय पर्पटी महासागर के नीचे जो है उसे छिपाती है। उपयुक्त संसूचक 2019 में तोहोकू विश्वविद्यालय द्वारा प्रस्तावित Ocean Bottom Detector है, जिसमें हवाई के निकट एक प्रस्तावित स्थल (Station ALOHA) शामिल है — 7 ppm से ऊपर के क्षेत्र के केंद्र से लगभग 2,850 km। एक दिशा-संवेदी संसूचक ठूँठ की ओर देख सकता है और जाँच सकता है कि क्या वहाँ से अधिक थोरियम आता है। <strong>क्या इसे दुर्बल करेगा:</strong> कहीं और पाया गया थोरियम-आधिक्य, जो मानचित्रण का खंडन करे। <strong>पूर्वानुमान क्या नहीं कहता:</strong> दर्पण-प्रतिबिंब पर्पटी के भीतर अपेक्षित है, और उसका एक भाग जारी विभेदन के साथ भीतर, क्रोड की ओर, प्रवेश कर चुका हो सकता है। इसलिए इस दिशा से आधिक्य पाने वाला संसूचक मॉडल को सुदृढ़ करेगा, पर आधिक्य का अभाव अकेले उसका खंडन नहीं करता — चंद्रमा पर, जो तुरंत जम गया, अभिलेख संरक्षित रहा; जीवित पृथ्वी पर वह मिट गया हो सकता है।</p>
+<figure class="fig"><img alt="चंद्रमा का थोरियम मानचित्र, दर्पण-प्रतिबिंब के रूप में प्रशांत महासागर पर स्थानांतरित" src="imgs/thorium_mirror_pacific.png" style="width:100%;height:auto"/><figcaption>पूर्वानुमान: चंद्रमा के निकट पक्ष का थोरियम मानचित्र (Lunar Prospector, 2° पिक्सेल), इम्ब्रियम के चारों ओर दर्पण-प्रतिबिंब के रूप में पृथ्वी पर स्थानांतरित और ×1.37 बड़ा किया गया (शोधपत्र 9, C.3)। जहाँ चंद्रमा पर अधिक थोरियम है — वहाँ नाशपाती के ठूँठ में अधिक थोरियम अपेक्षित है। वृत्त — संपर्क का केंद्र; त्रिभुज — Station ALOHA, महासागर-तल संसूचक के लिए प्रस्तावित स्थल (गणना, 9.12.2026)।</figcaption></figure></div>
+</section>
+<section><span class="lab">पूर्वानुमान · परीक्षण</span><h2>पूर्वानुमान, परीक्षण और क्या खंडन करेगा</h2>
+<ul>
+<li><strong>परीक्षण:</strong> लगभग नौ चंद्र-द्रव्यमानों की वापसी के लिए द्रव्यमान और ऊर्जा का हिसाब, उसके बाद एक तापरासायनिक संवहन-अनुकरण और टोमोग्राफ़ी से एक अंध तुलना।</li>
+<li><strong>खंडन करेगा:</strong> यदि किसी भी टोमोग्राफ़िक मॉडल में प्रशांत क्षेत्र अफ़्रीकी से अधिक सघन न हो, या यदि उसकी ऊँचाई पूरी तरह अधोगमन से समझाई जाए।</li>
+</ul>
+</section>
+<section><span class="lab">10 · प्रयोग-पेटी</span><h2>प्रयोग-पेटी: स्वयं गणना करें</h2>
+<div class="callout"><span class="tag">प्रयोग-पेटी · क्रोड-सीमा पर आधार कहाँ है</span><p>नाशपाती का आधार प्रशांत क्षेत्र के केंद्र से, अंशों में, कितनी दूर है? क्रोड-सीमा पृथ्वी के केंद्र से लगभग 3,480 km है। उसके साथ 1,500 km: θ = 1,500 / 3,480 ≈ 0.43 रेडियन ≈ 25°। अर्थात, आधार क्षेत्र के उत्तर में बैठता है, पर अब भी गहरे भीतर — किनारे उससे 1,200 km से अधिक दूर हैं। और स्वयं दोनों क्षेत्र, यदि पूरी तरह आमने-सामने हैं, क्रोड-सीमा के साथ π × 3,480 ≈ 10,900 km दूर हैं।</p></div>
+</section>
+<section><span class="lab">11 · सारांश तालिका</span><h2>सारांश तालिका</h2>
+<div class="tw"><table class="lab"><tr><th>राशि</th><th>मान</th><th>स्रोत</th></tr><tr><td>क्रोड-सीमा के ऊपर क्षेत्रों की ऊँचाई</td><td>लगभग 1,000 km तक</td><td>Garnero &amp; McNamara 2008</td></tr><tr><td>अफ़्रीकी–प्रशांत ऊँचाई-अंतर</td><td>लगभग 1,000 km; प्रशांत अधिक सघन</td><td>Yuan &amp; Li 2022</td></tr><tr><td>प्रशांत क्षेत्र के भीतर नाशपाती का आधार</td><td>5 में से 5 मॉडल; SMEAN −2.25%, SMEAN2 −2.36%</td><td>शोधपत्र 3, §E.4; Cottaar &amp; Lekic 2016</td></tr><tr><td>किनारों से / केंद्र से आधार की दूरी</td><td><bdi dir="ltr">1,229–1,584</bdi> / लगभग 1,500 km</td><td>शोधपत्र 3, §E.4</td></tr><tr><td>हवाई के नीचे के धब्बे से आधार की दूरी</td><td>लगभग 1,100 km</td><td>शोधपत्र 3, §E.4; Cottaar &amp; Romanowicz 2012</td></tr><tr><td>नाशपाती का डूबा भारी भाग</td><td>लगभग नौ चंद्र-द्रव्यमान</td><td>शोधपत्र 3, §E.2</td></tr></table></div>
+</section>
+<section><span class="lab">12 · लिंक और आगे</span><h2>लिंक और आगे का द्वार</h2>
+<ul>
+<li><strong>कहानी में:</strong> <a href="enc_story_hi.html#c9">A-09</a> · चरण 3 · नाशपाती; <a href="enc_story_hi.html#c13">A-13</a> · चरण 6 · नाशपाती का भाग्य; <a href="enc_story_hi.html#c15">A-15</a> · चरण 8 · आज।</li>
+<li><strong>संबंधित अवधारणाएँ:</strong> <a href="enc_pangaeadepth_hi.html">B-3.03 · गहराई से पैंजिया</a> · <a href="enc_pearfate_hi.html">B-4.04 · नाशपाती का भाग्य</a>।</li>
+<li><strong>संबंधित रहस्य:</strong> <a href="enc_peanut_hi.html">C-2.1.02 · मूँगफली</a> · <a href="enc_feedsrc_en.html">C-2.1.04 · प्रशांत का पोषण-स्रोत 25N165E</a> · <a href="enc_stripes_en.html">C-2.2.01 · प्रशांत की धारियाँ</a>।</li>
+<li><strong>परीक्षण:</strong> <a href="enc_lithorec_en.html">D-1.05 · स्थलमंडल का संरचनात्मक पुनर्निर्माण</a> · <a href="enc_pubdata_en.html">D-2.06 · सार्वजनिक आँकड़े</a>।</li>
+<li><strong>आगे का द्वार:</strong> आधार प्रशांत क्षेत्र के ऊपर बैठता है। पर नाशपाती को पोषित करने वाला पदार्थ कहाँ से उठा? <a href="enc_feedsrc_en.html">C-2.1.04 · प्रशांत का पोषण-स्रोत 25N165E</a>।</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">कच्ची सामग्री · लेखक के शब्द</span><h2>लेखक के कच्चे नोट</h2><p>इस प्रविष्टि के पीछे लेखक के मूल नोट हिब्रू में, बिना संपादन के, रखे गए हैं। <a href="enc_llvp_he.html#raw">उन्हें हिब्रू पृष्ठ पर पढ़ें</a>।</p></section>
+<section id="sources"><span class="lab">स्रोत</span><h2>स्रोत</h2>
+<h3>LEF मॉडल के शोधपत्र</h3>
+<ul><li><a href="paper03_hi.html">शोधपत्र 3 · व्यवहार में LEF क्रियाविधि</a></li><li><a href="paper09_hi.html">शोधपत्र 9 · पट्टियाँ</a></li><li><a href="paper13_hi.html">शोधपत्र 13 · आवश्यकताएँ</a></li><li><a href="paper14_hi.html">शोधपत्र 14 · शोध-विषय</a></li></ul>
+<h3>बाहरी साहित्य और आँकड़े</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garnero, E. J., &amp; McNamara, A. K. (2008). Structure and dynamics of Earth's lower mantle. Science, 320, 626–628. <a href="https://doi.org/10.1126/science.1148028" rel="noopener">doi.org/10.1126/science.1148028</a></li><li>Yuan, Q., &amp; Li, M. (2022). Instability of the African large low-shear-wave-velocity province due to its low intrinsic density. Nature Geoscience, 15, 334–339. <a href="https://doi.org/10.1038/s41561-022-00908-3" rel="noopener">doi.org/10.1038/s41561-022-00908-3</a></li><li>Cottaar, S., &amp; Romanowicz, B. (2012). An unusually large ULVZ at the base of the mantle near Hawaii. Earth and Planetary Science Letters, 355–356, 213–222. <a href="https://doi.org/10.1016/j.epsl.2012.09.005" rel="noopener">doi.org/10.1016/j.epsl.2012.09.005</a></li><li>Cottaar, S., &amp; Lekic, V. (2016). Morphology of seismically slow lower-mantle structures. Geophysical Journal International, 207, 1122–1136. <a href="https://doi.org/10.17863/cam.6254" rel="noopener">doi.org/10.17863/cam.6254</a></li><li>Yuan, Q., et al. (2023). Moon-forming impactor as a source of Earth’s basal mantle anomalies. Nature, 623, 95–99. <a href="https://doi.org/10.1038/s41586-023-06589-1" rel="noopener">doi.org/10.1038/s41586-023-06589-1</a></li></ol>
+<p style="font-size:14px;color:#5b6676">तिथि के साथ "गणना" से चिह्नित गणनाएँ इस प्रविष्टि के लिए, ऊपर के आँकड़ों और स्रोतों के आधार पर, की गईं।</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
