@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>三轴形状 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.26：从六个球冠中的环形坑密度重建出1.37 : 1.15 : 1的形状，它在没有任何调整的情况下预测了1.21的两极/赤道比值——测得的是1.19。在变平的顶峰：约1.8 : 1.4 : 1，密度约1,700 kg/m³。" name="description"/>
+<link href="https://lef-model.com/enc_ctriax_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_ctriax_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_ctriax_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_ctriax_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_ctriax_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_ctriax_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_ctriax_en.html" hreflang="x-default" rel="alternate"/><meta content="bb47216a4d6e8729" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.26</span> · <a href="LEF_enc_ctriax_ZH.pdf">PDF</a> · <a href="enc_ctriax_he.html" hreflang="he">עברית</a> · <a href="enc_ctriax_en.html" hreflang="en">English</a> · <a href="enc_ctriax_es.html" hreflang="es">Español</a> · <a href="enc_ctriax_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑</p>
+<h1>三轴形状：从环形坑读出的天体</h1>
+<p>谜题条目 · C-1.3.26 · 依据论文7以及11月17日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑与两极 → 三轴形状 · 在故事中：<a href="enc_story_zh.html#c10">A-10</a>至<a href="enc_story_zh.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>今天的月球几乎是一个球体：它剩余的扁率只有千分之一。但如果两极因为天体在变平之后变圆而布满环形坑，我们就需要知道它曾经有多扁——以及是什么形状。一个绕轴旋转的天体在两极经历变平增长；一个被地球拉着的天体沿着通向地球的线被拉伸。两者合在一起，给出一个有三个不同轴的形状。四十亿年之后的今天，能否从表面上留下的东西重建这个形状？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>三个轴周围的六个30°球冠，去除月海和盆地后，20千米及以上的环形坑：朝向地球的点148，前导半球174，背面221，北极233，南极246，后随半球252，单位为每百万平方千米（论文7）。</li>
+<li>对20千米及以上的所有环形坑，从计数重建出的形状：1.37 : 1.15 : 1。它在没有任何调整的情况下预测了1.21的两极/赤道比值——测得的是1.19（论文7）。</li>
+<li><strong>从大环形坑：</strong>40千米及以上——1.68 : 1.13 : 1；<bdi dir="ltr">60–100</bdi>千米——2.07 : 1.22 : 1；<bdi dir="ltr">60–300</bdi>千米——1.96 : 1.34 : 1（论文7）。</li>
+<li><strong>变平顶峰时的形状：</strong>约1.8 : 1.4 : 1，范围在1.64 : 1.45 : 1和1.95 : 1.33 : 1之间；密度约1,700 kg/m³（范围<bdi dir="ltr">1,615–1,960</bdi>）（论文7）。</li>
+<li><strong>顶峰时天体的直径：</strong>沿通向地球的线5,585千米，沿轨道4,628千米，两极之间3,191千米；等效直径约4,350千米，而压实之后为3,778千米（论文7）。</li>
+<li><strong>今天月球剩余的扁率：</strong>约千分之一（f ≈ 0.001）（论文7）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：一个稍微被压扁的蛋</h2>
+<p>拿一个纵向朝着地球躺着的蛋，从上下轻轻按压。现在它有三个不同的尺寸：一个方向长，第二个方向中等，从上面看是低的。如果你以相等的密度在蛋上画点，然后让它恢复成圆形——点在低的两端挤得最密，在两侧次之，在长的两端最少。只看到这些点的人可以从中重建出蛋的形状。</p>
+</section>
+<section><span class="lab">04 · 其他解释与LEF</span><h2>其他解释与LEF的解释</h2>
+<ul>
+<li><strong>一致之处：</strong>月球是潮汐锁定的，总是以同一面朝向地球；它有一个小的"化石隆起"——一个在它离得更近、转得更快时冻结的形状；旋转的天体会经历变平增长，靠近大行星的天体会被拉伸。</li>
+<li><strong>不同之处：</strong>在公认的研究中，化石隆起是从今天的形状和重力读出的，而且它很小。在LEF模型中，环形坑在天体上形成时天体的形状要扁得多、被拉伸得多，而且它是从环形坑本身读出的——从六个球冠的顺序。今天的隆起是释放时刻一个大得多的隆起的残余（2026年11月17日提出）。</li>
+<li><strong>借用了什么，新意何在：</strong>目录、掩膜和形状方程取自科学文献。新意在于：从六个球冠中的环形坑密度重建形状，并在没有调整的情况下用另一种计数检验它。</li>
+</ul>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 三个轴</h3>
+<p>一个锁定的天体有三个自然的轴：自转轴，穿过两极；通向地球的线，从正面到背面；以及轨道的方向，从前导半球到后随半球。</p>
+<h3>2. 两种力，一个形状</h3>
+<p>自转造成了绕天体轴的变平增长——它缩短了两极。地球的潮汐沿着通向地球的线拉伸了它。两者合在一起给出：朝向地球的长轴，沿轨道的中轴，以及两极之间的短轴——一个也被压扁了的蛋。</p>
+<h3>3. 形状写在环形坑里</h3>
+<p>当这样一个天体变圆时，表面在短轴两端——在两极——收缩得最多，在中轴两端次之，在长轴两端最少。其上的环形坑以同样的顺序挤在一起。而这正是测得的顺序：朝向地球的在底部，两侧在其后，两极在顶部。</p>
+<h3>4. 无需调整的重建</h3>
+<p>从六个球冠中的密度重建出单一的形状——1.37 : 1.15 : 1——并且不做任何改变地把它带到一种完全不同的计数中：60°球冠对赤道带。它预测1.21，测得的是1.19。两个不同的区域通过一个方程吻合。</p>
+<h3>5. 大的记得更多</h3>
+<p>大环形坑形成于接近变平顶峰的时候，因此它们重建出更扁的形状——最高达2.07 : 1.22 : 1。小的形成于天体不那么扁的时候。由此得出顶峰时的形状：约1.8 : 1.4 : 1。</p>
+<h3>6. 顶峰时的密度</h3>
+<p>在顶峰时天体是膨胀的——约1,700 kg/m³，等效直径约4,350千米。释放之后它被压实到约2,600及以上（C-1.3.27）。</p>
+<h3>7. 不是液体</h3>
+<p>对一个自由旋转的液体天体的计算——"麦克劳林"形状——在论文中仅用于比较。在模型中，月球在任何阶段都从未完全是液体，因此形状是从环形坑读出的，而不是从液体计算中得出的（2026年11月17日）。轴比取决于时间——必须始终说明它属于哪个阶段。</p>
+</section>
+<section><span class="lab">06 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>等效半径：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>s</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mi>a</mi><mtext> </mtext><mi>b</mi><mtext> </mtext><mi>c</mi><msup><mo stretchy="false">)</mo><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">R_s=(a\,b\,c)^{1/3}</annotation></semantics></math></span></div></div>
+<p>变圆过程中环形坑密度的变化：在两极、在两侧、朝向地球：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>R</mi><mi>s</mi></msub><mi>c</mi></mfrac><mo separator="true">,</mo><mtext> </mtext><mfrac><msub><mi>R</mi><mi>s</mi></msub><mi>b</mi></mfrac><mo separator="true">,</mo><mtext> </mtext><mfrac><msub><mi>R</mi><mi>s</mi></msub><mi>a</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{R_s}{c},\ \frac{R_s}{b},\ \frac{R_s}{a}</annotation></semantics></math></span></div></div>
+<p>最大的两极/赤道比值：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>a</mi><mi>c</mi></mfrac></mrow><annotation encoding="application/x-tex">\frac{a}{c}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li><strong>六个球冠的顺序：</strong>朝向地球、前导、背面、两极、后随。</li>
+<li><strong>一个形状在没有调整的情况下预测另一种计数：</strong>1.21对1.19。</li>
+<li>更大的环形坑重建出更扁的形状。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>清理后六个球冠出现不同的顺序——例如，朝向地球的点比两极更密集；或者重建出的形状不能预测另一种计数。</li>
+<li><strong>悬而未决：</strong>后随半球是所有区域中最密集的——在那里软着陆也有贡献（C-1.3.08），因此轨道轴受到两个因素的影响；朝向地球的点也因为接触区而稀疏（C-1.3.07）；而在直径<bdi dir="ltr">100–300</bdi>千米的环形坑中样本很小。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>环形坑密度将沿三个轴变化</li>
+<li><strong>检验：</strong>沿月球的三个轴绘制密度图</li>
+<li><strong>会推翻它的：</strong>沿各轴的密度是均匀的</li>
+</ul>
+</section>
+<section><span class="lab">09 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 顶峰时的等效直径</span><p>顶峰时天体的等效直径是多少？直径5,585、4,628和3,191千米：(5,585 × 4,628 × 3,191)^(1/3) ≈ 4,353千米。而在1,700的密度下，月球质量对应的半径是多少？R = (3 × <bdi dir="ltr">7.35×10²²</bdi> / (4 × 3.14 × 1,700))^(1/3) ≈ 2,177千米——直径约4,355千米。是同一个天体。而在2,600的密度下：约1,890千米。</p></div>
+</section>
+<section><span class="lab">10 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>六个球冠，清理后（20千米及以上）</td><td>148 / 174 / 221 / 233 / 246 / 252</td><td>论文7</td></tr><tr><td>来自所有环形坑的形状（20千米及以上）</td><td>1.37 : 1.15 : 1——预测1.21，测得1.19</td><td>论文7</td></tr><tr><td>来自<bdi dir="ltr">60–100</bdi>千米环形坑的形状</td><td>2.07 : 1.22 : 1</td><td>论文7</td></tr><tr><td>变平顶峰时的形状</td><td>约1.8 : 1.4 : 1（1.64 : 1.45 : 1至1.95 : 1.33 : 1）</td><td>论文7</td></tr><tr><td>顶峰时的密度</td><td>约1,700（<bdi dir="ltr">1,615–1,960</bdi>）kg/m³</td><td>论文7</td></tr><tr><td>顶峰时的直径</td><td>5,585 / 4,628 / 3,191千米</td><td>论文7</td></tr><tr><td>今天的扁率</td><td>f ≈ 0.001</td><td>论文7</td></tr><tr><td>顶峰时的等效直径 / 1,700密度下质量对应的半径</td><td>约4,353 / 约2,177千米</td><td>计算，2026年11月27日</td></tr></table></div>
+</section>
+<section><span class="lab">11 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c10">A-10</a> · 第4阶段 · 变圆；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段 · 释放。</li>
+<li><strong>相关概念：</strong><a href="enc_rounding_zh.html">B-3.10 · 向外变圆、扁平、向内</a> · <a href="enc_heldtide_zh.html">B-3.11 · 基部被固定的天体上的潮汐</a> · <a href="enc_reldist_zh.html">B-4.03 · 释放距离</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_csix_zh.html">C-1.3.25 · 六个假说：极区过剩的四项检验</a> · <a href="enc_polescrowded_zh.html">C-1.3.23 · 拥挤的两极</a> · <a href="enc_cround_en.html">C-1.3.27 · 释放后的变圆：没有什么维持扁率</a>。</li>
+<li><strong>检验：</strong><a href="enc_grail_en.html">D-2.03 · GRAIL：围绕接触中心排列的月壳</a>。</li>
+<li><strong>通往下文之门：</strong>形状在释放的时刻处于顶峰。之后它发生了什么，又是什么使它变圆？<a href="enc_cround_en.html">C-1.3.27 · 释放后的变圆：没有什么维持扁率</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_ctriax_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper07_zh.html">论文7 · 两极</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Neumann, G. A., et al. (2015). Lunar impact basins revealed by Gravity Recovery and Interior Laboratory measurements. Science Advances, 1(9), e1500852. <a href="https://doi.org/10.1126/sciadv.1500852" rel="noopener">doi.org/10.1126/sciadv.1500852</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
