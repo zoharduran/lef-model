@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>線から軌道へ：付着と軌道の境界 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-2.09：線までは月は付着して保持されており、線の向こうでは軌道上の自由な天体である。境界でちょうど何が起こるか。重心が線を越え、解放はその約210 km先で起こり、月はほぼ円形の軌道に入る。「糸につながれたコルク」である。" name="description"/>
+<link href="https://lef-model.com/enc_linetoorbit_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_linetoorbit_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_linetoorbit_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_linetoorbit_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_linetoorbit_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_linetoorbit_en.html" hreflang="x-default" rel="alternate"/><meta content="e3fe8a5aff39dc1b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-2.09</span> · <a href="LEF_enc_linetoorbit_JA.pdf">PDF</a> · <a href="enc_linetoorbit_he.html" hreflang="he">עברית</a> · <a href="enc_linetoorbit_en.html" hreflang="en">English</a> · <a href="enc_linetoorbit_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 共回転線</p>
+<h1>線から軌道へ：付着と軌道の境界</h1>
+<p>基本概念の項目 · B-2.09 · 論文2、3、4に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 2. 共回転線 → 線から軌道へ · 物語の中では：<a href="enc_story_ja.html#c7">段階1（A-07）</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>LEFモデルでは月は二つの状態をもち、その間に移行がある。移行の前、月は付着している。洋梨体の先端に乗り、地球と共に回り、付着を通して保持されている。移行の後、それは自由な天体である。軌道にあり、軌道の法則がそれに当てはまる。移行の中心には共回転線がある。地球と共に回ることがすでに軌道速度を与える距離である。しかし線に達することと解放は二つの異なる瞬間である。根元は線の後もう少し保持し続ける。この項目は、まさにそこで何が起こるかを記述する。月のどの点が線を越えなければならないのか、いつ解放されるのか、そしてどの軌道を得るのか。それはまた論文の間の境界も定める。論文2は線までを扱い、論文4は線から始まる。</p>
+<ul>
+<li><strong>用語 — 重心：</strong>天体の全質量が集中していると考えることのできる点。重力と自転は、全質量がそこにあるかのように天体に働く。</li>
+<li><strong>用語 — 付着状態：</strong>月が洋梨体を通して地球に結ばれている限り、付着はそれに力を加え、自由な軌道の方程式だけではそれを記述できない。</li>
+<li><strong>用語 — 近地点と遠地点：</strong>軌道の地球に最も近い点と、最も遠い点。</li>
+</ul>
+<p>この項目は次の問いを扱う。付着した天体と軌道上の天体の違いは何か。どの点が線を越えなければならないのか。解放はどこで起こるのか。そしてどの軌道が生じるのか。</p>
+<p>この項目は、共回転線そのもの（項目<a href="enc_corotation_ja.html">B-2.02</a>を参照）、解放後の軌道の計算（項目B-4.06とB-4.07を参照）、ロッシュ限界（項目<a href="enc_roche_ja.html">B-2.05</a>を参照）、接触帯からの分離（B-3の項目を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li>静止衛星は今日の地球の共回転線の上、中心から約42,164 kmにある。それは地球が1回自転するのとちょうど同じ時間で地球を回る。</li>
+<li>今日の月の重心は幾何学的中心から約1.9 km、主に地球の方向へずれている（Smith et al., 2010、LOLAの測定）。</li>
+<li>火星では共回転線は中心から約20,428 kmにある。約9,376 kmにあるフォボスはその内側にあってゆっくり火星に近づいており、約23,460 kmにあるダイモスはその外側にあって遠ざかっている。</li>
+<li>自転する小惑星も赤道から物質を放出し、物質は同期線の外で集まって衛星になる。小惑星ディディモスの衛星ディモルフォスはおそらくこのようにして形成された（Barnouin et al., 2024）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>円軌道にある天体は、地球の引力がちょうどその進路を曲げるのに足りる速さで動く。これより遅く動く天体は内へ落ち、速く動く天体は遠ざかる。</li>
+<li>地球に付着して共に回る天体は、距離と共に増える速さ、すなわち角速度×距離で動く。それに対して軌道速度は距離と共に減る。共回転線で二つの速さは等しい。</li>
+<li>線の下では、天体が落ちないように付着がそれを外へ押さなければならない。線の上では、天体が地球と共に回り続けるように付着がそれを内へ引かなければならない。そのため線に達することと解放は、相次いで来ることのある二つの段階である。</li>
+<li><strong>解放の瞬間に速さは跳ばない：</strong>天体はもっていた速さで続ける。付着の力だけが消える。それ以降は重力だけがその進路を曲げる。</li>
+<li>ちょうど線で解放された天体は円軌道に入る。線の下では、解放点が最も遠い点となる楕円軌道。線の上では、解放点が最も近い点となる軌道で、離心率は距離の相対的な超過の約3倍である。線の距離の約1.26倍を超えて初めて、解放された天体は完全に逃げ去る。</li>
+<li><strong>宇宙エレベーター（工学的な発想）：</strong>付着した構造物は静止軌道の線の上に質量を保持し、自転から受け取った速さでそれを解放することができる（Peet, 2021）。</li>
+<li><strong>赤道から離れると軸からの距離は小さくなるので、調整された線はより遠い：</strong>それは緯度の余弦の−2/3乗に従って大きくなる。ある緯度で東向きに動きながら解放された天体は、ちょうどその角度だけ赤道に傾いた軌道に入る。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>力がすでに「解放した」後も根元は保持する：</strong>重力と潮汐の点ではすでに解放された後も、根元は天体を保持し続ける。</li>
+<li><strong>糸につながれたコルク：</strong>天体はコルクだから離れる。しかしコルクは糸に結ばれていて、糸がそれを回し続け、軌道へ運ぶ。発射は月がまだ付着している間に行われた。つまり速さは付着の間に築かれ、解放の後に新たな押しは要らない。</li>
+<li><strong>月自身も分離に加わる：</strong>流体だけではない。月自身の重力も丸める力を及ぼし、それが月を付着点から切り離す。月の重力は物質を自分の方へ引き寄せ、月を洋梨体につなぐ首を細くする。</li>
+<li><strong>先端は出て行き、残りは戻る：</strong>洋梨体の先端が共回転線に達すると、遠心力がそれを引きちぎり、残りの物質は戻った（項目<a href="enc_corolimit_ja.html">B-2.03</a>を参照）。</li>
+<li><strong>線は幾何学的中心ではなく重心に働く：</strong>月の重心は地球の方へわずかにずれているので、幾何学的中心が先に線を越え、その後に重心が越える（論文2）。そのため問うことが重要である。210 kmは幾何学的中心から測るのか、重心から測るのか。答え：地球の重心に対する月の重心から。</li>
+<li>解放は重心が線を越えた少し後、線の約210 km先で起こる。接触帯は少し抵抗し、天体は力ずくで外へ引かれる（論文2、論文3、論文4）。</li>
+<li><strong>緯度22.5°では、調整された線は少し遠い：</strong>約17,287 km。二つの天体の赤道の線（16,399 km）を緯度で拡大したもの。解放は約17,496 kmである（論文4）。</li>
+<li><strong>付着の間に線を越えたものは去った：</strong>月が付着して高くあった間に、共回転線の向こうへ地球から投げ出された物質は、自らの軌道で宇宙をさまよい、月が分かれた後にあらゆる方向から月と出会った。火星でも同じである。線の向こうにあった水は去った。ダイモスが出て行ったのと同じ理由で。</li>
+<li><strong>論文の間の境界：</strong>論文2は線までの質量、自転、角運動量の釣り合いを定める。論文4はそれらを引き継ぎ、解放後の軌道、傾き、進化を扱う（論文2）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 付着</h3>
+<p>月は洋梨体の先端に乗り、地球と共に回る。線の下にある限り、自転は軌道速度より小さな速さしか与えない。付着がなければ落ちるであろう。付着がそれを保持し、外へ押す。</p>
+<h3>2. 幾何学的中心が越える</h3>
+<p>月は洋梨体と共に上がる。その幾何学的中心が先に線を越える。しかし力は、地球の方へわずかに下にずれた重心に働く。</p>
+<h3>3. 重心が越える</h3>
+<p>今や重心は線の向こうにある。力の点では月はすでに出て行くことを「望んで」おり、付着の役割は逆転する。今度はそれは内へ引く。根元はまだ保持している。糸につながれたコルクのように。そして月を地球と共に回し続ける。</p>
+<h3>4. 解放</h3>
+<p>月の重力は首を細くし、接触帯はもう少し抵抗し、天体は引きちぎれるまで外へ引かれる。線の約210 km先である。洋梨体の先端は出て行き、線の下にあるものは地球へ戻る。この瞬間、月は最大の扁平さにある。丸くなるのは後のことである。そしてその外殻はすでに固い。</p>
+<h3>5. 軌道へ</h3>
+<p>解放は線の少し先で起こったので、月はほぼ円形の軌道（離心率約0.037）に入り、解放点はその最も近い点で、約17,496 kmにある。解放は緯度22.5°で起こったので、軌道は赤道に対して22.5°傾いている（項目B-4.07とB-4.11を参照）。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：解放はどこで起こり、どの軌道が生じるか</h2>
+<div class="tw"><table class="lab"><tr><th>線に対する解放点</th><th>軌道上の解放点</th><th>軌道の形</th><th>天体に何が起こるか</th></tr><tr><td>線の下</td><td>最も遠い点</td><td>楕円</td><td>内へ動く。軌道が地球と交われば、地球に衝突する</td></tr><tr><td>ちょうど線の上</td><td>—</td><td>円</td><td>一定の距離にとどまる</td></tr><tr><td>線の少し先（LEF：1.2%先）</td><td>最も近い点</td><td>ほぼ円形の楕円（0.037）</td><td>外へ動き、束縛されたままである</td></tr><tr><td>線の距離の1.26倍まで</td><td>最も近い点</td><td>細長い楕円</td><td>外へ動き、束縛されたままである</td></tr><tr><td>1.26倍を超える</td><td>—</td><td>開いた軌道</td><td>完全に逃げ去る</td></tr></table></div>
+<p>表は上から下へ、最も近い解放から最も遠い解放へと読む。自転の速さだけで、外向きの追加の速さなしに解放された天体についてである。LEFの線17,287 kmでは脱出の限界は約21,780 kmである。つまり17,287〜21,780 kmの間で解放されたものはすべて地球のまわりの軌道に残る。線の少し先での解放の離心率は相対的な超過の約3倍である。210 kmは線の1.2%であり、離心率は3.7%である。</p>
+</section>
+<section><span class="lab">07 · 検討して退けたもの</span><h2>検討して退けたもの — そしてその理由</h2>
+<ul>
+<li><strong>「線は幾何学的中心に当てはまる」 — 退けた：</strong>それは重心に当てはまる（論文2）。</li>
+<li><strong>「月はちょうど線で解放される」 — 採用しない：</strong>接触帯が少し抵抗するので、解放は線の約210 km先である（論文3、論文4）。以前の版は解放を線の約100 km先に置き、その前はさらに遠くに置いていた。</li>
+<li><strong>「論文2は線の内側での自由な軌道を禁じる」 — 正しくない：</strong>論文2は最終状態だけを定める。後退の時間は計算しない（論文2）。</li>
+<li><strong>「分離の後に新たな発射が必要である」 — 必要ない：</strong>速さは付着の間に築かれ、解放は付着の力を取り除くだけである。</li>
+<li><strong>「遠ざかり始めた天体は逃げ去る」 — 逃げ去らない：</strong>線とその距離の1.26倍の間で解放された天体は遠ざかるが、楕円の上で束縛されたままである。</li>
+<li><strong>「17,287 kmは赤道の線である」 — 違う：</strong>それは緯度22.5°に調整された線である。緯度22.5°での解放を赤道の線と比べると、速さは合わず、離心率は0.037ではなく約0.12になる。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li><strong>月の初期軌道：</strong>中心から約17,500 km、ほぼ円形、当時の赤道に対して22.5°傾いている（論文4）。</li>
+<li>付着の間に線の向こうへ投げ出された物質は自らの軌道を回り、後に月と出会った。検証：線とその距離の1.26倍の間で解放された粒子の集団。いくつが軌道に残り、いくつが月と出会い、どの方向からか。</li>
+<li><strong>要件：</strong>月を線の210 km先に保持するには、付着は約0.05 m/s²でそれを内へ引かなければならない。約<bdi dir="ltr">4×10²¹</bdi>ニュートンの力である。幅3,000 kmの接触円盤の上では、これは約0.6ギガパスカルの応力であり、岩石の引張強さをはるかに超える。そのため保持するものは物質の強さ以上のものでなければならない。首と洋梨体の中の質量の重力、そしてゆっくり伸びる粘性流体である。これは論文3の計算の一部である（B-3の項目を参照）。</li>
+<li><strong>要件：</strong>緯度22.5°では遠心力は月を赤道の方へも引く。付着している間、約0.56 m/s²である。付着はこの方向でも保持しなければならない。</li>
+<li><strong>未解決：</strong>接触帯が正確にどれだけ抵抗したのか、そしてそれが解放の距離に何をもたらしたのか。210 kmはシナリオのパラメータで、確かめられた範囲（40〜210 km）の中にある。その値は付着の計算から導かなければならない（項目<a href="enc_paleolat_en.html">B-4.11</a>を参照）。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_linetoorbit_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、そして何が反証となるか</h2>
+<ul>
+<li><strong>解放時の形の検証：</strong>最大の扁平さにある月の三つの軸は、その内部の重心の位置と合わせて、210 kmと、線を越えた体積の約58%を共に与えなければならない。</li>
+<li><strong>軌道の検証：</strong>緯度22.5°で線の210 km先（地球の中心から約17,500 km）での、共通の自転の速さでの解放は、解放点が最も近い点で、軌道長半径が約18,160 km、離心率が約0.037の軌道を与える。解放時の大きな動径方向の速さはこれらの数を変えるであろう。</li>
+<li><strong>首の検証：</strong>線を越えることだけでは付着は引きちぎれない。幅約3,000 kmの首の応力が、まさに210 kmの帯で物質の強さを超えることを示さなければならない。</li>
+<li><strong>何が反証となるか：</strong>重心が線に達する前に完全な分離が起こり、月に軌道速度を与える他の仕組みがないことの証明。</li>
+</ul>
+</section>
+<section><span class="lab">10 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_corotation_ja.html">B-2.02 · 共回転線</a> · <a href="enc_roche_ja.html">B-2.05 · ロッシュ限界</a> · <a href="enc_corolimit_ja.html">B-2.03 · 洋梨体の大きさの限界としての共回転線</a> · <a href="enc_releaseellipse_en.html">B-4.06 · 解放座標から楕円へ</a> · B-4.07 · 解放状態 · B-4.11 · 古代の緯度</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper02_ja.html">論文2 · LEF機構：原理</a></li><li><a href="paper03_ja.html">論文3 · LEF機構：実際</a></li><li><a href="paper04_ja.html">論文4 · 軌道</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S" rel="noopener">ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S</a></li><li>Barnouin, O. S., Ballouz, R.-L., Marchi, S., et al. (2024). The geology and evolution of the near-Earth binary asteroid system (65803) Didymos. Nature Communications, 15, 6202. <a href="https://doi.org/10.1038/s41467-024-50146-x" rel="noopener">doi.org/10.1038/s41467-024-50146-x</a></li><li>Peet, M. M. (2021). The orbital mechanics of space elevator launch systems. Acta Astronautica, 179, 153–171. <a href="https://doi.org/10.1016/j.actaastro.2020.10.032" rel="noopener">doi.org/10.1016/j.actaastro.2020.10.032</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
