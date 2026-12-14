@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>기체 압력이 분출구를 연다 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-3.1.05: 어떤 화산도 천체를 궤도로 던지지 않는다. 모델에서 그럴 필요가 없다. 자전이 분출구의 마개에 2.08~2.43 km/s를 주었고, 10~50 MPa의 보통 과압은 110~250 m/s만 더하며 분출구를 열었다." name="description"/>
+<link href="https://lef-model.com/enc_mgasvent_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_mgasvent_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_mgasvent_en.html" hreflang="x-default" rel="alternate"/><meta content="927298deb67b81f9" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-3.1.05</span> · <a href="LEF_enc_mgasvent_KO.pdf">PDF</a> · <a href="enc_mgasvent_he.html" hreflang="he">עברית</a> · <a href="enc_mgasvent_en.html" hreflang="en">English</a> · <a href="enc_mgasvent_es.html" hreflang="es">Español</a> · <a href="enc_mgasvent_ru.html" hreflang="ru">Русский</a> · <a href="enc_mgasvent_ja.html" hreflang="ja">日本語</a> · <a href="enc_mgasvent_zh.html" hreflang="zh">中文</a> · <a href="enc_mgasvent_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_mgasvent_fr.html" hreflang="fr">Français</a> · <a href="enc_mgasvent_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 화성 · 융기와 위성</p>
+<h1>기체 압력이 분출구를 열고 자전이 궤도를 준다</h1>
+<p>수수께끼 항목 · C-3.1.05 · 논문 10, 그리고 10.21과 10.24의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_mgasvent_KO.pdf">PDF로 읽기</a><a href="LEF_enc_mgasvent_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 3. 화성 → 3.1 융기와 위성 → 기체 압력이 분출구를 연다 · 이야기 속에서(지구의 대응): <a href="enc_story_ko.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 수수께끼</span><h2>수수께끼</h2>
+<p>포보스는 지름 20 km 넘는 천체다. 그런 천체를 오늘의 화성 표면에서 궤도로 던지려면, 초속 수 km를 주어야 할 것이다 — 알려진 어떤 화산이 던지는 것의 10배 넘게. 그런데도 모델에 따르면 두 위성 모두 화산에서 떠났다. 화산이 이것을 할 수 있는가? 그리고 그럴 수 없다면 — 그것은 무엇을 했는가?</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li>1997년 몬트세랫 수프리에르 힐스의 화산 폭발 전, 분출구의 조밀한 위 마개는 부서지는 데 약 30 MPa가 필요했고, 그 아래 물질은 몇 MPa의 압력 강하 뒤에 산산이 부서졌다(Burgisser 외 2010).</li>
+<li>화산 폭발은 블록을 약 400 m/s까지의 속도로 던진다(Fagents &amp; Wilson 1993; Clarke 외 2015).</li>
+<li>파보니스 정상 아래 깊이 약 5 km의 얕은 저장고가 놓였다 — 정상 구덩이의 깊이(Crumpler 외 1996; 논문 10, D.4; C-3.1.04).</li>
+<li>서 있는 융기 위 파보니스 분출구에서, 자전은 천체에 <bdi dir="ltr">2.08~2.43</bdi> km/s를 주었다(분출구가 약 10,170 km에 섰던 7.3시간 하루에 2.43. 9,880 km에서, 8.3시간에 2.08) — 거기의 궤도 속도(논문 10, D.2).</li>
+</ul>
+</section>
+<section><span class="lab">03 · 비유</span><h2>비유: 기차 위의 샴페인 코르크</h2>
+<p>빠른 기차에서 누군가 샴페인 병을 연다. 코르크는 초속 몇 미터로 병에서 튀어나온다. 그러나 선로 곁에 서서 기차가 지나는 것을 보는 사람은 코르크가 기차의 속도 — 시속 100 km — 로 나는 것을 본다. 코르크 속도 대부분은 병 속 기체가 아니라, 기차에서 왔다. 기체는 그것을 놓아 주었을 뿐이다.</p>
+</section>
+<section class="slbox"><span class="lab">04 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>수십 MPa의 압력과 초속 수백 m의 속도는 화산에서 흔하다. 얕은 저장고는 비고, 그 지붕은 무너진다.</li>
+<li>받아들여진 연구에서 어떤 화산도 천체를 궤도로 던지지 않으며, 그 생각은 검토되지 않았다.</li>
+<li>화산의 압력과 속도는 문헌에서 가져왔다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li>LEF 모델에서 화산은 위성을 던지지 않았다. 그것은 분출구를 열었을 뿐이다.</li>
+<li>궤도는 젊은 화성의 자전과 융기 위 분출구의 높이에서 왔다(논문 10, D.5).</li>
+<li>새로운 것: 일의 나눔 — 자전이 <bdi dir="ltr">2.1~2.4</bdi> km/s를 주고, 화산은 <bdi dir="ltr">0.1~0.25</bdi> km/s를 더하며 놓아 줄 뿐이다.</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 깊은 방도 긴 관도 없다</h3>
+<p>모델은 가장 단순한 설명을 찾는다. 깊은 마그마 방도, 긴 공급관도 없는, 화산의 보통 압력. 정상 아래 깊이 약 5 km의 얕은 저장고가 놓였다(논문 10, D.4) — 측정에서 발견된 저장고이며, 과학에 알려진 현상과의 비교는 논문에 주어진다.</p>
+<h3>2. 질문: 자전만으로 무엇을 하는가</h3>
+<p>포보스나 데이모스가 산의 분출구에 박혀 약간 튀어나와 있다고 하자 — 기체나 증기 압력 없이, 자전만으로 그것에 어떤 분출 압력을 가하는가? 답: 서 있는 융기 위 파보니스 분출구에서, 자전이 중력을 거의 상쇄했다. 8.3시간 하루에서 천체의 순 무게는 0이었고, 7.3시간 하루에서는 — 약간 바깥으로(논문 10, D.2; C-3.1.04).</p>
+<figure class="fig" data-auto="img1412"><img alt="" loading="lazy" src="p_pear_triangle.png" style="width:100%;height:auto;display:block"/><figcaption>누운 돌출부와 선 돌출부. 위: MOLA, 그 밑동의 동쪽 점에서 그 끝 너머까지, 돌출부 축의 400 km 안에서 가장 높은 점(높이 과장). 끝의 화산이 가장 높은 땅이다. 밑동은 매리너스 협곡에 낮게 놓인다. 아래: 축척대로 선 돌출부, 오늘의 측정과 8.3시간의 젊은 화성에서. 잰 길이는 빗변이다. 높이는 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msup><mi>L</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{L^2-b^2}</annotation></semantics></math>. <span class="figsrc">(출처: 논문 <a href="paper10_ko.html">10</a>)</span></figcaption></figure>
+<h3>3. 기체가 연다</h3>
+<p>지구 화산에서 재어진 종류의 과압으로 마개 아래 쌓인 기체가 그 길이를 따라 그것을 밀어냈다. 그것이 주는 속도: v ≈ √(2Δp / ρ). 마개 밀도 1,600 kg/m³에서: 10 MPa는 약 110 m/s, 20 MPa — 약 160, 50 MPa — 약 250을 준다(논문 10, D.5).</p>
+<h3>4. 압력은 아무것도 들어 올리지 않는다</h3>
+<p>"압력은 아무것도 들어 올리지 않는다. 그 역할은 분출구를 여는 것뿐이다"(논문 10, D.5). 천체는 이미 분출구와 함께 궤도 속도로 움직이고 있다. 기체는 그것의 10분의 1만 더한다.</p>
+<h3>5. 부드러울수록 낫다</h3>
+<p>자전이 주는 접선 속도에 수직인 센 위쪽 밀어냄은 궤도를 늘인다. 밀어냄 없이, 포보스는 8.2시간 하루에 이심률 0.025로 궤도에 들어간다. 20 MPa 압력에서 — 0.08. 50 MPa에서 — 0.12(논문 10, 표 9). 방출이 부드러울수록 궤도는 둥글다 — 그래서 설명은 보통 화산 압력 아래로 넓은 여유를 지닌다.</p>
+<h3>6. 그 뒤 — 무너짐</h3>
+<p>마개가 떠났을 때, 얕은 저장고는 그 지붕의 받침을 잃었고, 지붕은 가라앉았다. 마개만큼 넓었던 분출구 <bdi dir="ltr">20~23</bdi> km는 47 km의 구덩이로 넓어졌다(논문 10, D.4, I.3; C-3.2.04).</p>
+<h3>7. 같은 물의 증기</h3>
+<p>모델에서 분출구를 연 기체는 젊은 화성이 가득했던 같은 물의 증기다 — 나중에 북쪽의 얇은 지각을 지나 떠난 물(C-3.2.05; C-3.2.07). 증기는 좁은 분출구를 따라 마개를 밀었고, 그것이 홈의 이유다(C-3.1.06). 일의 나눔은 남는다. 증기는 놓아 주었고, 자전은 궤도를 주었다. 증기의 밀어냄은 분출구를 따라, 위로 향한다 — 그것은 궤도를 돕지 않는다(5절). 그러나 그것은 벽을 따라 마개를 끈 것이며, 그래서 홈은 운동 방향에 나란하다.</p>
+</section>
+<section><span class="lab">07 · 핵심 공식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>과압으로부터의 속도:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>≈</mo><msqrt><mfrac><mrow><mn>2</mn><mi mathvariant="normal">Δ</mi><mi>p</mi></mrow><mi>ρ</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v\approx\sqrt{\frac{2\Delta p}{\rho}}</annotation></semantics></math></span></div></div>
+<p>분출구의 접선 속도:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mi mathvariant="normal">Ω</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">v=\Omega r</annotation></semantics></math></span></div></div>
+<p>원 궤도 속도:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>c</mi></msub><mo>=</mo><msqrt><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v_c=\sqrt{\frac{GM}{r}}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 실제에서</span><h2>실제에 남은 흔적</h2>
+<ul>
+<li>파보니스 정상 아래 비워진 얕은 저장고 — 깊고 둥근 구덩이.</li>
+<li>매우 늘어나지 않고, 거의 원으로 시작한 궤도.</li>
+<li>보통 화산 범위의 압력.</li>
+</ul>
+</section>
+<section><span class="lab">09 · 무엇이 반증하는가</span><h2>무엇이 해석을 반증하며, 무엇이 아직 열려 있는가?</h2>
+<ul>
+<li><strong>반증할 것:</strong> 젊은 화성의 그런 융기가 적도 위 약 4,450 km의 분출구를 지닐 수 없었다는 증명 — 높이 없이 자전만으로는 궤도를 주지 않으며, 어떤 화산 압력도 충분하지 않을 것이다.</li>
+<li><strong>열린 것:</strong> 벽의 마찰과 코리올리 힘과 함께, 자전하는 천체의 좁은 분출구를 따라 밀린 마개의 모의실험(논문 10, K.1; C-3.1.06).</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 시험</span><h2>예측, 시험, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>위성 물질 속 기체:</strong> 포보스 시료는 분출구를 지나 밀린 물질처럼, 갇힌 기체와 빠른 가열의 표시를 보일 것이다</li>
+<li><strong>깊은 분출구:</strong> 파보니스 아래 지진이나 중력 측정은 수 km 깊이의 저장고나 관을 보일 것이다</li>
+<li><strong>기체로부터의 작은 속도:</strong> 나감의 온전한 계산은 자전이 속도 대부분을 주었고, 기체는 초속 수백 m만 더했음을 보일 것이다</li>
+<li><strong>무엇이 반증할까:</strong> 가열, 기체, 압축의 표시가 전혀 없는 위성 물질</li>
+</ul>
+</section>
+<section><span class="lab">10 · 실험 상자</span><h2>실험 상자: 직접 계산해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 압력과 자전으로부터의 속도</span><p>20 MPa의 과압은 밀도 1,600의 마개에 어떤 속도를 주는가? v ≈ √(2 × 20,000,000 / 1,600) = √25,000 ≈ 158 m/s. 그리고 8.3시간 하루, 화성 중심에서 9,880 km의 분출구에서 자전은? Ω r ≈ 2.10 × 10⁻⁴ × 9.88 × 10⁶ ≈ 2,080 m/s. 자전이 기체보다 13배 더 준다.</p></div>
+</section>
+<section><span class="lab">11 · 요약 표</span><h2>요약 표</h2>
+<div class="tw"><table class="lab"><tr><th>양</th><th>값</th><th>출처</th></tr><tr><td>마개를 부수는 압력, 수프리에르 힐스 1997</td><td>약 30 MPa</td><td>Burgisser 외 2010</td></tr><tr><td>폭발 속 블록의 속도</td><td>약 400 m/s까지</td><td>Fagents &amp; Wilson 1993; Clarke 외 2015</td></tr><tr><td>모델의 과압</td><td><bdi dir="ltr">10~50</bdi> MPa</td><td>논문 10, D.5</td></tr><tr><td>기체로부터의 속도</td><td><bdi dir="ltr">110~250</bdi> m/s</td><td>논문 10, D.5</td></tr><tr><td>자전으로부터의 속도</td><td><bdi dir="ltr">2.08~2.43</bdi> km/s</td><td>논문 10, D.2</td></tr><tr><td>저장고의 깊이</td><td>약 5 km</td><td>Crumpler 외 1996; 논문 10, D.4</td></tr><tr><td>산의 보통 압력</td><td>—</td><td>결정, 2026.10.24</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 링크와 다음</span><h2>링크와 다음으로 가는 문</h2>
+<ul>
+<li><strong>이야기 속에서:</strong> <a href="enc_story_ko.html#c12">A-12</a> · 단계 5 · 방출(지구에서).</li>
+<li><strong>관련 개념:</strong> <a href="enc_corotation_ko.html">B-2.02 · 공회전선</a> · <a href="enc_barrier_ko.html">B-2.06 · 퍼텐셜 장벽</a> · <a href="enc_vent_ko.html">B-3.08 · 증기 분출구로서의 배 모양체</a>.</li>
+<li><strong>관련 수수께끼:</strong> <a href="enc_pavonis_ko.html">C-3.1.04 · 파보니스</a> · <a href="enc_softplug_ko.html">C-3.1.06 · 무른 마개</a> · <a href="enc_calderas_ko.html">C-3.2.04 · 네 칼데라</a>.</li>
+<li><strong>시험:</strong> <a href="enc_pubdata_en.html">D-2.06 · 공개 자료</a>.</li>
+<li><strong>다음으로 가는 문:</strong> 마개는 그 벽이 매끄럽지 않은 좁은 분출구를 지나 밀렸다. 그것이 그것에 무엇을 했는가? <a href="enc_softplug_ko.html">C-3.1.06 · 무른 마개</a>.</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper10_ko.html">논문 10 · 화성: 돌출부와 고리</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Burgisser, A., Poussineau, S., Arbaret, L., Druitt, T. H., Giachetti, T., &amp; Bourdier, J.-L. (2010). Pre-explosive conduit conditions of the 1997 Vulcanian explosions at Soufrière Hills Volcano, Montserrat: I. Pressure and vesicularity distributions. Journal of Volcanology and Geothermal Research, 194, 27–41. <a href="https://www.isterre.fr/IMG/pdf/burgisseretal2010.pdf" rel="noopener">www.isterre.fr/IMG/pdf/burgisseretal2010.pdf</a></li><li>Fagents, S. A., &amp; Wilson, L. (1993). Explosive volcanic eruptions — VII. The ranges of pyroclasts ejected in transient volcanic explosions. Geophysical Journal International, 113, 359–370. <a href="https://doi.org/10.1111/j.1365-246X.1993.tb00892.x" rel="noopener">doi.org/10.1111/j.1365-246X.1993.tb00892.x</a></li><li>Clarke, A. B., Esposti Ongaro, T., &amp; Belousov, A. (2015). Vulcanian eruptions. In H. Sigurdsson et al. (Eds.), The Encyclopedia of Volcanoes (2nd ed., pp. 505–518). Academic Press. <a href="https://asu.elsevierpure.com/en/publications/vulcanian-eruptions" rel="noopener">asu.elsevierpure.com/en/publications/vulcanian-eruptions</a></li><li>Crumpler, L. S., Head, J. W., &amp; Aubele, J. C. (1996). Calderas on Mars: characteristics, structure, and associated flank deformation. Geological Society, London, Special Publications, 110, 307–348. <a href="https://doi.org/10.1144/GSL.SP.1996.110.01.24" rel="noopener">doi.org/10.1144/GSL.SP.1996.110.01.24</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="mgasvent" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
