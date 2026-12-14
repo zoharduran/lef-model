@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>释放距离 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-4.03：月球只有在其重心越过共转线、并且附着完全打开时才被释放——重心在共转线以外40到210千米，几何中心在80到350千米，因为近侧的一半更重。" name="description"/>
+<link href="https://lef-model.com/enc_reldist_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_reldist_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_reldist_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_reldist_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_reldist_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_reldist_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_reldist_en.html" hreflang="x-default" rel="alternate"/><meta content="a573636f9d9bb1e3" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-4.03</span> · <a href="LEF_enc_reldist_ZH.pdf">PDF</a> · <a href="enc_reldist_he.html" hreflang="he">עברית</a> · <a href="enc_reldist_en.html" hreflang="en">English</a> · <a href="enc_reldist_es.html" hreflang="es">Español</a> · <a href="enc_reldist_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 释放及其后</p>
+<h1>释放距离：重心越过，附着打开</h1>
+<p>基本概念条目 · B-4.03 · 依据论文3和4以及11月25日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 4. 释放及其后 → 释放距离 · 在故事中：<a href="enc_story_zh.html#c12">A-12</a>至<a href="enc_story_zh.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>月球并不是在它到达共转线的那一刻就被释放的。释放需要两个条件同时满足：月球的重心必须越过共转线，并且与梨形体的附着必须完全打开。在动力学上起决定作用的是重心，而不是几何中心——而在那个时候，重心更靠近地球，因为月球近侧的一半更重。当重心到达共转线时分离开始；接触区逐渐而缓慢地打开；等到它完全打开时，重心已经越过共转线约210千米，月球约58%的体积已经越过了它。几何中心则更靠外。</p>
+</section>
+<section><span class="lab">02 · 用简单的话说</span><h2>用简单的话说</h2>
+<p>当月球的重心越过共转线时，地球就不再把它向内留住，月球开始远离。但黏性的附着仍在维系，并逐渐而缓慢地打开。等到附着完全打开时，月球已经又远离了一些。而由于它近侧的一半更重，它的几何中心始终比重心更靠外一些。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天月球的重心与其几何中心并不重合：</strong>它向地球方向偏移约2千米，因为正面更重。</li>
+<li>今天月球的轨道与地球绕太阳的轨道平面成5.145°的倾角。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>在共转线上被释放的天体以轨道速度离开；释放处离共转线越远，它的初始轨道就越扁长。</li>
+<li>决定天体运动的因素是它的重心。</li>
+<li>在公认的研究中没有释放距离——月球是直接在轨道上建成的。</li>
+<li>轨道力学和重心的作用取自经典物理学。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，月球在接触区逐渐打开之后，在稍稍越过共转线处被释放。</li>
+<li>LEF模型增加的是：以两个条件同时满足为前提的释放——重心越过共转线，以及附着完全打开。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 重心靠近地球</h3>
+<p>地球的引力把月球的重物质吸向自己，而在分离期间，物质尚未完成其内部分异。因此近侧的一半更重，重心比几何中心更靠近地球。</p>
+<h3>2. 重心到达共转线</h3>
+<p>当重心——而不是几何中心——到达共转线时，分离开始。在纬度22.5°处，共转线位于离地心17,287千米处。在这一时刻，几何中心已经越过了共转线。</p>
+<h3>3. 附着必须分开</h3>
+<p>重心越过共转线本身还不够：月球仍然是附着的。接触区在数年到数千年中缓慢而逐渐地打开（B-4.02）。当间隙增大到层初始厚度的约三倍时，月球被释放。</p>
+<h3>4. 释放时的重心</h3>
+<p>等到附着完全打开时，重心已经远离共转线约为层厚度的两倍。对于厚20千米的层——越过共转线约40千米；对于厚105千米的层——越过共转线约210千米。决定轨道的正是这一距离，而模型采用厚的层：最终释放在越过共转线约210千米处。（"三倍"和"两倍厚度"这两个比值是对斯特藩定律的说明，而不是一般的破裂定律。）</p>
+<h3>5. 释放时的几何中心</h3>
+<p>几何中心离共转线更远，相差两个中心之间的差值。这一差值取决于近侧的一半比远侧的一半重多少：重10%——相差约40到50千米；重20%——约75到95千米；重30%——约105到135千米。在最终释放时，重心越过共转线约210千米，几何中心再往外几十到约130千米，而月球约58%的体积已经越过了共转线（在所有层厚度上的计算范围：53%到62%）。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 260"><line stroke="#1d2430" stroke-width="2.5" x1="60.0" x2="60.0" y1="20" y2="200"></line><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="66.0" y="16.0">共转线</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="60.0" y="222.0">0</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="200.0" y="222.0">100</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="340.0" y="222.0">200</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="480.0" y="222.0">300</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="620.0" y="222.0">400</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="340.0" y="246.0">释放时刻越过共转线的千米数</text><rect fill="#2a5d8f" height="30" opacity="0.85" rx="4" width="238.0" x="116.0" y="60"></rect><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="235.0" y="80.0">重心：40–210</text><rect fill="#b5562e" height="30" opacity="0.85" rx="4" width="378.0" x="172.0" y="130"></rect><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="361.0" y="150.0">几何中心：80–350</text></svg><figcaption>附着完全打开时月球所在的位置。重心——它决定轨道——在共转线以外40到210千米，取决于层的厚度；模型采用约210千米。几何中心更靠外，因为近侧的一半更重。</figcaption></figure>
+<h3>6. 对轨道的影响</h3>
+<p>在这整个范围内，月球几乎就在共转线本身上离开——偏差小于到地心距离的百分之二。初始轨道近乎圆形，由共转线的位置决定。</p>
+<h3>7. 对照今天倾角的检验</h3>
+<p>在论文3的计算中，最终的轨道倾角随释放距离逐渐增大，并且还取决于梨形体顶端的纬度。释放的范围与今天测得的倾角5.145°相一致，误差在半度纬度以内。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>释放时重心越过共转线的距离：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>≈</mo><mn>2</mn><mtext> </mtext><msub><mi>d</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\Delta r\approx 2\,d_0</annotation></semantics></math></span></div></div>
+<p>在两半密度不同的球体中，重心与几何中心之间的差值：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>R</mi></mrow><mn>8</mn></mfrac><mo>⋅</mo><mfrac><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow><mrow><msub><mi>ρ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>ρ</mi><mn>2</mn></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\delta=\frac{3R}{8}\cdot\frac{\rho_1-\rho_2}{\rho_1+\rho_2}</annotation></semantics></math></span></div></div>
+<p>当几何中心位于共转线以外x距离时，球体越过共转线的比例：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>3</mn><mn>4</mn></mfrac></mstyle><mtext> </mtext><mfrac><mi>x</mi><mi>R</mi></mfrac><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><msup><mrow><mo fence="true">(</mo><mfrac><mi>x</mi><mi>R</mi></mfrac><mo fence="true">)</mo></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">f=\tfrac12+\tfrac34\,\frac{x}{R}-\tfrac14\left(\frac{x}{R}\right)^3</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>今天月球的重心也向地球方向偏移——这是分离时期所存在状态的一个小小残余。</li>
+<li><strong>月球几乎就在共转线上进入轨道：</strong>它的初始轨道近乎圆形，而释放的范围与今天测得的倾角相一致。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：重心到达共转线；附着逐渐打开；当月球的重心位于共转线以外约210千米、其体积约58%已越过共转线时，月球剥离开并被释放。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>月球究竟在哪里被释放：</strong>在稍稍越过共转线处，其范围由重心的位置和接触区中层的厚度决定。</li>
+<li><strong>为什么初始轨道近乎圆形：</strong>因为释放发生在非常靠近共转线的地方。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>中心检验：</strong>在释放时，重心比几何中心更靠近地球，因为近侧的一半更重。测量今天的质心偏移是一个检验点，尽管它本身并不能确定早期的偏移。</li>
+<li><strong>轨道检验：</strong>在纬度22.5°处、越过共转线约210千米（约17,500千米）、以共同自转的速度释放，得到一条近乎圆形的轨道（偏心率约0.037），以及等于该纬度的初始倾角。</li>
+<li><strong>什么会推翻它：</strong>有证据表明月球在其重心越过共转线之前就被释放了，或者最初的轨道远非圆形。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 两个中心之间的差值</span><p>重心离几何中心有多远？取一个半径R = 2,177千米（密度1,700 kg/m³）的圆形月球，其近侧的一半比远侧的一半重20%：(ρ₁ − ρ₂)/(ρ₁ + ρ₂) = 0.2 / 2.2 ≈ 0.091。差值：δ = 3 × 2,177 / 8 × 0.091 ≈ 74千米。如果重心在越过共转线40千米处被释放，几何中心就在越过共转线114千米处；如果是210千米——就在284千米处。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>自1990年代的测绘任务以来，人们一直在测量月球重心与其几何中心之间的差异：正面更重。在LEF模型中，这一差异在分离时期要大得多，它是决定月球在哪里被释放的因素之一。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>纬度22.5°处的共转线</td><td>17,287千米</td><td>论文4</td></tr><tr><td>接触层的厚度</td><td>20到105千米</td><td>论文3 §C.5</td></tr><tr><td>释放时重心越过共转线的距离</td><td>约210千米（计算范围：40到210）</td><td>论文3 §C.5</td></tr><tr><td>两个中心之间的差值（近侧的一半重10% / 20% / 30%）</td><td>约<bdi dir="ltr">40–50</bdi> / <bdi dir="ltr">75–95</bdi> / <bdi dir="ltr">105–135</bdi>千米</td><td>计算，2026年11月25日</td></tr><tr><td>释放时几何中心越过共转线的距离</td><td>约80到350千米</td><td>计算，2026年11月25日</td></tr><tr><td>释放时月球越过共转线的比例</td><td>约58%（计算范围：53%到62%）</td><td>计算，2026年11月25日</td></tr><tr><td>今天月球重心的偏移</td><td>向地球方向约2千米</td><td>月球重力与测高测量</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c12">A-12</a> · 第5阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_peel_zh.html">B-4.01 · 剥离</a> · <a href="enc_stefan_zh.html">B-4.02 · 黏性接触</a> · <a href="enc_westlean_zh.html">B-3.07 · 梨形体向西倾斜</a> · <a href="enc_corotation_zh.html">B-2.02 · 共转线</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>月球被释放了。但留下来的梨形体怎样了？——<a href="enc_pearfate_en.html">B-4.04 · 梨形体的命运</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_reldist_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper04_zh.html">论文4 · 轨道</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
