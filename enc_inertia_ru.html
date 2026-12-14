@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Момент инерции — Энциклопедия модели LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index.html"],.top .in>a[href="index.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index.html"]::before,.top .in>a[href="index.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Статья B-1.15 Энциклопедии модели LEF: момент инерции — насколько трудно изменить вращение тела в зависимости от распределения его массы. Эффект балерины: масса, уходящая внутрь, ускоряет вращение, масса, уходящая наружу, замедляет его. Груша замедляет, ядро ускоряет, а компенсация между ними задаёт сутки." name="description"/>
+<link href="https://lef-model.com/enc_inertia_ru.html" rel="canonical"/><link href="https://lef-model.com/enc_inertia_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_inertia_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="x-default" rel="alternate"/><meta content="4d551c4ec918443b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index.html">МОДЕЛЬ LEF</a><span><a href="encyclopedia-ru.html">Энциклопедия</a> · <a href="encyclopedia-toc-ru.html">Содержание</a> · <span dir="ltr">B-1.15</span> · <a href="LEF_enc_inertia_RU.pdf">PDF</a> · <a href="enc_inertia_he.html" hreflang="he">עברית</a> · <a href="enc_inertia_en.html" hreflang="en">English</a> · <a href="enc_inertia_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ЭНЦИКЛОПЕДИЯ LEF · ИНСТРУМЕНТЫ · ОСНОВНОЕ ПОНЯТИЕ</p>
+<h1>Момент инерции: эффект балерины</h1>
+<p>Статья-понятие · B-1.15 · По статьям 1, 2 и 11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Место в иерархии</span>
+<p style="margin:0">Модель LEF → Инструменты → 1. Подъёмная сила → Момент инерции · В истории: <a href="enc_story_ru.html#c6">этап 0 (A-06)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · ЧТО ЭТО</span>
+<h2>Что это</h2>
+<p>Момент инерции измеряет, насколько трудно изменить вращение тела. Он зависит не только от количества массы, но и от того, где она находится относительно оси вращения: расстояние от оси входит в квадрате, поэтому килограмм в двух метрах «весит» для вращения вчетверо больше, чем килограмм в одном метре. Когда нет внешнего момента сил, угловой момент тела сохраняется, — поэтому если масса уходит внутрь, тело вращается быстрее, а если наружу — замедляется. Это «эффект балерины»: танцовщица или фигуристка вращается быстрее, прижимая руки, и замедляется, разводя их.</p>
+<p>В модели LEF эффект балерины — центральный инструмент: груша уводит массу наружу и замедляет Землю, а собирающееся ядро уводит массу внутрь и ускоряет её. Оба движения действуют в одном теле одновременно, и момент инерции — язык, позволяющий свести их в один баланс.</p>
+<ul>
+<li><strong>Термин — момент инерции (I):</strong> сумма всех масс, каждая умноженная на квадрат своего расстояния от оси вращения. Он описывает распределение массы и существует, даже когда тело покоится.</li>
+<li><strong>Термин — фактор момента инерции (k):</strong> безразмерное число, I, делённое на массу и квадрат радиуса. У однородного шара он 0,4; меньше, когда масса сосредоточена в центре, и больше, когда она снаружи.</li>
+<li><strong>Термин — угловой момент:</strong> «количество вращения» тела: момент инерции, умноженный на скорость вращения. Без внешнего момента сил он сохраняется.</li>
+</ul>
+<p>Эта статья рассматривает вопросы: что такое момент инерции и эффект балерины; как форма, плотность и пустоты его меняют; что он раскрывает о недрах планет; и как он задаёт продолжительность суток молодой Земли во время груши и во время дифференциации.</p>
+<p>Эта статья не рассматривает саму компенсацию и её расчёт (см. статьи B-1.19 и B-1.20), скорость вращения и её замедление (см. статью <a href="enc_spinrate_ru.html">B-1.11</a>), дифференциацию (см. статью <a href="enc_sorting_ru.html">B-1.10</a>) и линию коротации (см. статью <a href="enc_corotation_en.html">B-2.02</a>).</p>
+</section>
+<section>
+<span class="lab">02 · ЧТО ИЗМЕРЕНО</span>
+<h2>Что измерено</h2>
+<ul>
+<li><strong>Фактор момента инерции планеты выводится из сочетания двух видов измерений:</strong> движения оси вращения (прецессии — медленного качания оси, нутаций и либраций) и гравитационного поля. Так проверяют, как тело откликается на известные моменты сил, с которыми на него действуют Солнце и Луна (Williams, 1994). Значения по расстоянию от Солнца — в таблице ниже.</li>
+<li><strong>Земля:</strong> 0,3307. Масса сильно сосредоточена в центре, в железном ядре.</li>
+<li><strong>Меркурий:</strong> два разных измерения по данным MESSENGER — 0,333 ± 0,005 по радиослежению (Genova et al., 2019) и 0,343 ± 0,006 по лазерной альтиметрии (Bertone et al., 2021). Разрыв между методами всё ещё открыт.</li>
+<li><strong>Венера:</strong> 0,337 ± 0,024 — впервые измерен в 2021 году по радарным измерениям прецессии оси вращения (Margot et al., 2021).</li>
+<li><strong>Луна:</strong> 0,3931 — очень близко к однородному шару; её ядро очень мало (Williams et al., 2014, данные GRAIL и лазерные).</li>
+<li><strong>Марс:</strong> около 0,364, по радиослежению InSight (Le Maistre et al., 2023).</li>
+<li><strong>Гиганты:</strong> Юпитер около 0,264 и Сатурн около 0,218 — значения, которые модели недр предсказывают по гравитационным полям Juno и Cassini (Militzer and Hubbard, 2023). Для Урана и Нептуна фактор ещё не измерен, и модели дают около <bdi dir="ltr">0,225–0,229</bdi> и около <bdi dir="ltr">0,234–0,239</bdi> (Movshovitz and Fortney, 2022).</li>
+<li><strong>В фигурном катании эффект виден непосредственно:</strong> фигуристка, прижимающая руки, ускоряет вращение в несколько раз.</li>
+<li><strong>Эффект балерины в нынешней Земле:</strong> тающие ледники и ледяные шапки перемещают воду из областей вблизи оси (полюсов) в океаны вблизи экватора. Момент инерции растёт, и сутки удлиняются: с 2000 года примерно на 1,33 миллисекунды за столетие — больше, чем когда-либо в XX веке. В сценарии высоких выбросов к 2100 году этот эффект может достичь 2,62 ± 0,79 миллисекунды за столетие и превысить замедление, вызываемое лунным приливом (Kiani Shahvandi et al., 2024).</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ДРУГИЕ ОБЪЯСНЕНИЯ</span>
+<div class="sci"><h2>Другие объяснения</h2>
+<ul>
+<li><strong>Определение:</strong> момент инерции — сумма масс, каждая умноженная на квадрат своего перпендикулярного расстояния от оси. Поэтому малая масса на краю может влиять на вращение сильнее, чем большая масса вблизи оси. Если малую массу перенести с одного расстояния на другое, вызванное ею изменение равно массе, умноженной на разность квадратов расстояний, — поэтому при расчёте вещества, поднимающегося из планеты, нужно знать и откуда оно пришло, и куда прибыло (OpenStax, 2016).</li>
+<li><strong>Сохранение углового момента:</strong> угловой момент сохраняется, когда нет внешнего момента сил, — не обязательно когда нет внешней силы. Сила, действующая по линии через центр, может двигать тело, не меняя его углового момента. Поэтому эффект балерины работает и в космосе, без внешней гравитации.</li>
+<li><strong>Скорость и сутки:</strong> если момент инерции уменьшается на 10% и угловой момент сохраняется, сутки сокращаются ровно на 10%, а скорость вращения растёт на 11,1% (потому что она обратна суткам). Когда речь о факторе k, а не о самом I, это верно только при неизменных массе и радиусе: равномерное увеличение всех расстояний на 10% увеличивает I на 21% и удлиняет сутки на 21%.</li>
+<li><strong>Энергия:</strong> когда балерина прижимает руки, её энергия вращения растёт. Прибавка приходит от работы её мышц, тянущих руки внутрь против центробежной силы. В планете эту роль выполняет гравитация: тонущее внутрь железо высвобождает гравитационную энергию, часть которой становится более быстрым вращением, а часть — теплом. Поэтому расчёт изменения вращения требует двух балансов: углового момента и энергии.</li>
+<li><strong>Что раскрывает фактор:</strong> масса планеты зависит от плотности, умноженной на квадрат радиуса, а момент инерции — от плотности, умноженной на четвёртую степень радиуса. Поэтому внешние слои весят в моменте инерции гораздо больше. В однородном шаре внутренняя половина радиуса содержит 12,5% массы, но лишь 3,1% момента инерции; а внешние 20% радиуса содержат 48,8% массы и 67,2% момента инерции.</li>
+<li><strong>Предел информации:</strong> масса и момент инерции — лишь два числа, и обоим могут соответствовать несколько разных внутренних строений. Чтобы узнать размер ядра и из чего оно сделано, их сочетают с дальнейшими измерениями — приливным откликом, сейсмологией и нутациями.</li>
+<li><strong>Плотность, концентрация и дифференциация — три разные вещи:</strong> средняя плотность — масса, делённая на объём; момент инерции говорит, где находится масса; дифференциация — разделение веществ. Даже шар однородного состава сжат на глубине, поэтому «недифференцированный» не означает точно k = 0,4 — это значение принадлежит шару совершенно однородной плотности.</li>
+<li><strong>История:</strong> уже в 1963 году Уайз предположил, что образование ядра ускорило Землю до деления. Величина эффекта зависит от начального состояния и темпа, поэтому у неё нет единого числа, известного заранее (см. статью <a href="enc_centrifugal_ru.html">B-1.12</a>).</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">06 · ФОРМА · ПЛОТНОСТЬ · ПОЛОСТИ</span>
+<h2>Форма, плотность и пустоты</h2>
+<ul>
+<li><strong>Та же масса, тот же внешний радиус — разные формы:</strong> сплошной однородный шар 0,400; тонкий однородный диск (относительно перпендикулярной ему оси) 0,500; тонкая сферическая оболочка 0,667; тонкое кольцо 1. Чем дальше от оси находится масса, тем больше фактор (OpenStax, 2016).</li>
+<li><strong>Диск и балерина:</strong> насколько ускоряется балерина, зависит от отношения моментов инерции до и после изменения — а не от самой формы. Если все расстояния от оси сокращаются в одном отношении, то и у шара, и у диска момент инерции уменьшается в квадрат этого отношения, и вращение ускоряется в той же мере.</li>
+<li><strong>Сплюснутость:</strong> вещество, перемещающееся параллельно оси (вниз от полюса), не меняет своего вклада в момент инерции; вещество, расходящееся вбок, к экватору, увеличивает его. В однородном сплюснутом шаре момент инерции относительно оси зависит только от экваториального радиуса: если объём сохраняется, а экватор расширяется, — момент инерции растёт.</li>
+<li><strong>Доска с отверстиями:</strong> сверление отверстий удаляет массу, поэтому уменьшает момент инерции — и та же сила раскрутит доску быстрее. Отверстие далеко от оси уменьшает его сильнее, чем отверстие рядом с ней. Но здесь несколько разных экспериментов, и в каждом результат иной — см. таблицу ниже.</li>
+<li><strong>Фактор k и момент инерции — не одно и то же:</strong> отверстия всегда уменьшают I, но k — распределение массы относительно размера — меняется в зависимости от расположения отверстий. Отверстия в центре оставляют массу далеко от оси, и k растёт (тело больше похоже на оболочку или кольцо); отверстия на краю сосредоточивают оставшуюся массу, и k уменьшается; равномерные отверстия повсюду k не меняют.</li>
+<li>Вещество, покидающее вращающееся тело, уносит свой угловой момент. Чистый отрыв части, вращавшейся вместе с телом, оставляет вращение оставшегося почти прежним.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">04 · ОБЪЯСНЕНИЕ LEF</span>
+<div class="lefm"><h2>Объяснение LEF</h2>
+<ul>
+<li><strong>Эффект балерины — часть модели с самого начала:</strong> на каждом этапе нужно проверять скорость вращения и изменение момента инерции и то, относятся ли они к этому этапу.</li>
+<li><strong>Двусторонняя петля:</strong> в быстро вращающемся теле само вращение разводит вещество наружу, а расходящееся вещество замедляет вращение. В молодой Земле: быстрое вращение помогает строить грушу; удлиняющаяся груша увеличивает момент инерции; а замедление сдерживает дальнейшее удлинение.</li>
+<li><strong>Кто чем управляет:</strong> и с балериной невозможно сказать, кто чем управляет, — разводит ли она руки, или их разводит вращение. Это вопрос восприятия. И даже без гравитации прижатие рук ускоряет вращение.</li>
+<li><strong>Вращение прежде всего:</strong> как с балериной, так и с Землёй, которая ещё не собралась и была полностью в кусках, — вращение уплотнило её ещё до дифференциации и до того, как образовалась сосредоточенная гравитация. То есть угловой момент существует уже тогда, когда вещество ещё рассеяно, до образования ядра и до того, как тело приняло форму, и вращение участвует в организации с первого мгновения.</li>
+<li><strong>Решают форма и плотность:</strong> балерина плоская, как диск, а не шарообразная, замедляется меньше. А менее плотное, более полое тело — «меньше балерина», как доска с отверстиями. Решает в итоге отношение момента инерции после изменения к моменту инерции до него: удаление массы вблизи оси действует иначе, чем удаление её с края.</li>
+<li><strong>Компенсация:</strong> удлиняющаяся груша уводит массу наружу и замедляет; упорядочивающееся ядро уводит массу внутрь и ускоряет. Одна груша сдвинула бы линию коротации наружу; когда учитывается дифференциация, балерина компенсируется. Ядро упорядочивается в то же время, поэтому сутки должны быть около 5,7 часа — потому что здесь были и удлинение, и сжатие (см. статью <a href="enc_offset_en.html">B-1.19</a>).</li>
+<li><strong>Линия движется с балериной:</strong> линия коротации — разделительная линия, но она может сдвигаться с обстоятельствами — балериной или дифференциацией. Это активный игрок, а не только пассивная линия. Когда груша достигла линии, часть за ней оторвалась, и не осталось массы, которая продолжала бы тянуть и удлинять грушу, — и груша вернулась.</li>
+<li><strong>Что было бы, если бы линия была дальше:</strong> будь линия чуть дальше, Луна — из-за высыхания, дифференциации и замедления вращения — вернулась бы со всей своей массой на Землю. Это добавило бы гигантские континенты и изменило бы облик Земли.</li>
+<li>Колебание груши было быстрым, потому что груша вернулась, а эффект балерины был компенсирован.</li>
+<li><strong>Отставание вершины:</strong> возможно, вершина груши отставала от вращения Земли из-за балерины — и поэтому точка ухода Луны ближе к востоку и очень далека от Огненного кольца на западе. Вещество, удаляющееся от оси и сохраняющее свой угловой момент, вращается медленнее тела, — поэтому вершина может отставать, и накопленное отставание может сдвинуть место происхождения на карте.</li>
+<li>Дифференциация ускоряет вращение и не является причиной замедления (см. статью <a href="enc_spinrate_ru.html">B-1.11</a>).</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · МЕХАНИЗМ</span>
+<h2>Механизм словами</h2>
+<h3>1. Почти однородный шар</h3>
+<p>Вначале Земля перемешана и недифференцирована: масса распределена почти равномерно, и k близок к 0,4. Она совершает оборот каждые 5,5 часа и уже обладает всем своим угловым моментом.</p>
+<h3>2. Груша — руки раскрываются</h3>
+<p>Вращение и асимметричная масса строят одну выпуклость, внутреннее давление питает её, и она удлиняется наружу с широты 22. Масса, уходящая наружу, увеличивает момент инерции. Угловой момент сохраняется, поэтому Земля замедляется. Одна груша удлинила бы сутки с 5,50 до 6,44 часа (статья 2).</p>
+<h3>3. Ядро — руки смыкаются</h3>
+<p>Одновременно железо тонет к центру, и ядро упорядочивается. Масса, уходящая внутрь, уменьшает момент инерции, и высвобождающаяся гравитационная энергия частично переходит в более быстрое вращение. Когда к груше добавляется концентрация ядра (внутренний слой вдвое плотнее внешнего), сутки в момент освобождения на 0,67 часа короче, чем при одной груше.</p>
+<h3>4. Компенсация</h3>
+<p>Оба процесса действуют вместе и почти гасят друг друга. В момент освобождения сутки составляют 5,77 часа — удлинение всего примерно на четверть часа по сравнению с 5,5. Благодаря этому линия коротации почти не сдвигается и остаётся примерно в 16 300 км от центра (см. статьи B-1.19 и B-2.02).</p>
+<h3>5. Освобождение</h3>
+<p>Вещество на вершине груши несло угловой момент ещё будучи прикреплённым. В момент отрыва угловой момент не создаётся — он лишь перераспределяется: собственное вращение Земли, собственное вращение Луны и движение обоих друг вокруг друга.</p>
+<h3>6. После освобождения</h3>
+<p>Луна уходит, и её угловой момент переходит в орбиту. Земля продолжает медленно дифференцироваться, и её фактор момента инерции продолжает уменьшаться к нынешнему значению 0,3307.</p>
+<h3>Таблица: фактор момента инерции в Солнечной системе</h3>
+<div class="tw"><table class="lab"><tr><th>Тело</th><th>Фактор момента инерции</th><th>Что стоит за числом</th><th>Что это означает</th></tr><tr><td>Однородный шар (эталон)</td><td>0.400</td><td>математический расчёт</td><td>масса распределена равномерно</td></tr><tr><td>Меркурий</td><td>0.333 ± 0.005 / 0.343 ± 0.006</td><td>MESSENGER: радио / лазер</td><td>очень большое ядро относительно размера; разрыв между методами</td></tr><tr><td>Венера</td><td>0.337 ± 0.024</td><td>радарная прецессия, 2021</td><td>ядро; большая неопределённость</td></tr><tr><td>Земля сегодня</td><td>0.3307</td><td>прецессия и гравитационное поле</td><td>сильно дифференцирована</td></tr><tr><td>Луна</td><td>0.3931</td><td>GRAIL и лазер</td><td>почти однородна; маленькое ядро</td></tr><tr><td>Марс</td><td>около 0,364</td><td>InSight</td><td>большое, но менее плотное ядро</td></tr><tr><td>Юпитер</td><td>около 0,264</td><td>модели по Juno</td><td>сильно сосредоточен к центру</td></tr><tr><td>Сатурн</td><td>около 0,218</td><td>модели по Cassini</td><td>самый сосредоточенный</td></tr><tr><td>Уран</td><td>около <bdi dir="ltr">0,225–0,229</bdi></td><td>модели; не измерено</td><td>сильно сосредоточен</td></tr><tr><td>Нептун</td><td>около <bdi dir="ltr">0,234–0,239</bdi></td><td>модели; не измерено</td><td>немного менее сосредоточен, чем Уран</td></tr></table></div>
+<h3>Таблица: та же масса, тот же внешний радиус — разные формы</h3>
+<div class="tw"><table class="lab"><tr><th>Форма</th><th>Фактор момента инерции</th><th>Где масса</th></tr><tr><td>Сплошной однородный шар</td><td>0.400</td><td>заполняет весь объём</td></tr><tr><td>Тонкий однородный диск</td><td>0.500</td><td>распределена в плоскости</td></tr><tr><td>Тонкая сферическая оболочка</td><td>0.667</td><td>на оболочке</td></tr><tr><td>Тонкое кольцо</td><td>1.000</td><td>вся на радиусе от оси</td></tr></table></div>
+<h3>Таблица: доска с отверстиями — четыре разных эксперимента</h3>
+<div class="tw"><table class="lab"><tr><th>Что меняется</th><th>Что происходит с моментом инерции</th></tr><tr><td>Плотность понижается везде в одном отношении, без изменения формы</td><td>I и масса уменьшаются вместе; фактор k не меняется</td></tr><tr><td>Вещество переносится из центра на край, при той же массе</td><td>I растёт — тело вращается медленнее (эффект балерины)</td></tr><tr><td>Сверлятся отверстия — масса удаляется</td><td>I уменьшается, сильнее, если отверстие далеко от оси</td></tr><tr><td>Масса сохраняется, а тело раздувается (пена)</td><td>I растёт с квадратом размера</td></tr></table></div>
+<h3>Таблица: молодая Земля в модели LEF по степени дифференциации (внутренний слой до 55% радиуса)</h3>
+<div class="tw"><table class="lab"><tr><th>Внутренний слой плотнее в</th><th>Фактор момента инерции</th><th>Сутки в момент освобождения</th><th>Линия коротации</th></tr><tr><td>1 (недифференцирована)</td><td>0.400</td><td>6,44 часа</td><td>17 569 км</td></tr><tr><td>1.5</td><td>0.379</td><td>6,08 часа</td><td>16 907 км</td></tr><tr><td>2 (принятое состояние)</td><td>0.360</td><td>5,77 часа</td><td>16 331 км</td></tr><tr><td>2.5</td><td>0.344</td><td>5,51 часа</td><td>15 827 км</td></tr><tr><td>3</td><td>0.330</td><td>5,27 часа</td><td>15 382 км</td></tr></table></div>
+<p>Первая таблица упорядочена по расстоянию от Солнца. Значения определены не совсем одинаково: для Луны момент инерции твёрдой части нормирован на средний радиус, для Юпитера и Сатурна — на экваториальный, а для гигантов это предсказания моделей; сравнение между ними — сравнение понятий, а не последней цифры.</p>
+<p>Последняя таблица читается сверху вниз: чем плотнее ядро, тем меньше момент инерции, тем короче сутки в момент освобождения и тем ближе линия коротации. Столбец фактора рассчитан по двухслойной формуле (мы её перепроверили); сутки и линия рассчитаны в статье 2 вместе с грушей и подробно изложены в статье B-1.19. Первая строка — одна груша без дифференциации; третья строка — состояние, принятое моделью.</p>
+</section>
+<section>
+<span class="lab">07 · РАССМОТРЕНО И ОТВЕРГНУТО</span>
+<h2>Что мы рассмотрели и отвергли — и почему</h2>
+<ul>
+<li><strong>«Дифференциация замедляет вращение» — отвергнуто:</strong> она уводит массу внутрь и ускоряет его.</li>
+<li><strong>«Сутки можно рассчитать по одной груше» — отвергнуто:</strong> одна груша даёт слишком длинные сутки, 6,44 часа; без компенсации ядром картина неверна (статья 2).</li>
+<li><strong>«С балериной ясно, кто чем управляет» — отвергнуто:</strong> разводит ли она руки, или их разводит вращение, — вопрос восприятия. Уравнение сохранения связывает форму с вращением, но не говорит, кто начал; это задают силы и начальные условия.</li>
+<li><strong>«Угловой момент сохраняется только тогда, когда нет никакой внешней силы» — исправлено:</strong> условие — отсутствие внешнего момента сил. Поэтому балерина работает и в космосе, и даже когда гравитация тянет всё тело к его центру.</li>
+<li><strong>«Менее плотное или плоское тело всегда откликается слабее» — исправлено:</strong> ответ зависит от того, какой эксперимент проводится. Доска с отверстиями теряет массу и момент инерции; но тело, раздувающееся при той же массе, получает больший момент инерции. Силу эффекта задаёт отношение «после» к «до».</li>
+<li><strong>«Если угловой момент сохраняется, сохраняется и энергия вращения» — отвергнуто:</strong> когда момент инерции уменьшается на 10%, энергия вращения растёт на 11%. Прибавка приходит от внутренней работы — мышц у балерины, гравитации у тонущего железа.</li>
+<li><strong>«Измерение k само по себе раскрывает размер ядра» — отвергнуто:</strong> k — одно число; маленькое очень плотное ядро и большое менее плотное ядро могут дать одно и то же значение.</li>
+<li><strong>«Нынешний фактор планеты говорит, когда она дифференцировалась» — отвергнуто:</strong> он описывает нынешнее строение; чтобы восстановить историю, нужны дополнительные сведения и описание эволюции.</li>
+<li><strong>«Угловой момент Луны был создан в момент отрыва» — отвергнуто:</strong> вещество на вершине груши несло угловой момент ещё будучи прикреплённым; отрыв лишь перераспределяет его.</li>
+</ul>
+</section>
+<section>
+<span class="lab">08 · ПРЕДСКАЗАНИЯ · ОТКРЫТО</span>
+<h2>Что предсказывает модель и что открыто</h2>
+<ul>
+<li>Фактор момента инерции Земли в момент освобождения был около 0,355–0,360 — между однородным шаром и нынешней Землёй. Значение 0,360 принадлежит двухслойной модели; фактор всей системы вместе с грушей рассчитан в статье B-1.19.</li>
+<li><strong>Линия коротации немного сдвигается с каждым изменением распределения массы:</strong> наружу с грушей, внутрь с ядром.</li>
+<li><strong>Широта 22:</strong> вещество на широте 22 находится ближе к оси, чем на той же глубине на экваторе, и поэтому вносит около 86% того вклада, который вносило бы на экваторе. Расчёт груши должен это учитывать.</li>
+<li><strong>Открыто:</strong> отставала ли вершина груши от вращения и на сколько градусов. Чтобы проверить, нужно рассчитать разницу скоростей на всём пути наружу и обратно и связать её с картой. Требование: карта континентов и океанов с тех пор изменилась из-за движения плит, поэтому сравнение с Огненным кольцом должно проходить через реконструкцию положения области-источника во время освобождения.</li>
+<li><strong>Открыто:</strong> как форма (сплюснутость, груша) и отверстия в веществе (пена) количественно меняют эффект балерины — полный расчёт требует совместного решения формы, слоёв и вращения (статья 14, тема 2).</li>
+<li><strong>Открыто:</strong> колебание груши. Момент инерции — лишь одна часть; темп колебания зависит также от силы, восстанавливающей грушу, и от скорости затухания движения.</li>
+<li><strong>Что ещё предстоит рассчитать:</strong> факторы двухслойной модели воспроизводимы; сутки в таблице — 6,44 часа для груши без компенсации и 5,77 при освобождении — требуют полного расчёта распределения массы в груше и углового момента, с определёнными центром и радиусом.</li>
+<li><strong>Чего не может тепло:</strong> тепло в ядре может приводить в движение и передавать угловой момент между частями планеты, но не создавать новый угловой момент в изолированной планете. Поэтому одно остывание — не общий закон замедления.</li>
+<li><strong>Отрыв и остаток:</strong> чистый отрыв сам по себе не ускоряет остаток, потому что уходящее вещество уносит свой угловой момент. Землю ускоряет упорядочивающееся ядро, которое уводит массу внутрь.</li>
+<li><strong>Что бы это опровергло:</strong> расчёт, показывающий, что сутки, получаемые из полного сочетания удлинения груши и упорядочения ядра, противоречат положению линии коротации, которое нужно Луне, чтобы уйти.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">ИСХОДНИК · СЛОВА АВТОРА</span><h2>Исходные заметки автора</h2><p>Исходные заметки автора, на которых основана эта статья, хранятся на иврите, без правки. <a href="enc_inertia_he.html#raw">Прочитать их на странице на иврите</a>.</p></section>
+<section>
+<span class="lab">10 · ССЫЛКИ</span>
+<h2>Ссылки</h2>
+<ul>
+<li><strong>Связанные понятия:</strong> <a href="enc_spinrate_ru.html">B-1.11 · Скорость вращения молодой Земли и её замедление</a> · <a href="enc_sorting_ru.html">B-1.10 · Дифференциация</a> · <a href="enc_centrifugal_ru.html">B-1.12 · Центробежная сила</a> · B-1.19 · Компенсация · <a href="enc_corotation_en.html">B-2.02 · Линия коротации</a></li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">ИСТОЧНИКИ</span>
+<h2>Источники</h2>
+<h3>Статьи модели LEF</h3>
+<ul><li><a href="paper01_ru.html">Статья 1 · Модель</a></li><li><a href="paper02_ru.html">Статья 2 · Механизм LEF в принципе</a></li><li><a href="paper11_ru.html">Статья 11 · Рождения спутников</a></li><li><a href="paper14_ru.html">Статья 14 · Темы исследований</a></li></ul>
+<h3>Внешняя литература и данные</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ling, S. J., Sanny, J., &amp; Moebs, W. (2016). University Physics, Volume 1, chapters 10–11 (rotation; angular momentum). OpenStax, Rice University. <a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum" rel="noopener">openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Genova, A., Goossens, S., Mazarico, E., Lemoine, F. G., Neumann, G. A., Kuang, W., et al. (2019). Geodetic evidence that Mercury has a solid inner core. Geophysical Research Letters, 46(7), 3625–3633. <a href="https://doi.org/10.1029/2018GL081135" rel="noopener">doi.org/10.1029/2018GL081135</a></li><li>Bertone, S., Mazarico, E., Barker, M. K., Goossens, S., Sabaka, T. J., Neumann, G. A., &amp; Smith, D. E. (2021). Deriving Mercury geodetic parameters with altimetric crossovers from the Mercury Laser Altimeter (MLA). Journal of Geophysical Research: Planets, 126, e2020JE006683. <a href="https://doi.org/10.1029/2020JE006683" rel="noopener">doi.org/10.1029/2020JE006683</a></li><li>Margot, J.-L., Campbell, D. B., Giorgini, J. D., Jao, J. S., Snedeker, L. G., Ghigo, F. D., &amp; Bonsall, A. (2021). Spin state and moment of inertia of Venus. Nature Astronomy, 5, 676–683. <a href="https://doi.org/10.1038/s41550-021-01339-7" rel="noopener">doi.org/10.1038/s41550-021-01339-7</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Militzer, B., &amp; Hubbard, W. B. (2023). Relation of gravity, winds, and the moment of inertia of Jupiter and Saturn. The Planetary Science Journal, 4, 95. <a href="https://doi.org/10.3847/PSJ/acd2cd" rel="noopener">doi.org/10.3847/PSJ/acd2cd</a></li><li>Movshovitz, N., &amp; Fortney, J. J. (2022). The promise and limitations of precision gravity: application to the interior structure of Uranus and Neptune. The Planetary Science Journal, 3, 88. <a href="https://doi.org/10.3847/PSJ/ac60ff" rel="noopener">doi.org/10.3847/PSJ/ac60ff</a></li><li>Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S., &amp; Soja, B. (2024). The increasingly dominant role of climate change on length of day variations. Proceedings of the National Academy of Sciences, 121(30), e2406930121. <a href="https://doi.org/10.1073/pnas.2406930121" rel="noopener">doi.org/10.1073/pnas.2406930121</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Расчёты с пометкой «расчёт» и датой выполнены для этой статьи на основе приведённых выше данных и источников.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
