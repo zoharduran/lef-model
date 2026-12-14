@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>振动：不曾静止的接触区 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-4.12：地球在太阳的场中自转，每转一周都使月球与梨形体之间的接触区受到拉伸、压缩和滑动——在6亿年中约1.8万亿个周期。不平衡的梨形体把这个力放大成整个天体的摆动。这是与共转线并行的脱离的力学机制。" name="description"/>
+<link href="https://lef-model.com/enc_vibration_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_vibration_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_vibration_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_vibration_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_vibration_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_vibration_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_vibration_en.html" hreflang="x-default" rel="alternate"/><meta content="a4d1cf44c3219131" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-4.12</span> · <a href="LEF_enc_vibration_ZH.pdf">PDF</a> · <a href="enc_vibration_he.html" hreflang="he">עברית</a> · <a href="enc_vibration_en.html" hreflang="en">English</a> · <a href="enc_vibration_es.html" hreflang="es">Español</a> · <a href="enc_vibration_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 释放及其后</p>
+<h1>振动：不曾静止的接触区</h1>
+<p>基本概念条目 · B-4.12 · 依据论文3、5和11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 4. 释放及其后 → 振动 · 与<a href="enc_stefan_zh.html">B-4.02 · 黏性接触</a>以及<a href="enc_thorium_en.html">钍</a>相关</p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>月球与梨形体顶端之间的接触区没有一刻是静止的。地球在太阳的场中自转，每转一周——约5.8小时——接触区都经历拉伸、压缩和侧向滑动。太阳的力在接触区的高度上非常小，但在6亿年的附着期间它重复了约1.8万亿次。不平衡的梨形体把这个力放大成整个地球的摆动。我们提出，振动是脱离的力学机制，与共转线的机制并行起作用：共转线消除负荷，而振动打开接触面。它们也是一个泵，把深部物质经由喷口带上来，并在喷口周围散布开来。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天的太阳潮汐：</strong>太阳每天两次使地球变形；太阳潮汐约为月球潮汐的46%，在海上和陆地的每一个潮汐测量站都能看到。</li>
+<li><strong>接触月海周围的钍（论文5）：</strong>四个接触月海中的每一个都比其周围直到150千米的环带更贫钍：雨海为1.39 ppm，哥白尼H为1.11，暑湾为1.05，澄海为0.58。月亮女神号对雨海和澄海也显示了这一点。接触面之外的月海与其周围相等或超过其周围。</li>
+<li><strong>钍过剩的中心（论文5）：</strong>落在接触面中心附近——在所检验的16,200个点中排名第3，距离为47千米。正面的钍区（PKT）是一块宽阔的斑块，约占月球表面的10%，而不是一个点；根据Jolliff等人（2000），它持有月壳中约40%的钍。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>一个遥远天体的潮汐力沿着一个自转天体而变化：沿着指向该天体的直线它拉伸，垂直于这条线它压缩，而在两者之间它侧向拉动。</li>
+<li>一个小的循环负荷，重复极多次，会削弱物质并在其中打开裂缝——物质疲劳。在一个炽热、黏稠的层中，它还会产生蠕变和热量。</li>
+<li>一个质量相对于自转轴不平衡的自转天体会摆动——就像一个弯曲的陀螺。</li>
+<li>在公认的研究中，地球与月球之间没有附着的接触，因此没有考察过这样的作用。</li>
+<li>在公认的研究中，像雨海这样的盆地形成于撞击，而雨海撞击中挖出的物质解释了盆地周围钍分布的一部分（Haskin 1998）；区域性的富集被归因于月球岩浆海富含KREEP的残余熔体。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>振动是由地球的自转和太阳的存在造成的：每转一周，接触区都穿过太阳的场，因此被拉伸、压缩和滑动。</li>
+<li>不平衡的梨形体是放大器：月球坐在纬度22.5°处，在赤道平面之外，使地球的平衡轴偏离自转轴12°到16°。这样，小的力就变成了整个天体的摆动（正如论文11中已经描述的——"天平动的力学"）。</li>
+<li>接触面一直在运动：拉伸和松弛，东西向滑动和南北向滑动。</li>
+<li>LEF模型增加的是：振动作为与共转线并行的脱离力学机制，以及作为把深部物质带到接触面并在喷口周围散布开来的泵。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 是什么造成了振动</h3>
+<p>当接触区朝向太阳时，太阳对它的拉力比对地心的略大；当它在对面时，略小。地球在自转，因此每转一周，接触区都经过所有的状态。这个力本身很小——约百万分之一米每秒平方——但它从不停歇。</p>
+<h3>2. 一周：拉伸、压缩、滑动</h3>
+<p>在相对于太阳的一周中，接触区经历：两次拉伸——当它朝向太阳时和当它在对面时；两次压缩——在四分之一周和四分之三周时；以及四次侧向滑动，方向交替，位于拉伸与压缩之间。</p>
+<figure class="fig"><svg aria-label="一周中接触区的拉伸、压缩和滑动" role="img" viewbox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"></path></marker>
+<marker id="ar" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#b23a2e"></path></marker>
+<marker id="ag" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d57"></path></marker></defs>
+<circle cx="300" cy="210" fill="#dfe7f0" r="70" stroke="#1f3a5f" stroke-width="1.5"></circle>
+<text direction="ltr" fill="#1f3a5f" font-family="Heebo" font-size="14" text-anchor="middle" x="300" y="215">地球</text>
+<circle cx="300" cy="210" fill="none" r="140" stroke="#9aa6b5" stroke-dasharray="4 4"></circle>
+<circle cx="600" cy="210" fill="#f2c14e" r="22"></circle><text direction="ltr" fill="#7a5b10" font-family="Heebo" font-size="13" text-anchor="middle" x="600" y="250">朝向太阳</text>
+<line marker-end="url(#ar)" stroke="#b23a2e" stroke-width="3" x1="440" x2="490" y1="210" y2="210"></line><text direction="ltr" fill="#b23a2e" font-family="Heebo" font-size="13" text-anchor="middle" x="465" y="198">拉伸</text>
+<line marker-end="url(#ar)" stroke="#b23a2e" stroke-width="3" x1="160" x2="110" y1="210" y2="210"></line><text direction="ltr" fill="#b23a2e" font-family="Heebo" font-size="13" text-anchor="middle" x="135" y="198">拉伸</text>
+<line marker-end="url(#ah)" stroke="#1f3a5f" stroke-width="3" x1="300" x2="300" y1="45" y2="62"></line><text direction="ltr" fill="#1f3a5f" font-family="Heebo" font-size="13" text-anchor="middle" x="300" y="38">压缩</text>
+<line marker-end="url(#ah)" stroke="#1f3a5f" stroke-width="3" x1="300" x2="300" y1="375" y2="358"></line><text direction="ltr" fill="#1f3a5f" font-family="Heebo" font-size="13" text-anchor="middle" x="300" y="395">压缩</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="385" x2="425" y1="95" y2="135"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="end" x="440" y="100">滑动</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="215" x2="175" y1="95" y2="135"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="start" x="160" y="100">滑动</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="385" x2="425" y1="325" y2="285"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="end" x="440" y="330">滑动</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="215" x2="175" y1="325" y2="285"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="start" x="160" y="330">滑动</text>
+<path d="M 300 90 A 120 120 0 0 1 420 210" fill="none" marker-end="url(#ah)" stroke="#5b6676" stroke-width="1.5"></path>
+<text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" x="300" y="300">自转方向 · 完整周期 ≈ 5.8小时</text>
+</svg><figcaption>地球相对于太阳的一周。当接触区朝向太阳或在其对面时——拉伸（红色）；在四分之一周和四分之三周时——压缩（蓝色）；而在两者之间——方向交替的侧向滑动（绿色）。约每5.8小时一个完整周期。</figcaption></figure>
+<h3>3. 滑动在每一个高度上都起作用</h3>
+<p>共转线只消除沿着从中心出发的直线的力——向上和向下。因此拉伸和压缩只在共转线附近才是决定性的：在它两侧约5米的带中，太阳的拉伸超过了稳定的负荷。在侧向的力中没有什么被抵消：滑动几乎与拉伸一样强，并在整个6亿年中、在梨形体的每一个高度上起作用。</p>
+<h3>4. 不平衡的梨形体起放大作用</h3>
+<p>月球坐在梨形体的顶端，在纬度22.5°处。这样一个位于赤道平面之外的质量，使地球的平衡轴发生偏移：当天体在梨形体顶端、距离12,000千米时偏移12°，在释放时刻偏移16°。一个绕着不同于其平衡轴的轴自转的天体会摆动；年轻地球的摆动速率约为每2.5天一个周期。摆动也使接触区南北移动。太阳一直作用在这个不平衡的天体上，因此摆动不会消失。</p>
+<h3>5. 泵</h3>
+<p>每一次拉伸，接触区及其下方喷口中的压力都会下降，每一次压缩又会上升。深部的、炽热的、富含流体的物质一次又一次地被吸上来并被推出去。物质在喷口周围以及月球与地球之间散布开来。当喷口最终被堵住时，它的底部相对贫乏，而它周围的环带——富集。这就是在接触月海周围测得的图景（见条目<a href="enc_thorium_en.html">钍</a>）。要使重复的压缩把物质向一个方向移动，而不只是来回移动，就需要打开阶段与关闭阶段之间存在差异：在边缘处，熔体冷却并被困住，因此每个周期都有一部分留在那里——就像水渗入湿沙边缘的纸中一样。</p>
+<h3>6. 接触面上层的倒置</h3>
+<p>在第一阶段，小的月海——梨形体之前的大喷口——喷出重物质，它在硅铝层上铺开。形成了一种倒置的状态：重的在上，硅铝层在其下。热量、低黏度以及接触面上不停的晃动，在整个附着期间——而不仅仅在分离的时刻——使它们交换位置：重的沉入硅镁层并混入其中，而硅铝层上升、粘在月球上并成为月球的一部分。在当前流行的解释中，重层位于轻层之上是一种不稳定的状态，当物质足够软时就会翻转（瑞利–泰勒不稳定性），而持续的晃动会使黏稠的物质更具流动性。硅镁层是一个配角：它接纳下沉的重物质。</p>
+<h3>7. 钍与镜像</h3>
+<p>钍是最不相容的元素之一：当物质开始熔化时，钍几乎全部进入液态部分，而在低黏度下最先流动的正是液态部分。每一次晃动都把富钍的液体挤到接触面上，它在硅铝层与重物质和硅镁层之间的中间层中散布开来。这就是为什么人们看到钍散布在月球正面、在接触区周围——而在正面的接触区域，它的浓度（3.99–5.62 ppm）接近地球硅铝层的平均值（5.6 ppm），而地球的原始地幔（地壳分离之前的硅酸盐地球）只含约0.08 ppm（Rudnick &amp; Gao 2003）。我们提出，富集层的一部分留在了地球一侧：如果我们能像看月球那样看地球，我们就会在梨形体残根中以及月球曾坐过的印记之下，看到钍的镜像。</p>
+<h3>8. 脱离的力学机制</h3>
+<p>共转线把接触面带到一种既无物托住、也无物拉动的状态。实际上开始打开它的是振动，就像一条疲劳裂缝。从这里开始，共转线和黏性接触完成释放，直到越过共转线约210千米（<a href="enc_stefan_zh.html">B-4.02</a>）。脱离沿着倒置中形成的边界进行：粘在月球上的硅铝层随它一起升起；硅镁层以及混入其中的重物质留在<strong>梨形体残根</strong>上——即月球质量与之分离之后的梨形体顶端。这加强了剥离机制（<a href="enc_peel_zh.html">B-4.01</a>）。</p>
+<div class="box"><span class="tag">术语</span><p style="margin:0"><strong>梨形体残根：</strong>分离之后的梨形体顶端——当月球质量离开时留在地球上的部分。分离之前的"梨形体顶端"承载着月球质量；"梨形体残根"是在它之后留下的顶端。硅镁层和重物质留在它上面，而它回到了地球之中（见<a href="enc_pearfate_zh.html">B-4.04 · 梨形体的命运</a>）。</p></div>
+<h3>9. 两个分开的过程：外部的与接触面上的</h3>
+<p>在月球的建造中，有两个分开的过程在起作用。<strong>外部过程：</strong>硅铝层从两侧升起，爬上过剩的质量并建成了月球。<strong>内部过程——接触区：</strong>接触面上的硅铝层早在隆起开始的阶段，即过剩质量形成的阶段，就被困在主要月海喷出的重物质之下了。一个独立的、硅铝层、硅镁层和熔体能在其中互换位置的接触面，是从梨形体的基部从9,000千米变为6,000千米的阶段开始存在的；从那时起，振动就在其中起作用并交换各层。</p>
+<h3>10. 钍从哪里来，到哪里去</h3>
+<p>钍是随着经由月海——主要的和小的——从地球内部喷出的重物质到达它们的边缘的，而这些重物质在那里造成了过剩的质量。从那里，富水的熔岩连同所有的重物质流向镜像区域，即太平洋的中心。在月球上，记录被保存了下来：月球在脱离时几乎立刻冻结，尤其是它的外部，因此重物质——其中包括钍——留在了外层。相比之下，在地球上地质生命仍在继续：分异持续了并且仍在持续45亿年，也许一部分物质自那以后已经渗入内部，朝向地核。</p>
+<p><strong>喷口内部的下沉：</strong>在喷口本身的空腔中，钍随液体向内流动。这是对接触月海底部比其周围环带更贫钍的一个补充解释：在边缘处，钍被散布开并被困住，而在喷口内部，它随液体沉入深处。</p>
+<h3>11. 一条普遍的规律</h3>
+<p>每一个附着的梨形体都会使它的行星摆动，每一颗在恒星附近自转的行星都会使接触区摆动。一天越短，周期的数目越多。</p>
+</section>
+<section><span class="lab">06 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>当接触区与指向太阳的方向成θ角时，太阳在接触区相对于地心的潮汐加速度（k = GM<sub>☉</sub>/d³，r为接触区的距离）：</p>
+<div class="eq nolab"><div class="f" dir="ltr">a<sub>r</sub> = ½ k r (1 + 3 cos 2θ)   ·   a<sub>t</sub> = −(3/2) k r sin 2θ</div></div>
+<p>在16,399千米的半径上：最大拉伸1.3×10⁻⁶ m/s²，压缩0.65×10⁻⁶，滑动0.98×10⁻⁶。作用在月球质量上：约10<sup>17</sup>牛顿；在直径3,000千米的接触面上：13.5和10.1千帕。</p>
+<p>共转线周围太阳的拉伸超过稳定负荷的带（ΔF/Δr = 3Ω²）：</p>
+<div class="eq nolab"><div class="f" dir="ltr">Δr = 2 k r / (3 Ω²) ≈ 4.7 m</div></div>
+<p>位于纬度φ、距离r处的质量m对平衡轴的偏移：</p>
+<div class="eq nolab"><div class="f" dir="ltr">tan 2α = 2 m r² sinφ cosφ / [(C − A) + m r² (cos²φ − sin²φ)]</div></div>
+</div>
+</section>
+<section><span class="lab">预测 · 钍的镜像</span><h2>钍在地球上的镜像</h2>
+<div class="box" style="border-top-color:#b23a2e"><span class="tag">预测：梨形体残根作为钍的矿藏</span><p>我们提出，梨形体残根是大洋之下重物质和钍最集中的矿藏：在它上面留下了喷口喷出、沉入硅镁层的重物质，以及在接触面两侧散布开来的富钍中间层的一部分。规律很简单：<strong>月球上哪里钍更多——地球上那里就会以镜像的方式发现更多的钍</strong>。</p>
+<p>当把正面的钍分布图以雨海为轴（北纬13.19°，东经179.04°；×1.37——论文9，C.3）镜像转移到地球上时，过剩区域落在太平洋的中心：7 ppm以上区域的形心约在北纬7.1°、西经179.0°；9 ppm以上区域的形心约在北纬3.4°、西经179.0°；峰值约在北纬0.9°、西经179.7°——靠近接触面中心（北纬8.2°，西经179.3°）。我们对转移的重建把澄海和酒海的位置再现到与论文9相差约2°以内。</p>
+<p><strong>如何检验：</strong>来自钍和铀的地球中微子今天已经在大陆上测量（KamLAND、Borexino、SNO+，自2026年起还有JUNO），但大陆地壳掩盖了大洋之下的东西。合适的探测器是东北大学在2019年提出的洋底探测器，其中包括夏威夷附近的一个拟议站点（ALOHA站）——距7 ppm以上区域的中心约2,850千米。一个方向敏感的探测器可以朝残根方向观测，检验是否有更多的钍来自那里。<strong>什么会削弱它：</strong>在其他地方发现的钍过剩，与映射相矛盾。<strong>这一预测没有说什么：</strong>镜像预期在地壳之内，其一部分可能已随持续的分异渗入内部，朝向地核。因此，一个从这一方向发现过剩的探测器会加强模型，但没有过剩本身并不能推翻它——在立刻冻结的月球上记录被保存了下来；在仍然活着的地球上它可能已被抹去。</p>
+<figure class="fig"><img alt="月球的钍分布图，镜像转移到太平洋" src="imgs/thorium_mirror_pacific.png" style="width:100%;height:auto"/><figcaption>预测：月球正面的钍分布图（月球勘探者号，2°像素），以雨海为轴镜像转移到地球上并放大×1.37（论文9，C.3）。月球上哪里钍更多——梨形体残根中那里就预期有更多的钍。圆圈——接触面中心；三角形——ALOHA站，洋底探测器的拟议站点（计算，2026年12月9日）。</figcaption></figure></div>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>在每一个接触月海周围——一个富含深部物质（钍、KREEP）的环带和一个贫乏的底部。在26千米的地图上（Wilson et al. 2018），这些环带会显得更清晰。</li>
+<li><strong>预测：</strong>在正面底部的层中，将看到两个方向的剪切迹象——东西向和南北向——而不仅仅是拉伸。</li>
+<li><strong>预测——镜像：</strong>地球中微子探测器（它们测量来自地球内部钍和铀的中微子，例如在日本和意大利）可能显示出在梨形体残根处以及月球曾坐过的印记之下的地壳中钍的过剩。这样的过剩会加强模型；没有它本身并不能推翻模型，因为在仍然活着的地球上分异在持续，一部分物质可能已经渗入内部。</li>
+<li><strong>预测：</strong>在梨形体残根中、在硅镁层中，将会发现混合的重物质——在倒置中沉入的、由喷口喷出的物质的痕迹。</li>
+<li><strong>检验：</strong>对循环泵所移动物质的数量进行完整的计算——梨形体连接处的应力、黏度和层的厚度。</li>
+<li><strong>检验：</strong>对一个梨形体位于纬度22.5°的年轻地球进行动力学模拟，检验在太阳的力之下摆动的振幅和速率。</li>
+<li><strong>什么会推翻它：</strong>如果发现接触月海与其周围一样富钍或更富钍；或者一个动力学计算表明摆动消失得比太阳供给它的快得多，并且无法恢复。</li>
+<li><strong>对照月海检验：</strong>事先确定四个接触月海和对照月海的边界，在控制玄武岩单元、雨海溅射物和仪器足迹宽度的情况下，比较若干距离上的环带。如果差异在控制之后消失，或者在对照月海中以同样的程度出现——接触月海的钍检验就失败了。</li>
+<li><strong>有太阳和没有太阳的模拟：</strong>比较有太阳潮汐和没有太阳潮汐的相同模拟（内部压力、密度结构、加热和凝固），并测量摆动振幅、净质量转移以及打开开始的时刻。</li>
+</ul>
+</section>
+<section><span class="lab">实验方框</span><h2>实验汇总表</h2>
+<table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr>
+<tr><td>拉伸周期（半个太阳日）</td><td>2.89小时</td><td>计算，12月9日</td></tr>
+<tr><td>滑动方向的反转</td><td>每1.44小时</td><td>计算，12月9日</td></tr>
+<tr><td>每年的拉伸事件 / 每年的滑动事件</td><td>3,036 / 6,073</td><td>计算，12月9日</td></tr>
+<tr><td>6亿年中的拉伸事件</td><td>1.8×10¹²</td><td>计算，12月9日</td></tr>
+<tr><td>6亿年中的滑动事件</td><td>3.6×10¹²</td><td>计算，12月9日</td></tr>
+<tr><td>平衡轴的偏移</td><td>12°（12,000千米）到16°（释放）</td><td>计算，12月9日</td></tr>
+<tr><td>摆动周期</td><td>约2.5天；6亿年中约8×10¹⁰个周期</td><td>计算，12月9日</td></tr>
+<tr><td>共转线周围的拉伸带</td><td>±4.7米</td><td>计算，12月9日</td></tr>
+<tr><td>释放时的拉力与太阳的力之比</td><td>约44,000</td><td>计算，12月9日</td></tr>
+</table>
+</section>
+<section><span class="lab">链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_corotation_zh.html">B-2.02 · 共转线</a> · <a href="enc_stefan_zh.html">B-4.02 · 黏性接触</a> · <a href="enc_peel_zh.html">B-4.01 · 剥离</a> · <a href="enc_thorium_en.html">钍</a> · <a href="enc_broadbase_en.html">宽阔的基部</a> · <a href="enc_mengine_en.html">喷口引擎</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_vibration_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper05_zh.html">论文5 · 月海</a></li><li>论文11（希伯来文系列）· 原初天平动与分裂的力学</li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55">
+<li>Jolliff, B. L., Gillis, J. J., Haskin, L. A., Korotev, R. L., &amp; Wieczorek, M. A. (2000). Major lunar crustal terranes. JGR Planets, 105(E2), 4197–4216. <a href="https://doi.org/10.1029/1999JE001103" rel="noopener">doi.org/10.1029/1999JE001103</a></li>
+<li>Rudnick, R. L., &amp; Gao, S. (2003). Composition of the continental crust. Treatise on Geochemistry, 3, 1–64.</li>
+<li>Wilson, J. T., Lawrence, D. J., Peplowski, P. N., Cahill, J. T. S., Eke, V. R., Massey, R. J., &amp; Teodoro, L. F. A. (2018). Image reconstruction techniques in neutron and gamma ray spectroscopy: Improving Lunar Prospector data. Journal of Geophysical Research: Planets. <a href="https://doi.org/10.1029/2018JE005589" rel="noopener">doi.org/10.1029/2018JE005589</a>（钍分布图的空间分辨率从45千米提高到26千米）。</li>
+</ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
