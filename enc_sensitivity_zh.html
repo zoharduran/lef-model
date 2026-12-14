@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>对自转周期和膨胀的敏感性 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-2.08：机制在多大的自转周期范围内起作用，以及这一范围如何取决于炽热母体的大小。在膨胀120千米时：介于4.90到5.54小时之间。较大的天体以较长的一天持有同样的角动量。" name="description"/>
+<link href="https://lef-model.com/enc_sensitivity_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_sensitivity_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sensitivity_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sensitivity_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sensitivity_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_sensitivity_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_sensitivity_en.html" hreflang="x-default" rel="alternate"/><meta content="96396fb78b96b53f" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-2.08</span> · <a href="LEF_enc_sensitivity_ZH.pdf">PDF</a> · <a href="enc_sensitivity_he.html" hreflang="he">עברית</a> · <a href="enc_sensitivity_en.html" hreflang="en">English</a> · <a href="enc_sensitivity_es.html" hreflang="es">Español</a> · <a href="enc_sensitivity_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 共转线</p>
+<h1>对自转周期和膨胀的敏感性：一个<bdi dir="ltr">4.90–5.54</bdi>小时的窗口</h1>
+<p>基本概念条目 · B-2.08 · 依据论文2</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 2. 共转线 → 对自转周期和膨胀的敏感性 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>LEF模型从每5.5小时自转一周的年轻地球出发。但5.5是一个参考值，而不是一个唯一的、有约束力的数。本条目检验机制对这一选择有多敏感：它在多大的自转周期范围内起作用，以及这一范围如何随炽热母体的大小而变化。答案是：存在一个窗口。对于一个膨胀了120千米的天体，初始周期可以介于4.90到5.54小时之间。较大的天体以较长的一天持有同样的角动量，因此窗口会移动。这个问题也可以反过来问：如果一天恰好是5.5小时，膨胀可以介于约98到约520千米之间。</p>
+<ul>
+<li><strong>术语——自转周期：</strong>自转一周的时间——一天的长度。</li>
+<li><strong>术语——膨胀：</strong>炽热母体的半径比同等质量的冷天体大多少（见条目<a href="enc_thermexp_zh.html">B-1.18</a>）。</li>
+<li><strong>术语——母体：</strong>年轻的地球连同将要成为月球的物质——两者的质量合计。</li>
+</ul>
+<p>本条目讨论的问题是：什么从上方和下方限制自转周期；膨胀如何移动窗口；以及为什么5.5小时位于窗口之内。</p>
+<p>本条目不讨论膨胀本身（见条目<a href="enc_thermexp_zh.html">B-1.18</a>）、自转速率及其减慢（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）、角动量收支（见条目<a href="enc_ambudget_zh.html">B-2.04</a>）或偏移（见条目<a href="enc_offset_zh.html">B-1.19</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天地月系统的角动量：</strong>约<bdi dir="ltr">3.44×10³⁴</bdi> kg·m²/s——其大部分（约83%）在月球的轨道中，其余在地球的自转中。</li>
+<li>自月球形成以来，太阳潮汐从系统中带走了少量角动量——约百分之一（Ćuk和Stewart，2012；Eulenfeld和Heubeck，2023）。</li>
+<li>对月球形成时一天的长度没有直接测量。地质证据——在气候变化周期中沉积的岩层——显示24.6亿年前一天为16.9 ± 0.2小时（Lantink et al., 2022）。</li>
+<li><strong>地球的减慢并不均匀：</strong>在6.5亿到2.8亿年前之间，一天分两步延长了约2.2小时，两步之间有稳定的时期（Huang et al., 2024）。因此不能把今天的减慢以恒定速率倒推回开端。</li>
+<li><strong>太阳系中的快速天体——见下表：</strong>灶神星每5.34小时自转一周，妊神星约3.9小时，而"碎石堆"小行星不会自转得快于约2.2小时而不解体。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>自转天体的角动量是它的转动惯量乘以它的自转速率。在同样的角动量下：较大的天体——较慢的自转。而起作用的是质量到转轴的距离：靠近赤道的质量贡献很多，靠近两极的质量贡献很少。</li>
+<li>如果今天的全部角动量都在今天的地球的自转中——已分异、处于今天的半径、不含月球的质量——一天约为4.1小时。模型的窗口是针对一个不同的天体计算的：更大、包含月球的质量、未分异——因此同样的角动量给它一个更长的一天，约5.3到5.5小时。</li>
+<li>在撞击模型中，一天的初始长度由撞击角度和撞击体的质量决定。在经典模型中约为5小时（Lock和Stewart，2017）；在几个较新的模型中，初始角动量为今天的2到3倍，过剩部分后来由轨道机制去除。</li>
+<li><strong>快速自转的天体会改变形状：</strong>它变扁——赤道变宽，两极下降。均匀流体天体的平衡形状称为麦克劳林椭球体，其中转动惯量随扁平度增大（见条目<a href="enc_maclaurin_zh.html">B-1.17</a>）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>窗口的两个极限（论文2）：</strong>上限——在长于5.54小时的周期下，母体持有的角动量比今天的系统少，因此被排除。下限——在短于4.90小时的周期下，它持有的角动量多出15%以上，超过模型假定向太空的损失所能去除的量。两者之间的窗口是允许的。</li>
+<li><strong>膨胀移动窗口：</strong>较大的天体"张开双臂"，以较长的一天持有同样的角动量。因此窗口随膨胀而上移（见表）。</li>
+<li>5.5小时位于窗口之内，靠近上限，膨胀为120千米（论文2）。在这种状态下，母体持有的角动量比今天的系统多约0.76%——几乎恰好是此后太阳潮汐带走的百分比。</li>
+<li><strong>质量包括月球：</strong>现有的数字成立；改变是可能的，但不显著。显著的是，在月球摊布在地球之上、初始质量包括月球的情况下，自转速率是否不同。计算确实是建立在两者合计质量的基础上的。</li>
+<li><strong>窗口适用于起始周期，而不是最终周期：</strong>转移之后一天更长——5.77小时——这是机制的直接结果（见条目<a href="enc_offset_zh.html">B-1.19</a>）。</li>
+<li>窗口假定母体在开始时几乎未分异。分异来得较晚，在梨形体的时期（论文2；见条目B-1.20）。</li>
+<li><strong>5.5小时的自转是显著的：</strong>如此高的自转速率不能被忽视或被当作无关紧要。那个时期的大多数行星都自转得很快，有些甚至更快。</li>
+<li><strong>快速自转与压力：</strong>5.5小时的自转加强了内部向外的压力。在5.5小时时，赤道上的离心力约为引力的7%——它减轻了上方物质的重量，从而帮助内部压力进行抬升（见条目B-1.12和B-1.13）。</li>
+<li><strong>开始时也许更快：</strong>地球可能曾自转得更快——也许4.8或4.9小时——并随着梨形体减慢到5.5小时。决定：保持现有的数字。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 角动量是给定的</h3>
+<p>路径必须在系统今天拥有的角动量、再加上此后损失的少量角动量之内使收支平衡。</p>
+<h3>2. 天体是给定的</h3>
+<p>一个具有一定大小的母体——大小由膨胀决定——其扁平的形状由自转速率决定（见条目<a href="enc_maclaurin_zh.html">B-1.17</a>）。</p>
+<h3>3. 上限</h3>
+<p>如果天体自转得太慢，它就没有足够的角动量——它持有的比今天的系统少。这就是自转周期的上限。</p>
+<h3>4. 下限</h3>
+<p>如果它自转得太快，它就有过剩的角动量。少量的过剩可以随逃逸的物质和挥发物损失到太空中。超过15%的过剩——按照模型——就不能再被损失掉。这就是下限。（比今天的角动量多15%，相当于初始角动量的13%。）</p>
+<h3>5. 形状进入计算</h3>
+<p>随着一天变短，天体变得更扁，赤道变宽，转动惯量增大。因此角动量的增长比仅凭速度所给出的更快，窗口也比圆球的情况更窄。</p>
+<h3>6. 窗口移动</h3>
+<p>天体越大，两个极限都越向更长的周期移动。没有膨胀的天体：介于4.73到5.34小时之间。膨胀520千米：介于5.50到6.22之间。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：按膨胀给出的自转周期窗口</h2>
+<div class="tw"><table class="lab"><tr><th>膨胀</th><th>等体积半径</th><th>下限（15%过剩）</th><th>上限（今天的角动量）</th><th>一天5.5小时时的角动量过剩</th></tr><tr><td>0千米</td><td>6,397千米</td><td>4.73小时</td><td>5.34小时</td><td>不足3.3%——在窗口之外</td></tr><tr><td>98千米</td><td>6,495千米</td><td>4.87小时</td><td>5.50小时</td><td>0%——恰好在上限上</td></tr><tr><td>120千米（采用值）</td><td>6,517千米</td><td>4.90小时</td><td>5.54小时</td><td>0.76%</td></tr><tr><td>250千米</td><td>6,647千米</td><td>5.09小时</td><td>5.75小时</td><td>5.2%</td></tr><tr><td>520千米</td><td>6,917千米</td><td>5.50小时</td><td>6.22小时</td><td>15%——恰好在下限上</td></tr></table></div>
+<p>本表从上往下读：母体越大，窗口越向更长的周期移动。在每一行中，介于两个极限之间的自转周期都是允许的。最后一列问的是，如果保持5.5小时会怎样：在98千米时它触及上限，在520千米时触及下限——因此在5.5小时时，允许的膨胀介于98到520千米之间，恰好是条目B-1.18的范围。计算：一个具有地球和月球合计质量的均匀麦克劳林椭球体；今天的角动量<bdi dir="ltr">3.44×10³⁴</bdi> kg·m²/s。基准半径6,397千米，是今天的地球加上月球的质量、保持同样密度时的半径。一个独立的计算再现了所有极限（120千米时为4.904和5.537小时）。</p>
+</section>
+<section><span class="lab">07 · 参考状态</span><h2>5.5小时时的母体</h2>
+<ul>
+<li><strong>形状：</strong>等体积半径6,517千米；赤道处约6,721千米，两极处约6,128千米——相差约593千米，扁率约8.8%。</li>
+<li><strong>速度：</strong>赤道上的一个点以约每秒2.13千米的速度运动。自转比今天快4.35倍，同一半径处的离心力强19倍。</li>
+<li><strong>赤道处的引力：</strong>约9.43 m/s²，离心力约0.68——约为引力的7.2%。赤道处剩余的重力：约8.75 m/s²。</li>
+<li><strong>到两个极限的距离：</strong>从5.5小时到上限——只有约2分钟；到下限——约36分钟。5.5小时位于角动量略有过剩的一侧。</li>
+<li><strong>有多敏感：</strong>在参考点附近，半径增加1%会使角动量增加2.2%；一天延长1%会使它减少1.13%。换句话说，每10千米的膨胀，在同样的角动量下允许一天长约一分钟。</li>
+<li><strong>月球在哪里：</strong>如果月球的质量集中在赤道带而不是均匀分布，转动惯量会增大约1.8%——这在同样的角动量下使一天延长约6分钟。这就是"月球摊布在地球之上"的含义——它使窗口略微上移。</li>
+<li>如果天体在开始时就已经分异（转动惯量因子为0.36而不是0.4），同样的角动量会给出短10%的一天，上限会降到约5.0小时。因此，模型的窗口要求一个在开始时几乎未分异的母体（论文2）。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 自转</span><h2>表格：太阳系中的天体自转有多快</h2>
+<div class="tw"><table class="lab"><tr><th>天体</th><th>自转周期</th><th>备注</th></tr><tr><td>"碎石堆"小行星的解体极限（参考）</td><td>约2.2小时</td><td>更快——它们就会解体</td></tr><tr><td>LEF模型中的母体（年轻的地球）</td><td>5.5小时</td><td>窗口<bdi dir="ltr">4.90–5.54</bdi></td></tr><tr><td>今天的地球</td><td>23.93小时</td><td>经过45亿年的潮汐减慢之后</td></tr><tr><td>灶神星</td><td>5.34小时</td><td>一个保持了快速自转的古老分异天体</td></tr><tr><td>谷神星</td><td>9.07小时</td><td>一个冰–岩天体</td></tr><tr><td>木星</td><td>9.93小时</td><td>一颗气态巨行星</td></tr><tr><td>土星</td><td>10.66小时</td><td>一颗气态巨行星</td></tr><tr><td>妊神星</td><td>约3.9小时</td><td>一颗拉长的矮行星，带有卫星</td></tr></table></div>
+<p>在参考行之后，本表按离太阳的距离排列。它表明5.5小时的一天并不例外：太阳系中的天体今天仍以这样的速度自转，有些更快。地球出现了两次——在模型的时期和今天。</p>
+</section>
+<section><span class="lab">09 · 考虑过并被否定的</span><h2>我们考虑过并排除了什么——以及为什么</h2>
+<ul>
+<li><strong>"自转周期必须恰好是5.5小时"——不正确：</strong>机制在一个窗口之内起作用，5.5是其中的一个参考值（论文2）。</li>
+<li><strong>"窗口也适用于转移之后的一天"——不正确：</strong>最终的一天更长，这是机制的直接结果（论文2）。</li>
+<li>"开始时为4.8或4.9小时"——在窗口之内是可能的，但决定是保持现有的数字；保留作为B级。在120千米时，4.9位于下限上，而4.8只有在较小的膨胀下才进入窗口。</li>
+<li>"把今天的减慢倒推回去，得到初始的一天"——被排除：减慢是分步发生的，并取决于海洋的形状和潮汐共振（Huang et al., 2024）。</li>
+<li><strong>"仅凭质量就决定一天"——不是：</strong>质量在哪里也起作用。月球的质量位于赤道带时，使一天延长约6分钟。</li>
+<li><strong>"15%的极限是由计算推导出来的"——不是：</strong>这是模型关于有多少角动量能损失到太空中的一个假定（论文2）。损失本身仍有待计算（见条目<a href="enc_ambudget_zh.html">B-2.04</a>）。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>梨形体之前地球的一天介于约4.9到约5.5小时之间，取决于母体的大小。</li>
+<li>在5.5小时时，热膨胀必须介于约98到约520千米之间。给出这一范围之外半径的热计算，将要求改变一天的长度或结构。</li>
+<li><strong>悬而未决：</strong>膨胀的热计算将使窗口变窄（论文14，课题1）。</li>
+<li><strong>悬而未决：</strong>此后到底有多少角动量离开了系统——通过太阳潮汐、干涸和核引擎（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）。在5.5小时和120千米时，剩下0.76%的过剩；如果太阳潮汐恰好带走了1%，一天就必须短约40秒——5.49小时。</li>
+<li><strong>悬而未决：</strong>在月球摊布在赤道带并同时考虑扁平化的情况下计算转动惯量，而不是采用均匀天体。</li>
+<li><strong>窗口说明了什么：</strong>4.90–5.54小时的窗口是一个有条件的角动量收支：它说明今天的角动量在多大的一天长度范围内是足够的。它尚未证明梨形体在这一范围内形成，或月球发生了分离。</li>
+<li><strong>部分分异的天体：</strong>根据决定（"早期阶段加"），母体已经开始分异。由于过剩很小（约0.76%），需要的是一个可压缩的密度模型、月球物质在赤道的分布，以及角动量的方向。而损失给太阳潮汐的角动量是一个依赖于模型的估计——单靠它并不能证实过剩。</li>
+<li><strong>热量不做的事：</strong>内部热源既不产生也不去除系统的角动量。如果15%是损失的上限，就必须说明是什么去除了它——挥发物或物质的逃逸，多少，在哪个阶段。</li>
+<li><strong>什么会推翻它：</strong>证明系统的初始角动量比今天的小，或者远大于物理上能去除的量；或者证明5.5小时时母体的膨胀在98–520千米范围之外，且没有补偿机制。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_sensitivity_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">12 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_thermexp_zh.html">B-1.18 · 母体的热膨胀</a> · <a href="enc_maclaurin_zh.html">B-1.17 · 自转天体的平衡形状（麦克劳林）</a> · <a href="enc_ambudget_zh.html">B-2.04 · 角动量收支</a> · B-1.11 · 年轻地球的自转速率 · B-1.19 · 偏移 · <a href="enc_sortend_zh.html">B-1.20 · 分异对终态的影响</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Lantink, M. L., Davies, J. H. F. L., Ovtcharova, M., &amp; Hilgen, F. J. (2022). Milankovitch cycles in banded iron formations constrain the Earth–Moon system 2.46 billion years ago. PNAS, 119, e2117146119. <a href="https://doi.org/10.1073/pnas.2117146119" rel="noopener">doi.org/10.1073/pnas.2117146119</a></li><li>Stephenson, F. R., Morrison, L. V., &amp; Hohenkerk, C. Y. (2016). Measurement of the Earth's rotation: 720 BC to AD 2015. Proceedings of the Royal Society A, 472, 20160404. <a href="https://doi.org/10.1098/rspa.2016.0404" rel="noopener">doi.org/10.1098/rspa.2016.0404</a></li><li>Huang, H., Ma, C., Laskar, J., Sinnesael, M., Farhat, M., et al. (2024). Geological evidence reveals a staircase pattern in Earth’s rotational deceleration evolution. PNAS, 121(33), e2317051121. <a href="https://doi.org/10.1073/pnas.2317051121" rel="noopener">doi.org/10.1073/pnas.2317051121</a></li><li>Ćuk, M., &amp; Stewart, S. T. (2012). Making the Moon from a fast-spinning Earth: A giant impact followed by resonant despinning. Science, 338, 1047–1052. <a href="https://doi.org/10.1126/science.1225542" rel="noopener">doi.org/10.1126/science.1225542</a></li><li>Eulenfeld, T., &amp; Heubeck, C. (2023). Constraints on Moon’s orbit 3.2 billion years ago from tidal bundle data. Journal of Geophysical Research: Planets, 128, e2022JE007466. <a href="https://doi.org/10.1029/2022JE007466" rel="noopener">doi.org/10.1029/2022JE007466</a></li><li>Lock, S. J., &amp; Stewart, S. T. (2017). The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. Journal of Geophysical Research: Planets, 122(5), 950–982. <a href="https://doi.org/10.1002/2016JE005239" rel="noopener">doi.org/10.1002/2016JE005239</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
