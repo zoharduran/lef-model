@@ -117,7 +117,7 @@ print('printflow',fchanged)
 # (public key in raw/key.json; only the author's password opens it), reached by a tiny ✎ button at the end of the entry.
 _here=os.path.dirname(os.path.abspath(__file__))
 RAWJS=open(os.path.join(_here,'rawedit.js.html'),encoding='utf-8').read().strip() if os.path.exists(os.path.join(_here,'rawedit.js.html')) else None
-RAWCSS='<style id="rawedit-css">.rawedit{text-align:end;margin:40px 0 0;font-size:12px}.rawedit a{color:#9aa6b6;opacity:.35;text-decoration:none}.rawedit a:hover{opacity:1}@media print{.rawedit,.rawopen{display:none!important}}</style>'
+RAWCSS='<style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style>'
 def _enc_raw(slug,htmltext):
     import base64,json
     from cryptography.hazmat.primitives import serialization,hashes
@@ -152,10 +152,14 @@ if RAWJS and os.path.exists('raw/key.json'):
             if L=='he' or os.path.exists(f'raw/{slug}.json'):
                 s=s.replace(sec.group(0),'')
         if 'id="raw"' not in s:
-            btn=f'<p class="rawedit"><a href="#" data-raw="{slug}" title="✎" rel="nofollow">✎</a></p>'
-            if 'class="rawedit"' not in s and s.count('</main>')>=1:
-                i=s.rfind('</main>'); s=s[:i]+btn+s[i:]
-            if 'id="rawedit-css"' not in s: s=s.replace('</head>',RAWCSS+'</head>',1)
+            btn=f'<p class="rawedit" dir="rtl"><a href="#" data-raw="{slug}" rel="nofollow">✎ עריכה</a></p>'
+            if btn not in s:
+                s=re.sub(r'<p class="rawedit"[^>]*>.*?</p>','',s,flags=re.S)
+                if s.count('</main>')>=1:
+                    i=s.rfind('</main>'); s=s[:i]+btn+s[i:]
+            if RAWCSS not in s:
+                s=re.sub(r'<style id="rawedit-css">.*?</style>','',s,flags=re.S)
+                s=s.replace('</head>',RAWCSS+'</head>',1)
             if RAWJS not in s:
                 s=re.sub(r'<script id="rawedit">.*?</script>','',s,flags=re.S)
                 s=s.replace('</body>',RAWJS+'</body>',1)
