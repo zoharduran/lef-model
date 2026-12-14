@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>物体自身が投げた物質はどこに着地するか — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目C-1.3.42：付着した天体が自らの海から、ゆっくり、毎秒約2 kmまでで投げた物質はその上に落ち戻った。自転の方向から守られた後続半球はクレーターと縁を保ち、先行半球ではそれらはすり減った。だから後続半球でのクレーターの過剰がある。" name="description"/>
+<link href="https://lef-model.com/enc_selfthrow_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_selfthrow_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_selfthrow_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_selfthrow_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_selfthrow_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_selfthrow_en.html" hreflang="x-default" rel="alternate"/><meta content="9caa60e4f8f25c39" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">C-1.3.42</span> · <a href="LEF_enc_selfthrow_JA.pdf">PDF</a> · <a href="enc_selfthrow_he.html" hreflang="he">עברית</a> · <a href="enc_selfthrow_en.html" hreflang="en">English</a> · <a href="enc_selfthrow_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 謎の樹 · 月 · クレーター</p>
+<h1>物体自身が投げた物質はどこに着地するか：後続は保ち、先行はすり減る</h1>
+<p>項目 · C-1.3.42 · 論文5と6に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 謎の樹 → 1. 月 → 1.3 クレーター → 物体自身が投げた物質はどこに着地するか · 物語の中では：<a href="enc_story_ja.html#c10">A-10</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>洋梨体の先端に築かれた天体、未来の月は、自らの噴出口、すなわちその海をもっていた。それらもまた物質を投げた。しかし強くも遠くへもではない。毎秒約2 kmまで、天体そのものの脱出速度の桁である。この物質の大部分は天体の上に落ち戻った。LEFモデルでは、月のクレーターの大きな部分がこの過程から築かれた。そしてそこから経度ごとのその二つの半分の違いも生じる。後続半球、すなわち軌道での後ろの半分はより多くのクレーターを保ち、先行半球、すなわち前の半分は打たれてすり減った。</p>
+<ul>
+<li><strong>用語 — 先行半球と後続半球：</strong>軌道での前の半分で、西経90°を中心とし、後ろの半分で、東経90°を中心とする。</li>
+<li><strong>用語 — 天体の脱出速度：</strong>それより上では物質がもう戻らない速さ。密度1,300 kg/m³、すなわち半径約2,380 kmで月の質量をもつ天体で毎秒約2.0 km。</li>
+<li><strong>用語 — 保存：</strong>すべての着地が今日見えるクレーターを残すのではない。クレーターは融解物に飲み込まれ、埋もれ、すり減りうる。今日数えられるのは形成されて保存されたものである。</li>
+</ul>
+<p>この項目は次の問いを扱う。天体はどれだけ速く投げたか。物質はどこに着地するか。そしてなぜ後続半球は混み合い、先行半球はすり減っているのか。</p>
+<p>この項目は、集計そのもの（項目<a href="enc_cratercount_ja.html">C-1.3.39</a>を参照）、親天体が投げた物質（項目<a href="enc_hightarget_ja.html">C-1.3.41</a>を参照）、埋もれたクレーター（項目<a href="enc_buriedcraters_ja.html">C-1.3.40</a>を参照）、極（C-1.3の項目を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li>月の後続半球（東経90°）は先行半球よりクレーターで混み合っている。30°の帽子で、海と南極盆地を取り除いて約1.79の比（区間<bdi dir="ltr">1.56–2.05</bdi>）。大きな盆地も取り除いて約1.44（<bdi dir="ltr">1.24–1.67</bdi>）（計算。項目C-1.3.39を参照）。</li>
+<li><strong>月は固定されている：</strong>同じ側がいつも地球に面し、一方の端はいつも軌道で前に、もう一方はいつも後ろにある。</li>
+<li>海の縁にはクレーターの高い集中がある（項目<a href="enc_fromsea_ja.html">C-1.3.38</a>を参照）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>月への衝突は月の物質を投げ出し、その一部は戻ってきて二次クレーターをつくる。数千の二次クレーターの研究は、投げられた破片の大きさが打ち上げの速さと共に減ることを見出した（Singer, Jolliff and McKinnon 2020）。</li>
+<li>慣例により、月の先行半球は西経90°を、後続半球は東経90°を中心とする。</li>
+<li>固定された月では、宇宙からの衝突は先行半球でより頻繁であると予想される。若いクレーターは先行半球にわずかな過剰を示す（Morota and Furumoto 2003）。</li>
+<li>自転する系では一つの量が保存される。ヤコビ定数である。同じ実効ポテンシャルで投げられて着地する物質は、どちらの側から投げられても、投げられた速さで着地する。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>天体の投げは弱い：</strong>天体の海は毎秒約2 kmまでの速さで物質を投げた。そのような物質は天体と地球の合わさった場に捕らえられ、天体の上に落ち戻る（論文6）。</li>
+<li>付着した天体は、そのまわりの今日の月のように地球と共に自転した。だからそれはその時すでに同じ四つの面、すなわち表、裏、先行、後続をもっていた（論文6）。</li>
+<li><strong>後続は保ち、先行はすり減る：</strong>後続半球は自転の方向から守られているので、そのクレーターの縁は保存された。先行半球では縁は年月の間にすり減った。これはクレーターの新しさの違いではなく、その摩耗の違いである。</li>
+<li>中央丘も縁のように振る舞う。同じ力が両方に働いた。床は別に検証される。</li>
+<li><strong>海は飲み込む：</strong>液体の海に着地する物質はそこに飲み込まれて消え、クレーターを残さない。地面がすでに固い海の縁では物質はとどまる。だからそこにクレーターの高い集中がある。</li>
+<li><strong>初めは大きく、後に小さく：</strong>大きな塊を投げた激しく重い沸き立ちは最初の段階、すなわち隆起と単一の球の段階で来た。後に二つの天体の内部の圧力は下がり、活動は減り、塊は小さくなった。だから小さなクレーターは大きなものより多いと予想される。とりわけ後続半球で。</li>
+<li><strong>着地の速さ：</strong>同じ高さで投げられて着地する物質は、どの側でも投げられた速さで着地する（ヤコビ定数）。側の間の着地の強度の違いは、物質がどこに、すなわち天体と地球の合わさった場の異なる高さに着地するかと、源そのものから来る（計算、2026年12月7日）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 天体の噴出口</h3>
+<p>先端の天体はその海から沸き立つ。物質はゆっくり出て、その大部分は落ち戻る。</p>
+<h3>2. 着地と保存</h3>
+<p>液体の海に着地する物質は飲み込まれる。固い地面、すなわち海の縁と半球に着地する物質はクレーターを残す。</p>
+<h3>3. 後ろ</h3>
+<p>後続半球は自転の方向から守られている。その中のクレーターは縁と共に保存される。</p>
+<h3>4. 前</h3>
+<p>先行半球はまわりに正面から出会う。縁と丘は時と共にすり減り、より少ないクレーターが残る。</p>
+<h3>5. 時と共に</h3>
+<p>初めは沸き立ちは強く、塊は大きい。後に圧力は下がり、塊は小さくなる。小さなクレーターはゆっくり、それを保存する半分に加わる。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：それぞれの半分でクレーターを決めるもの</h2>
+<div class="tw"><table class="lab"><tr><th>要因</th><th>後続半球（東経90°）</th><th>先行半球（西経90°）</th></tr><tr><td>数えられた密度</td><td>高い。1.79倍（盆地なしで1.44）</td><td>低い</td></tr><tr><td>縁と丘</td><td>保存されている</td><td>すり減っている</td></tr><tr><td>違いの源</td><td>自転の方向から守られている</td><td>自転の方向にさらされている</td></tr><tr><td>同じ高さでの着地の速さ</td><td>打ち上げの速さと同じ</td><td>打ち上げの速さと同じ</td></tr></table></div>
+<p>表は行ごとに読む。密度と保存は半分の間で異なるが、同じ高さでの着地の速さは両方で同じである（ヤコビ定数）。違いは投げそのものではなく保存で生じる（論文6。計算、2026年12月7日）。</p>
+</section>
+<section><span class="lab">07 · 検討して退けたもの</span><h2>考えて退けたもの、そしてその理由</h2>
+<ul>
+<li><strong>「東経90°は先行半球である」 — 修正した：</strong>慣例により、東経90°は後続半球である（論文6）。</li>
+<li><strong>「自転だけで後ろでは柔らかい着地、前では激しい着地を引き起こす」 — 退けた：</strong>投げられた物質は地面の速さを一緒に運ぶ。同じ高さで投げられて着地する物質は、どの側でも投げられた速さで着地する（ヤコビ定数）。合わさった場での軌道の計算は側の間で最大約15%の違いを与えた。打ち上げの速さと着地点によって、ときに一方の側に、ときにもう一方に有利に（計算、2026年12月7日）。</li>
+<li><strong>「半分の間の違いはクレーターの新しさにある」 — 退けた：</strong>違いは摩耗にある。後続半球の縁は保存され、先行のものはすり減った。</li>
+<li><strong>「先行半球はより多く打たれた」 — 退けた：</strong>今日数えられるのは保存されたものである。先行半球ではより少なく保存された（論文6）。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>先行半球で、後続半球の同じ大きさのクレーターより低い縁と丘。</li>
+<li>後続と先行の比は<bdi dir="ltr">40–60</bdi> kmのものより<bdi dir="ltr">20–40</bdi> kmのクレーターの間で高いであろう。</li>
+<li>海の縁に、まわりより高い小さなクレーターの集中。</li>
+<li><strong>要件：</strong>とりわけ先行半球で何が縁をすり減らしたかを示すこと。数十キロメートルのクレーターの縁をすり減らすほど強い方向性の流束である。</li>
+<li><strong>要件：</strong>後続半球の過剰が先行半球の嵐の大洋と埋もれた盆地から来ないことを確かめること。より厳しいマスク（1.44）での比較が最初の一歩である。</li>
+<li><strong>要件：</strong>海が<bdi dir="ltr">20–60</bdi> kmのクレーターに必要な大きさの塊を投げられたことを示すこと。知られた月の噴火は主に小さな粒子を投げる。</li>
+<li><strong>未解決：</strong>裏側からの物質が正確にどこに着地するか。答えは速さ、方向、合わさった場により、完全な軌道の解を必要とする。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_selfthrow_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、そして何が反証となるか</h2>
+<ul>
+<li><strong>検証：</strong>クレーターの地図と比べる前に、投げられた物質の散らばりを予測する軌道とエネルギーのモデル。</li>
+<li><strong>反証となるもの：</strong>海の噴出口から利用できるエネルギーが、数十kmのクレーターをつくる塊を投げるのに足りないなら。</li>
+</ul>
+</section>
+<section><span class="lab">10 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>項目：</strong><a href="enc_cratercount_ja.html">C-1.3.39 · クレーターはいくつあるか</a> · <a href="enc_hightarget_ja.html">C-1.3.41 · 外殻への帰還と高い標的への着地</a> · <a href="enc_buriedcraters_ja.html">C-1.3.40 · 裏側の源と共に埋もれたクレーター</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper05_ja.html">論文5 · 海</a></li><li><a href="paper06_ja.html">論文6 · クレーター</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Singer, K. N., Jolliff, B. L., &amp; McKinnon, W. B. (2020). Lunar secondary craters and estimated ejecta block sizes reveal a scale-dependent fragmentation trend. Journal of Geophysical Research: Planets, 125, e2019JE006313. <a href="https://doi.org/10.1029/2019JE006313" rel="noopener">doi.org/10.1029/2019JE006313</a></li><li>Morota, T., &amp; Furumoto, M. (2003). Asymmetrical distribution of rayed craters on the Moon. Earth and Planetary Science Letters, 206, 315-323. <a href="https://doi.org/10.1016/S0012-821X(02)01111-1" rel="noopener">doi.org/10.1016/S0012-821X(02)01111-1</a></li><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
