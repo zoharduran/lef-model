@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>离心力 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.12：离心力——旋转天体向外推出的东西。它在年轻地球中有多强（一天5.5小时时约为引力的7%），它如何与引力较量，如何决定共转线，以及它对梨形体、月球和背面做了什么。" name="description"/>
+<link href="https://lef-model.com/enc_centrifugal_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_centrifugal_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_centrifugal_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_centrifugal_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_centrifugal_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_centrifugal_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_centrifugal_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_centrifugal_en.html" hreflang="x-default" rel="alternate"/><meta content="9c8e9f91def80688" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.12</span> · <a href="LEF_enc_centrifugal_ZH.pdf">PDF</a> · <a href="enc_centrifugal_he.html" hreflang="he">עברית</a> · <a href="enc_centrifugal_en.html" hreflang="en">English</a> · <a href="enc_centrifugal_es.html" hreflang="es">Español</a> · <a href="enc_centrifugal_ru.html" hreflang="ru">Русский</a> · <a href="enc_centrifugal_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>离心力：自转向外推出的东西</h1>
+<p>基本概念条目 · B-1.12 · 依据论文2、3和11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 离心力 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>离心力是把一切旋转之物向外推的力：旋转木马上的人、离心机中的水、自转行星表面上的物质。它从轴向外作用——而不是从中心——当自转速度加倍时，它的强度增加四倍；当到轴的距离加倍时，它的强度增加两倍。在位于轴上的两极，它为零；在赤道，它达到峰值。它以同样的强度作用于每一千克物质，无论轻重。在地球这样的天体中，它与引力相抗：引力向内拉，离心力向外推。在LEF模型中，它是两大角色之一，始终与引力较量。</p>
+<ul>
+<li><strong>术语——共转线：</strong>自转的离心力等于引力的那个到地心的距离。一个到达那里并随地球一同旋转的天体已经处在轨道上。引力在那里并没有消失——正是它把天体维持在轨道上。共转决定轨道速度；撕离本身还取决于附着处的应力（见条目<a href="enc_corotation_en.html">B-2.02</a>）。</li>
+<li><strong>术语——有效重力：</strong>引力减去离心力——在自转天体表面上实际"感受到"的东西（见条目<a href="enc_effgrav_en.html">B-1.13</a>）。</li>
+</ul>
+<p>本条目讨论的问题是：离心力是什么，什么决定它的强度；它在年轻地球中有多强；它如何与引力较量；以及它对梨形体、月球、热量和背面做了什么。</p>
+<p>本条目不讨论有效重力本身（见条目<a href="enc_effgrav_en.html">B-1.13</a>）、扁率（见条目<a href="enc_flatshape_zh.html">B-1.09</a>）、分异（见条目<a href="enc_sorting_zh.html">B-1.10</a>）、自转速度及其减慢（见条目<a href="enc_spinrate_zh.html">B-1.11</a>），也不讨论共转线本身（见条目<a href="enc_corotation_en.html">B-2.02</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>今天地球每23小时56分钟自转一周。在赤道，离心加速度约为每秒平方0.034米——约为引力的0.35%。在两极为零。</li>
+<li><strong>由于这个力，地球是扁的：</strong>赤道半径比极半径大约21千米，一个物体在赤道比在两极轻约百分之零点五（部分差异来自扁率本身）。</li>
+<li><strong>自转快的行星更扁：</strong>木星和土星约10小时自转一周，扁率分别约为6.5%和约10%。</li>
+<li><strong>太阳系中的极端例子——矮行星妊神星：</strong>它每3.9小时自转一周，自转把它拉成了蛋形——约2,322 × 1,704 × 1,026千米（Ortiz et al. 2017）。</li>
+<li><strong>当离心力胜过引力时，物质就会离开：</strong>小行星迪迪莫斯自转很快，DART任务的图像显示，它的小卫星迪莫弗斯很可能是由迪迪莫斯自转加速时从其赤道抛出的物质构成的（Pajola et al. 2024）。</li>
+<li><strong>每个实验室都有离心机：</strong>在血液离心机中，重的部分被甩向外侧，甩到试管底部，轻的部分则留在靠近轴的地方。在那里，没有中心引力向内拉——只有旋转（见"用文字说明机制"，第6步）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>离心力不是天体之间相互吸引意义上的"真实"力。它是在旋转参考系中感受到的东西：物体想沿直线继续运动，而旋转迫使它的路径弯曲。随物体一同旋转的人把这感受为向外的推力。在计算中，它的强度是角速度的平方乘以到轴的距离。</li>
+<li>在天体之外，引力随到中心距离的平方而减弱，而作用在随天体共同旋转的物质上的离心力与距离成正比增长。因此，两者之比随距离增长得非常快——按三次方增长（见第二张表）。</li>
+<li>当一颗行星转得非常快时，赤道上的离心力可以等于引力。这时，赤道上的物质不再压在行星上：它处于轨道之中。对于一个半径为年轻地球半径6,517千米的圆球，这会在一天约一个半小时时发生。</li>
+<li><strong>流体天体甚至更早就失去稳定性：</strong>根据旋转天体平衡形状的理论，一个具有年轻地球密度的天体，在一天约2.75小时时开始拉长成非对称形状，在一天约2.5小时时变得不稳定（Chandrasekhar 1969；见条目B-1.17）。</li>
+<li>达尔文（1879年）提出，月球是在太阳潮汐的影响下从地球上被撕下来的。后来的提议，即因自转过快而分裂（例如Wise 1963），需要极端的自转和数倍于地月系统的角动量，因此被放弃了（Canup 2014；见条目B-2.01）。</li>
+<li><strong>离心力也参与行星中物质的分异：</strong>它使赤道的引力稍稍减小，并塑造内部各层的形状，但在一个大天体中引力占主导，重物质向内下沉。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>它是根本性的：</strong>离心力是模型的基础之一——与速度、引力、分异、扁率和月球的远离速率并列——它们各有自己的数值。</li>
+<li><strong>与引力的较量：</strong>两种对立力之间总是存在较量——向内拉的引力和向外推的离心力。总体上引力获胜。在一个引力很弱的天体中，自转会起决定作用。太空中的一小滴水并不是这方面的好例子：它的自引力极小，把它维系在一起的是表面张力。</li>
+<li><strong>第二个角色，而不仅仅是改变引力：</strong>当质量远离轴并继续随行星一同旋转时，即使引力不变，有效重力也会朝着有利于离心力的方向变化。没有获得角动量就远离的物质，其旋转会变慢，对它来说两者之比实际上会减小；因此，梨形体必须把角动量转移给在其中上升的物质。</li>
+<li><strong>随时间推移的较量：</strong>分异起初很慢，自行组织，然后变得更加凝聚——像一个雪球。分异既受高速的影响，也受慢速的影响。自转快时，离心作用强；自转减慢时，它减弱，引力就更有力地把物质向内拉（见条目<a href="enc_sorting_zh.html">B-1.10</a>）。</li>
+<li>在一天5.5小时的年轻地球中，赤道上的离心力约为引力的7%——是今天的二十倍。单靠它不足以把物质抬升到轨道上；它与行星自身不对称的质量以及朝向外壳并向外的内部压力共同起作用——压力是在离心力之外额外起作用的。</li>
+<li><strong>沿着梨形体它会增强：</strong>随着梨形体伸长并继续随地球旋转，它的顶端远离轴。在那里，地球的引力弱，离心力强：在地表为7%，在10,000千米处为引力的四分之一，在12,000千米处几乎为一半——而在共转线上两者相等（第二张表）。</li>
+<li><strong>它释放了月球：</strong>当梨形体的顶端到达共转的那一刻，离心作用把它撕离，梨形体其余的物质则回归。帮助脱离的是离心力，而不仅仅是引力。在共转线上，物质已经以轨道速度——约每秒5千米——运动，不再需要附着来托住它；在共转线以外，反倒是附着把它拉回地球。</li>
+<li><strong>离心分异：</strong>在一个自转的天体中，来自外壳的轻物质移向赤道。两极同时被腾空，因为它们要补充缺失的物质——于是相对较重的深部物质向上升起。这一过程持续到几何扁率的峰值；此后是松弛，物质回到中心，因为不再有向外的拉伸（见条目<a href="enc_sorting_zh.html">B-1.10</a>）。</li>
+<li><strong>月球的扁率：</strong>扁率在释放的那一刻达到峰值，此后由于月球的减慢和向外离心压力的下降而减小（见条目<a href="enc_flatshape_zh.html">B-1.09</a>）。大多数环形坑在脱离之前形成，它们的拥挤则发生在脱离之后、天体变圆的过程中。</li>
+<li><strong>热量：</strong>热量受离心作用的影响——这是模型的一个根本立场。热量和熔岩被推向月球的背面，那里受到这个力的作用最强。模型区分"燃烧器"——一种直轴的状态——和"点火器"——弯曲的轴，其中可以有产生涡旋的流动。脱离之后的离心燃烧器可能比脱离之前的燃烧器更大，两者都作用于同一点（见条目<a href="enc_spaburner_en.html">C-1.4.02</a>）。</li>
+<li><strong>背面：</strong>背面是受离心力影响的一面，因此它的坑缘高；在正面，坑缘被压缩了。故事的大部分都走向了背面，那里整体上受到离心力的作用最强。前导侧与后随侧之间的差异不在于新鲜程度，而在于侵蚀（见条目<a href="enc_crim_en.html">C-1.3.13</a>）。</li>
+<li><strong>火星的卫星：</strong>火卫一由于离心作用而以其重的部分朝前离开，然后转向火星的引力（见条目C-3.1）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 一个快速自转的球体</h3>
+<p>年轻的地球每5.5小时自转一周，它炽热、比今天大（半径约6,517千米）且未分异。在赤道，离心力约为引力的7%。赤道上的物质"更轻"，球体是扁的。</p>
+<h3>2. 较量</h3>
+<p>在球体内部的每一点上，两种力都在起作用：引力向内，离心作用从轴向外。引力获胜，所以球体不会解体。但平衡因地而异：在两极只有引力在起作用，在赤道它稍有减弱。物质离轴越远，平衡就越向离心作用一方倾斜。</p>
+<h3>3. 共转线</h3>
+<p>离地心越远，引力越弱，离心作用越强。在某个距离上两者相等：这就是共转线。在一天5.5小时的情况下，它位于距中心约15,800千米处；在一天5.77小时的情况下——约16,300千米（见条目<a href="enc_corotation_en.html">B-2.02</a>）。</p>
+<h3>4. 梨形体</h3>
+<p>自转和不对称集中的质量建成一个隆起——梨形体——内部压力则以物质供给它。随着顶端伸长，它远离轴，作用在它上面的离心作用增强而引力减弱。当顶端到达共转线时，两种力相等：顶端的物质已经以轨道速度运动。离心作用把它"撕"下来，而共转线以下尚未到达的物质（梨形体）则回归。</p>
+<h3>5. 在附着期间的月球本身中</h3>
+<p>只要月球附着并随地球一同旋转，它的背面就是离轴最远的：那里离心作用最强，地球的引力最弱。根据模型，轻物质和热量被推向那里，坑缘更高，而正面的物质则被压缩。</p>
+<h3>6. 为什么在行星中不像血液离心机</h3>
+<p>在试管中没有中心引力：离心效应是唯一起作用的，重的被驱向外侧。在行星中引力获胜：它把重的向内拉，自转只是改变平衡——在赤道和远离轴的地方更强。因此在模型中有两种分异：引力分异，把重的带向内部；离心分异，把轻物质移向赤道并腾空两极。</p>
+<h3>7. 减慢</h3>
+<p>释放之后，月球远离并减慢，作用在它上面的离心力下降，它的扁率慢慢消失。在扁率峰值时被推向外部的物质回到中心，重的再次下沉，天体变圆。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表：赤道上的离心力</h2>
+<div class="tw"><table class="lab"><tr><th>状态</th><th>自转周期</th><th>半径</th><th>赤道上的离心加速度</th><th>占引力的比例</th></tr><tr><td>今天的地球</td><td>23.93小时</td><td>6,378千米</td><td>0.034 m/s²</td><td>0.35%</td></tr><tr><td>年轻的地球，释放时刻（模型假设）</td><td>5.77小时</td><td>6,517千米</td><td>0.60 m/s²</td><td>6.4%</td></tr><tr><td>年轻的地球，梨形体之前（模型假设）</td><td>5.5小时</td><td>6,517千米</td><td>0.66 m/s²</td><td>7.0%</td></tr><tr><td>流体天体开始拉长并失去稳定性</td><td>约<bdi dir="ltr">2.5–2.75</bdi>小时</td><td>6,517千米</td><td><bdi dir="ltr">2.7–3.3</bdi> m/s²</td><td>29%–35%</td></tr><tr><td>球体赤道表面上两者相等</td><td>1.45小时</td><td>6,517千米</td><td>9.4 m/s²</td><td>100%</td></tr></table></div>
+<p>表格从上往下读：自转越快，赤道上的离心力越大。第四行是整个流体天体开始变形和解体的阈值（经典分裂路径）；第五行是球体赤道上的物质已经处于轨道之中的那一点。计算针对一个密度约5,150 kg/m³、不计扁率的圆球。在LEF模型中，地球没有达到其中任何一个阈值；自转只提供了约7%，其余的由内部压力和一个到达共转线的隆起完成。</p>
+<h3>表：沿着梨形体——同样的自转，增长的距离</h3>
+<div class="tw"><table class="lab"><tr><th>到地心的距离</th><th>离心加速度</th><th>地球的引力</th><th>离心作用占引力的比例</th></tr><tr><td>6,517千米（地表）</td><td>0.66 m/s²</td><td>9.39 m/s²</td><td>7%</td></tr><tr><td>8,000千米</td><td>0.81 m/s²</td><td>6.23 m/s²</td><td>13%</td></tr><tr><td>10,000千米</td><td>1.01 m/s²</td><td>3.99 m/s²</td><td>25%</td></tr><tr><td>12,000千米</td><td>1.21 m/s²</td><td>2.77 m/s²</td><td>44%</td></tr><tr><td>15,819千米（共转线）</td><td>1.59 m/s²</td><td>1.59 m/s²</td><td>100%</td></tr></table></div>
+<p>表格从上往下读：以5.5小时随地球旋转、并远离轴的物质。离心作用增强，地球的引力迅速减弱，直到在共转线上两者相等。这就是为什么地表的7%就已足够的简单解释：梨形体把物质带到了离心作用等于引力的地方。计算把地球的引力视为一个球形质量，不计梨形体的自引力和其内部的压力。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"单靠自转就抬起了月球"——被否定：</strong>在一天5.5小时的情况下，赤道上的离心力约为引力的7%。梨形体由自转和不对称的质量造就，内部压力供给它，而离心作用在共转线上把顶端撕离。</li>
+<li><strong>"经典路径：</strong>整个地球旋转直到分开"——被否定：这需要不到三小时的一天和数倍于今天的角动量（见条目<a href="enc_maclaurin_en.html">B-1.17</a>）。</li>
+<li>"因为引力是唯一的角色，所以离心力不起作用"——被否定：即使引力不变，当质量远离轴时，有效重力也会变化。</li>
+<li><strong>"潮汐就是离心力"——被否定：</strong>潮汐是科学所称的潮汐——另一个天体的拉力在天体各处的差异（见条目<a href="enc_tide_en.html">B-1.16</a>）。离心力来自自转本身。</li>
+<li><strong>"一滴旋转的水滴是行星的意象"——被否定：</strong>在一小滴水中，自引力极小，把它维系在一起的是表面张力，因此它不是行星的模型。在行星中引力获胜；正确的意象是两种力的较量。</li>
+<li><strong>"前导侧与后随侧坑缘的差异在于新鲜程度"——被否定：</strong>那是侵蚀，而不是新鲜程度。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么仍悬而未决</h2>
+<ul>
+<li>月球背面的坑缘比正面的高，并且也许稍稍向背面倾斜。检验：在同一直径范围内，坑缘高出周围地面的高度，与底面和中央峰的高度分开测量（见条目<a href="enc_crim_en.html">C-1.3.13</a>）。</li>
+<li>背面的两极将比正面的两极有更多的环形坑。</li>
+<li>在月球的两极，越靠近极的中心，物质越重——呈环绕极心的环状——这是离心分异的痕迹（见条目<a href="enc_poleshell_en.html">C-1.3.51</a>）。</li>
+<li><strong>悬而未决：</strong>由于离心力，究竟有多少热量被转移到了背面（"离心燃烧器"），又经由什么路径。要求：计算一个自转的、附着的天体中炽热物质的流动。在实验室实验中，已发现一些状态，其中热涡旋因其集体运动而向外移动（Ding et al. 2021）——这是一个说明其可能的例子，而不是证明。还有一个计算必须满足的测量：根据GRAIL，今天正面之下的月幔比背面之下的热<bdi dir="ltr">100–200</bdi>度（Park et al. 2025）。</li>
+<li><strong>核心检验：</strong>一个附着天体的演化计算——包括自引力、自转、压力、物质供给和角动量转移——表明梨形体生长、保持共同的自转、建成月球并把它释放到轨道上。如果在模型条件的范围内找不到这样的序列，那就是不利于该机制的证据。</li>
+<li><strong>什么会推翻它：</strong>受控的地形测量显示，在同一直径范围内，背面的坑缘并不比正面的高；或者成分图排除了极心周围存在致密物质环。</li>
+<li><strong>澄清：</strong>离心力本身并不产生热量；它改变浮力、流动和对流，并通过它们改变热量被输送的方向。</li>
+<li><strong>悬而未决：</strong>在一个由引力主导的天体中，离心分异究竟通过什么机制把轻物质移向赤道——这需要对一个自转、扁平天体中的流动进行计算。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_centrifugal_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_onemech_zh.html">B-1.08 · 引力与自转随质量一同诞生</a> · <a href="enc_flatshape_zh.html">B-1.09 · 扁率与年轻地球的形状</a> · <a href="enc_sorting_zh.html">B-1.10 · 分异</a> · <a href="enc_spinrate_zh.html">B-1.11 · 年轻地球的自转速度及其减慢</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper11_zh.html">论文11 · 卫星的诞生</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Darwin, G. H. (1879). On the precession of a viscous spheroid, and on the remote history of the Earth. Philosophical Transactions of the Royal Society of London, 170, 447–538. <a href="https://doi.org/10.1098/rstl.1879.0073" rel="noopener">doi.org/10.1098/rstl.1879.0073</a></li><li>Chandrasekhar, S. (1969). Ellipsoidal Figures of Equilibrium. Yale University Press. <a href="https://search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar" rel="noopener">search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar</a></li><li>Ortiz, J. L., Santos-Sanz, P., Sicardy, B., et al. (2017). The size, shape, density and ring of the dwarf planet Haumea from a stellar occultation. Nature, 550, 219–223. <a href="https://doi.org/10.1038/nature24051" rel="noopener">doi.org/10.1038/nature24051</a></li><li>Pajola, M., Tusberti, F., Lucchetti, A., Barnouin, O., et al. (2024). Evidence for multi-fragmentation and mass shedding of boulders on rubble-pile binary asteroid system (65803) Didymos. Nature Communications, 15, 6205. <a href="https://doi.org/10.1038/s41467-024-50148-9" rel="noopener">doi.org/10.1038/s41467-024-50148-9</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Canup, R. M. (2014). Lunar-forming impacts: processes and alternatives. Philosophical Transactions of the Royal Society A, 372, 20130175. <a href="https://doi.org/10.1098/rsta.2013.0175" rel="noopener">doi.org/10.1098/rsta.2013.0175</a></li><li>Ding, S.-S., Chong, K. L., Shi, J.-Q., Ding, G.-Y., Lu, H.-Y., Xia, K.-Q., &amp; Zhong, J.-Q. (2021). Inverse centrifugal effect induced by collective motion of vortices in rotating thermal convection. Nature Communications, 12, 5585. <a href="https://doi.org/10.1038/s41467-021-25838-3" rel="noopener">doi.org/10.1038/s41467-021-25838-3</a></li><li>Park, R. S., Berne, A., Konopliv, A. S., Keane, J. T., et al. (2025). Thermal asymmetry in the Moon's mantle inferred from monthly tidal response. Nature, 641, 1188–1192. <a href="https://doi.org/10.1038/s41586-025-08949-5" rel="noopener">doi.org/10.1038/s41586-025-08949-5</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
