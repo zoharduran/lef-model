@@ -5,4 +5,4 @@
 - A link may point to another language only while no X version exists yet. When a translation is added, links to it in existing X pages must be switched to X.
 - Exceptions (intentional): the language bar, links with a hreflang attribute, and #raw links to the Hebrew raw quotes.
 - Every non-Hebrew page carries `<script id="langlinks">` before `</body>` (on click it goes to the page-language version if it already exists).
-- **After every translation round run `python3 _tools/langlinks_fix.py`** in the repo root. It rewrites fixed links and injects the script into new pages. It skips the contents pages (encyclopedia-X / encyclopedia-toc-X), which the translation runs maintain — keep their entry links in their own language.
+- **After every translation round run `python3 _tools/langlinks_fix.py`** in the repo root. It rewrites fixed links and injects the script into new pages. It also covers the contents pages and the foreword (encyclopedia-foreword-X). Where no X version exists, it falls back to English rather than Hebrew.
