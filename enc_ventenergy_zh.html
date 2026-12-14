@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>喷口可用的能量 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-5.06：每千克物质需要多少能量才能以环形坑所要求的速度离开喷口——每秒5千米需要每千克12.5兆焦——以及能量从哪里来：来自地球的压力，加上被释放并膨胀的挥发物，就像在汽水瓶中一样。" name="description"/>
+<link href="https://lef-model.com/enc_ventenergy_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_ventenergy_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_ventenergy_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_ventenergy_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_ventenergy_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_ventenergy_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_ventenergy_en.html" hreflang="x-default" rel="alternate"/><meta content="e75dd5c3ca3a55ed" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-5.06</span> · <a href="LEF_enc_ventenergy_ZH.pdf">PDF</a> · <a href="enc_ventenergy_he.html" hreflang="he">עברית</a> · <a href="enc_ventenergy_en.html" hreflang="en">English</a> · <a href="enc_ventenergy_es.html" hreflang="es">Español</a> · <a href="enc_ventenergy_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 返回物质</p>
+<h1>喷口可用的能量：是什么把物质抛出去</h1>
+<p>基本概念条目 · B-5.06 · 依据论文3和6</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 5. 返回物质 → 喷口可用的能量 · 在故事中：<a href="enc_story_zh.html#c7">第1阶段（A-07）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>在LEF模型中，月球上的大多数环形坑是由从喷口——月海——抛出又落回来的物质造成的。这样的物质要造成一个环形坑，就必须快速离开。本条目的问题很简单：每千克物质必须在喷口获得多少能量，才能以给定的速度离开；以及模型所提出的两个来源——从地球到来的压力，以及在喷口附近释放的挥发物——能给出多少能量。这是模型的薄弱点——它的"阿喀琉斯之踵"——因此本条目给出数值计算，包括能量收支尚未闭合的地方。</p>
+<ul>
+<li><strong>术语——喷口：</strong>来自内部的物质到达表面的地方；在模型中——月海（见C-1.2各条目）。</li>
+<li><strong>术语——每千克兆焦：</strong>每千克能量的度量。一千克燃料约含45兆焦。</li>
+<li><strong>术语——稠密流与气体脉冲：</strong>在稠密流中，压力推动物质本身；在气体脉冲中，积聚起来的气体膨胀，把一批物质推在它前面。两种情况下的计算是不同的。</li>
+</ul>
+<p>本条目讨论的问题是：每一种速度需要多少能量；压力能给出多少；以及挥发物增加了什么。</p>
+<p>本条目不讨论物质团与物质云（见条目<a href="enc_landblob_en.html">B-5.07</a>）、速度上限与逃逸速度（见条目<a href="enc_escapecap_en.html">B-5.08</a>）、作为喷口的月海（见C-1.2各条目）、源区压力本身（见条目<a href="enc_source150_zh.html">B-1.02</a>）或是什么保持通道畅通的问题（见条目<a href="enc_openpass_zh.html">B-3.12</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>在地球上的火山喷发中，石块和岩块以每秒几十到几百米的速度被抛出。在斯特龙博利火山喷发的高速成像中，测得的颗粒速度高达约每秒400米（Taddeucci et al., 2012）。</li>
+<li>在木星的卫星木卫一上，火山羽流达到数百千米的高度，速度高达约每秒一千米。</li>
+<li>在月球本身上有暗色火山灰的沉积；根据计算，它们是在气体驱动下以每秒几百米的速度被抛出的（Wilson &amp; Head 1981；Head et al., 2002）。</li>
+<li>在月球玄武岩的微小晶体中保存了水——几百ppm——比先前认为的要多（Hauri et al., 2011）。</li>
+<li>从今天月球逃逸的速度是每秒2.38千米，低轨道的速度是每秒1.68千米（NASA）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>一千克物质的动能是其速度平方的一半。速度加倍需要四倍的能量。</li>
+<li>在不可压缩物质的稠密流中，一个压力差最多能给每千克物质压力差除以密度的能量——就像从喷嘴喷出的水柱。实际上，由于黏性损失以及对抗引力所需的功，可用于加速的能量更少。</li>
+<li>在喷发中，使物质加速的主要是从岩浆中析出、随压力下降而膨胀的气体。功取决于气体的量、温度和膨胀比——以及岩浆在途中传给气体的热量（Zhang 2000；Mastin 1995）。</li>
+<li>推动一批物质的气体，如果这批物质相对于气体很小，就能给它比稠密流计算更多的能量——但不会超过气体中的能量以及它所接受的热量。</li>
+<li>根据当前流行的解释，月球上的大多数环形坑是由来自太空的天体撞击造成的，而不是由从月球本身抛出的物质造成的。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>来自地球的压力：</strong>把物质抛出去的压力是从地球到来的压力。自转和分异——同一个机制——在地球内部造成了它；它经由梨形体到达天体、到达喷口，并把物质从中喷出，就像花园水管中的压力把水从喷嘴中抛出一样（论文6）。</li>
+<li><strong>数字：</strong>根据模型的计算，地球中心的压力150.26吉帕，支付了物质上升到共转线途中的重量——139.78吉帕——剩下10.49吉帕的超压（见条目<a href="enc_source150_zh.html">B-1.02</a>）。这不是喷口处的额外储备：在抬升、流动和承载负荷之后，剩下的就是这些可用于抛射的部分。</li>
+<li><strong>挥发物增加了能量：</strong>气体增加了能量，但这是一个过程，而不是一次单一的爆炸——汽水瓶是一个瞬时事件，而这里分异随时间把轻的、富水的熔体带到外面。气泡带着物质一起飞起、返回并造成环形坑——这就是气泡和压力的机制。</li>
+<li><strong>一次射击还是一根柱子：</strong>问题在于，是压力把物质射了出去，还是推动了一根连续的柱子。</li>
+<li><strong>塞子与间歇泉：</strong>在一个有通道的火山喷口中，气体被释放，然后有一个停顿。在停顿中，物质立在通道中并冷却；一个轻微的压力试图推动它却失败了，而岩块继续冷却，因为通道在顶部、约3千米深处是开放的。在它下面气体积聚，压力增大——直到塞子承受不住，挣脱并向上飞出。一种从下方推动的间歇泉。</li>
+<li><strong>一个烟囱，几次射击：</strong>一个烟囱射击两次比两个烟囱更有可能。经由已有通道到来的气体会回到同一条路径；它们没有理由被堵住，因为山是活跃的。第三次和第四次射击也是可能的，它们甚至没有到达环的边缘。</li>
+<li><strong>一轮齐射，然后是小规模的爆发：</strong>在岩浆风暴的顶峰，冒泡的物质发射一轮齐射——把大岩块向外抛出。当风暴消退时，只剩下小规模的爆发。大岩块的剧烈冒泡发生在第一阶段——在隆起和半球期间；之后两个天体的内部压力下降，活动只产生小环形坑。</li>
+<li><strong>阿喀琉斯之踵：</strong>发射机制需要强调，因为它是模型的薄弱点；其他一切都相符。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 代价</h3>
+<p>要以每秒2千米离开，每千克需要2兆焦；以每秒5千米——12.5兆焦，约为一千克燃料所含能量的四分之一。</p>
+<h3>2. 压力到达</h3>
+<p>地球内部的压力沿着梨形体到达天体，再从那里到达喷口。在喷口，物质被推出去。</p>
+<h3>3. 气体被释放</h3>
+<p>当熔体接近喷口时，作用在它上面的压力下降。溶解在其中的水和气体以气泡的形式析出并膨胀。膨胀推动着它们周围的熔体——气泡带着物质一起走。</p>
+<h3>4. 塞子</h3>
+<p>在两次射击之间，喷口中的物质冷却并变成一个塞子。在它下面气体积聚，直到塞子被冲破——然后又这样，一次又一次，从同一个烟囱。</p>
+<h3>5. 齐射，然后是小规模的爆发</h3>
+<p>在岩浆风暴的顶峰——大岩块、剧烈的抛射，一次又一次。当压力下降时——小的抛射，小规模的爆发。</p>
+<h3>6. 计算</h3>
+<p>抬升之后剩下的压力与挥发物加在一起，必须为环形坑所要求的速度提供每千克速度平方的一半——而且不能把同一份能量计算两次。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：速度的代价，以及各来源所给出的</h2>
+<div class="tw"><table class="lab"><tr><th>出口速度</th><th>每千克能量</th><th>稠密流中的等效压力（3,000 kg/m³）</th><th>泡沫化物质中的等效压力（1,500 kg/m³）</th><th>相对于今天的月球</th></tr><tr><td>1 km/s</td><td>0.5兆焦</td><td>1.5吉帕</td><td>0.75吉帕</td><td>低于轨道速度</td></tr><tr><td>2 km/s</td><td>2兆焦</td><td>6吉帕</td><td>3吉帕</td><td>低于逃逸速度（2.38）</td></tr><tr><td>3 km/s</td><td>4.5兆焦</td><td>13.5吉帕</td><td>6.75吉帕</td><td>高于今天的逃逸速度</td></tr><tr><td>5 km/s</td><td>12.5兆焦</td><td>37.5吉帕</td><td>18.75吉帕</td><td>高于今天的逃逸速度</td></tr><tr><td>8 km/s</td><td>32兆焦</td><td>96吉帕</td><td>48吉帕</td><td>高于今天的逃逸速度</td></tr></table></div>
+<p>本表从上往下读：速度上升，能量随其平方上升。等效压力是一个稠密流在没有任何损失的情况下达到这一速度所需的压力——这是需求的一个下限。与此相对：模型的超压10.49吉帕，在理想情况下，在稠密流中给出约每秒2.6千米，在泡沫化物质中给出约每秒3.7千米。而水：占质量5%、温度1,500开尔文的水蒸气，为每千克混合物提供约0.1到0.24兆焦——比12.5少50到150倍（计算）。最后一列是一个提醒：在今天的月球上，快于每秒2.38千米的物质会逃逸而不再返回；当天体附着时，极限是不同的（见条目<a href="enc_escapecap_en.html">B-5.08</a>）。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"抬升的代价也就是抛射的预算"——被否定：</strong>这是同一个压力；在抬升之后剩下10.49吉帕的超压用于抛射（论文6；见条目B-1.02）。</li>
+<li><strong>"把压力转换成速度是一个可靠的下限"——被否定：</strong>理想的转换是一个上限；实际上更少（论文6）。</li>
+<li><strong>"压力加挥发物——两份独立的拨款"——并不总是：</strong>如果造成压力的正是气体，那么压力所做的功与气体的膨胀就是同一份能量。必须识别出各个来源——源区压力、熔体的热量、气体——并且每一个只计算一次。</li>
+<li><strong>"以每秒5千米的每一次射击都需要37.5吉帕"——不一定：</strong>那是稠密流的计算。推动一小批物质的气体可以给它更多——但只能以大量的气体和热量为代价。</li>
+<li><strong>"一次单一的爆炸"——被否定：</strong>这是一个过程——从同一个烟囱重复的射击，然后是小规模的爆发。</li>
+<li><strong>"从地球到喷口的管道"——被否定：</strong>压力是经由物质本身到达的，没有管道（见条目<a href="enc_source150_zh.html">B-1.02</a>）。这与塞子图景中喷口的局部通道是不同的。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>大的环形坑形成于早期阶段，那时压力高、冒泡剧烈；小的——较晚。预测：在月海的边缘上，小环形坑（<bdi dir="ltr">20–40</bdi>千米）会比大环形坑（<bdi dir="ltr">40–60</bdi>千米）多，而且这一差异在后随一侧与前导一侧之间也能看到。检验：在月海边缘的两侧对这两组进行计数。</li>
+<li><strong>要求——闭合收支：</strong>建立一个完整的情景——压力来源、温度、气体量、批次质量、速度和频率——并表明它给出环形坑所要求的速度。目前的计算显示出一个差距：10.49吉帕的超压在理想情况下达到每秒<bdi dir="ltr">2.6–3.7</bdi>千米，而百分之几的水只给出每千克零点几兆焦。</li>
+<li><strong>要求——抛射速度与逃逸：</strong>当天体附着时，哪些速度会回到天体，哪些会逃逸（见条目<a href="enc_escapecap_en.html">B-5.08</a>）。</li>
+<li><strong>要求——塞子：</strong>计算一个位于3千米深处的塞子在被冲破之前能承受多大的压力，以及它以什么速度被抛出。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_ventenergy_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>能量检验：</strong>10.49吉帕的超压在3,000的密度下给出约每秒2.6千米，在1,500的密度下最多约3.7；岩浆–气体混合物需要一个依赖压力的状态方程。必须给出一个能达到所需速度的质量和能量收支。</li>
+<li><strong>前导–后随检验：</strong>在年轻的环形坑中有前导一侧的过剩；关于后随一侧过剩的预测，需要针对一个单独界定的古老种群。</li>
+<li><strong>什么会推翻它：</strong>一个计算表明，内部压力和气体无法发射大环形坑所需大小的岩块。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_landblob_en.html">B-5.07 · 着陆的物质团、物质云与保存性的表面</a> · <a href="enc_escapecap_en.html">B-5.08 · 引力束缚与速度上限</a> · <a href="enc_volatiles_zh.html">B-1.21 · 挥发物循环、冷却与时间线</a> · <a href="enc_openpass_zh.html">B-3.12 · 是什么保持通道畅通</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper06_zh.html">论文6 · 撞击坑</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Taddeucci, J., Scarlato, P., Capponi, A., Del Bello, E., Cimarelli, C., Palladino, D. M., &amp; Kueppers, U. (2012). High-speed imaging of Strombolian explosions: The ejection velocity of pyroclasts. Geophysical Research Letters, 39, L02301. <a href="https://doi.org/10.1029/2011GL050404" rel="noopener">doi.org/10.1029/2011GL050404</a></li><li>Wilson, L., &amp; Head, J. W. (1981). Ascent and eruption of basaltic magma on the Earth and Moon. Journal of Geophysical Research, 86(B4), 2971–3001. <a href="https://doi.org/10.1029/JB086iB04p02971" rel="noopener">doi.org/10.1029/JB086iB04p02971</a></li><li>Head, J. W., Wilson, L., &amp; Weitz, C. M. (2002). Dark ring in southwestern Orientale Basin: Origin as a single pyroclastic eruption. Journal of Geophysical Research: Planets, 107(E1), 5001. <a href="https://doi.org/10.1029/2000JE001438" rel="noopener">doi.org/10.1029/2000JE001438</a></li><li>Hauri, E. H., Weinreich, T., Saal, A. E., Rutherford, M. C., &amp; Van Orman, J. A. (2011). High pre-eruptive water contents preserved in lunar melt inclusions. Science, 333(6039), 213-215. <a href="https://doi.org/10.1126/science.1204626" rel="noopener">doi.org/10.1126/science.1204626</a></li><li>Zhang, Y. (2000). Energetics of gas-driven limnic and volcanic eruptions. Journal of Volcanology and Geothermal Research, 97, 215–231. <a href="https://doi.org/10.1016/S0377-0273(99)00164-X" rel="noopener">doi.org/10.1016/S0377-0273(99)00164-X</a></li><li>Mastin, L. G. (1995). Thermodynamics of gas and steam-blast eruptions. Bulletin of Volcanology, 57, 85–98. <a href="https://doi.org/10.1007/BF00301399" rel="noopener">doi.org/10.1007/BF00301399</a></li><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
