@@ -6,3 +6,4 @@
 - Exceptions (intentional): the language bar, links with a hreflang attribute, and #raw links to the Hebrew raw quotes.
 - Every non-Hebrew page carries `<script id="langlinks">` before `</body>` (on click it goes to the page-language version if it already exists).
 - **After every translation round run `python3 _tools/langlinks_fix.py`** in the repo root. It rewrites fixed links and injects the script into new pages. It also covers the contents pages and the foreword (encyclopedia-foreword-X). Where no X version exists, it falls back to English rather than Hebrew.
+- Links to the foreword (0.1–0.3) carry no #section jump, so the page opens at the top (Zohar, 14.12.2026). The fix tool enforces this, Hebrew contents included.

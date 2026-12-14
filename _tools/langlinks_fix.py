@@ -36,6 +36,11 @@ changed=0
 for f in sorted(files):
     L=lang_of(f)
     if f=='encyclopedia-foreword-he.html': L='he*'
+    elif L=='he' and re.match(r'encyclopedia(-toc)?-he\.html$',f):
+        s=open(f,encoding='utf-8').read(); o=s
+        s=re.sub(r'href="(encyclopedia-foreword-[a-z]{2}\.html)#s[0-9]+"',r'href="\1"',s)
+        if s!=o: open(f,'w',encoding='utf-8').write(s); changed+=1
+        continue
     elif not L or L=='he': continue
     pass
     s=open(f,encoding='utf-8').read(); o=s
@@ -61,6 +66,7 @@ for f in sorted(files):
     s=re.sub(r'<script id="langlinks">.*?</script>','',s,flags=re.S)
     if s.count('</body>')==1:
         s=s.replace('</body>',JS+'</body>')
+    s=re.sub(r'href="(encyclopedia-foreword-[a-z]{2}\.html)#s[0-9]+"',r'href="\1"',s)
     if s!=o:
         open(f,'w',encoding='utf-8').write(s); changed+=1
 print('changed',changed)
