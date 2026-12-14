@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>蒸汽环 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-3.2.01：火星的卫星有几乎圆形的赤道轨道，火卫二光滑而磨损。在模型中，环由火星自身排出到共转线的蒸汽和细物质构成；它使轨道变圆，磨损了火卫二，并在35–39亿年前干涸——与水一起。" name="description"/>
+<link href="https://lef-model.com/enc_mring_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_mring_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_mring_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_mring_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_mring_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_mring_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_mring_en.html" hreflang="x-default" rel="alternate"/><meta content="55597aaf3f8e4263" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-3.2.01</span> · <a href="LEF_enc_mring_ZH.pdf">PDF</a> · <a href="enc_mring_he.html" hreflang="he">עברית</a> · <a href="enc_mring_en.html" hreflang="en">English</a> · <a href="enc_mring_es.html" hreflang="es">Español</a> · <a href="enc_mring_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 火星 · 环与水</p>
+<h1>蒸汽环：火星从内部供给的环</h1>
+<p>谜题条目 · C-3.2.01 · 依据论文10和12以及10月17日、10月20日、10月23日、10月24日、10月25日、11月10日和11月30日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 3. 火星 → 3.2 环与水 → 蒸汽环 · 在故事中（地球的平行）：<a href="enc_story_zh.html#c12">A-12</a>至<a href="enc_story_zh.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>火星今天没有环。但它的两颗卫星都有几乎圆形、几乎在赤道面上的轨道——如果没有某种使它们变圆的东西，这一发现就很难解释。火卫二光滑而磨损，就像一块在溪流中滚过的卵石。而它轨道的小倾角在文献中被单独地解释为过去一个环的痕迹。如果曾有过一个环——它由什么构成，它对卫星做了什么，又消失到了哪里？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>火卫二：</strong>偏心率0.0003；火卫一：0.015；两颗卫星都在赤道面两度以内（论文10，J.1，L）。</li>
+<li>火卫二约1.8°的倾角被解释为穿过与一颗大质量内侧卫星的共振的痕迹——也就是说，火星周围过去一个环的痕迹（Ćuk等，2020）。</li>
+<li><strong>火卫二的凹陷比火卫一的浅三倍：</strong>中位深度为宽度的1.9%，对5.5%（论文10，J.1；C-3.3.02）。</li>
+<li>火星周围环与卫星的循环已在文献中被提出（Hesselbrock和Minton 2017）。</li>
+<li>火星上的火山脱气在约41亿年前最为有效，之后大大减弱（Grott等，2011）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：冬天的喷泉</h2>
+<p>广场上有一座把水喷得很高的喷泉。冬天，水滴在空中冻结，喷泉周围形成一圈冰和水汽的光晕。落入光晕的叶子随它一圈圈地被卷着转，失去了它落下时的方向。只要喷泉在运行，光晕就存在。关掉它——光晕从外向内消失，最后留下的是喷嘴附近的薄雾。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>环能使轨道变圆并把它们压平到赤道面；火星周围过去的环在文献中是一个被接受的想法。</li>
+<li>在公认的研究中，火星的环由碎片构成——来自一个外来天体的巨大撞击，或来自一颗在洛希极限处解体的卫星（Hesselbrock和Minton 2017；Ćuk等，2020）。</li>
+<li>盘中轨道的阻尼，以及环作为火卫二倾角的解释，取自文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，环由火星本身构成：从地下出来并到达共转线的蒸汽和细物质。</li>
+<li>它只要被供给就存在，并在地壳收紧时干涸（论文10，F；论文12）。</li>
+<li>新意：一个从内部供给的蒸汽环，以及在两个不同地方遇到它的两颗卫星。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 环在卫星之前就在那里</h3>
+<p>环的物质不是一下子出来的——自火星形成以来它就一直在那里：环是在火星生命的最初阶段从其内部形成的。来自每条裂缝的蒸汽和细物质到达线——在那里随火星一起旋转就已经是轨道——进入轨道，凝结成冰和尘埃颗粒，并沉降成一个从线向外的赤道盘。在约13,000千米以外，物质聚集成团块（论文10，F.1）。</p>
+<h3>2. 一直从内部供给</h3>
+<p>火星一直在排出气体，它们立即进入旋转，形成环的近缘——一个有自己范围的环，跨越同步线。只要地面没有收紧，环就得到供给：年轻的火星炽热、快速、未分异，自由地释放其挥发物，起初环是大质量的（论文10，F.5）。供给它的同样的蒸汽，也是使火星变慢的东西（C-3.1.02）。</p>
+<h3>3. 两个条件</h3>
+<p>按照论文12，一个由地面供给的大质量环需要两个条件同时成立：一条位于洛希极限之内的共转线，以及来自地面的渗漏。一天<bdi dir="ltr">7–9</bdi>小时的年轻火星满足了两者——就像今天的土星（论文12；B-6.03；B-6.04）。</p>
+<h3>4. 两颗卫星，两次相遇</h3>
+<p>火卫二离开进入一条拉长的轨道，每一圈都穿过整个环，相对于环中物质的速度为每秒数百米——环牵住了它，磨损了它，并使它的轨道变圆。环并不扩散——它已经在外面，火卫二只是遇到它并被推到一边。火卫一以几乎与环相同的速度、在稀薄的内缘离开，几乎没有触及它（论文10，F.2）。</p>
+<h3>5. 环给不出比它拥有的更多</h3>
+<p>环以轨道速度运动。它可以加速一个比自己慢的天体直到速度相等，但不能超过。火卫二在其轨道远端比它慢，因此被向外推；对火卫一则没有什么可给的（论文10，F.3）。在气态边缘，环甚至把火卫一保持在线附近（C-3.1.08）。</p>
+<h3>6. 冰会附加，硅酸盐会磨损</h3>
+<p>环的物质在卫星上留下它的印记。在冰环中，像土星的环，颗粒会粘附，在小卫星的赤道上堆起脊。火星的环携带蒸汽，也携带地壳的硅酸盐物质，这样的颗粒会磨损：火卫二被打磨，失去了它的大部分质量（论文12，G.2）。</p>
+<h3>7. 从外向内消失</h3>
+<p>根据火卫一今天的轨道——环是什么时候消失的？它的外部能否在内部之前消失？随着自转变慢、分异推进、地壳变厚，地面收紧了；蒸汽流停止，环干涸——从外向内，因为它只从其内侧基部得到供给。最后留下的是线上的气态带。火卫一当时位于约19,000千米附近，火星的一天约为22小时；根据火卫一的向过去推算，在<bdi dir="ltr">35–39</bdi>亿年前（论文10，F.5–F.6）。</p>
+<h3>8. 与水一起消失</h3>
+<p>在模型中，环随着液态水从火星表面消失而一起消失。按照模型曾留在环中的光滑、发亮的岩块，今天就躺在表面上；如果环在水之前很久就消失了，它们会被覆盖或磨损（C-3.2.06）。模型给出的环干涸日期，<bdi dir="ltr">35–39</bdi>亿年前，与按照公认估计火星失去其大部分水的时期重叠（论文10，F.5–F.6；Jakosky等，2018；C-3.2.05）。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>共转线相对于洛希极限（冰颗粒的P*）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>x</mi><mi>c</mi></msub><msub><mi>x</mi><mi>R</mi></msub></mfrac><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mi>P</mi><msup><mi>P</mi><mo>∗</mo></msup></mfrac><mo fence="true">)</mo></mrow><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup><mo separator="true">,</mo><mspace width="2em"></mspace><msup><mi>P</mi><mo>∗</mo></msup><mo>≈</mo><mn>13.4</mn><mtext> h</mtext></mrow><annotation encoding="application/x-tex">\frac{x_c}{x_R}=\left(\frac{P}{P^*}\right)^{2/3},\qquad P^*\approx13.4\ \text{h}</annotation></semantics></math></span></div></div>
+<p>距离r处环的速度：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><mi>G</mi><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v_{ring}=\sqrt{\frac{GM}{r}}</annotation></semantics></math></span></div></div>
+<p>由火卫一向过去推算得出的干涸年代：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>a</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>∝</mo><mo>−</mo><mfrac><msub><mi>k</mi><mn>2</mn></msub><mi>Q</mi></mfrac><mtext> </mtext><msup><mi>a</mi><mrow><mo>−</mo><mn>11</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{da}{dt}\propto-\frac{k_2}{Q}\,a^{-11/2}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>两条几乎圆形、几乎在赤道面上的轨道。</li>
+<li>一颗光滑而磨损的卫星，和一颗有沟槽、几乎未被磨损的卫星。</li>
+<li>与过去的环相符的火卫二倾角。</li>
+<li>散布在整个火星上的细尘（C-3.2.06）。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>一颗完全没有从环落下的物质痕迹的火星——没有具有火卫一成分的古老尘埃，没有带太阳风氦和氖的颗粒，赤道带也没有过剩（论文10，预测N.8；C-3.2.06）。</li>
+<li><strong>悬而未决：</strong>如何证明火星曾有一个环？人们会预期在赤道地区看到比极冠中更多的撞击坑，但看不到这一点。环的垂直厚度——火卫二的完全光滑至少需要几十千米（论文12，G.4）。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>尘埃中的环物质：</strong>火星的尘埃和古老沉积物将包含一个暴露于太空的成分——太阳风的迹象和长的暴露年龄</li>
+<li><strong>磨损的火卫二：</strong>在对照比较中，火卫二的撞击坑将系统地比仅由风化层填充所能解释的更浅</li>
+<li><strong>时间上的顺序：</strong>地表水的消失和环的消退将被测定在同一时间窗口，约35–39亿年前</li>
+<li><strong>会推翻它的：</strong>没有在轨道上暴露过的成分的火星尘埃，以及深度完全可由填充解释的火卫二撞击坑</li>
+</ul>
+</section>
+<section><span class="lab">10 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 为什么火卫二被推而火卫一没有</span><p>为什么火卫二被推而火卫一没有？在23,990千米处、火卫二第一条轨道的远端，环的速度：√(4.283 × 10¹³ / 2.399 × 10⁷) ≈ 1,336米/秒。火卫二在那里，在一条从10,170到23,990千米的轨道上，移动得更慢：v = √(GM (2/r − 1/a))，a ≈ 17,080千米——√(4.283 × 10¹³ × (8.34 × 10⁻⁸ − 5.85 × 10⁻⁸)) ≈ 1,030米/秒。环比它快约300米/秒，把它向前推。火卫一在线上，以恰好与环相同的速度移动——没有什么可推的。</p></div>
+</section>
+<section><span class="lab">11 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>环的来源</td><td>来自火星本身的蒸汽和细物质</td><td>论文10，F.1</td></tr><tr><td>火卫二 / 火卫一的偏心率</td><td>0.0003 / 0.015</td><td>论文10，J.1，L</td></tr><tr><td>火卫二倾角作为环的痕迹</td><td>约1.8°</td><td>Ćuk等，2020</td></tr><tr><td>凹陷的深度，火卫二对比火卫一</td><td>1.9% / 5.5%</td><td>论文10，J.1</td></tr><tr><td>团块的起始距离</td><td>约13,000千米</td><td>论文10，F.1</td></tr><tr><td>干涸</td><td>火卫一在19,000千米附近，一天约22小时；<bdi dir="ltr">35–39</bdi>亿年前</td><td>论文10，F.5–F.6</td></tr><tr><td>环的物质一直在那里</td><td>—</td><td>决定，2026年10月20日</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c12">A-12</a>至<a href="enc_story_zh.html#c15">A-15</a>（在地球上，那里没有形成持久的环——C-2.3.01）。</li>
+<li><strong>相关概念：</strong><a href="enc_twolines_zh.html">B-6.03 · 每颗行星周围的两条线</a> · <a href="enc_threshold_zh.html">B-6.04 · 13.4小时的阈值日长</a> · <a href="enc_conveyor_zh.html">B-6.05 · 破碎、研磨的环：传送带</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_phobosrace_zh.html">C-3.1.08 · 火卫一与共转线的赛跑：环带与坠落</a> · <a href="enc_mdust_en.html">C-3.2.06 · 火星尘埃：环作为磨坊</a> · <a href="enc_mdepths_en.html">C-3.3.02 · 火卫二和火卫一上凹陷的深度：环的记录</a> · <a href="enc_noringearth_zh.html">C-2.3.01 · 年轻地球周围没有环</a>。</li>
+<li><strong>检验：</strong><a href="enc_mmx_en.html">D-2.01 · MMX：火卫一样品</a> · <a href="enc_pubdata_en.html">D-2.06 · 公开数据：今天就能做的55项检验</a>。</li>
+<li><strong>通往下文之门：</strong>在环干涸的同时，隆起也沉了回去。它的颈部在哪里断裂了？<a href="enc_mneck_en.html">C-3.2.02 · 颈部：夜之迷宫——隆起的排泄源头</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_mring_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper10_zh.html">论文10 · 火星：隆起体与环</a></li><li><a href="paper12_zh.html">论文12 · 行星环</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ćuk, M., Minton, D. A., Pouplin, J. L. L., &amp; Wishard, C. (2020). Evidence for a past Martian ring from the orbital inclination of Deimos. The Astrophysical Journal Letters, 896, L28. <a href="https://arxiv.org/abs/2006.00645" rel="noopener">arxiv.org/abs/2006.00645</a></li><li>Hesselbrock, A. J., &amp; Minton, D. A. (2017). An ongoing satellite–ring cycle of Mars and the origins of Phobos and Deimos. Nature Geoscience, 10, 266–269. <a href="https://doi.org/10.1038/ngeo2916" rel="noopener">doi.org/10.1038/ngeo2916</a></li><li>Grott, M., Morschhauser, A., Breuer, D., &amp; Hauber, E. (2011). Volcanic outgassing of CO₂ and H₂O on Mars. Earth and Planetary Science Letters, 308, 391–400. <a href="https://doi.org/10.1016/j.epsl.2011.06.014" rel="noopener">doi.org/10.1016/j.epsl.2011.06.014</a></li><li>Jakosky, B. M., et al. (2018). Loss of the Martian atmosphere to space: present-day loss rates determined from MAVEN observations and integrated loss through time. Icarus, 315, 146–157. <a href="https://doi.org/10.1016/j.icarus.2018.05.030" rel="noopener">doi.org/10.1016/j.icarus.2018.05.030</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
