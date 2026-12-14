@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>梨形体作为蒸汽喷口 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-3.08：水、气体和炽热的物质经由梨形体到达顶端，靠近共转线——在那里逃离地球要便宜五倍——并从那里彻底离开；在脱离的时刻，软木塞被拔出了。" name="description"/>
+<link href="https://lef-model.com/enc_vent_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_vent_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_vent_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_vent_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_vent_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_vent_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_vent_en.html" hreflang="x-default" rel="alternate"/><meta content="bfefb5536be1a770" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-3.08</span> · <a href="LEF_enc_vent_ZH.pdf">PDF</a> · <a href="enc_vent_he.html" hreflang="he">עברית</a> · <a href="enc_vent_en.html" hreflang="en">English</a> · <a href="enc_vent_es.html" hreflang="es">Español</a> · <a href="enc_vent_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 梨形体及其顶端的天体</p>
+<h1>梨形体作为蒸汽喷口：年轻地球的烟囱</h1>
+<p>基本概念条目 · B-3.08 · 依据论文1和3以及11月21日至24日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 3. 梨形体及其顶端的天体 → 梨形体作为蒸汽喷口 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a>至<a href="enc_story_zh.html#c13">A-13</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>梨形体也充当了年轻地球的蒸汽喷口。水和气体，连同炽热的物质，经由它到达顶端——靠近共转线，那是逃离地球引力最容易、最便宜的地方。挥发物从那里永远地离开了地球。梨形体中的压力在整个建造阶段持续起作用，在脱离的时刻一下子被释放：被顶端天体覆盖的喷口暴露于太空，就像一个被拔出软木塞的瓶子。之后，靠近太阳使梨形体"变干"，它就被封闭了。</p>
+</section>
+<section><span class="lab">02 · 来自自然的例子</span><h2>来自自然的例子：熔岩喷泉</h2>
+<p>在夏威夷和埃特纳火山，有一些喷发会连续数小时乃至数天把熔岩连同蒸汽猛烈地向上抛出。从熔岩中释放出来的蒸汽和气体是把它推出去的力量；熔岩上升，而气体继续前行并散入空气。梨形体顶端的喷口以类似的方式运作：从那里出来的不只是蒸汽，还有与蒸汽一起被猛烈抛出的炽热物质——而气体在那样大的高度上，再也没有回到地球。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>月球是干的。锌和钾等挥发性元素在其中亏损，而留在其中的同位素是"重"的——这是蒸发的一个已知印记，在蒸发中轻的原子先逃逸（Paniello et al. 2012；Wang &amp; Jacobsen 2016）。</li>
+<li>地球大气中的氙是亏损的，剩下的氙发生了质量分馏：它的重同位素相对于轻同位素富集。这就是著名的"缺失的氙"问题。</li>
+<li><strong>今天在行星及其卫星上有持续喷出物质的喷口：</strong>土星的卫星土卫二从其南极喷出蒸汽和冰粒的喷流，一部分被喷出的物质完全离开了它（Porco et al. 2006）。</li>
+<li>在月球正面、雨海的边缘，有一个虹湾：一个一半已熔入月海的大环形坑。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>一种在强烈外流中从行星逃逸的轻气体，会把较重的气体一并带走——这一过程称为"流体动力学逃逸"——它可以同时解释氙的亏损及其质量分馏（Hunten et al. 1987；Zahnle et al. 2019）。</li>
+<li>此外，人们一致认为月球是通过蒸发失去其挥发物的。</li>
+<li>在公认的研究中，逃逸是在太阳辐射的影响下，从整个全球大气逃入太空的。</li>
+<li>流体动力学逃逸的机制以及月球挥发物的损失，取自科学文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，年轻的地球有一个专门的出口：梨形体，它把挥发物带到一个逃逸入太空要便宜五倍的地点。</li>
+<li>LEF增加的是：梨形体作为地球的主要蒸汽喷口，以及脱离的时刻作为软木塞被拔出的时间点。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 是什么抬升了物质</h3>
+<p>在梨形体中上升的物质是湿润的，富含挥发物：水、二氧化碳和其他气体，混合在熔融物质中。在深处它们溶解在其中；随着物质上升、压力下降，它们以气泡的形式从中分离出来，物质就变轻了（见B-1.03）。物质以约10.5吉帕的超压到达共转线。</p>
+<h3>2. 气泡在哪里分离</h3>
+<p>在深处压力太高，因此气泡不会从物质中分离出来。它们只在靠近表面、压力较低的地方分离——也就是在梨形体的顶端。在那里，超压把它们推出去，炽热的物质也随之被推出去。</p>
+<h3>3. 为什么恰恰在顶端</h3>
+<p>在梨形体的顶端，靠近共转线，物质已经以轨道速度运动——约每秒4.9千米。这一高度上的逃逸速度约为每秒7.0千米，因此要逃入太空只差约每秒2千米——当这一增量沿运动方向给出时。沿径向则需要约每秒5千米；因此正确的度量是能量。在共转线本身上、处于圆轨道的物质仍然被地球束缚：共转线不是逃逸极限，而是逃逸最便宜的地方。从地表逃离地球每千克需要约59兆焦；从顶端、在共转线上逃离，每千克只需要约12兆焦。因此从顶端逃逸要便宜五倍。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 190"><rect fill="#2a5d8f" height="38" width="432.7" x="200" y="40"></rect><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="end" x="624.7" y="65.0">每千克59兆焦</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="end" x="190.0" y="65.0">从地表</text><rect fill="#b5562e" height="38" width="88.0" x="200" y="110"></rect><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="start" x="296.0" y="135.0">每千克12兆焦</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12.5" font-weight="700" text-anchor="end" x="190.0" y="135.0">从顶端，在共转线上</text></svg><figcaption>每千克物质要离开地球还缺少多少能量：从地表（半径6,517千米，一天5.5小时）——约59兆焦；从顶端、在共转线上，那里物质已经以轨道速度运动——约12兆焦。几乎少了五倍。</figcaption></figure>
+<h3>4. 轻的先走，重的随之而去</h3>
+<p>温度为1,500开尔文的氢原子以约每秒4.3千米的平均速度运动——因此，当热速度叠加在轨道运动上时，其中很大一部分很容易就补足了差距。水蒸气分子运动得较慢，平均速度约为每秒1.4千米，其中快的那一部分得以通过。像氙这样的重气体自己无法通过，但在巨大外流中逃逸的氢会把它们一并带出去。喷口中的压力和热量又增加了一份推力。</p>
+<h3>5. 梨形体的整个一生</h3>
+<p>这个蒸汽喷口在梨形体存在的整个期间都在工作，尤其是在顶端接近共转线时工作得特别强烈。以这种方式逃逸的挥发物永远地离开了地球——它们没有留在地球周围。</p>
+<h3>6. 软木塞</h3>
+<p>在顶端建成的天体坐在喷口上，把它们覆盖住。在脱离的时刻，当它剥离开时，喷口暴露于太空，积聚在其中的压力一下子被释放。物质被抛向四面八方，其中一部分从四面八方落到月球上。这种压力的突然释放，也是地球没有诞生第二颗卫星的原因：再也没有剩下能够再次拉长梨形体的内部压力了。</p>
+<h3>7. 变干与封闭</h3>
+<p>地球离太阳很近。这种靠近，再加上挥发物经由喷口的损失以及内部压力的衰减，使梨形体"变干"：曾把它向上托起的轻的、挥发性的物质从中蒸发掉了，梨形体就被封闭了。太阳系中更远、更湿润的行星至今仍在产生许多卫星；地球则只剩下一颗卫星。</p>
+<h3>8. 留下来的水</h3>
+<p>在地球的其余部分，水仍被困在硅铝层之下，并在漫长的时间里缓慢地释放出来。今天的海洋就是由这些水建成的。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>共转线上的轨道速度：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><msqrt><mfrac><mrow><mi>G</mi><mtext> </mtext><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v=\sqrt{\frac{G\,M}{r}}</annotation></semantics></math></span></div></div>
+<p>逃逸速度：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mrow><mi>e</mi><mi>s</mi><mi>c</mi></mrow></msub><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mtext> </mtext><mi>G</mi><mtext> </mtext><mi>M</mi></mrow><mi>r</mi></mfrac></msqrt></mrow><annotation encoding="application/x-tex">v_{esc}=\sqrt{\frac{2\,G\,M}{r}}</annotation></semantics></math></span></div></div>
+<p>逃逸所缺少的每千克能量（v——物质已经具有的速度）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mrow><mo fence="true">(</mo><msubsup><mi>v</mi><mrow><mi>e</mi><mi>s</mi><mi>c</mi></mrow><mn>2</mn></msubsup><mo>−</mo><msup><mi>v</mi><mn>2</mn></msup><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">E=\tfrac12\left(v_{esc}^2-v^2\right)</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>月球是干的，它的锌和钾同位素是重的——这一发现与一个由已失去挥发物的物质建成的天体相一致。</li>
+<li>地球的氙是亏损的，剩下的氙发生了质量分馏——这一发现与经由喷口在外流中逃逸相一致。</li>
+<li>在LEF模型中，虹湾——那个一半已熔入雨海的大环形坑——表明物质曾从正面被猛烈地抛出，而月海是炽热而湿润的，吞没了落入其中的物质——也就是说，存在内部压力，并且它在脱离的时刻被释放了。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第3阶段（<a href="enc_story_zh.html#c9">A-09</a>）：梨形体升起，挥发物经由它上升。第4阶段（<a href="enc_story_zh.html#c10">A-10</a>）：顶端接近共转线，喷口强烈地工作。第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：脱离——软木塞被拔出。第6阶段（<a href="enc_story_zh.html#c13">A-13</a>）：梨形体变干、被封闭并回到地球。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>为什么月球是干的：</strong>它是在梨形体的顶端建成的，那里的挥发物逃逸到了太空。</li>
+<li><strong>地球所缺失的气体去了哪里：</strong>它们经由梨形体逃逸出去了。</li>
+<li><strong>为什么没有诞生第二颗卫星：</strong>压力在脱离的时刻一下子被释放，梨形体变干并被封闭了。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>收支检验：</strong>一个统一的挥发物、能量和角动量收支，必须表明与全球大气相比有多少水和气体经由顶端离开，以及在多长的时期内。</li>
+<li><strong>压力检验：</strong>论文3的10.5吉帕需要一个完整的压力剖面：它是在哪里计算的，相对于什么压力，以及其中有多少作为可用于运动和抛射的超压保留下来。</li>
+<li><strong>氙检验：</strong>经由喷口的逃逸必须再现测得的氙质量分馏，以及它发展所经历的漫长时间尺度；文献中提出的离子机制也是比较的一部分。</li>
+<li><strong>水检验：</strong>月球保留着原生的水，而地球保留了大量的水用于海洋。模型必须表明，喷口去除了大部分轻的挥发物，却没有把留在内部的水排空。</li>
+<li><strong>什么会推翻它：</strong>证明月球和地球的挥发物的演化与经由共转线区域的抛射毫无联系，或者一个计算表明共转线周围的压力和能量条件不允许所提出的逃逸。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 从顶端逃逸有多便宜</span><p>从顶端离开地球要便宜多少？地表：半径6,517千米，一天5.5小时。逃逸速度√(2 × <bdi dir="ltr">3.986×10¹⁴</bdi> / 6,517,000) ≈ 每秒11.06千米；自转给出的速度约为2.07。缺少的能量：½ × (11.06² − 2.07²) ≈ 每千克59兆焦。在共转线上，在16,400千米处：轨道速度√(<bdi dir="ltr">3.986×10¹⁴</bdi> / 16,400,000) ≈ 4.93，逃逸速度6.97。缺少的能量：½ × (6.97² − 4.93²) ≈ 每千克12兆焦。比值——几乎五倍。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>在1980年代，Hunten、Pepin和Walker表明，一种在外流中逃逸的轻气体会把重气体一并带走，并按质量使它们分馏。从那以后，这就成了地球缺失的氙的公认解释。在二十一世纪，人们测量了月球的锌和钾同位素，并在其中发现了清晰的蒸发印记。在LEF模型中，梨形体是年轻地球的挥发物到达逃逸便宜之处的通路，而在脱离的时刻，软木塞被拔出了。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>共转线上的超压</td><td>约10.5吉帕</td><td>论文3，图2</td></tr><tr><td>共转线上的轨道速度 / 逃逸速度</td><td>每秒4.9 / 7.0千米</td><td>计算，2026年11月23日</td></tr><tr><td>逃逸能量：从地表 / 从顶端</td><td>每千克59 / 12兆焦</td><td>计算，2026年11月24日</td></tr><tr><td>1,500 K时的平均速度：氢 / 水蒸气</td><td>每秒4.3 / 1.4千米</td><td>计算，2026年11月23日</td></tr><tr><td>年轻地球的半径</td><td>6,517千米</td><td>B-1.01</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c9">A-09</a> · 第3阶段；<a href="enc_story_zh.html#c10">A-10</a> · 第4阶段；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段；<a href="enc_story_zh.html#c13">A-13</a> · 第6阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_foam_zh.html">B-1.03 · 泡沫化岩浆</a> · <a href="enc_corotation_zh.html">B-2.02 · 共转线</a> · <a href="enc_corolimit_zh.html">B-2.03 · 共转线作为梨形体大小的极限</a> · <a href="enc_barrier_zh.html">B-2.06 · 势垒</a>。</li>
+<li><strong>谜题：</strong><a href="enc_cvapour_en.html">C-1.3.11 · 蒸汽大气</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>挥发物经由顶端离开，而留在天体中的物质分异成了若干层。月球究竟是由什么建成的——<a href="enc_layers_en.html">B-3.09 · 一个梨形体形成的三层</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_vent_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Hunten, D. M., Pepin, R. O., &amp; Walker, J. C. G. (1987). Mass fractionation in hydrodynamic escape. Icarus, 69, 532–549. <a href="https://doi.org/10.1016/0019-1035(87)90022-4" rel="noopener">doi.org/10.1016/0019-1035(87)90022-4</a></li><li>Zahnle, K. J., Gacesa, M., &amp; Catling, D. C. (2019). Strange messenger: A new history of hydrogen on Earth, as told by Xenon. Geochimica et Cosmochimica Acta, 244, 56–85. <a href="https://doi.org/10.1016/j.gca.2018.09.017" rel="noopener">doi.org/10.1016/j.gca.2018.09.017</a></li><li>Paniello, R. C., Day, J. M. D., &amp; Moynier, F. (2012). Zinc isotopic evidence for the origin of the Moon. Nature, 490, 376–379. <a href="https://doi.org/10.1038/nature11507" rel="noopener">doi.org/10.1038/nature11507</a></li><li>Wang, K., &amp; Jacobsen, S. B. (2016). Potassium isotopic evidence for a high-energy giant impact origin of the Moon. Nature, 538, 487–490. <a href="https://doi.org/10.1038/nature19341" rel="noopener">doi.org/10.1038/nature19341</a></li><li>Porco, C. C., et al. (2006). Cassini observes the active south pole of Enceladus. Science, 311, 1393–1401. <a href="https://doi.org/10.1126/science.1123013" rel="noopener">doi.org/10.1126/science.1123013</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
