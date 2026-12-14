@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>潮汐 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-1.16：潮汐、すなわち一つの天体の引力の、別の天体の近い側と遠い側の間での差。それは引き伸ばし、自転を遅くし、月を遠ざける。共回転線の近くでは、地球が月に及ぼす潮汐は今日の13,000倍強かった。" name="description"/>
+<link href="https://lef-model.com/enc_tide_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_tide_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_tide_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_tide_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_tide_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_tide_en.html" hreflang="x-default" rel="alternate"/><meta content="474bb8c7f09ab818" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-1.16</span> · <a href="LEF_enc_tide_JA.pdf">PDF</a> · <a href="enc_tide_he.html" hreflang="he">עברית</a> · <a href="enc_tide_en.html" hreflang="en">English</a> · <a href="enc_tide_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 基本概念</p>
+<h1>潮汐：天体の各部での引力の差</h1>
+<p>基本概念の項目 · B-1.16 · 論文2、4、10、11に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 1. 持ち上げる力 → 潮汐 · 物語の中では：<a href="enc_story_ja.html#c6">段階0（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>潮汐とは引力の差である。一つの天体が別の天体を引くとき、近い側は中心より強く、中心は遠い側より強く引かれる。中心に対して、近い側は引く天体の方へ引かれ、遠い側は「取り残される」。そのため天体は二つの中心を結ぶ線、すなわち「潮汐軸」に沿って両方向に引き伸ばされ、その上に二つの膨らみができる。一つは引く天体の方に、もう一つは反対側に。同時に天体は軸に垂直な方向にわずかに縮む。こうして月は海面を、ふつう一日に2回持ち上げ、地球は月を引き伸ばす。</p>
+<p>潮汐は距離と共に非常に速く、3乗で弱まる。距離が2倍になると8分の1になる。LEFモデルでは潮汐は科学におけるとおりであり、四つの役割をもつ。若い月を引き伸ばし、遠ざけ、自転を遅くし、太陽系では「太陽のつかみ」のブレーキ側である。</p>
+<ul>
+<li><strong>用語 — 潮汐軸：</strong>二つの天体の中心を通る線。それに沿って潮汐は引き伸ばし、それに垂直に潮汐は圧縮する。</li>
+<li><strong>用語 — 遅れる潮汐：</strong>物質はすぐには応答しない。膨らみはわずかな遅れをもって積み上がり、この遅れこそが自転と軌道の間で角運動量を移し、天体を温める。</li>
+<li><strong>用語 — 太陽のつかみ：</strong>重い物質を回す太陽の力と、回転を引き止める太陽の潮汐との相殺（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）。</li>
+</ul>
+<p>この項目は次の問いを扱う。潮汐とは何か。なぜそれは距離と共に速く弱まるのか。地球の近くで若い月に何をしたのか。それはどのように遅くし、遠ざけるのか。そして火星と太陽のつかみにおけるその役割は何か。</p>
+<p>この項目は、遠心力（項目<a href="enc_centrifugal_ja.html">B-1.12</a>を参照）、扁平さ（項目<a href="enc_flatshape_ja.html">B-1.09</a>を参照）、月の後退速度（項目<a href="enc_recessrate_en.html">B-4.09</a>を参照）、ロッシュ限界（項目<a href="enc_roche_en.html">B-2.05</a>を参照）、自転速度とその減速（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li>海は満ち、引く。たいていの海岸では、太陰日（約24時間50分）の間に満潮が2回、干潮が2回ある。しかし満潮が一日に1回だけの海岸や、2回の満潮の高さが異なる海岸もある。海盆の形と深さが局所的な潮汐を定める（NOAA）。</li>
+<li>月の潮汐は太陽の潮汐の約2.2倍強い。両者が合わさる満月と新月には潮汐はとりわけ大きく、上弦と下弦には部分的に打ち消し合う。</li>
+<li><strong>地面も上がり下がりする：</strong>「固体地球潮汐」は、岩石が固体であっても表面を数十cm動かす。月そのものも、ひと月の間に約10 cm伸び縮みする（Williams &amp; Boggs 2015）。</li>
+<li>月は地球から年に3.81 cm遠ざかっている。アポロ計画とルノホートが残した反射鏡への43年間のレーザー測距による（Williams, Turyshev &amp; Boggs 2014）。</li>
+<li><strong>地球の一日はゆっくり長くなっている：</strong>紀元前720年以来の平均で100年あたり約1.8ミリ秒。潮汐摩擦だけなら2.3ミリ秒長くなっていたはずである。他の過程（主に氷期の後の陸地の跳ね返り）がその一部を短くしている（Stephenson et al., 2016）。</li>
+<li>約1テラワットの潮汐エネルギー、すなわち全体の約4分の1から3分の1は、深海の海底の海嶺や海山の上で散逸する。残りの大部分は浅い海で散逸する（Egbert &amp; Ray 2000）。</li>
+<li><strong>月は固定されている：</strong>常に同じ側を地球に向けている。太陽系の大きな月の大部分もそうである。木星の月イオでは、潮汐が内部を温め、活火山があるほどである。</li>
+<li>火星の近い月フォボスは、火星の自転（24.62時間）より速い7.65時間で火星を周回する。そのためその潮汐は逆向きに働き、それを年に約1.8 cm火星へ近づける（Bills et al., 2005、NASA）。</li>
+<li><strong>月は「化石の形」を保っている：</strong>その形と重力場の一部は、月が地球により近く、より速く自転していた頃の形に合う（Garrick-Bethell et al., 2014）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li><strong>式：</strong>質量Mの天体から距離rにある半径Rの天体の縁での潮汐は、およそGMの2倍にRを掛け、rの3乗で割ったものである。それは引く天体の質量と引かれる天体の大きさと共に増え、距離の3乗で減る。距離が10%増えるだけで、それは約4分の1減る。</li>
+<li><strong>三つの異なるもの：</strong>力（潮汐場）、変形（天体がどれだけ形を変えるか。自己重力、剛性、粘性に依存する）、エネルギーの損失（どれだけが熱になるか）。完全に弾性的な物質は引き伸ばされてエネルギーを返す。エネルギーを失う物質は遅れて応答する。そしてこの遅れだけが自転を遅くし、軌道をずらす。応答はラブ数（h₂、k₂）と係数Qで測られる。</li>
+<li><strong>後退：</strong>地球が月の周回より速く自転しているとき、月が地球に起こす膨らみは月よりわずかに前へ運ばれる。その引力が月を前へ引き、月はより広くより遅い軌道へ上がる。同時に地球は遅くなる。角運動量は地球の自転から月の軌道へ移り、エネルギーの一部は熱になる。</li>
+<li><strong>向きは速さの比に依存する：</strong>惑星が月の周回より速く自転していれば、月は遠ざかる（私たちの月のように）。月の方が速く周回していれば、近づく（フォボスのように）。両者が等しければ、それが共回転線であり、そこではこの押しは消える（項目<a href="enc_corotation_en.html">B-2.02</a>を参照）。</li>
+<li><strong>距離に依存する速さ：</strong>単純な計算では、潮汐トルクは距離の6乗で、後退速度は5.5乗で下がる。そのため近い月は非常に速く遠ざかり、遠ざかるにつれて後退は急激に遅くなる。物質の性質が変わらない限りは。</li>
+<li><strong>海洋：</strong>今日、地球の潮汐摩擦の大部分は海洋で起こるので、今日の速さは歴史を通じた平均より高い。海盆の形とその中の共鳴が、時間と共に速さを変えてきた（Farhat et al., 2022）。</li>
+<li><strong>海洋の前：</strong>溶けた地球の研究では、摩擦の量は物質の状態に強く依存する。完全に液体の融解物はわずかしか散逸せず、凍り始めた物質は多く散逸する。Korenaga（2023）によれば、マグマオーシャンの期間に月が遠ざかったのは考えられていたより少なく、地球半径の約7〜9倍までであった。Zahnle et al.（2015）は、冷却を制限する大気が潮汐加熱も制限することを示している。これに対してFarhat et al.（2025）は、液体のマグマオーシャンにおける潮汐を、波と共鳴をもつ流れる天体として計算し、それがエネルギーを効率よく散逸させ、数万年から数十万年のうちに月を地球半径の約25倍まで遠ざけることを、以前の推定に反して見いだした。これらの研究はジャイアント・インパクトの初期条件を仮定しているが、この期間の速さが距離だけでなく物質の状態に依存すること、そしてこの問いが科学そのものの中でも未解決であることを示している。</li>
+<li><strong>潮汐と核：</strong>Vidal と Cébron（2026）によれば、約32億5000万年前、月の潮汐は地球の液体の核に乱流を起こすほど強かったが、彼らの計算では、古い岩石で測定されたほど強い磁場を潮汐だけで駆動するには足りなかった。</li>
+<li><strong>火星と同期した月：</strong>Efroimsky（2026）は、火星の自転とちょうど同じ速さで火星を周回していた古い月が、火星に潮汐の膨らみを起こし、それが凍りついたと提案している。それが火星の三軸の形の源だというのである。彼の計算では、太陽の潮汐がこの軌道を徐々に縮め、火星の自転を速め、ついに軌道が安定性を失った。</li>
+<li><strong>ロッシュ限界：</strong>惑星に十分近いところでは、潮汐は流体の月の自己重力より大きく、それをばらばらにしうる。強度をもつ天体はもっと内側でも生き延びる（項目<a href="enc_roche_en.html">B-2.05</a>を参照）。</li>
+<li><strong>太陽はその潮汐で水星と金星を遅くする：</strong>水星は2回の公転に3回の自転という共鳴に固定されている。金星では、太陽潮汐が、太陽による加熱で生じる大気潮汐と競い合っている（Leconte et al., 2015）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>潮汐は科学におけるとおりである：</strong>モデルにおける潮汐は科学の潮汐である。潮汐軸に沿った力の差であり、地球からの距離と共に減る。</li>
+<li><strong>潮汐は若い月を引き伸ばした：</strong>引き合う力、すなわち潮汐に対する重力は扁平な天体を生み、それらが解かれると球ができる。極軸に沿った押しつぶしはない。極が互いに近づくのは潮汐の結果である。そしてこれは場そのものに合う。潮汐は軸に沿って引き伸ばし、それに垂直に圧縮する。極を押す外部の力は必要ない。</li>
+<li><strong>基部：</strong>基部は、天体が重力と潮汐の点ではすでに解放された後も、天体を保持する。そして変化する基部は、潮汐の効果も変える。天体が付着している間、その形は基部とその下の圧力によっても定まる。離脱の後は主に距離と潮汐によって定まる。</li>
+<li><strong>潮汐が下がると、すべてが下がる：</strong>潮汐が減れば、引き伸ばしも減らなければならず、それと共に軸と扁平さも減る。減少は徐々に進む。天体が一度に丸くなるのではなく、潮汐が徐々に減るのである。</li>
+<li><strong>初め、月はより速く遠ざかった：</strong>当時は今日より速く遠ざかった。近さのために潮汐がはるかに強かったからである。</li>
+<li><strong>潮汐は海洋に依存しない：</strong>海洋のなかった時代に海洋を結びつけてはならない。潮汐そのものは主に海洋に結びついているのではない。それは海洋の中で目に見えるので海洋は絵としての意味をもつが、潮汐は海洋なしでも存在し、はるかに強かった。海洋とその下の地面との摩擦は、今日では追加にすぎない。</li>
+<li>水の海洋のない天体では、潮汐は天体そのもの、すなわち熱い岩石、融解物、マグマオーシャンに働く。液体のマグマオーシャンについてのFarhat et al.（2025）の計算は、モデルの方向に合う。水なしで、初めは速い後退である。</li>
+<li><strong>火星 — 水：</strong>火星への太陽の潮汐は、潮汐の方向に水を流すことができる。火星の画像に見られる流れと侵食の跡は、モデルによれば潮汐の兆候である。そこにどれだけの期間液体の水があったかは未解決である。ゆっくりした流れでも跡は残る。潮汐が運動のエネルギーを供給し、数百万年の運動があれば地面に跡を刻むのに十分である。</li>
+<li><strong>火星 — 環：</strong>火星の表面にある滑らかで光沢のある多くの岩石は、おそらく環の産物である。それらは表面のすぐ上にあるので、環はおそらく水と共に消えた（項目C-3.1を参照）。</li>
+<li><strong>火星 — フォボス：</strong>フォボスは環の古い回転に潮汐を加えたものを保った。火星は環が消えたときに遅くなり、フォボスはもっていた速さで続いている。そしてフォボスの重心について。計算は、潮汐が環の押しよりはるかに強いことを示したので、環が重心に起こす変化は無視できる（項目<a href="enc_marstide_en.html">C-3.1.10</a>を参照）。</li>
+<li><strong>太陽の潮汐と太陽のつかみ：</strong>潮汐によるブレーキはあるが、式にとっては重要ではない。太陽に近いほどブレーキは強く、回す力とブレーキの力は互いに相殺する。要件：回す力と潮汐のブレーキの差の表。そして巨大惑星では、核の大きさが距離を補い、潮汐はごく小さい（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 線の近くで</h3>
+<p>離脱の瞬間、月の中心は地球の中心から約17,500 km、約2.75半径のところにあり、共回転線（赤道で約16,300 km）のすぐ外側にある。地球がそれに及ぼす潮汐は今日の約10,600倍強い。今日の月の大きさと密度の天体では、縁での潮汐は自己重力の約6分の1である。モデルが解放の瞬間の月に与える約1,700 kg/m³の密度では、天体はより大きく、その自己重力はより弱く、比は約3分の1に達する。</p>
+<h3>2. 扁平で細長い天体</h3>
+<p>月の重力はそれを球へ引き、潮汐はそれを軸に沿って引き伸ばし、軸に垂直に圧縮する。自転は赤道での広がりを加える。その結果、長さの異なる三つの軸をもつ天体になる。地球の方へ長く、極の間で短い。潮汐が強い間、その形は保たれる。</p>
+<h3>3. ロッシュの試験</h3>
+<p>この距離は流体の天体のロッシュ限界の内側にあり、剛体の限界の外側にある。モデルによれば、最初の数十年、月をまとめていたのはその硬い殻であり、やがて月は流体の限界の外へ出た（項目<a href="enc_roche_en.html">B-2.05</a>を参照）。</p>
+<h3>4. 後退</h3>
+<p>地球は月より速く自転し、月が地球に起こす膨らみは月より前へ運ばれる。それが月を前へ引き、月は遠ざかる。初め、潮汐が強いときは速く遠ざかる。遠いほど潮汐は弱く、後退は遅い（項目<a href="enc_recessrate_en.html">B-4.09</a>を参照）。</p>
+<h3>5. 緩和</h3>
+<p>月が遠ざかるにつれて、それにかかる潮汐は徐々に減る。引き伸ばしは減り、それと共に扁平さも減る。ここには二つの速さがある。潮汐がどれほど速く減るかと、物質がどれほど速く形を変えられるかである。熱い内部は緩和する。すでに固まった殻は形の一部を保つ。扁平化の間に凍りついたもの、すなわちクレーターや層は、証拠として残る。</p>
+<h3>6. 固定</h3>
+<p>潮汐は月自身の自転にもブレーキをかけ、ついには常に同じ側を地球に向けるようになる。</p>
+<h3>7. 太陽</h3>
+<p>太陽の潮汐もすべての惑星に働く。太陽の近く（水星、金星）では非常に強く、遠く（巨大惑星）では非常に弱い。LEFモデルでは、それは核を回す太陽の力によって相殺され、両者の差が「太陽のつかみ」である。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：距離による潮汐の強さ</h2>
+<div class="tw"><table class="lab"><tr><th>地球の中心からの月の距離</th><th>地球半径で</th><th>今日に対する潮汐</th></tr><tr><td>16,331 km（赤道での共回転線）</td><td>2.56</td><td>13,000倍</td></tr><tr><td>17,496 km（月の離脱）</td><td>2.75</td><td>10,600倍</td></tr><tr><td>20,000 km</td><td>3.14</td><td>7,100倍</td></tr><tr><td>30,000 km</td><td>4.71</td><td>2,100倍</td></tr><tr><td>60,000 km</td><td>9.42</td><td>263倍</td></tr><tr><td>100,000 km</td><td>15.7</td><td>57倍</td></tr><tr><td>200,000 km</td><td>31.4</td><td>7.1倍</td></tr><tr><td>384,400 km（今日）</td><td>60.3</td><td>1</td></tr></table></div>
+<p>表は上から下へ読む。月が遠いほど、地球がそれに及ぼす潮汐は弱く、距離の3乗で下がる。距離でみると下がり方は急で、離脱から30,000 kmまでに潮汐は5分の1になる。時間でみると連続的であり、跳びはない。それは後退と共に、初めは速く、後にはゆっくりと減る。これが「徐々に減る」ということである。急に丸くなるのではなく、徐々に減っていく。</p>
+<h3>表：離脱の瞬間（17,496 km）の月の縁での潮汐</h3>
+<div class="tw"><table class="lab"><tr><th>月についての仮定</th><th>半径</th><th>自己重力</th><th>中心から縁までの潮汐</th><th>自己重力に対して</th></tr><tr><td>今日の大きさと密度（3,344 kg/m³）</td><td>1,737 km</td><td>1.62 m/s²</td><td>0.26 m/s²</td><td>約16%</td></tr><tr><td>密度1,700 kg/m³（LEFモデル、解放時）</td><td>約2,180 km</td><td>1.03 m/s²</td><td>0.32 m/s²</td><td>約31%</td></tr></table></div>
+<p>表は地球の場から、同じ月の質量で計算した。近い側の潮汐は遠い側よりわずかに大きい。月は距離に比べてもはや小さくないからである（今日の大きさでは約19%対約14%、密度1,700では約38%対約26%）。加速度の比だけでは形は定まらない。物質の強度と粘性にも依存する。</p>
+<h3>表：太陽からの距離による太陽の潮汐</h3>
+<div class="tw"><table class="lab"><tr><th>惑星</th><th>太陽からの距離（天文単位）</th><th>地球に対する太陽の潮汐</th></tr><tr><td>水星</td><td>0.387</td><td>17倍</td></tr><tr><td>金星</td><td>0.723</td><td>2.6倍</td></tr><tr><td>地球</td><td>1.000</td><td>1</td></tr><tr><td>火星</td><td>1.524</td><td>0.28</td></tr><tr><td>木星</td><td>5.20</td><td>0.0071</td></tr><tr><td>土星</td><td>9.54</td><td>0.0012</td></tr><tr><td>天王星</td><td>19.2</td><td>0.00014</td></tr><tr><td>海王星</td><td>30.1</td><td>0.000037</td></tr></table></div>
+<p>表は各距離での太陽の潮汐場を、単位長さあたりで比べたものである。それをブレーキの表にするには、各惑星の大きさ、構造、物質の応答を加えなければならない。そして「太陽のつかみ」の回す力と比べるには、その力の法則が必要である（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）。火星では、理想的な海洋の計算で、太陽の潮汐は水を約3.5 cm持ち上げる。</p>
+</section>
+<section><span class="lab">07 · 検討して退けたもの</span><h2>検討して退けたもの — そしてその理由</h2>
+<ul>
+<li><strong>「自転の潮汐」 — 取り除いた：</strong>潮汐とは科学が潮汐と呼ぶもの、すなわち別の天体の引力である。自転そのものが外へ押し出すものは遠心力である（項目<a href="enc_centrifugal_ja.html">B-1.12</a>を参照）。</li>
+<li><strong>「ロッシュは潮汐とは別の追加の力である」 — 退けた：</strong>ロッシュ効果が追加の力なのか潮汐そのものなのかという問いが生じた。ロッシュ限界は同じ潮汐を、天体の自己重力と強度に対置したものである。新しい力ではなく、安定性の問いである（項目<a href="enc_roche_en.html">B-2.05</a>を参照）。</li>
+<li><strong>「潮汐は海洋に依存する」 — 退けた：</strong>潮汐は海洋なしでも存在し、強かった。現在有力な説明では、今日の海洋は潮汐エネルギーが散逸する主な場所である。そのため海洋のない期間の計算では、それを熱いマントルと凍っていく物質に置き換えなければならない。</li>
+<li><strong>主要な要因としての「太陽は惑星の自転にブレーキをかける」 — 退けた：</strong>太陽の潮汐はその回す力によって相殺される。それが決定的なのは太陽にごく近い場合だけである（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）。</li>
+<li><strong>「環の押しがフォボスの重心を変えた」 — 検討し、無視できるとして退けた：</strong>計算は、火星の潮汐が環の力よりはるかに強いことを示したので、この変化は無視できる。</li>
+<li><strong>「近い月は常に速く遠ざかる」 — 訂正した：</strong>近さは強い潮汐を与えるが、速さは物質の応答にも依存する。自転より速く周回する月（フォボスのように）は近づく。そして完全に液体の物質はわずかしか散逸しない。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>月の後退速度は初めは非常に高く、海洋がなくても距離と共に減った。要件：熱いマントルと凍っていく物質の応答で速さを計算し、それがマグマオーシャンの研究（Korenaga 2023）に合うことを示すこと。</li>
+<li>月の扁平さは後退と共に徐々に減った。その痕跡は地殻とクレーターに凍りついた。月の化石の形はすでに科学で知られている。LEFの独自性は詳細な予測、すなわちどの地域にどの引き伸ばしと短縮の方向が現れるかにあるのでなければならない。</li>
+<li><strong>火星では、太陽の潮汐が水を動かし、流れの跡を作った。背景：</strong>探査車祝融の地中レーダーは、ユートピア平原の地下に、傾いた海岸線の層（6°〜20°、厚さ10〜35メートル）を映し出した。北部火星の古く長く続いた海洋の証拠である（Li et al., 2025）。潮汐についてわかっていること：古い火星の海洋における太陽潮汐の2026年の計算は、キュリオシティと祝融の地点での流れはシルトを動かすには弱すぎるが、他の地域では海盆の形によって堆積物を運びうることを見いだした（Jolley et al., 2026）。要件：地点を選び、深さと海とのつながりを復元し、そこで潮流が粒を動かすのに十分かどうかを確かめること。科学では水は傾斜、圧力、風によっても流れるので、潮汐による流れを見分ける兆候、例えば向きの反転や繰り返す薄い層が必要である。さらなる要件：乾いた谷の網の大部分は、古い海洋の海岸線より何kmも高い南部の高地にある。潮汐は海につながった水にしか働かないので、海岸地域の谷と高地の谷を分けなければならない。</li>
+<li><strong>火星 — 滑らかな岩石：</strong>火星から持ち帰る試料での可能な検証。滑らかで光沢のある岩石の組成と年代を、二つの一般的な説明、すなわち風と砂による侵食、あるいは鉄隕石と比べること。</li>
+<li><strong>未解決：</strong>海洋がなく内部が熱く柔らかかったとき、地球の潮汐のブレーキはどれほど大きかったのか。</li>
+<li><strong>未解決：</strong>「太陽のつかみ」には回す側の力の法則が必要である。何が角運動量を太陽から核へ移すのか、そしてエネルギーはどこから来るのか。これがなければ、両側を同じ単位で比べることはできない（項目<a href="enc_spinrate_ja.html">B-1.11</a>を参照）。</li>
+<li><strong>離脱後の潮汐：</strong>離脱は境界条件を変える（付着が消える）が、地球の潮汐を打ち消すわけではない。強い潮汐だけでは、速い後退も丸くなる速さも定まらない。そのためには周波数に依存する物質の応答と熱史が必要である。</li>
+<li><strong>ロッシュ限界：</strong>約17,500 kmの距離で約1,700 kg/m³の密度のとき、若い月は流体のロッシュ限界の内側にある。モデルでは強い殻がそれをまとめている。要件：殻がこの距離で必要な時間、荷重に耐えることを示す、厚さ、温度、強度の計算。</li>
+<li><strong>何が反証となるか：</strong>海洋のない地球・月の進化の一貫した計算が、有意な初期の後退を与えないこと、あるいは月の地球物理学的データと矛盾する軌道だけを与えること。</li>
+<li><strong>火星：</strong>太陽の潮汐は火星のすべての水路を説明することはできない。検証：いくつかの定まった海岸の地点と海盆を選び、そこでの流れの速さを計算すること。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_tide_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">10 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_centrifugal_ja.html">B-1.12 · 遠心力</a> · <a href="enc_flatshape_ja.html">B-1.09 · 扁平化と若い地球の形</a> · <a href="enc_spinrate_ja.html">B-1.11 · 若い地球の自転速度とその減速</a> · <a href="enc_roche_en.html">B-2.05 · ロッシュ限界</a> · <a href="enc_recessrate_en.html">B-4.09 · 月の後退速度</a> · <a href="enc_corotation_en.html">B-2.02 · 共回転線</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper02_ja.html">論文2 · LEF機構：原理</a></li><li><a href="paper04_ja.html">論文4 · 軌道</a></li><li><a href="paper10_ja.html">論文10 · 火星：隆起と環</a></li><li><a href="paper11_ja.html">論文11 · 月の誕生</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>NOAA National Ocean Service. Types and causes of tidal cycles. <a href="https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html" rel="noopener">oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html</a></li><li>Williams, J. G., &amp; Boggs, D. H. (2015). Tides on the Moon: Theory and determination of dissipation. Journal of Geophysical Research: Planets, 120, 689–724. <a href="https://doi.org/10.1002/2014JE004755" rel="noopener">doi.org/10.1002/2014JE004755</a></li><li>Williams, J. G., Turyshev, S. G., &amp; Boggs, D. H. (2014). The past and present Earth–Moon system: the speed of light stays steady. Planetary Science, 3, 2. <a href="https://doi.org/10.1186/s13535-014-0002-5" rel="noopener">doi.org/10.1186/s13535-014-0002-5</a></li><li>Stephenson, F. R., Morrison, L. V., &amp; Hohenkerk, C. Y. (2016). Measurement of the Earth's rotation: 720 BC to AD 2015. Proceedings of the Royal Society A, 472, 20160404. <a href="https://doi.org/10.1098/rspa.2016.0404" rel="noopener">doi.org/10.1098/rspa.2016.0404</a></li><li>Egbert, G. D., &amp; Ray, R. D. (2000). Significant dissipation of tidal energy in the deep ocean inferred from satellite altimeter data. Nature, 405, 775–778. <a href="https://doi.org/10.1038/35015531" rel="noopener">doi.org/10.1038/35015531</a></li><li>Garrick-Bethell, I., Perera, V., Nimmo, F., &amp; Zuber, M. T. (2014). The tidal–rotational shape of the Moon and evidence for polar wander. Nature, 512, 181–184. <a href="https://ui.adsabs.harvard.edu/abs/2014Natur.512..181G" rel="noopener">ui.adsabs.harvard.edu/abs/2014Natur.512..181G</a></li><li>Farhat, M., Auclair-Desrotour, P., Boué, G., &amp; Laskar, J. (2022). The resonant tidal evolution of the Earth–Moon distance. Astronomy &amp; Astrophysics, 665, L1. <a href="https://www.aanda.org/articles/aa/abs/2022/09/aa43445-22/aa43445-22.html" rel="noopener">www.aanda.org/articles/aa/abs/2022/09/aa43445-22/aa43445-22.html</a></li><li>Korenaga, J. (2023). Rapid solidification of Earth's magma ocean limits early lunar recession. Icarus, 400, 115564. <a href="https://doi.org/10.1016/j.icarus.2023.115564" rel="noopener">doi.org/10.1016/j.icarus.2023.115564</a></li><li>Farhat, M., Auclair-Desrotour, P., Boué, G., Lichtenberg, T., &amp; Laskar, J. (2025). Tides on lava worlds: Application to close-in exoplanets and the early Earth–Moon system. The Astrophysical Journal, 979, 133. <a href="https://arxiv.org/abs/2412.07285" rel="noopener">arxiv.org/abs/2412.07285</a></li><li>Zahnle, K. J., Lupu, R., Dobrovolskis, A., &amp; Sleep, N. H. (2015). The tethered Moon. Earth and Planetary Science Letters, 427, 74-82. <a href="https://doi.org/10.1016/j.epsl.2015.06.058" rel="noopener">doi.org/10.1016/j.epsl.2015.06.058</a></li><li>Leconte, J., Wu, H., Menou, K., &amp; Murray, N. (2015). Asynchronous rotation of Earth-mass planets in the habitable zone of lower-mass stars. Science, 347, 632–635. <a href="https://doi.org/10.1126/science.1258686" rel="noopener">doi.org/10.1126/science.1258686</a></li><li>Bills, B. G., Neumann, G. A., Smith, D. E., &amp; Zuber, M. T. (2005). Improved estimate of tidal dissipation within Mars from MOLA observations of the shadow of Phobos. Journal of Geophysical Research: Planets, 110, E07004. <a href="https://doi.org/10.1029/2004JE002376" rel="noopener">doi.org/10.1029/2004JE002376</a></li><li>NASA Science. Phobos (Mars moon) — overview page. <a href="https://science.nasa.gov/mars/moons/phobos/" rel="noopener">science.nasa.gov/mars/moons/phobos/</a></li><li>Jolley, M., Gugliotta, M., &amp; Green, J. A. M. (2026). Were there tides on ancient Mars? Journal of Geophysical Research: Planets, 131, e2025JE009292. <a href="https://doi.org/10.1029/2025JE009292" rel="noopener">doi.org/10.1029/2025JE009292</a></li><li>Li, J., Liu, H., Meng, X., Duan, D., Lu, H., Zhang, J., et al. (2025). Ancient ocean coastal deposits imaged on Mars. Proceedings of the National Academy of Sciences, 122(9), e2422213122. <a href="https://doi.org/10.1073/pnas.2422213122" rel="noopener">doi.org/10.1073/pnas.2422213122</a></li><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Vidal, J. &amp; Cébron, D. (2026). Did lunar tides sustain the early Earth's dynamo? Comptes Rendus. Géoscience, 358, 1–26. <a href="https://doi.org/10.5802/crgeos.324" rel="noopener">doi.org/10.5802/crgeos.324</a></li><li>Efroimsky, M. (2026). The demise of the synchronous moon that gave Mars its triaxiality. The role of solar tides and a palaeo ocean. arXiv:2604.10781. <a href="https://arxiv.org/abs/2604.10781" rel="noopener">arxiv.org/abs/2604.10781</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
