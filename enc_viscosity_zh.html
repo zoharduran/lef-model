@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>温度、黏度、时间 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.07：温度、黏度与时间——什么会流动，什么被保存下来，从月海岩浆到保存环形坑的外壳，以及为什么正面一直保持柔软。" name="description"/>
+<link href="https://lef-model.com/enc_viscosity_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_viscosity_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_en.html" hreflang="x-default" rel="alternate"/><meta content="64bdb3290035efa8" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.07</span> · <a href="LEF_enc_viscosity_ZH.pdf">PDF</a> · <a href="enc_viscosity_he.html" hreflang="he">עברית</a> · <a href="enc_viscosity_en.html" hreflang="en">English</a> · <a href="enc_viscosity_es.html" hreflang="es">Español</a> · <a href="enc_viscosity_ru.html" hreflang="ru">Русский</a> · <a href="enc_viscosity_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>温度、黏度、时间：什么会流动，什么被保存下来</h1>
+<p>基本概念条目 · B-1.07 · 依据论文3、5、6、7、8、11和13</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 温度、黏度、时间 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a>至<a href="enc_story_zh.html#c16">第8阶段（A-16）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>黏度是物质对流动的阻力。水的黏度很低，蜂蜜较高，而构成地球地幔的物质则极其巨大。在物理学中，黏度以帕斯卡·秒（Pa·s）为单位测量。这一性质极其强烈地依赖于温度：炽热的物质柔软而流动，而冰冷的物质坚硬而刚性。但黏度还取决于过程可用的时间：一种在我们看来完全是固态的物质，只要等得足够久，也会缓慢地流动。这三个变量——温度、黏度和时间——在LEF模型中决定了物质的哪一部分流动，哪一部分保持形状，以及哪些地貌被保存至今。</p>
+</section>
+<section><span class="lab">02 · 它如何起作用</span><h2>它如何起作用</h2>
+<p>自然界中的每一种物质都可以放在一个连续的黏度标尺上。标尺的底部是熔融、发光的物质，几秒钟之内就会流动。标尺往上是在几年、几千年或几百万年中流动的物质。而在顶端的是冰冷坚硬的物质，即使过了几百万年也不会移动。同一种物质可以沿着标尺移动：当它变热时，它沿标尺下降，变得流动而可移动；当它冷却时，它沿标尺上升，变得坚硬。因此，物理问题总是双重的：物质有多热，它有多少时间。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>月球玄武岩浆在其熔点附近（约1,200度），黏度只有约1 Pa·s——液态而流动，就像一种稀油（来自对阿波罗任务样品的测量）。</li>
+<li><strong>地球的地幔在流动：</strong>斯堪的纳维亚半岛和加拿大北部今天仍在上升，速率接近每年一厘米，而压在它们上面的厚冰盖已经融化约一万年了。根据这一抬升速率，计算出地球地幔的黏度：约10²¹ Pa·s（Haskell 1935；Peltier 1981）。</li>
+<li><strong>日常的标尺：</strong>水约10⁻³ Pa·s；蜂蜜约10 Pa·s；冰川冰约10¹³ Pa·s；地球上地幔10²⁰–10²¹ Pa·s；下地幔约10²² Pa·s；冰冷的外壳（岩石圈）10²³ Pa·s及以上。</li>
+<li>地幔温度升高约100度，其黏度大约降低十倍。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>黏度与温度和含水量密切相关；行星的地幔在长时期内缓慢流动；环形坑只有在刚性外壳中才能随时间保存下来；炽热的岩浆容易流动。</li>
+<li>黏度的物理学以及实验室和地球物理的测量值取自公认的文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，同样的黏度定律支配着建造的全过程——什么物质流入梨形体，哪些地貌保存在随天体上升的外壳上，月球的正面何时保持柔软，何时冻结。</li>
+<li>LEF的创新在于建立了模型完整的黏度标尺，其中正在发育的天体的每一个阶段和每一层都有明确的位置和清晰的物理意义。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 模型的黏度标尺</h3>
+<div class="tw"><table class="lab"><tr><th>什么</th><th>黏度（Pa·s）</th><th>它意味着什么</th></tr><tr><td>月海中的岩浆，接近熔化</td><td>约1</td><td>像稀油一样流动；这就是月海底面平滑的原因</td></tr><tr><td>释放时刻的接触层</td><td>10¹³–10¹⁷</td><td>释放需要250年到250万年</td></tr><tr><td>供给顶端的物质</td><td>约10¹⁹</td><td>容易流动；因摩擦损失的压力可以忽略</td></tr><tr><td>扁率衰减时的月球内部</td><td>10¹⁹–10²⁰或更低</td><td>接近部分熔融状态；形状在几百年内改变</td></tr><tr><td>附着阶段的月球内部</td><td>10²¹–10²²</td><td>在一千到一万年内调整其形状</td></tr><tr><td>外壳</td><td>10²³及以上</td><td>把一个100千米宽的环形坑保存1,000万年</td></tr></table></div>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 360"><line stroke="#ece7da" x1="53.9" x2="53.9" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="53.92857142857143" y="332">10⁻³</text><line stroke="#ece7da" x1="95.7" x2="95.7" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="95.71428571428571" y="332">10⁰</text><line stroke="#ece7da" x1="137.5" x2="137.5" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="137.5" y="332">10³</text><line stroke="#ece7da" x1="179.3" x2="179.3" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="179.28571428571428" y="332">10⁶</text><line stroke="#ece7da" x1="221.1" x2="221.1" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="221.07142857142858" y="332">10⁹</text><line stroke="#ece7da" x1="262.9" x2="262.9" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="262.85714285714283" y="332">10¹²</text><line stroke="#ece7da" x1="304.6" x2="304.6" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="304.64285714285717" y="332">10¹⁵</text><line stroke="#ece7da" x1="346.4" x2="346.4" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="346.42857142857144" y="332">10¹⁸</text><line stroke="#ece7da" x1="388.2" x2="388.2" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="388.2142857142857" y="332">10²¹</text><line stroke="#ece7da" x1="430.0" x2="430.0" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="430.0" y="332">10²⁴</text><circle cx="53.9" cy="37" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="42">水</text><circle cx="95.7" cy="67" fill="#b5562e" r="7"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="72">月海中的玄武岩浆</text><circle cx="109.6" cy="97" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="102">蜂蜜</text><circle cx="276.8" cy="127" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="132">冰川冰</text><rect fill="#b5562e" height="14" rx="7" width="55.7" x="276.8" y="150"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="162">释放时的接触层</text><circle cx="360.4" cy="187" fill="#b5562e" r="7"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="192">供给物质</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="360.4" y="210"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="222">月球内部（扁率衰减）</text><rect fill="#2a5d8f" height="14" rx="7" width="27.9" x="374.3" y="240"></rect><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="252">今天地球的地幔</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="388.2" y="270"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="282">月球内部（附着阶段）</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="416.1" y="300"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="312">外壳</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="235.0" y="352">黏度（Pa·s，对数刻度：每一刻度为1,000倍）</text></svg><figcaption>黏度标尺。蓝色——熟悉的物质和来自地球的测量；红色——模型的数值。从像稀油一样流动的月海岩浆，到几百万年都不移动的外壳——相差十亿亿倍。</figcaption></figure>
+<h3>2. 时间决定一种物质是"固体"还是"液体"</h3>
+<p>每一种物质对施加的力都有两种响应方式，取决于力作用多久：如果力作用的时间很短——物质表现得像弹性固体，会弹回原状；如果力持续得足够久——物质就会屈服并流动。区分固体行为和流动行为的时间取决于黏度：</p>
+<div class="tw"><table class="lab"><tr><th>黏度（Pa·s）</th><th>从固体转为流动所需的时间</th></tr><tr><td>10¹³</td><td>几分钟</td></tr><tr><td>10¹⁷</td><td>约两周</td></tr><tr><td>10¹⁹</td><td>约4.5年</td></tr><tr><td>10²¹</td><td>约450年</td></tr><tr><td>10²³</td><td>约45,000年</td></tr></table></div>
+<p>由此可见，即使是最坚硬、最刚性的外壳最终也会"流动"——但这只在几万年及更长的时间中才会发生。</p>
+<h3>3. 一个环形坑能保存多久</h3>
+<p>一个直径100千米的环形坑会缓慢下沉并变得模糊，其速率由物质的黏度和当地重力的强度决定：</p>
+<div class="tw"><table class="lab"><tr><th>黏度（Pa·s）</th><th>在今天的月球上</th><th>在梨形体顶端（重力更高）</th></tr><tr><td>10¹⁹</td><td>约4,000年</td><td>约800年</td></tr><tr><td>10²¹</td><td>约400,000年</td><td>约80,000年</td></tr><tr><td>10²³</td><td>约4,000万年</td><td>约800万年</td></tr></table></div>
+<p>这就是为什么随天体一同上升到梨形体顶端的外壳，黏度必定为10²³ Pa·s及以上——否则刻在上面的环形坑在上升途中就已经下沉并被抹去了。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><line stroke="#ece7da" x1="90.0" x2="90.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="90.0" y="278">10¹⁹</text><line stroke="#ece7da" x1="217.5" x2="217.5" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="217.5" y="278">10²⁰</text><line stroke="#ece7da" x1="345.0" x2="345.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="345.0" y="278">10²¹</text><line stroke="#ece7da" x1="472.5" x2="472.5" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="472.5" y="278">10²²</text><line stroke="#ece7da" x1="600.0" x2="600.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="600.0" y="278">10²³</text><line stroke="#ece7da" x1="90" x2="600" y1="260.0" y2="260.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="264.0">100年</text><line stroke="#ece7da" x1="90" x2="600" y1="221.7" y2="221.7"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="225.66666666666669">1,000年</text><line stroke="#ece7da" x1="90" x2="600" y1="183.3" y2="183.3"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="187.33333333333334">1万</text><line stroke="#ece7da" x1="90" x2="600" y1="145.0" y2="145.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="149.0">10万</text><line stroke="#ece7da" x1="90" x2="600" y1="106.7" y2="106.7"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="110.66666666666669">100万</text><line stroke="#ece7da" x1="90" x2="600" y1="68.3" y2="68.3"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="72.33333333333331">1,000万</text><line stroke="#ece7da" x1="90" x2="600" y1="30.0" y2="30.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="34.0">1亿</text><line stroke="#2a5d8f" stroke-width="2.5" x1="90.0" x2="600.0" y1="198.2" y2="44.9"></line><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="594.0" y="36.85774682525985">在今天的月球上</text><line stroke="#b5562e" stroke-width="2.5" x1="90.0" x2="600.0" y1="225.3" y2="72.0"></line><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="594.0" y="87.95707262887277">在梨形体顶端</text><line stroke="#1d2430" stroke-dasharray="5 4" x1="90" x2="600" y1="68.3" y2="68.3"></line><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="11.5" font-weight="700" text-anchor="start" x="96" y="62.333333333333314">上升的时间——至少1,000万年</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="345.0" y="300">外壳的黏度（Pa·s）</text></svg><figcaption>一个100千米宽的环形坑能保存多久，按外壳的黏度计（两个轴都是对数刻度）。只有黏度为10²³ Pa·s及以上的外壳，才能在至少持续1,000万年的上升中保存它。</figcaption></figure>
+<h3>4. 地球作为热源</h3>
+<p>在月球附着于梨形体的整个时间里，它的正面面对一个发光的地球——温度约2,000开尔文——它占据了月球天空的约五分之一。这一巨大的热辐射使正面的表面保持在约1,345开尔文（约1,070摄氏度）的温度，接近玄武岩的熔化温度：正面无法冻结，它的喷口保持敞开和活跃。而背面面对冰冷的太空，冻结了。就这样，温度决定了黏度，黏度又决定了哪些地貌会被保存下来：在背面——许多环形坑；在正面——平滑的月海。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 300"><defs><radialgradient id="eg"><stop offset="0" stop-color="#f6b26b"></stop><stop offset="1" stop-color="#c0392b"></stop></radialgradient></defs><circle cx="150" cy="150" fill="url(#eg)" r="110"></circle><text direction="ltr" fill="#fff" font-family="Heebo" font-size="14" font-weight="700" text-anchor="middle" x="150" y="145">地球</text><text direction="ltr" fill="#fff" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="150" y="165">约2,000 K</text><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="100" y2="120.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="130" y2="138.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="160" y2="156.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="190" y2="174.0"></line><path d="M480 70 A80 80 0 0 0 480 230 Z" fill="#e8743b"></path><path d="M480 70 A80 80 0 0 1 480 230 Z" fill="#9db7cf"></path><circle cx="480" cy="150" fill="none" r="80" stroke="#1d2430" stroke-width="2"></circle><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="145">正面</text><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="163">约1,345 K</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="518" y="145">背面</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="518" y="163">冻结</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="262">柔软：喷口敞开，月海平滑</text><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="560" y="262">坚硬：保存环形坑</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11.5" font-weight="400" text-anchor="middle" x="335" y="290">示意图：来自地球的热辐射使正面保持在接近熔化的温度</text></svg><figcaption>地球作为热源。在附着期间，来自约2,000 K地球的热辐射使月球正面保持在约1,345 K——接近熔点。正面保持柔软，喷口敞开；背面面对太空，冻结并保存了它的环形坑。</figcaption></figure>
+<h3>5. 柔软基底上的坚硬外壳</h3>
+<p>模型同时需要一个保存其上环形坑的坚硬外壳，以及它下方一个柔软的基底，使外壳能在其上沿梨形体向上滑动。使基底变软的是被困在物质中的水：它润滑了硅铝与硅镁之间的边界，并急剧降低了黏度。</p>
+<h3>6. 月海像湖一样冻结</h3>
+<p>在释放的那一刻，月海是发光的，黏度非常低——这就是为什么它们的底面是平滑的，就像冰冻湖面的表面。月海逐渐冷却和冻结，从外缘向内，经历了三个物理阶段：液态、半固态的糊状物和刚性固体。落在液态月海上的返回物质被它完全吞没；落在半固态糊状物上的物质在上面被抹开；而在月海固化之后落下的物质则在其中留下一个清晰的环形坑。随着月海富集铁，它的黏度上升，从中抛出的物质所到达的距离也变短了。</p>
+<h3>7. 重的天体缓慢下沉</h3>
+<p>柔软物质中的重天体以黏度所决定的速率向下沉。一个半径50千米的天体下沉300千米的距离：在10¹⁹ Pa·s的黏度下约需25万年；在10²¹ Pa·s下约需2,500万年；在10²² Pa·s下约需2.5亿年；在10²³ Pa·s下约需24亿年。在炽热的物质中，内部分异进行得很快；在冰冷的物质中，它几乎停止。</p>
+<h3>8. 诞生窗口</h3>
+<p>只有当年轻的行星炽热、黏度低、尚未完成其内部分异并且快速自转时，卫星才会诞生。当行星冷却、黏度上升、水从中逸出、物质分异成层时，机会之窗就关闭了。</p>
+<h3>9. 形状冻结</h3>
+<p>释放之后，月球逐渐冷却，其内部的黏度攀升到接近10²³ Pa·s。它的力学响应时间延长到几十万年，因此它的外部形状再也跟不上其自转的减慢——于是就地冻结了。这就是至今在月球上测得的化石隆起。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>物质在负荷下不再作为弹性固体响应、开始流动所需的时间（麦克斯韦时间——一个弛豫时间，而不是熔化时间；μ——剪切模量）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>M</mi></msub><mo>=</mo><mfrac><mi>η</mi><mi>μ</mi></mfrac><mspace width="2em"></mspace><mo stretchy="false">(</mo><mi>μ</mi><mo>≈</mo><mn>7</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>10</mn></msup><mtext> Pa</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau_M=\frac{\eta}{\mu}\qquad(\mu\approx7\times10^{10}\ \text{Pa})</annotation></semantics></math></span></div></div>
+<p>宽度为λ的凹陷的弛豫时间（ρ——密度，g——重力）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mtext> </mtext><mi>η</mi></mrow><mrow><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau\approx\frac{4\pi\,\eta}{\rho\,g\,\lambda}</annotation></semantics></math></span></div></div>
+<p>半径为r的致密天体的沉降速度（斯托克斯定律；Δρ——密度差）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><mtext> </mtext><mi>η</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v=\frac{2\,\Delta\rho\,g\,r^2}{9\,\eta}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li><strong>月海底面平滑，几乎没有大环形坑：</strong>当大部分返回物质落在它们上面时，它们是液态的。</li>
+<li><strong>背面布满环形坑：</strong>它很早就冻结了，保存了环形坑地貌。</li>
+<li><strong>月球的化石隆起：</strong>一个在月球内部冷却变硬时冻结的几何形状。</li>
+<li><strong>地球仍在流动：</strong>冰川融化地区陆地的持续抬升。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第0阶段（<a href="enc_story_zh.html#c6">A-06</a>）：一个炽热、柔软、混合良好的地球。第1–3阶段（<a href="enc_story_zh.html#c7">A-07</a>至<a href="enc_story_zh.html#c9">A-09</a>）：柔软的物质流入梨形体，坚硬的外壳随天体上升并保存环形坑。第4阶段：天体变扁和变圆——它的内部柔软到足以改变形状。第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：释放——接触层被拉伸并打开。释放之后：月海冻结，月球的形状冻结。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>在地球上形成的环形坑如何在上升中幸存：</strong>外壳足够刚硬。</li>
+<li><strong>为什么正面平滑而背面布满环形坑：</strong>来自地球的热辐射使正面保持柔软和液态。</li>
+<li><strong>月球如何改变形状而仍保留其环形坑：</strong>刚性外壳之下有一个柔软、可塑的内部。</li>
+<li><strong>为什么卫星诞生的机会之窗会打开和关闭：</strong>随着行星冷却和分异，黏度上升。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>分层：</strong>一个黏度很高的外壳位于较软的介质之上，使地表形状得以保存，同时内部运动得以发生。</li>
+<li><strong>区域之间的差异：</strong>受热更多或保持柔软更久的区域，保存的早期环形坑更少——正面相对于背面，前导相对于后随。</li>
+<li><strong>化石形状：</strong>当黏度上升得比力和自转的变化速率更快时，一个"冻结"的整体形状就被保存下来。</li>
+<li><strong>如何检验：</strong>一个热–力学联合模型；在高压高温下对含水硅酸盐的黏度测量；比较在不同时间冷却的区域中环形坑的深度和剖面。</li>
+<li><strong>什么会推翻它：</strong>如果结果表明不存在这样一个时间窗口：内部物质在移动，接触区保持柔软，而表面已经保存环形坑——三者同时成立。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己动手试一试</h2>
+<div class="callout"><span class="tag">实验框 · 冷蜂蜜和温蜂蜜</span><p>把两茶匙蜂蜜放进冰箱，另外两茶匙蜂蜜留在室温下的台面上。一小时后，同时倾斜四把勺子，测量蜂蜜从每把勺子上滴下所需的时间。冷蜂蜜的流动比温蜂蜜慢好几倍——完全相同的物质、相同的数量，只有温度不同。现在把一勺冷蜂蜜放在一个倾斜的盘子上，放一夜：早上你会发现冷蜂蜜也流动并铺开了。乍看之下是固态、几乎刚性的东西，最终也会流动——只要等得足够久。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>在论文3中确定，外壳必须具有10²³ Pa·s及以上的黏度才能保存环形坑，其下是一个炽热、可移动的内部。在论文5中计算出地球的热使正面保持在接近熔点，并确定喷口是一个由黏度差界定边界的流体区域——而不是一根固态的管子。在论文7中确定了释放前后月球内部的黏度值。2026年11月23日，所有数值被汇集到一个统一的标尺中，并加入了固体到流动转变时间和环形坑弛豫时间的计算。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>接近熔化的月球玄武岩浆</td><td>约1 Pa·s</td><td>阿波罗样品（论文5 G.3）</td></tr><tr><td>供给顶端的物质</td><td>约10¹⁹ Pa·s</td><td>论文3 §A.13</td></tr><tr><td>附着阶段的月球内部</td><td>10²¹–10²² Pa·s</td><td>论文7 C.7</td></tr><tr><td>外壳</td><td>10²³ Pa·s及以上</td><td>论文3 §B.3</td></tr><tr><td>今天地球地幔的黏度</td><td>约10²¹ Pa·s</td><td>Haskell 1935；Peltier 1981</td></tr><tr><td>附着期间正面的表面</td><td>约1,345 K</td><td>论文5 H.4</td></tr><tr><td>10²³外壳中的100千米环形坑</td><td>保存约800万–4,000万年</td><td>计算，2026年11月23日</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c6">A-06</a> · 第0阶段；<a href="enc_story_zh.html#c7">A-07</a> · 第1阶段；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_hotfast_zh.html">B-1.01 · 炽热、柔软、快速自转的地球</a> · <a href="enc_foam_zh.html">B-1.03 · 泡沫化岩浆</a> · <a href="enc_feedrate_zh.html">B-1.05 · 供给速率</a> · <a href="enc_thermalq_zh.html">B-1.06 · 热历史与Q值</a> · <a href="enc_corotation_en.html">B-2.02 · 共转线</a>。</li>
+<li><strong>检验：</strong>一个热与流动的联合解——同时存在柔软界面之上的坚硬外壳；高压下湿物质的黏度测量。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>"抬升的力"一章到此结束。下一章讨论共转线与收支——天体被释放的地方，以及它带走了多少角动量——<a href="enc_darwingap_en.html">B-2.01 · 达尔文的速度差</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_viscosity_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper05_zh.html">论文5 · 月海</a></li><li><a href="paper06_zh.html">论文6 · 撞击坑</a></li><li><a href="paper07_zh.html">论文7 · 两极</a></li><li><a href="paper08_zh.html">论文8 · 南极–艾特肯</a></li><li><a href="paper11_zh.html">论文11 · 卫星的诞生</a></li><li><a href="paper13_zh.html">论文13 · 要求</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Haskell, N. A. (1935). The motion of a viscous fluid under a surface load. Physics, 6, 265–269. <a href="https://doi.org/10.1063/1.1745329" rel="noopener">doi.org/10.1063/1.1745329</a></li><li>Peltier, W. R. (1981). Ice age geodynamics. Annual Review of Earth and Planetary Sciences, 9, 199–225. <a href="https://doi.org/10.1146/annurev.ea.09.050181.001215" rel="noopener">doi.org/10.1146/annurev.ea.09.050181.001215</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算，2026年11月23日"的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
