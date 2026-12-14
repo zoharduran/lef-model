@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>致密质量 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.4.04：SPA之下有一个至少2.18 × 10¹⁸千克的质量过剩，是分散的，位于月海区域的南侧。在这个模型中，它是来自地球的铁，在其他物质于热中离开时在原地富集，并冻结下来——SPA不是一个活跃的月海，所以没有下沉的机制。" name="description"/>
+<link href="https://lef-model.com/enc_spamass_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_spamass_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spamass_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spamass_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spamass_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spamass_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spamass_en.html" hreflang="x-default" rel="alternate"/><meta content="317408bfe061e86c" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.4.04</span> · <a href="LEF_enc_spamass_ZH.pdf">PDF</a> · <a href="enc_spamass_he.html" hreflang="he">עברית</a> · <a href="enc_spamass_en.html" hreflang="en">English</a> · <a href="enc_spamass_es.html" hreflang="es">Español</a> · <a href="enc_spamass_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · SPA盆地</p>
+<h1>致密质量：在原地富集的铁</h1>
+<p>谜题条目 · C-1.4.04 · 依据论文8以及10月16日和10月17日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.4 SPA盆地 → 致密质量 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a>至<a href="enc_story_zh.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>在SPA之下，月球的月幔中有一个质量过剩。在一个广阔的区域中，有密度高于其周围的物质。它的效应在重力场中清晰可见，尽管物质本身隐藏在深处。</p>
+<p>问题是什么造成了这一过剩：致密物质是什么，它如何到达它所在的范围，以及它是如何长期保存在那里的。在这些问题之上又加上一个空间问题：为什么质量过剩的中心位于SPA中央区域的南部，与环形坑稀少的焦点相距甚远？</p>
+<p>在LEF模型中，致密质量是铁在原地富集的结果。含铁物质在月球构建期间来自地球。对跖加热改变了SPA之下的物质；一些组分离开了它，剩余物质中铁的份额上升了。构成深部质量的铁留在它富集的范围中，冷却固定了它的分布。</p>
+<p>在深部富集之外，模型还包括SPA中心局部突破的可能性。在这一情景中，部分深部物质升到地表，向西和西-西北方流动。因此需要区分留在SPA南部深处的铁与随流动物质流出的铁。这两部分都必须纳入同一个历史和同一个物质平衡中。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<p>质量过剩与深度</p>
+<p>把GRAIL重力数据与LOLA地形结合，在一次地球物理反演中得出SPA之下月幔中至少2.18 × 10¹⁸千克的质量过剩。这是相对于其周围参考物质的过剩。这个数字不是铁的总质量，也不是异常之内所有物质的质量。</p>
+<p>首选的模型允许异常延伸到300千米以上的深度。这个数字描述的是它向内延伸的深度。它不是一个平均深度，也不意味着质量的上缘始于那个深度。密度随深度的分布不能由轨道数据唯一确定。关于重力与深部结构的研究，2019年。</p>
+<p>GRAIL测量重力场，LOLA测量高度。深处的密度图是在关于月球结构的明确假定下，对两者的联合解释中得出的。因此必须区分测量和由其计算出的内部结构。</p>
+<p>地图的颜色也需要识别。重力图、重力梯度图、磁图和地表照片显示的是不同的量。在给一个有颜色的区域赋予意义之前，必须读懂图例、单位、符号和处理方法。例如，在某个GRAIL产品中，红色和蓝色都标出强梯度；在另一个重力产品中，它们标出过剩和亏缺。不应把图例从一张地图搬到另一张地图上。梯度图；重力图。</p>
+<p>质量过剩中心的三种定义</p>
+<p>论文8的工作材料保留了三个参考点。这是一个异常，其中心有三种定义。地图上的三个标记不是三个分开的质量：</p>
+<div class="tw"><table class="lab"><tr><th>中心的定义</th><th>位置</th><th>与穹顶中心的关系</th></tr><tr><td>重力研究中发表的近似中心</td><td>南纬62°，东经200°</td><td>10.7°——326千米——在穹顶中心以南</td></tr><tr><td>论文8处理的原始模型图的峰值</td><td>南纬65.2°，东经191.9°</td><td>14.0°——425千米——在穹顶中心以南</td></tr><tr><td>过剩超过峰值一半的区域的形心</td><td>南纬61.6°，东经203.2°</td><td>在论文8所定义的月海区域的南部</td></tr></table></div>
+<p>第一个中心描述异常的近似位置。峰值标出地图值最大的地方。半峰值区域的形心描述一个选定范围的平均位置。一致的使用要求在每次比较中说明所核查的是哪个点。</p>
+<p>为了准确呈现，需要一张使用单一坐标系的地图：三个点标在异常本身的边界上，旁边是穹顶、环形坑稀少焦点和参考圆。在每个点周围画一个圆可以说明距离；它并不能取代计算出的质量边界线。</p>
+<p>面积以及与月海区域的联系</p>
+<p>按照信中给出的论文8的处理，异常超过其峰值一半的面积约为444,500平方千米。这一面积相当于一个在月球表面上半径约377千米——12.4°——的球冠。范围在南纬50°与南纬73.5°之间延伸。等效半径是描述面积的一种方式；它并不确立真实的边界是圆形的。</p>
+<p>在系列中，中央月海区域被定义为围绕穹顶中心（南纬51.4°、东经196.8°）半径15°的圆。质量中心的所有三种定义都位于圆内，在其南侧。不应由此推断异常的整个区域都包含在这个圆中。</p>
+<p>在最近的讨论中确定的环形坑稀少焦点是南纬45.4°、东经197.9°。质量异常的已发表中心位于其以南约500千米。因此环形坑稀少焦点与质量过剩的中心不是同一个点。关于环形坑焦点的完整讨论见C-1.4.01。</p>
+<p>面积、峰值和半峰值形心的数据在这里作为信中提供的系列计算给出。它们并不作为本条目中对重力网格的新计算来呈现。</p>
+<p>"一个分散的质量"是什么意思</p>
+<p>反演图描述的是一个广阔的异常。它不是铁颗粒的照片，本身也不能确定物质在小尺度上的形态。模型对分散在月幔物质中的铁的描述必须与这个广阔的异常相符。</p>
+<p>假定密度差约为4,800 kg/m³，质量过剩相当于一个直径约95千米的金属球所造成的过剩。这是对过剩量的一种算术表示。它不是所发现的质量的形状。在文献中，源自撞击体的金属的情景也包括金属在月幔中的分散。重力研究，2019年。</p>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：在原地富集的物质</h2>
+<p>一个容器中盛着液体和溶解物的混合物。一部分液体离开了，剩下的物质变得更浓。要提高混合物中某一组分的相对份额，并不需要再加入更多：可以除去一些其他组分。</p>
+<p>这是模型中局部富集的意象。铁已经在所讨论的范围中；加热改变了它周围的物质。当混合物的成分改变时，铁就成了它更大的一部分。</p>
+<p>这个意象有一个明确的界限：更高的铁浓度本身并不是更高密度的证明。如果物质离开，总质量就减少。要得到密度的过剩，还必须计算剩余的体积、空隙的闭合、成分的变化以及进入或离开的物质。这是解释的一项核心要求。</p>
+</section>
+<section><span class="lab">04 · 其他解释与LEF</span><h2>其他解释与LEF的解释</h2>
+<p>公认研究中讨论的解释</p>
+<p>重力研究讨论了异常来源的两种可能性：来自撞击体核心、在月幔中分散的金属；或者岩浆洋结晶晚期阶段留下的富氧化物物质。在第二种可能性中，需要一个理由说明物质为何恰恰集中在SPA之下。质量过剩的成分并没有被重力直接识别。重力研究，2019年。</p>
+<p>LEF的解释</p>
+<p>在模型中，铁的来源是地球。铁作为构建月球的物质的一部分到达，后来在对跖加热和成分变化之后在局部范围中富集。致密质量在其分布被固定的地方保存下来。中心的突破以及部分物质向西和西-西北方的逸出，是这一序列中的进一步可能性。</p>
+<p>什么依据以前的工作，什么是这里提出的</p>
+<p>重力数据、地球物理反演以及其中讨论的可能性来自已发表的研究。环形坑图、穹顶与质量之间的联系取自系列的工作。</p>
+<p>本条目提出的新意是：在一个对跖加热系统内，对来自地球源头的局部富集的解释，并区分被保存的深部部分与在流动中离开的部分。要求是从这一解释中推导出数据所要求的质量、密度、深度、范围和偏南的位置。</p>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 铁来自地球</h3>
+<p>在LEF模型中，构建月球的物质通过附着结构来自地球。内部供给把含铁物质带入正在形成的天体的内部，包括SPA之下的区域。与这一供给并行，外部的硅铝层参与构建外壳。内部物质和外层的角色在机制论文中讨论。</p>
+<p class="chk">在模型的描述中，在所讨论的供给阶段，所有地球物质分离成不同的储库尚未完成。铁是被输送物质的一部分。在模型中，月核的铁也属于地球来源，但月核和SPA之下的质量是不同的储库。</p>
+<p>模型把内部混合、水的存在和快速自转列为伴随供给和分异的条件。它们对铁保持分散多久的贡献是一项计算要求。在模型的发展过程中也提出过铁分布的初始不均匀性；在没有推导出其分布之前，不应用它来事先确定偏南质量的位置。</p>
+<p>这里需要区分"核"这个词。月核是天体中心的一个内部区域。环形坑讨论中SPA的核心是地图上所考察的中央区域。偏南的质量过剩是月幔中的一个异常。这三个术语不是同一个结构的名称。</p>
+<p>"留在原地"也需要定义：它指的是月球内部富集和保存的阶段。物质早先已经从地球移到了月球。后来，它可以在天体形状改变期间随月幔一起移动，而不与月幔分离、作为一个独立的重物体下沉。</p>
+<h3>2. 来自下方的加热和中心可能的突破</h3>
+<p>SPA是喷口对面和接触点对面对跖加热的产物。热量从内部向上来到区域的底部。模型的问题是加热到达了多高，它改变了哪些物质，以及在哪里物质有可能通向地表。</p>
+<p>在模型中，该区域在月球构建期间就已受到内部系统的影响。加热随着天体的发育和形状的改变而继续。燃烧器的意象描述了热供给的焦点和方向。为了计算，需要一条确定的能量和物质传递路径，包括与月核和附着结构的关系。</p>
+<p>对加热的响应也取决于其上的物质和结构。东北方的厚月壳和朝南-西南方较薄的月壳响应不同。按照模型，加热在薄的一侧影响了更大的区域。这在热量到达的地方与它所影响区域的形状之间造成了区别。这一区别的细节见C-1.4.01和C-1.4.16。</p>
+<p>在同一模型序列中，热量把月幔向上抬升，对热敏感的月壳滑向两侧。加热之前已有的厚度差异和加热之后厚度的减少是要重建的两个阶段。冷却时物质收缩，深处的空隙闭合；中央区域接收了最强的加热。最新的解释还区分了中心的月幔物质与其周围混有月壳的物质。这些过程在凹陷和穹顶中的作用在C-1.4.16中讨论。这里必须说明它们如何影响体积和密度，而不把区域的收缩变成铁体的下沉。</p>
+<p>必须区分三种运动：体积变化之后表面的降低；在月球形状改变期间整个范围随月幔一起的移动；以及致密物质相对于其周围物质分离并下沉。原地富集的条件排除了第三种运动作为形成质量的机制。它并不消除计算前两种的必要。一个低的最终高度本身也不能说明那个地方下降了多少：需要一个参考面以及对初始高度的重建。</p>
+<p>在重建月壳厚度时，必须把古老的外壳、加在其上的返回物质层、被推开的物质以及冷却时的体积变化分开。后来的层改变了起伏以及对估计厚度的解释。因此，不应把现在的厚度图当作古老拉伸的直接图来阅读。重物质的存在本身也不是拉伸的证据。</p>
+<p>模型还区分了深处空隙的闭合与气体逸出时地表附近空隙的形成。体积平衡必须按各自的条件包括这两个范围，而不是把同样的孔隙度变化归于整个柱体。</p>
+<p>最新的立场允许SPA中心的局部突破。在这一情景中，深部物质升起，向西和西-西北方流动。局部突破并不要求整个盆地被月海物质填满：流出的物质可以离开突破区域，沿流动方向扩展。</p>
+<p>这一可能性符合一个中央月海的早期想法，其活动和边界在区域性加热下发生了变化。然而，把早期月海与现在讨论的突破等同起来，需要一个明确的决定。论文8中给出的整个SPA中约4%月海面积的数字，针对的是整个大盆地。它本身并不能衡量逸出的份额或中心活动的范围。</p>
+<h3>3. 局部富集与铁的两部分</h3>
+<p>长时间的加热改变了当地物质的成分。在模型中，一些组分离开了这一范围，而构成致密质量的铁留在其中。这一提议包括挥发物、中等挥发性组分乃至某些金属组分的逸出，取决于它们在加热条件下的行为。这使加热的强度和持续时间具有超出水和最易挥发组分逸出的意义。需要说明这些组分及其逸出路径；"轻物质"这一标签不足以确定离开的是什么。</p>
+<p>离开局部范围可以是转移到月球内的另一个范围。从月球损失到太空还需要一条通向地表的路径以及允许逸出的条件。这是物质平衡中的两个不同的项。熔化、分离进入熔融物和蒸发不是同一个操作。</p>
+<p>当局部逸出改变了组分之间的比例时，残余物中铁的份额就上升了。要把这转换为所需的质量过剩，必须计算体积和成分变化之后残余物的密度。按照模型，富集在当地物质中仍然是广泛的。</p>
+<p>如果中心的突破发生了，必须区分两个部分：</p>
+<div class="tw"><table class="lab"><tr><th>铁的部分</th><th>它在情景中的作用</th><th>计算要求</th></tr><tr><td>留在深处的铁</td><td>构成SPA南部的局部富集</td><td>质量、化学状态、分布、密度以及原地保存</td></tr><tr><td>随流动离开的铁</td><td>随升起并向西和西-西北方扩展的物质一起被带走</td><td>来源、数量、路径、流动持续时间和凝固地点</td></tr></table></div>
+<p>这一划分并不事先确定哪一部分更大。它也不把重力质量过剩等同于铁的质量。一个闭合的平衡必须表明，开始时范围中有多少铁，加入了多少，留下了多少，离开了多少。</p>
+<p>在流动情景中，富含钾和钍的物质在最新的立场中被描述为源自月幔的物质。含铁物质可以加入其中。它们在一次物质运动中的共同来源，并不要求所有元素事先都在同一种化合物或同一个储库中。</p>
+<p>与西北带的联系要对照成分图来考察。在最近的讨论中，给出了内部约466、外部约564的K/Th，以及拟合K ≈ 346·Th + 154，r = 0.75。讨论确定，仅凭比值的差异并不能显示地表的钾亏缺。薄覆盖层情景增加了暴露的物质与在覆盖之下被保存的物质之间的区分；它需要对厚度、封闭和时间进行核查。细节属于C-1.4.17。</p>
+<h3>4. 广泛的分散与深处的保存</h3>
+<p>模型中的致密质量描述的是一个广阔的富铁物质范围。铁不需要聚合成一个单一的金属体就能造成密度过剩。计算必须确定它以什么形态存在：在矿物之内、作为分散的金属、在其他化合物中，或者这些的一个确定组合。</p>
+<p>构成异常的铁的下沉不作为其形成的机制。按照模型，这是质量历史中的一个条件。富集形成于物质已经所在的范围中，并相对于其周围被保存下来。</p>
+<p>这一条件要求一个限制重力分离的加热、黏度和冷却历史。必须计算物质保持可移动多久、致密区域的大小是多少，以及它们的运动在什么阶段变得足够小以保存分布。同一历史必须允许成分的变化和可能的突破，同时保存深部的部分。</p>
+<p>在模型中，冷却固定了富集。富集被固定这一说法是对所需结果的描述。计算保存的持续时间是证明机制的一部分。</p>
+<h3>5. 为什么质量在南方</h3>
+<p>与中央月海区域相比，异常的等面积半径12.4°接近15°的工作半径。质量中心位于南侧；相对于穹顶中心给出的偏移为10.7°–14.0°。</p>
+<p>按照模型，含铁物质位于区域的底部，深部富集在原地形成。这定义了它形成的方式。仍然需要解释的是，为什么最终的富集恰恰在南方很大，而加热焦点却被确认为其北方的环形坑最小值。</p>
+<p>厚月壳与薄月壳之间的区分在模型中解释了热量对表面的不均匀效应以及盆地的形状。要让它也解释质量，就必须说明它如何改变深处的化学收支和密度。仅仅方向上的匹配并不能提供这一计算。</p>
+<p>工作表述中记录了质量与薄月壳和低地特征之间约230千米的接近。在把它用作证据之前，必须确定比较的是哪些点或范围。必须区分薄区的中心、局部厚度最小值、阿波罗区域的最小值和地形低点。这一区分的精确性也属于C-1.4.03。</p>
+<p>向西北的上层流动增加了一个约束：计算必须在部分物质向另一个方向离开的同时，使过剩留在南方。为铁的平衡选择两个分支定义了问题；它们之间的定量分配必须解释地图。</p>
+<h3>6. 核查过并被排除的</h3>
+<p>潮汐作为偏南偏移的解释。在系列的工作材料中，核查了附着期间的拉力把质量移到其位置的可能性。所描述的核查给出了一个向北的方向，与所需的方向相反。这一可能性被从当前的解释中移除。这一决定属于所核查的几何；计算和随附轴的定义需要保留。</p>
+<p>共同变圆作为深处与表面之间差距的解释。一个把深部物质及其上方区域一起带动的形状改变，本身并不在它们之间造成分离。因此，一般的变圆在这里不被用作使铁相对于其周围向南移动的机制。</p>
+<p>当携带磁化的物质移动时仍然保留的磁性。在讨论中，放弃了一个固定的磁中心和一个离它而去的盆地这一简单描述。按照所选择的方向，必须考察释放之前上层物质的流动。释放之后盆地形状的改变是一个单独的过程。这一区分防止把盆地的移动用作既解释深部质量又解释磁弧的现成解释。</p>
+<p>把所有中心等同为一个点。在最近的讨论中，加热焦点与环形坑最小值联系起来。形状中心、穹顶中心、薄月壳中心和质量中心作为分开的点保留。即使在确定了加热焦点之后，偏南的质量仍需要一个解释。</p>
+<h3>7. 下沉在哪里讨论，这里需要什么</h3>
+<p>一般物理。密度差可以驱动致密物质在一个允许变形和流动的介质中运动。这种运动并不需要一个始于地表月海的循环。保存的能力取决于物质的结构、它的黏度、扰动的大小和持续时间。重力研究本身就用异常保存的持续时间来约束月幔的行为。重力研究，2019年。</p>
+<p>模型中的区分。在对活跃月海的描述中，讨论了一个物质升起、流出、部分又返回内部的系统。在模型中，SPA与来自地球深处及其中央区域的物质相联系。莫斯科海与更外层的层相联系。这一来源上的区分并不确立所有深部物质都来自一个金属核。完整的比较属于月海和质量瘤条目。</p>
+<p>在SPA，当前的解释要求深部部分的局部富集及其保存。局部突破并不要求盆地之下所有物质的下沉循环。然而，没有这样的循环并不证明物质不能在重力下下沉。必须表明留下的铁在模型的条件下确实被保存了下来。</p>
+<h3>8. 流出的物质与月海周围的痕迹</h3>
+<p>在深部质量之外，模型还有一个关于物质在表面上散布的解释。从月海流出的物质以流动和碎块的形式扩展，并把源自月海的组分加到其周围。模型把月海附近散布的物质归于月海本身这一源头。这是一个要通过成分、年龄、空间连续性和层厚来检验的源头假定。核查必须把月海的贡献与背景物质和其他来源区分开。它也与识别深处质量过剩的来源是分开的。</p>
+<p>一个晚期环形坑可以改变这幅图景。当物质着陆时，能量被传递给地面及其上的月海物质层。富集层的物质被推开并抛到坑缘和周围，而坑底暴露出铁和钛较贫的基底物质。这在模型中给出一个相对于其周围较贫的坑底，以及早先接收了来自月海的碎块、又接收了环形坑形成时抛出物质的周围。环形坑周围的散布方向和从月海到达的方向是必须分别制图的两件事。富集层的移动需要对挖掘和抛射进行计算；仅元素的重量并不是把它们推向外面的机制。</p>
+<p>由此得出一个预测：月海物质的贡献，尤其是它对铁和钛的贡献，应当在远离月海的环中减少。必须把坑底、坑缘、被抛出的物质和背景周围分开，还要核查方向之间的差异。一条向西-西北方的连续流动和落在一个源头周围的碎块不一定留下同样的剖面。这项核查属于流出的部分和月海条目；它不是对深部质量剖面的直接预测。</p>
+<p>一个月海是否贫铁的问题需要两个分开的比较：与其紧邻周围的比较，以及与被选为背景的平原的比较。钛也是如此。每种元素分别测量，然后核查结论是否组合成同一个历史。坑底的相对过量也可能因为用于比较的平原贫乏而产生，因此必须说明两个区域的成分。在与钍的比较中，还需要按初始丰度进行归一化，并澄清携带每种元素的矿物和熔融物。</p>
+<p>在模型对供给的描述中，接触区保持可流动的时间更长，因此那里更多的组分可以从所考察的物质中逸出。在接触区以外，物质较早硬化。除了可流动的持续时间，还提出了供给成分上的差异：随着地球中分异的进行，接触区和供给路径中段是富含重组分的物质，远端是较贫的物质。这一差异必须放在一条时间线上，并确定它所适用的区域。关于一个远处的贫源头的论断和关于SPA铁的深部源头的论断需要一个联合的平衡；两者都不应不加区分地应用于整个背面。</p>
+<p>在同一讨论中，提出了接触区中钛的向内移动，规模小于钍，并说一个富钛的背景可以减小坑底与平原之间的差异。这是一个需要定义的组分：熔融物的转移、矿物的移动和重力分离不是同一个过程。不应把这一一般性描述照搬到SPA质量上，用来带回已被取代的下沉机制。</p>
+<p>环形坑记录的损失也有两种不同的方式。在一个活跃的月海中，在炽热时期着陆的物质可能熔化、分散并与月海物质融为一体。在这一描述中，没有一个必须埋在每个地点之下的完整物体；可以留下残余。相反，在一个受热的平原上，可以留下一个坑缘失去了高度和锐度的环形坑。模型把一些大环形坑的消失与月海的早期活动联系起来，把其他环形坑的保存与后来的硬化联系起来。仅凭大小并不能确定形成的时间，因此需要尽可能进行独立的定年。</p>
+<p>模型把一些缺失的坑缘归于平原的热量对其暴露部分的效应。在这一解读中，加热也改变了坑缘高而尖锐的部分。在对环形坑充填的核查中，坑底的抬升减小了坑缘相对于坑底的高度，即使坑缘本身的高度没有改变；充填之上的中央峰可以保持暴露。观测上的区分需要绝对高度、坑底高度、中央峰形状和年龄关系。没有任何单一迹象能单独在这些过程之间作出判定。大型地点虹湾对样本影响的问题仍有待在月海条目中核查。</p>
+<p>过程中的考量</p>
+<p>对质量的解释中改变了什么</p>
+<p>在早期阶段，曾提议在东北方的厚范围中、在15°圆内的右侧新月形中寻找质量。这是在地图澄清之前的一个位置假说。后来给出的三种中心定义把异常放在南方。剩下的问题是富集如何在那里形成。</p>
+<p>2026年10月4日建立了一个不同的解释：物质在一个大范围内被推向地表，后来下沉并朝月核分异。部分物质彼此靠近的可能性被保留。介质的冷却和硬化是为了解释为什么运动停止在某一深度。从区域与异常在大小上的相似，提出了质量在中心形成、在下降时向南迁移。还提到了一条穿过较软物质的路径，但没有给出路径和力场的细节。</p>
+<p>这一序列在最新的立场中被取代了：原地富集，质量没有下沉。冷却仍是保存机制的一部分；单一质量的上升、随后的下降和向南迁移不再被用来解释它的深度和位置。范围上的相似并不证明一个共同的初始中心。月核活动的消退改变了热和可移动性的条件；它并不取消重力。</p>
+<p>加热、地面的降低与氧</p>
+<p>在9月30日的描述中，提出了冷却之后的普遍降低：低的区域降到先前的高度以下，高的区域降得很多。同一天还说加热从各个方向是相等的，厚的物质比薄的物质下降得更多。关于柱体厚度重要性的认识被保留为体积平衡中一个有待核查的因素。均等加热的描述不是后来关于中央加热焦点和空间上不同响应的定义。必须澄清旧的描述指的是输入的能量、温度、加热持续时间还是另一个层；不加这种区分就不应把这些描述合并。</p>
+<p class="chk">在早期关于氧的解释中，长时间的加热、气体逸出和蒸发与含氧组分向其他范围的转移联系起来。还提出过一个在下沉之前漂浮在中心、吸收氧并在下降时把它带下去的物体，而中央区域保持贫氧；随着冷却，后来的吸收停止了。带着下沉物体的输送路径随下沉机制一起被取代了。剩下的问题是加热和冷却如何决定了氧的分布和铁的化学状态。</p>
+<p>要完成解释，需要一个反应和输送的平衡：氧在哪些化合物中，什么以气体或熔融物的形式离开，什么移到了另一个范围，什么仍结合在物质中。加热本身并不会使氧原子消失。物质对氧的吸收改变的是其化学键的形式。空隙中的气体也不要求存在自由空气或一定量的分子氧。压力条件和逸出路径需要出现在计算中。</p>
+<p>突破、流动与磁性</p>
+<p>在讨论开始时，SPA被描述为一个效应留在地表之下的加热区域。与此同时出现了一个古老中央月海的可能性，它是活跃的，挤出了物质，其边界随着加热的持续而改变。两种描述都试图区分整个受热盆地与其中心的局部活动。</p>
+<p>在2026年12月7日的讨论中，重新考察了加热到达地表的可能性。那天后来的决定允许中心的突破以及向西和西-西北方的流动。这一可能性取代了对任何突破的全盘否定。它仍是一个有待核查的情景，与讨论中赋予它的地位一致。</p>
+<p>在关于流动方向的讨论中，选择了与附着期间天体自转的联系。所提出的方向结合了向赤道的运动和向西的偏转。这样的机制需要重建天体的形状、它的轴、它的自转速率以及它的非平衡状态。今天地图上的一个方向不能替代这一重建。这一课题在C-1.4.15中讨论。</p>
+<p>新月形与磁性之间的联系自始至终是一个成分和输送的问题。10月曾提出携带磁化的物质被推到新月形，在那个阶段，它作为铁的身份被否定了，但没有对其成分作出决定。后来的立场允许流动中有含铁物质。不应由此推断所有的铁都是磁化的载体，或者化学新月形与磁弧重合。在混合完成之前的冷却可以保存范围之间的差异；这是一项检验要求，而不是对特定载体的识别。</p>
+<p>天体的形状、它的取向与两极</p>
+<p>天体的变圆被分为两个阶段：附着期间的变圆，同时保持扁平；以及释放之后变平的松弛。所讨论的流动属于附着时期。释放之后距离和形状的变化属于几何发展。被保存的质量可以与其周围一起参与总体变形。</p>
+<p>在一个单独的讨论中，天体取向的变直被解释为从附着中释放的结果：天体可以继续面向地球，而不必保持向后弯曲，也不必受地球自转速率的约束。这一描述涉及天体的取向。变圆涉及它的形状。给出的例子——地球每自转一圈月球自转半圈，后来地球每自转三圈月球自转一圈——是讨论中的一个说明，而不是一系列计算出的轨道状态。在用它们重建SPA之前，必须定义参考系。</p>
+<p>在轴的问题中，还提出了梨形体的质量——被描述为相当于许多个月球质量——使一根轴倾斜的可能性。这一假说需要质量分布、力矩和角动量平衡。整个天体取向的改变并不是深部质量与其上方表面之间分离的现成解释。</p>
+<p>关于两极的讨论区分了表面上印记的几何拥挤与物质的输送。还提出了扁平极点区域中更强的重力有助于会聚的可能性。为此，必须计算有效重力的方向以及沿表面的力；仅重力的大小并不能确定流向极点的流动。</p>
+<p>11月提出了一个进一步的物质循环：在扩展阶段，内部物质升起，供给从两极向赤道的运动；在回到球形时，重物质向内移动，并驱动其上的外壳朝向两极。这一情景附带了一个在顶峰阶段两极富集重组分的预测。仍需澄清的是，这一物质循环是与最新的几何解释并存，还是被它取代了，以及接收深部物质的薄层的厚度会怎样。在本条目中，它不被用作SPA质量下沉的替代路径。决定属于C-1.4.15和机制章节。</p>
+<p>在模型的描述中，形成SPA印记的加热活动随着供给的结束和变平的松弛而消退。炽热的内部此后可以继续冷却。关于月海的讨论区分了邻近月海的封闭，以及侧面和远处月海在月球内部压力下可能的残余活动。因此，热供给的持续时间、每个喷口活动的持续时间和冷却的持续时间是要分别确定的不同时间。</p>
+</section>
+<section><span class="lab">06 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>质量过剩</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><msub><mo>∫</mo><mi>V</mi></msub><mrow><mo fence="true">[</mo><mi>ρ</mi><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">(</mo><mi mathvariant="bold">x</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mtext> </mtext><mi>d</mi><mi>V</mi></mrow><annotation encoding="application/x-tex">M_{\mathrm{excess}}=\int_V\left[\rho(\mathbf{x})-\rho_{\mathrm{ref}}(\mathbf{x})\right]\,dV</annotation></semantics></math></span></div></div>
+<p>浓度与密度</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>M</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi></mrow></msub><msub><mi>M</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">X_{\mathrm{Fe}}=\frac{M_{\mathrm{Fe}}}{M_{\mathrm{total}}}</annotation></semantics></math></span></div></div>
+<p></p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>M</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><msub><mi>V</mi><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{final}}=\frac{M_{\mathrm{final}}}{V_{\mathrm{final}}}</annotation></semantics></math></span></div></div>
+<p>铁的平衡</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi><mo separator="true">,</mo><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi><mo separator="true">,</mo><mi mathvariant="normal">s</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi><mo separator="true">,</mo><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><msub><mi>M</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">e</mi><mo separator="true">,</mo><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">M_{\mathrm{Fe,initial}}+M_{\mathrm{Fe,supplied}} =M_{\mathrm{Fe,retained}}+M_{\mathrm{Fe,exported}}</annotation></semantics></math></span></div></div>
+<p>以黏性介质中的球体为例的下沉速度</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><mi>η</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v=\frac{2\,\Delta\rho\,g\,r^2}{9\eta}</annotation></semantics></math></span></div></div>
+<p></p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><mi>L</mi><mi>v</mi></mfrac></mrow><annotation encoding="application/x-tex">t=\frac{L}{v}</annotation></semantics></math></span></div></div>
+<p>质量过剩的等效直径</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>2</mn><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mn>3</mn><msub><mi>M</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub></mrow><mrow><mn>4</mn><mi>π</mi><mi mathvariant="normal">Δ</mi><mi>ρ</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">D=2\left(\frac{3M_{\mathrm{excess}}}{4\pi\Delta\rho}\right)^{1/3}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 现实中的印记</span><h2>现实中的印记</h2>
+<p>按照模型，应当在几个印记之间寻找匹配，每一个单独核查：</p>
+<p>月幔中广阔的密度过剩。被保存物质的分布必须重现重力信号及其与地形的联系。</p>
+<p>南侧的深部富集。物质平衡必须解释它相对于加热焦点、穹顶和薄月壳范围的位置。</p>
+<p>加热和成分变化的印记。解释要求确定的组分离开了这一范围，剩余物质的密度相对于周围上升了。</p>
+<p>流出部分的印记，如果有过突破的话。必须核查物质向西和西-西北方的分布，以及成分和时间与其所提出源头的匹配。</p>
+<p>深部物质与暴露物质之间的连续性。与苏长岩和含金属物质的比较需要成分和来源的核查。仅仅出现金属并不能确定它来自哪个储库。</p>
+<p>钾和钍的新月形以及SPA西北部一些露头中铁和钛的富集，在较早的研究中有所描述。关于上月幔成分和结构的研究。</p>
+<p>在LEF中，把这一模式解读为附着期间的上层流动是正在检验的提议。地图之间的方向联系并不证明这是在深处造成质量过剩的同一种物质。</p>
+<p>磁性也需要单独核查。在模型中，中心的强烈加热削弱了磁记录，沿流动方向凝固的含铁物质可能与磁弧有关。要完成解释，必须确定携带磁化的矿物、冷却时的磁场以及其保存的条件。铁浓度、暗色和磁场不是同一个量的替代度量。</p>
+<p>模型还对明暗物质的成分提出了一个解读：明亮物质与富铝的硅酸盐物质有关，暗色物质与含铁组分有关。这是一个要在独立的化学图中核查的成分预测。它涉及的是表面的亮度，而不是为显示重力或磁性所选择的颜色。含铁物质也可以是硅酸盐，因此这里并不存在"硅酸盐"与"铁"之间的排他性划分。</p>
+<p>从图像推导铁和钛浓度需要光谱定标，并考察矿物成分、粒度、阴影以及物质表面在暴露时的蚀变的影响。仅凭亮度并不能识别金属，也不能测量深部质量。用多光谱成像进行的成分制图。</p>
+<p>与氧化态的联系在C-1.4.05中考察。一项对嫦娥六号样品的研究推断所采样的月幔源区处于更还原的状态。这不是对偏南异常之上整个范围离开的氧量的直接测量。关于氧化态的研究，2025年。</p>
+<p>系列的另一个预测是，早期的、分异程度较低的物质将更致密、更富铁。它必须在单元中、在年龄和深度的背景下核查，详见物质和环形坑条目。不应仅凭颜色推断深度或年龄。</p>
+<p>定义比较地点。系列中用于核查的月海列表是通过目视检查GRAIL重力梯度图确定的。每个地点之下存在一个穹顶并不是选择的条件。必须附上列表、地图和地点边界，并区分在模型中被选为可能源头的地点与单独识别的地质单元。仅凭浅的坑底并不能区分一个挤出了物质的喷口与一个物质落在喷口附近的地方。</p>
+<p>环形坑记录也是被保存下来并可识别的东西的一个样本。熔化、坑缘的模糊以及晚期环形坑的形成都改变了样本。因此，在把环形坑稀少焦点用作深部物质的参考点之前，必须对照识别方法和掩膜对它进行核查。</p>
+</section>
+<section><span class="lab">08 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<p>能推翻所提出机制的检验</p>
+<p>一个不能产生密度过剩的质量和体积平衡。如果可能离开的组分和物质的收缩不允许所需的质量过剩，所提出的局部富集就不够。</p>
+<p>无法在深处保存物质。如果在所需的加热和冷却条件下，铁分离并下沉到与现在分布相矛盾的程度，模型的保存条件就失败了。</p>
+<p>与富集范围不匹配的几何。一个无法由所提出的物质分布重现的已证实结构，将推翻这一特定的解读。识别出一个紧凑的物体本身并不能证明一个外部来源。</p>
+<p>与所提出储库相矛盾的成分或来源特征。化学或同位素核查必须能够在各种可能性之间作出区分，并考虑混合和后来的变化。</p>
+<p>留下的部分与流出的部分之间的矛盾。一个需要除去偏南质量所需的铁的流动情景，将无法同时解释两种现象。</p>
+<p>与月海物质分布不相符的来源特征。在分离背景单元之后，如果在成分、年龄和距离上缺乏所提出的匹配，将削弱正在检验的源头与散布情景。这项检验适用于流出的物质；它本身并不取消深处质量过剩的存在。</p>
+<p>剩余的要求</p>
+<p>需要一个从附着结构到SPA区域的热传递模型；需要一个成分、质量和体积的平衡；需要一个对密度分布及其保存的三维计算。在计算中，必须解释偏南的位置以及与环形坑稀少焦点的不重合。</p>
+<p>突破情景还需要在古老的轴和形状之内、沿所选方向的一条流动路径。必须确定加热、突破、物质逸出、冷却以及释放之后几何变化的相对时间。</p>
+<p>与C-1.4.05、C-1.4.06和C-1.4.08的比较必须核查组分的损失、样品中的金属和磁记录是否与同一过程一致。每一个这样的联系本身都是一项检验。</p>
+</section>
+<section><span class="lab">09 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 下沉需要多久</span><p>一个重物体下沉300千米需要多久？一个半径50千米、密度差500 kg/m³的物体，深处的重力约1.4 m/s²，月幔黏度10²¹ Pa·s：v = 2 × 500 × 1.4 × (<bdi dir="ltr">5×10⁴</bdi>)² / (9 × 10²¹) ≈ 3.9 × 10⁻¹⁰ m/s——300千米需要约2,500万年。在炽热的月幔中（10¹⁹）——约25万年；在冷的月幔中（10²³）——约24亿年。如果它是金属，质量会有多大？2.18 × 10¹⁸千克除以约4,800 kg/m³的密度差 ≈ 4.5 × 10¹⁴立方米——一个直径约95千米的球体。</p></div>
+</section>
+<section><span class="lab">10 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>保留的值</th><th>来源与状态</th></tr><tr><td>质量过剩</td><td>至少2.18 × 10¹⁸千克</td><td>已发表的地球物理反演；已在来源中核实</td></tr><tr><td>在首选模型中异常延伸到的深度</td><td>300千米以上</td><td>范围的下深度界限；不是平均深度</td></tr><tr><td>已发表的中心</td><td>南纬62°，东经200°</td><td>重力研究</td></tr><tr><td>距穹顶中心的距离</td><td>10.7°；以南326千米</td><td>系列计算；几何算术已核查</td></tr><tr><td>模型图的峰值</td><td>南纬65.2°，东经191.9°</td><td>信中给出的论文8处理</td></tr><tr><td>峰值距穹顶中心的距离</td><td>14.0°；425千米</td><td>系列计算；几何算术已核查</td></tr><tr><td>半峰值区域的形心</td><td>南纬61.6°，东经203.2°</td><td>信中给出的论文8处理</td></tr><tr><td>半峰值面积</td><td>约444,500平方千米</td><td>信中给出的论文8处理</td></tr><tr><td>等面积半径</td><td>约377千米；12.4°</td><td>面积等效；不是测得的圆形边界</td></tr><tr><td>纬度范围</td><td>南纬50°至南纬73.5°</td><td>信中给出的论文8处理</td></tr><tr><td>中央月海区域</td><td>围绕南纬51.4°、东经196.8°的15°</td><td>系列的工作定义</td></tr><tr><td>最近讨论中的环形坑最小值</td><td>南纬45.4°，东经197.9°</td><td>2026年12月7日的工作文件</td></tr><tr><td>已发表中心相对于环形坑最小值</td><td>以南约500千米</td><td>保留；指的是所定义的中心</td></tr><tr><td>与薄月壳和低地特征的接近</td><td>约230千米</td><td>来自工作表述的数字；比较点需要定义</td></tr><tr><td>等效金属直径</td><td>约95千米</td><td>在约4,800 kg/m³的密度差下</td></tr><tr><td>等效体积</td><td>约4.5 × 10¹⁴立方米</td><td>金属例子的计算</td></tr><tr><td>运动例子中物体的半径</td><td>50千米</td><td>用于说明的假定</td></tr><tr><td>运动例子中的密度差和重力</td><td>500 kg/m³；约1.4 m/s²</td><td>例子的假定</td></tr><tr><td>黏度10²¹下的速度</td><td>约3.9 × 10⁻¹⁰ m/s</td><td>2026年11月27日提供的计算；已进行算术核查</td></tr><tr><td>黏度10¹⁹ / 10²¹ / 10²³下的运动时间</td><td>约25万年 / 约2,500万年 / 约24亿年</td><td>例如，在300千米上</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_spamass_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">12 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<p>相关概念：B-1.07——温度、黏度、时间；B-5.01——什么是月海。</p>
+<p>相关谜题：C-1.1.06——铁与钛；C-1.2.15——质量瘤；C-1.4.01——SPA中心缺少环形坑：来自下方的热将其抹去；C-1.4.02——地下燃烧器：地球的热穿过附着的月球；C-1.4.03——两个焦点与两个环：周围的月壳决定了形状；C-1.4.05——失去挥发物的月幔：微小而持久的火焰；C-1.4.06——嫦娥六号苏长岩中的金属：同位素将作出判定；C-1.4.08——磁性与亮旋涡：被带到后随侧的铁；C-1.4.14——SPA作为独立的空间对象；C-1.4.15——SPA与南极；C-1.4.16——SPA的形状与深度；C-1.4.17——异常的底面；C-1.5.03——不存在的外来质量：按公认研究规则的账目。</p>
+<p>检验：D-2.03——GRAIL：围绕接触中心排列的月壳。</p>
+<p>科学来源：深部结构与质量过剩；新月形与上月幔的成分；所采样月幔源区的氧化态。</p>
+<p>读图：重力梯度；一张重力图的例子及其图例；用多光谱图像进行的成分定标。</p>
+<p>通往下文之门：要解释致密质量，必须确定什么离开了物质，什么留在其中。这一过程的化学印记在C-1.4.05中讨论。</p>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper08_zh.html">论文8 · 南极–艾特肯</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>James, P. B., Smith, D. E., Byrne, P. K., Kendall, J. D., Melosh, H. J., &amp; Zuber, M. T. (2019). Deep structure of the lunar South Pole–Aitken basin. Geophysical Research Letters, 46, 5100–5106. <a href="https://doi.org/10.1029/2019GL082252" rel="noopener">doi.org/10.1029/2019GL082252</a></li><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S" rel="noopener">ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
