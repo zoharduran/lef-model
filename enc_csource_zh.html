@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>源头不是着陆点 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.01：每个环形坑在月球上都有一个源头——一个月海——而它落在了别处。对11,574个环形坑的源头检验：月海的铁和钍随着离它的距离而减少，一直延伸到600千米及更远；玄武岩平原没有抛出物质；而大环形坑在被掩埋的穹顶之间最为密集。" name="description"/>
+<link href="https://lef-model.com/enc_csource_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_csource_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_csource_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_csource_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_csource_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_csource_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_csource_en.html" hreflang="x-default" rel="alternate"/><meta content="02ac40b0744d3dbb" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.01</span> · <a href="LEF_enc_csource_ZH.pdf">PDF</a> · <a href="enc_csource_he.html" hreflang="he">עברית</a> · <a href="enc_csource_en.html" hreflang="en">English</a> · <a href="enc_csource_es.html" hreflang="es">Español</a> · <a href="enc_csource_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑</p>
+<h1>源头不是着陆点：如何找到抛出物质的月海</h1>
+<p>谜题条目 · C-1.3.01 · 依据论文6以及10月4日、10月13日和11月22日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑与两极 → 源头不是着陆点 · 在故事中：<a href="enc_story_zh.html#c10">A-10</a>至<a href="enc_story_zh.html#c14">A-14</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>在公认的研究中，撞击坑是一个外来天体撞击月球的地方。撞击坑的位置对那个天体从哪里来什么也说明不了——它来自太空，月球表面的任何一点都可能接收到它。但如果环形坑是由月海抛出的物质形成的，那么每个环形坑在月球上都有一个源头：一个特定的月海。源头和环形坑不在同一个地方——物质飞了出去，落在别处，或近或远。我们如何知道一个环形坑来自哪个月海？为什么大环形坑恰恰在远离可见月海的地方最为密集，而不是靠近它们？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>源头检验：</strong>在六个月海（危海、雨海、莫斯科海、酒海、澄海、史密斯海）和三片玄武岩平原（风暴洋、静海、丰富海）周围，玄武岩之外直径5–60千米的11,574个环形坑，以及距任何玄武岩600千米以上的5,922个对照环形坑。环形坑是在读取其化学成分之前就已选定、样本已确定的（论文6）。</li>
+<li><strong>按到月海边缘的距离，环形坑周围地面的铁浓度：</strong>50千米之内5.96% FeO，<bdi dir="ltr">50–150</bdi>千米3.54%，<bdi dir="ltr">150–300</bdi>千米3.28%，<bdi dir="ltr">300–600</bdi>千米3.40%——而对照组为2.30%。在环形坑本身之内：从5.88%降到3.30%，而对照组为2.37%（论文6）。</li>
+<li><strong>钍以类似方式下降：</strong>50千米之内2.16 ppm，<bdi dir="ltr">300–600</bdi>千米1.39，而对照组为1.02（论文6）。</li>
+<li>在玄武岩平原周围，铁浓度起点更高——50千米之内9.41%——但在<bdi dir="ltr">300–600</bdi>千米处就已几乎降到对照水平：2.60%（论文6）。</li>
+<li><strong>直径10–50千米的环形坑：</strong>在可见月海边缘150千米之内每百万平方千米467个，而在1,000千米以外为1,040个（论文6）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：花园里的洒水器</h2>
+<p>一个洒水器立在草坪中央。大部分水落在它附近，有一些飞得很远。只看一块湿斑的人看不出洒水器在哪里——但测量每个距离上落了多少水的人会找到它：草坪在它旁边最湿，离得越远越干。环形坑也是如此：单个环形坑并不显示它的物质来自哪里，但所有环形坑按距离排列的化学成分合在一起，就显示出了源头。</p>
+</section>
+<section><span class="lab">04 · 其他解释与LEF</span><h2>其他解释与LEF的解释</h2>
+<ul>
+<li><strong>一致之处：</strong>被抛出的物质落在取决于其速度的距离上；次级坑环绕着它们的源头；表面化学成分是从太空测量的。</li>
+<li><strong>不同之处：</strong>在公认的研究中，大多数撞击坑的源头是来自太空的天体，撞击坑的位置与月球表面的任何地方都没有关系。在LEF模型中，源头是月海：每个月海抛出物质，返回物质落在它周围——大部分在近处，一些在远处——并带着月海的化学成分。</li>
+<li><strong>借用了什么，新意何在：</strong>铁地图（辉夜号）、钍（月球勘探者号）、玄武岩（LROC）和环形坑目录取自科学文献。新意在于：源头检验——在读取化学成分之前选定环形坑，并以一个远处的对照组为参照，按到月海的距离测量月海的特征。</li>
+</ul>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 月海抛出</h3>
+<p>月海是一个喷口。在岩浆风暴的高峰期，它在来自地球的内部压力推动下、并在离心力的帮助下，把大量物质向外抛出（B-5.02）。</p>
+<h3>2. 大部分物质并没有离开</h3>
+<p>月海抛出的大部分物质落回其中，重新熔化，没有留下记录。一小部分落在边缘，建起了外围壁垒（C-1.2.05）。只有落在月海之外的物质才形成环形坑——在它落下的地方，而不是它来的地方。</p>
+<h3>3. 有多远</h3>
+<p>距离取决于速度。在风暴的高峰期，物质到达50到1,000千米的距离。小而轻的物质飞向各个方向；其他月海也抛出小物质，因此小环形坑混合了几个来源。</p>
+<h3>4. 天体在下方旋转</h3>
+<p>当物质在空中时，相连的天体继续与地球一起旋转。因此返回物质倾向于朝后随半球落下——这是着陆点不是源头的又一种情况（C-1.3.08）。</p>
+<h3>5. 物质携带着月海</h3>
+<p>从月海出来的物质携带着月海在那一时刻的成分。这就是为什么月海附近的地面和环形坑富含它的铁和钍，而这种富集随距离减弱——一直延伸到600千米及更远。玄武岩平原什么也没有抛出：它在熔化时只是向两侧溢流，因此它附近的过量结束得早。</p>
+<h3>6. 为什么大环形坑远离可见月海</h3>
+<p>可见的月海并不是唯一的源头。在背面有几十个被掩埋的供给穹顶——早期活跃后被封闭的喷口（C-1.2.02）。大环形坑恰恰在它们之间最为密集，远离可见月海。而在可见月海附近，地面被月海自己的物质覆盖，它的热量抹去了古老的环形坑。</p>
+<h3>7. 捕获区</h3>
+<p>在月海周围预期有一个"捕获"区——比月海本身和远处的周围都更富集：从月海出来的物质落在那里，而月海本身在不断变化。钍的检查（2026年11月22日）没有得出结论：地图很粗糙，而且接触区增加了一个它自己的梯度。</p>
+</section>
+<section><span class="lab">06 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>在平坦地面上、以速度u和角度θ抛出的射程——在球面上射程更长：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mfrac><mrow><msup><mi>u</mi><mn>2</mn></msup><mi>sin</mi><mo>⁡</mo><mn>2</mn><mi>θ</mi></mrow><mi>g</mi></mfrac></mrow><annotation encoding="application/x-tex">L=\frac{u^2\sin 2\theta}{g}</annotation></semantics></math></span></div></div>
+<p>质量为m、半径为R的天体表面的重力：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mo>=</mo><mfrac><mrow><mi>G</mi><mtext> </mtext><mi>m</mi></mrow><msup><mi>R</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">g=\frac{G\,m}{R^2}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>铁和钍的浓度随着到每个月海的距离而下降，一直延伸到600千米及更远——在每一个距离范围都高于对照水平。</li>
+<li>在玄武岩平原周围，过量结束得早。</li>
+<li>大环形坑在被掩埋的供给穹顶之间最为密集，而不是在可见月海附近。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>月海周围的环形坑不显示其特征随距离下降——在每一个距离范围，铁和钍都与远处的对照组相同。</li>
+<li><strong>悬而未决：</strong>每个月海周围的捕获区；能把环形坑与其周围区分开的更高分辨率的钍测量；以及按年龄划分每个月海附近的环形坑——古老的环形坑预期比它们所落的地面更贫铁。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>FeO和钍的浓度将随着到月海的距离而下降</li>
+<li><strong>检验：</strong>每个月海周围的FeO和Th剖面，以月海之外的对照为参照</li>
+<li><strong>会推翻它的：</strong>没有趋势，或趋势相反</li>
+</ul>
+</section>
+<section><span class="lab">09 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 物质飞了多远</span><p>物质从天体上能飞多远？在1,300 kg/m³的密度下，天体的半径约为2,381千米，其表面的重力：g = <bdi dir="ltr">6.674×10⁻¹¹</bdi> × <bdi dir="ltr">7.35×10²²</bdi> / (<bdi dir="ltr">2.381×10⁶</bdi>)² ≈ 0.87 m/s²。以每秒1千米、45°抛出的物质：L ≈ 1,000² / 0.87 ≈ 1,150,000米——约1,150千米。以每秒0.3千米：300² / 0.87 ≈ 103,000米——约100千米。每秒几百米到一千米的速度覆盖了<bdi dir="ltr">50–1,000</bdi>千米的整个范围。（只考虑天体重力的平坦地面近似。）</p></div>
+</section>
+<section><span class="lab">10 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>检验中的环形坑 / 对照</td><td>11,574 / 5,922</td><td>论文6</td></tr><tr><td>地面中的FeO，<bdi dir="ltr">0–50</bdi> → <bdi dir="ltr">300–600</bdi>千米 / 对照</td><td>5.96% → 3.40% / 2.30%</td><td>论文6</td></tr><tr><td>环形坑内部的FeO，<bdi dir="ltr">0–50</bdi> → <bdi dir="ltr">300–600</bdi>千米 / 对照</td><td>5.88% → 3.30% / 2.37%</td><td>论文6</td></tr><tr><td>钍，<bdi dir="ltr">0–50</bdi> → <bdi dir="ltr">300–600</bdi>千米 / 对照</td><td>2.16 → 1.39 / 1.02 ppm</td><td>论文6</td></tr><tr><td>平原周围的FeO，<bdi dir="ltr">0–50</bdi> → <bdi dir="ltr">300–600</bdi>千米</td><td>9.41% → 2.60%</td><td>论文6</td></tr><tr><td>10–50千米的环形坑：月海附近 / 1,000千米以外</td><td>每百万平方千米467 / 1,040个</td><td>论文6</td></tr><tr><td>以0.3 / 1千米每秒抛出的射程</td><td>约100 / 约1,150千米</td><td>计算，2026年11月27日</td></tr></table></div>
+</section>
+<section><span class="lab">11 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c10">A-10</a> · 第4阶段 · 变圆；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段 · 释放；<a href="enc_story_zh.html#c14">A-14</a> · 第7阶段 · 远离。</li>
+<li><strong>相关概念：</strong><a href="enc_mare_zh.html">B-5.01 · 什么是月海</a> · <a href="enc_returned_zh.html">B-5.02 · 返回物质</a> · <a href="enc_craters_zh.html">B-5.03 · 没有小行星的环形坑</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_feti_zh.html">C-1.1.06 · 铁与钛</a> · <a href="enc_mburied_zh.html">C-1.2.02 · 被掩埋的供给穹顶</a> · <a href="enc_membank_zh.html">C-1.2.05 · 外围壁垒</a> · <a href="enc_crecord_en.html">C-1.3.03 · 环形坑记录 = 月海记录</a> · <a href="enc_cleadtrail_en.html">C-1.3.08 · 前导对后随：数量对强度</a>。</li>
+<li><strong>检验：</strong><a href="enc_pubdata_en.html">D-2.06 · 公开数据：今天就能做的55项检验</a>。</li>
+<li><strong>通往下文之门：</strong>物质落下并形成了一个环形坑。但环形坑的"深度"实际上是三个不同的高度——<a href="enc_cheights_en.html">C-1.3.02 · 三个高度</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_csource_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper05_zh.html">论文5 · 月海</a></li><li><a href="paper06_zh.html">论文6 · 撞击坑</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ohtake, M., et al. (2008). Performance and scientific objectives of the SELENE (KAGUYA) Multiband Imager. Earth, Planets and Space, 60, 257–264. <a href="https://doi.org/10.1186/BF03352789" rel="noopener">doi.org/10.1186/BF03352789</a></li><li>Wang, Y., Wu, B., Xue, H., Li, X., &amp; Ma, J. (2021). An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis. Journal of Geophysical Research: Planets, 126, e2020JE006728. <a href="https://doi.org/10.1029/2020JE006728" rel="noopener">doi.org/10.1029/2020JE006728</a></li><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>辉夜号（SELENE）多波段成像仪——全球FeO和TiO₂地图（Lemelin等 / Otake等的产品），每像素约240米。<a href="https://astrogeology.usgs.gov/search/map/kaguya_lunar_multiband_imager_59mpp" rel="noopener">astrogeology.usgs.gov/search/map/kaguya_lunar_multiband_imager_59mpp</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
