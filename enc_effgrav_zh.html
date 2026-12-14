@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>有效重力：引力减去自转 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.13：有效重力——引力减去离心力。它如何随纬度和高度变化，为什么在共转线上降为零，以及为什么在一座生长中的山或隆起上它减弱得更多。" name="description"/>
+<link href="https://lef-model.com/enc_effgrav_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_effgrav_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_effgrav_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_effgrav_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_effgrav_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_effgrav_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_effgrav_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_effgrav_en.html" hreflang="x-default" rel="alternate"/><meta content="9d971b582c12d0ba" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.13</span> · <a href="LEF_enc_effgrav_ZH.pdf">PDF</a> · <a href="enc_effgrav_he.html" hreflang="he">עברית</a> · <a href="enc_effgrav_en.html" hreflang="en">English</a> · <a href="enc_effgrav_es.html" hreflang="es">Español</a> · <a href="enc_effgrav_ru.html" hreflang="ru">Русский</a> · <a href="enc_effgrav_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>有效重力：引力减去自转</h1>
+<p>基本概念条目 · B-1.13 · 依据论文2和3</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 有效重力 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>有效重力是自转行星表面上的物体所感受到的"净"重力：行星向内的拉力，减去向外推的离心力（见条目<a href="enc_centrifugal_zh.html">B-1.12</a>）。在不自转的行星上，它等于引力。在自转的行星上，它较小——在赤道最小，在两极等于完整的引力。离中心越远，引力越弱，离心作用越强，在某个距离上——在赤道面内——有效重力降为零。这就是共转线。重要的是要记住：在这个零点上，引力并没有消失。它仍然存在；只是自转恰好把它抵消了。</p>
+<ul>
+<li><strong>术语——共转线：</strong>有效重力为零的距离：到达那里并随地球一同旋转的东西已经处在轨道上（见条目<a href="enc_corotation_en.html">B-2.02</a>）。</li>
+</ul>
+<p>本条目讨论的问题是：有效重力是什么；它如何随纬度、高度和质量分布而变化；以及为什么它是解释单个隆起如何能一直到达共转线的工具。</p>
+<p>本条目不讨论离心力本身（见条目<a href="enc_centrifugal_zh.html">B-1.12</a>）、随质量诞生的引力（见条目<a href="enc_onemech_zh.html">B-1.08</a>）、共转线本身（见条目<a href="enc_corotation_en.html">B-2.02</a>），也不讨论源区压力（见条目<a href="enc_source150_zh.html">B-1.02</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>在今天地球的表面，赤道的重力约为每秒平方9.780米，两极约为9.832（WGS84参考值）。约百分之零点五的差异来自两件事：赤道上的离心力（约为引力的0.35%），以及扁率——赤道离中心更远。</li>
+<li><strong>重力随高度减小：</strong>在10千米的高度上，它比海平面约小0.3%。</li>
+<li><strong>重力也随下方的物质而变化：</strong>在山脉上方、盆地上方和致密物质上方，存在由卫星（GRACE、GOCE）测得的小偏差。在月球上，GRAIL卫星也测到了同样的情况（Zuber et al. 2013）。</li>
+<li>地球静止卫星停留在同一个点的上方，距海平面约35,786千米（距中心约42,164千米）。这是今天地球的共转线：在那里，在赤道面内，有效重力为零。</li>
+<li>来自GRACE和GRACE-FO、基于二十多年（<bdi dir="ltr">2002–2025</bdi>）测量的新重力场模型，以两倍于前一模型的精度绘制了这些偏差（Zheng et al. 2026）。</li>
+<li><strong>地球内部的重力是根据地震波间接测得的：</strong>根据PREM模型，它在整个地幔中几乎保持不变（约10 m/s²），只在核内才降为零——因为占地球质量约三分之一的核比地幔致密得多（Dziewonski &amp; Anderson 1981）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li><strong>有效重力是两种力之和：</strong>指向中心的引力，以及从轴向外的离心力。它的方向就是铅垂线所测的"下"，在每一点上与之垂直的面就是平均海平面（大地水准面）。</li>
+<li>流体行星的表面沿着一个有效重力的势——而不是其强度——处处相等的面排列。这就是为什么自转的行星会变扁（见条目B-1.09和B-1.17）。</li>
+<li>在离开赤道的地方，有效重力不仅更小——它还是倾斜的：它有一个指向赤道的小分量。因此，即使在共转线的距离上，在赤道面之外它也不会消失：仍然留有一个平行于轴的引力分量，自转无法将其抵消。</li>
+<li><strong>共转线是共同旋转的速度等于轨道速度的地方：</strong>那里的卫星"静止不动"。自转越快，共转线越近。</li>
+<li>在天体内部，任意深度处的重力取决于该深度之下的质量。即使在一个均匀、未分异的天体中也存在内部重力——它从中心的零增长到表面。当重物质沉向中心时，内部重力的分布就不同了：在天体内部它发生变化，在外部它保持不变。</li>
+<li><strong>在科学中，年轻快速自转行星的有效重力也是一个研究课题：</strong>Lock（2026）计算了年轻、快速自转的地球的形状如何随自转减慢而变化——以及这种变化如何拉伸地壳并造成早期构造运动。在他的模型中，快速自转来自一次碰撞；在LEF模型中——来自行星自诞生起的自转（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）。</li>
+<li>在快速自转的小天体上，例如小行星贝努和龙宫，有效重力把松散物质移向赤道，在那里堆成一道脊；而当它在赤道上降为零时，物质就被甩向外面；作者还发现，把物质移向赤道可以推迟甚至阻止自转分裂（Gaurav &amp; Sharma 2026）。</li>
+<li><strong>有效重力也是驱动分异的力量：</strong>一个比周围重的颗粒沿着它的方向移动，一个轻的颗粒则逆着它移动。推力的强度是密度差乘以体积乘以当地的有效重力。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>有效重力随位置而变化，因此必须在两个层面上计算：整个天体的平均值，以及每一点按位置的数值。在年轻的地球中，整个表面的平均值约为8.95 m/s²；按位置——从赤道的8.73到两极的9.39（见下面两张表）。</li>
+<li><strong>离心作用是第二个角色：</strong>当质量远离轴时，即使引力本身不变，有效重力也会朝着有利于离心力的方向变化。</li>
+<li><strong>生长中的山：</strong>随着山的生长，其顶端的重力减小。向外突出的质量持续生长，并从侧面接收硅铝物质。因此，一个生长中的隆起会让自己越来越容易：它越高，顶端的有效重力越小，顶端每增加一米就"重"得越少。</li>
+<li><strong>内部重力与自转是一个机制：</strong>地球内部的重力是分异的结果；没有分异，它在内部各点之间的分配就会不同。分异和自转是作为一个角色起作用的两个角色——一个机制（见条目<a href="enc_onemech_zh.html">B-1.08</a>）。分异决定重力在天体内部如何分布；自转决定在每个地方"感受到"多少；两者随时间一同变化。</li>
+<li><strong>自转在先：</strong>就像芭蕾舞者那样，对于尚未聚集、完全处于碎块状态的地球也是如此——在分异之前、在集中的引力形成之前，自转就已使它凝聚。在模型中，自转和引力随质量一同诞生，并一同演化（见条目<a href="enc_onemech_zh.html">B-1.08</a>）。</li>
+<li><strong>总体上引力获胜：</strong>两种对立的力之间总是存在较量——向内拉的引力和向外推的离心作用。只有在共转线本身及其以外，离心作用才与引力相等并超过它。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 在球体的表面上</h3>
+<p>在每5.5小时自转一周、半径约6,517千米的年轻地球中，赤道的引力约为每秒平方9.4米，离心加速度约为0.66。赤道的有效重力约为8.7——比完整的引力小约7%。在纬度45°处约为9.1，在两极为9.4。</p>
+<h3>2. 随着上升</h3>
+<p>从球体表面向上升高，引力随距离的平方减弱，离心力随距离增长。有效重力迅速下降：在距中心10,000千米处，它已只有地表值的约三分之一，在14,000千米处不到十分之一。</p>
+<h3>3. 在共转线上</h3>
+<p>在距中心约15,800千米处（一天5.5小时时），在赤道面内，它降为零。到达那里并随地球一同旋转的物质既不坠落也不逃逸：它处在轨道上。在共转线以外，它反转——物质被推向外面。</p>
+<h3>4. 隆起</h3>
+<p>一个单独的、生长中的隆起——梨形体——在每一个高度上的有效重力都更小。它升得越高，继续上升就越容易：顶端每增加一米"重"得越少，因此所需的额外压力很小。基部仍然承载着其上方的整个物质柱，但顶端每增加一层新物质所带来的增量不断缩小——在共转线上为零。能量收支也表明了这一点：从地表到共转线，旋转参考系中有效势的差约为每千克2,550万焦耳；从12,000千米起只剩约270万，从14,000千米起——约50万。</p>
+<h3>5. 质量的分布</h3>
+<p>在一个未分异的天体中，内部的重力不同于已分异天体中的重力。随着铁沉向中心，天体内部的重力发生变化，每一点上各力之间的平衡也随之变化（见条目<a href="enc_sorting_zh.html">B-1.10</a>）。而梨形体本身的质量也增加了它自己的引力，拉着它的顶端和侧面。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表：按距离的有效重力</h2>
+<div class="tw"><table class="lab"><tr><th>到中心的距离</th><th>引力</th><th>离心加速度</th><th>有效重力</th><th>离心作用占引力的百分比</th></tr><tr><td>6,517千米（地表）</td><td>9.39</td><td>0.66</td><td>8.73</td><td>7%</td></tr><tr><td>8,000千米</td><td>6.23</td><td>0.81</td><td>5.42</td><td>13%</td></tr><tr><td>10,000千米</td><td>3.99</td><td>1.01</td><td>2.98</td><td>25%</td></tr><tr><td>12,000千米</td><td>2.77</td><td>1.21</td><td>1.56</td><td>44%</td></tr><tr><td>14,000千米</td><td>2.03</td><td>1.41</td><td>0.62</td><td>69%</td></tr><tr><td>15,819千米（共转线）</td><td>1.59</td><td>1.59</td><td>0</td><td>100%</td></tr><tr><td>18,000千米</td><td>1.23</td><td>1.81</td><td>‎−0.58（向外）</td><td>147%</td></tr></table></div>
+<p>表格从上往下读，沿着赤道，一天5.5小时。所有数值单位为每秒平方米。引力的计算假定地球的全部质量都位于中心——在地表以上这是一个良好的近似，不包括隆起本身的质量。沿表格向下，引力减弱，离心作用增强，有效重力在共转线上降为零，并在共转线以外反转。</p>
+<h3>表：按纬度的有效重力，在地表</h3>
+<div class="tw"><table class="lab"><tr><th>纬度</th><th>向内的分量</th><th>指向赤道的分量</th><th>有效重力（大小）</th></tr><tr><td>0°（赤道）</td><td>8.73</td><td>0</td><td>8.73</td></tr><tr><td>15°</td><td>8.77</td><td>0.16</td><td>8.77</td></tr><tr><td>30°</td><td>8.89</td><td>0.28</td><td>8.90</td></tr><tr><td>45°</td><td>9.06</td><td>0.33</td><td>9.06</td></tr><tr><td>60°</td><td>9.22</td><td>0.28</td><td>9.23</td></tr><tr><td>90°（极）</td><td>9.39</td><td>0</td><td>9.39</td></tr><tr><td>整个表面的平均值</td><td>8.95</td><td>—</td><td>—</td></tr></table></div>
+<p>表格从上往下读，从赤道到极，针对一个半径6,517千米、5.5小时自转一周的圆球。向内的分量朝向极增大。第二个分量——稍稍拉向赤道——在赤道和极处消失，在纬度45°处达到峰值。最后一行的平均值是面积平均，其中低纬度的宽阔带分量更大。该表针对圆球。在模型的扁平形状中——赤道约6,721千米，两极约6,128千米（见条目<a href="enc_flatshape_zh.html">B-1.09</a>）——两极离中心更近，差异增大：按粗略估计（克莱罗定理，一阶），赤道约8.6，两极约9.5——相差约10%，而圆球为7%。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"只有变化的引力起决定作用"——被否定：</strong>离心作用是第二个角色；即使引力不变，当质量远离轴时，有效重力也会变化。</li>
+<li><strong>"整个天体一个平均值就够了"——被否定：</strong>有效重力随位置而变化，必须在每一点上计算。</li>
+<li><strong>"隆起必须一路克服完整的引力直到顶端"——被否定：</strong>有效重力沿着隆起减小，在共转线上降为零。</li>
+<li><strong>"有效重力为零意味着没有引力"——被否定：</strong>在共转线上，约1.6 m/s²的引力仍在起作用；自转恰好把它抵消了。</li>
+<li><strong>"海平面是一个处处重力相等的面"——被否定：</strong>沿着它，势是恒定的；强度则从赤道到两极变化。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么仍悬而未决</h2>
+<ul>
+<li>一个生长中的隆起继续生长所需的额外压力越来越小；它的上部"重"得很少。</li>
+<li><strong>悬而未决：</strong>计算沿梨形体以及穿过连接处的有效重力，包括梨形体本身和扁平天体的质量（见论文14，课题6）。要求：一张三维的场图，连同整个结构的压力平衡。</li>
+<li><strong>有效重力单靠自己不能决定的东西：</strong>它在共转线上为零，这是赤道面内一个质点的条件。在纬度22°处，那里仍留有约0.6 m/s²的有效重力，因此以一定角度离开需要进行轨道计算。整个天体的撕离还需要计算连接处的应力和角动量的转移；上面的能量收支不包括维持共同自转所需的角动量和能量。</li>
+<li><strong>什么会推翻它：</strong>一个模型或测量表明，在快速自转天体上生长的隆起，尽管有效重力减小，所需的压力增量并不随顶端远离而缩小。</li>
+<li><strong>悬而未决：</strong>梨形体生长期间自转减慢了多少——梨形体本身把角动量向外带，共转线也随之移动（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_effgrav_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_onemech_zh.html">B-1.08 · 引力与自转随质量一同诞生</a> · <a href="enc_centrifugal_zh.html">B-1.12 · 离心力</a> · <a href="enc_flatshape_zh.html">B-1.09 · 扁率与年轻地球的形状</a> · <a href="enc_sorting_zh.html">B-1.10 · 分异</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>National Geospatial-Intelligence Agency (2014). World Geodetic System 1984 (WGS 84): Its Definition and Relationships with Local Geodetic Systems, version 1.0.0. NGA.STND.0036. <a href="https://earth-info.nga.mil/index.php?dir=wgs84&amp;action=wgs84" rel="noopener">earth-info.nga.mil/index.php?dir=wgs84&amp;action=wgs84</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li><li>Dziewonski, A. M., &amp; Anderson, D. L. (1981). Preliminary reference Earth model. Physics of the Earth and Planetary Interiors, 25(4), 297–356. <a href="https://doi.org/10.1016/0031-9201(81)90046-7" rel="noopener">doi.org/10.1016/0031-9201(81)90046-7</a></li><li>Zheng, L., Zhou, H., Guo, X., Zhou, Z., &amp; Luo, Z. (2026). HUST-Grace2026s: a high-resolution static gravity field product from GRACE and GRACE-FO observations (2002–2025). Earth System Science Data, 18, 7697–7717. <a href="https://doi.org/10.5194/essd-18-7697-2026" rel="noopener">doi.org/10.5194/essd-18-7697-2026</a></li><li>Lock, S. J. (2026). Tectonics on early Earth driven by Earth's changing shape during tidal recession of the Moon. arXiv:2609.22474. <a href="https://arxiv.org/abs/2609.22474" rel="noopener">arxiv.org/abs/2609.22474</a></li><li>Gaurav, K., &amp; Sharma, I. (2026). Axisymmetric landslides on small planetary bodies. Journal of Fluid Mechanics (preprint arXiv:2508.15713). <a href="https://arxiv.org/abs/2508.15713" rel="noopener">arxiv.org/abs/2508.15713</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
