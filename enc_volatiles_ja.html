@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>揮発性物質の循環、冷却、時間軸 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-1.21：今日の水は当時蒸気であり、系は深部でも揮発性物質に富んでいた。物質は上昇し、冷え、沈み、再び温められる。スープの鍋のように。建設の始まりから離脱までの放出物の時間軸と、揮発性物質の行き先。" name="description"/>
+<link href="https://lef-model.com/enc_volatiles_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_volatiles_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_volatiles_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_volatiles_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_volatiles_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_volatiles_en.html" hreflang="x-default" rel="alternate"/><meta content="891810c03f2f4588" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-1.21</span> · <a href="LEF_enc_volatiles_JA.pdf">PDF</a> · <a href="enc_volatiles_he.html" hreflang="he">עברית</a> · <a href="enc_volatiles_en.html" hreflang="en">English</a> · <a href="enc_volatiles_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 基本概念</p>
+<h1>揮発性物質の循環、冷却、時間軸：こんろの上のスープの鍋</h1>
+<p>基本概念の項目 · B-1.21 · 論文2（更新）に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 1. 持ち上げる力 → 揮発性物質の循環 · 物語の中では：<a href="enc_story_ja.html#c6">段階0（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>揮発性物質とは、容易に気体へ移る物質である。水、二酸化炭素、硫黄、窒素など、そしてナトリウム、カリウム、亜鉛のような「中程度に揮発性の」元素も含まれる。LEFモデルでは、若い地球はそれらに今日よりはるかに富んでいた。深部の物質の中にも、マグマの中にも、表面の上の蒸気の中にも。今日海と海洋にある水は、当時蒸気であった。揮発性物質は一か所にとどまらなかった。それに富む物質は上昇し、熱を放って冷え、その一部は沈み戻り、温められて再び上昇した。こんろの上のスープの鍋のように。表面は熱を放ち、内部はかき混ぜられ続ける。この項目は、この循環、それが可能にする冷却、形成中の月が地球の「蒸気の噴出口」として働いた仕方、そして建設の始まりから離脱までの時間軸を記述する。</p>
+<ul>
+<li><strong>用語 — 揮発性物質：</strong>容易に蒸発する物質。水、気体、軽い化合物、そしてナトリウム、カリウム、亜鉛のような元素。</li>
+<li><strong>用語 — 放出物：</strong>建設の間に付着した天体から投げ出される物質。後に着地してクレーターを作る（項目C-1.3を参照）。</li>
+<li><strong>用語 — 蒸気の噴出口：</strong>蒸気が逃げ出す開口。モデルでは、洋梨体の先端で形成中の月であり、そこを通って多くの揮発性物質が地球から逃げた。</li>
+</ul>
+<p>この項目は次の問いを扱う。揮発性物質はどれだけ、どこにあったのか。循環はどのように表面を冷やすのか。建設の間、放出物に何が起こるのか。そして揮発性物質はどこへ行ったのか。</p>
+<p>この項目は、親天体の熱膨張（項目<a href="enc_thermexp_ja.html">B-1.18</a>を参照）、浮力（項目<a href="enc_buoyancy_ja.html">B-1.14</a>を参照）、分化（項目<a href="enc_sorting_ja.html">B-1.10</a>を参照）、クレーターそのもの（項目C-1.3を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li><strong>月は地球に比べて揮発性物質がごくわずかである：</strong>水が少なく、ナトリウム、カリウム、亜鉛も少ない。これはアポロの試料からの中心的な発見の一つであり、月全体を特徴づけている。アポロが到達しなかった場所からの月隕石も同じ枯渇を示している（Dai et al., 2025）。</li>
+<li><strong>それでも月で水は見つかっている：</strong>火山ガラスのビーズの中に、結晶の内部に閉じ込められたマグマの滴の中に、そして極の影になったクレーターの氷として（下の表を参照）。</li>
+<li><strong>裏側はより乾いている：</strong>嫦娥6号が南極エイトケン盆地から持ち帰った玄武岩は、着陸地域の下に1トンあたりわずか<bdi dir="ltr">1–1.5</bdi>グラムの水しか含まない深部の源を示している。表側で測定されたすべてのものの中で乾いた端にある（He et al., 2025）。</li>
+<li><strong>枯渇は痕跡を残した：</strong>月の亜鉛とカリウムは地球のものより重い同位体を多く含む。軽いものが蒸発した兆候である。嫦娥6号の玄武岩ではカリウムの痕跡はさらに重い（Tian et al., 2026。カリウムと鉄を測定）。</li>
+<li>閉じ込められたマグマの滴の中の水の水素同位体は、地球と炭素質隕石のものに似ている（Saal et al., 2013）。窒素では描像はより複雑で、いくつもの成分があり、そのうちいくつかは外から加わった（Füri et al., 2015）。</li>
+<li>地球では、水と揮発性物質は今日も火山活動を通して内部から逃げ出している。海洋は約<bdi dir="ltr">1.4×10²¹</bdi> kgの水を含む。地球の質量の約0.023%だが、月の質量の約1.9%である。この水がすべて蒸気なら、表面で約270気圧の圧力を生むだろう。</li>
+<li>新しい実験は、下部マントルの主要鉱物（ブリッジマナイト）が非常に熱いときにはるかに多くの水を取り込むことを示している。そのため地球のマグマオーシャンが結晶化する間、多くの水が深部に閉じ込められたままでありえた（Lu et al., 2025）。</li>
+</ul>
+</section>
+<section><span class="lab">06 · 水</span><h2>表：月の水 — 何が、何の中で測定されたか</h2>
+<div class="tw"><table class="lab"><tr><th>物質</th><th>水の量</th><th>それが表すもの</th><th>出典</th></tr><tr><td>火山ガラスのビーズ（アポロ）</td><td>噴出前に1トンあたり約745グラム（少なくとも260）</td><td>気体を失う前のマグマ。復元</td><td>Saal et al., 2008（拡散速度に基づく後の推定は異なる）</td></tr><tr><td>かんらん石の結晶に閉じ込められたマグマの滴</td><td>1トンあたり<bdi dir="ltr">615–1,410</bdi>グラム</td><td>噴出前に閉じ込められたマグマ。測定</td><td>Hauri et al., 2011</td></tr><tr><td>嫦娥5号の玄武岩の源（表側、約20億年前）</td><td>1トンあたり最大<bdi dir="ltr">1–5</bdi>グラム</td><td>局所的な深部の源。復元</td><td>Hu et al., 2021</td></tr><tr><td>嫦娥6号の玄武岩の源（裏側）</td><td>1トンあたり<bdi dir="ltr">1–1.5</bdi>グラム（マグマそのものでは<bdi dir="ltr">15–168</bdi>）</td><td>裏側の深部の源。復元</td><td>He et al., 2025</td></tr><tr><td>極の影になったクレーター</td><td>表面に露出した氷</td><td>外部の貯留域</td><td>Li et al., 2018</td></tr></table></div>
+<p>表はマグマから深部の源へ、そして表面へと並んでいる。各行は水の道筋の異なる段階を表しているので、一つの測定であるかのように比べてはならない。1トンあたり1グラムは100万分の1（ppm）に等しい。</p>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>一般的なモデルは、月の揮発性物質の少なさをジャイアント・インパクトの熱で説明する。揮発しやすい物質は、月が築かれた熱い雲や円盤から蒸発し、その一部は地球へ引き込まれた。</li>
+<li><strong>モデルに特に近い一つの提案：</strong>Charnoz et al.（2021）は、溶けた月が地球の近く、地球半径の3〜6倍で築かれるとき、地球の潮汐がその表面からの蒸気の逃げ出しを助けることを示した。千年未満で、約<bdi dir="ltr">1,600–1,700</bdi>ケルビンの温度でのそのような逃げ出しは、月のナトリウムとカリウムの不足を再現する。クロム同位体も、比較的「低い」温度、最大約1,800ケルビンでの蒸発を示している（Sossi et al., 2018）。</li>
+<li>衝突の後、地球はマグマオーシャンと厚い蒸気の大気に覆われた。この大気は毛布のようなものである。水蒸気は赤外線を吸収するので、熱はゆっくりとしか宇宙へ出ていかない。条件によっては1 m²あたりわずか約280ワットである（Marcq et al., 2017）。</li>
+<li><strong>冷えるのにどれだけかかるかは仮定に大きく依存する：</strong>約150万年（Lebrun et al., 2013）、海洋5個分の量では約400万年（Hamano et al., 2015）、月による潮汐加熱を加えると数千万年から数億年（van Dijk et al., 2026）。</li>
+<li>約44億年前のジルコン結晶は、すでに当時地球に地殻と液体の水があったことを示唆している（Wilde et al., 2001）。</li>
+<li>深部の高い圧力のもとでは、水と揮発性物質はマグマに溶けているか結晶に結合しており、泡ではない。泡は表面近くで圧力が下がったときにだけできる。そして岩石がすでに固く冷たいとき、水はそこを非常にゆっくりとしか通らない。深部を乾かすには融解と噴出が必要である。</li>
+<li>地球の水は、たいていのモデルによれば、一部は地球が築かれた物質から、一部は後の小惑星から来た。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>初めの大きな量：</strong>揮発性物質の古い量は今日のものよりはるかに大きい。揮発性物質は深部の物質、マグマ、発達する天体の中にある。その一部は宇宙へ失われ、別の一部は離脱の時に失われた（論文2、更新）。</li>
+<li><strong>水は蒸気だった：</strong>「今日海と海洋に表されている水は、当時蒸気の状態にあった」（論文2、更新。著者の説明）。</li>
+<li><strong>循環：</strong>揮発性物質に富む物質は上昇し、熱を放って冷え、沈み、温められて再び上昇する。「こんろの上のスープの鍋のように」（論文2、更新）。循環は熱を表面へ運び、外側の部分が冷えて記録を保つのを助け、その間、基部は熱く動きやすいままである。</li>
+<li><strong>冷却の窓：</strong>作業シナリオで約6億年（論文2、更新）。</li>
+<li><strong>揮発性物質の圧力：</strong>揮発性物質が多ければ、つまり内から外へ押す蒸気があれば、圧力は莫大であり、圧力の問題はない。そして量は天体全体に影響する。例えば火星では、多くの揮発性物質が質量を変え、半径はより大きく、共回転点も動く（項目<a href="enc_thermexp_ja.html">B-1.18</a>を参照）。</li>
+<li><strong>「蒸気の噴出口」としての月：</strong>月そのものの出発のほかに、それは地球の蒸気の噴出口でもあった。多くの揮発性物質がそこを通って逃げた。</li>
+<li><strong>蒸気の噴出口が洋梨体の大きさを定める：</strong>これは、共回転線が洋梨体の大きさを定める線であるという考えを強める。去って消える物質は洋梨体を大きくしない。洋梨体は物質がその上にとどまる間だけ成長する。揮発性物質が去ると、洋梨体の先端に乾いた質量が残り、それが月になる。そしてその後、月そのものが分かれる。</li>
+<li><strong>月の物質の二つの源：</strong>多量のシアルが外から来た。洋梨体を上ってきたのである。一方、洋梨体の供給の大部分は内側から来た。内側からは主に熱、揮発性物質、圧力が月に届いた。海と月の内部は内部の物質であり、海で広く月の中心で狭い円錐の形をしている。どちらの源が物質の大部分を供給したかは未解決である。</li>
+<li><strong>速い自転での混合：</strong>鉄がすべて沈んだわけではなく、5.5時間に1回の自転で、すべての海洋が物質に混ざる。重い物質はもしかすると内へ、もしかすると外へ押された。両方なら相殺がある。主な分化は、月が分かれたずっと後、地球が遅くなるにつれて起きた可能性がある（項目<a href="enc_sorting_ja.html">B-1.10</a>を参照）。</li>
+<li><strong>蒸発は続いた：</strong>月が揮発性物質に乏しいのは、45億年かけてそれらが蒸発したからである。それほどの時間の後、多くの揮発性物質がそこに残ったとは考えにくい。</li>
+<li><strong>乾燥と質量：</strong>揮発性物質を放出することは実際には質量を放出することであり、それは年月と共に変わる。より強い乾燥は、より多くの揮発性物質があり、初めの半径がより大きかったことを意味する。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 湿って熱い系</h3>
+<p>初め、地球は熱く揮発性物質に富んでいる。水は表面の上で蒸気であり、揮発性物質は深部の物質とマグマに溶けている。</p>
+<h3>2. 鍋</h3>
+<p>揮発性物質に富む物質は軽いので上昇する。表面近くで圧力が下がり、揮発性物質は蒸気としてそこを去る。物質は冷えて重くなり、沈み、深部で温められて再び上昇する。</p>
+<h3>3. 毛布</h3>
+<p>循環は熱を表面へ運ぶが、外への道は大気によって定まる。水蒸気は毛布である。それは放射を吸収し、熱はゆっくりとしか宇宙へ出ていかない。そのため鍋は熱を内から外へ運び、毛布はそれが出ていく速さを定める。</p>
+<h3>4. 冷える殻、熱い基部</h3>
+<p>外側の部分は冷えて固まる。その下で基部は熱く動きやすいままである。そのため天体は表面に記録を保ちながら、同時に内部で動き続けることができる。熱い供給の通路の傍らの安定した殻である。</p>
+<h3>5. 月の二つの源</h3>
+<p>外からは、シアルが洋梨体を上って先端に届く。内からは、海で広く月の中心で狭い円錐を通して、主に熱、揮発性物質、圧力が届く。そして海を築く内部の物質も。</p>
+<h3>6. 蒸気の噴出口</h3>
+<p>地球を去った揮発性物質の多くは、洋梨体の先端を通して、形成中の月を通して逃げた。それらは乾いた物質を後に残し、それが月を築いた。洋梨体は物質がその上にとどまる間だけ成長する。逃げるものはそれに加わらない。</p>
+<h3>7. 放出物</h3>
+<p>月が地球に付着し、その内部の圧力を受けている間、物質はそこから投げ出される。洋梨体が成長し月が地球の中心から遠ざかるにつれて、放出物は少なくなるが、止まりはしない。</p>
+<h3>8. 離脱</h3>
+<p>離脱の瞬間、月は地球の内部の圧力から切り離され、地球に養われていた放出物は止まる。それ以降、月はそこに残った量と共に独りで冷え、残った揮発性物質は何十億年もかけて去り続ける。</p>
+</section>
+<section><span class="lab">07 · 収支</span><h2>量、通過量、損失</h2>
+<ul>
+<li><strong>三つの異なる量：</strong>量（今どれだけあるか）、通過量（時間をかけて蒸気の噴出口をどれだけ通ったか）、損失（どれだけが永久に系を去ったか）。同じ一部分の水が何度も去り、凝結し、戻ることがある。そのため物質の大部分が戻る場合でも、洋梨体を通る大きな通過量はありうる。</li>
+<li><strong>揮発性物質の行き先：</strong>共有された大気にとどまる、地球または形成中の月の上で凝結する、物質に再び吸収される、あるいは宇宙へ逃げる。地球の乾燥のうちどれだけが月を通ったかを知るには、通過量をこの四つの行き先に分けなければならない。</li>
+<li><strong>逃げる水は主に水素である：</strong>水蒸気は分解し、軽い水素は逃げ、酸素は残って岩石と結合しうる。水素は水の質量の9分の1にすぎない。そのため大きな乾燥は必ずしも大きな質量の損失ではない。</li>
+<li><strong>規模：</strong>6億年で海洋1個分を取り除くには、平均して毎秒約74トンの水が必要である。水素だけが逃げるなら、毎秒約8トンの水素である。</li>
+<li><strong>質量と線：</strong>海洋1個分の損失は地球の質量の0.023%である。これは共回転線をわずか約1 kmしか動かさない。揮発性物質が線を変える道は、半径と慣性モーメントを通る。膨らんだ天体はより遅く自転する（項目<a href="enc_thermexp_ja.html">B-1.18</a>を参照）。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 熱</span><h2>熱収支：冷えるのにどれだけかかるか</h2>
+<ul>
+<li>天体が冷えるには、エネルギーがそこを去らなければならない。内部の循環は熱を領域から領域へ動かす。宇宙への放射によって、あるいは逃げる物質と共に去るものだけが、本当に系を去る。</li>
+<li><strong>説明のための例：</strong><bdi dir="ltr">4×10²⁴</bdi> kgの岩石質の質量が1,000度冷えて結晶化すると、約<bdi dir="ltr">6.4×10³⁰</bdi>ジュールである。このエネルギーを取り除く時間は、1平方メートルあたりから出ていく正味の熱流束に依存する。</li>
+</ul>
+<h3>表：冷却の熱流束と時間</h3>
+<div class="tw"><table class="lab"><tr><th>正味の冷却の熱流束（1 m²あたりのワット）</th><th>エネルギーを取り除く時間</th></tr><tr><td>100</td><td>約400万年</td></tr><tr><td>10</td><td>約4000万年</td></tr><tr><td>1</td><td>約4億年</td></tr><tr><td>約0.66</td><td>6億年</td></tr></table></div>
+<p>表は上から下へ読む。熱流束が低いほど冷却は長い。6億年の窓は、平均して非常に小さな正味の熱流束、すなわち太陽光を差し引き内部の熱を加えた後で1 m²あたり1ワット未満に対応する。例は桁を示すものであって、洋梨体の計算ではない。</p>
+</section>
+<section><span class="lab">09 · 表</span><h2>表：時間軸</h2>
+<div class="tw"><table class="lab"><tr><th>段階</th><th>外への放出物</th><th>付着</th><th>揮発性物質と蒸気の噴出口</th><th>熱的状態</th></tr><tr><td>A — 活発な建設</td><td>ある。物質は比較的揮発性物質に富む</td><td>付着している</td><td>大きな量。水は蒸気。高い内部圧力</td><td>熱い。循環は大気を通して働く</td></tr><tr><td>B — 洋梨体が成長する</td><td>少なくなるが、止まらない</td><td>付着している</td><td>蒸気の噴出口が働く。揮発性物質は先端から逃げる。シアルは外から上り、円錐は内から養う</td><td>殻は冷える。基部は熱く動きやすい</td></tr><tr><td>C — 解放に近い</td><td>低い割合である</td><td>付着している</td><td>乾いた物質が先端に積み上がる</td><td>十分な動きやすさが残る。すべてが凍ったわけではない</td></tr><tr><td>D — 離脱</td><td>地球に養われた放出物は止まる</td><td>離脱する</td><td>地球からの熱、揮発性物質、圧力の供給が断たれる</td><td>月は地球の圧力から切り離される</td></tr><tr><td>E — 別の天体</td><td>地球からの供給はない</td><td>分かれている</td><td>残った量は主に噴出の中で徐々に去る</td><td>後期の月の火山活動と冷却。地球は遅くなり、分化はおそらく強まる</td></tr></table></div>
+<p>表は一行ずつ読む。各行が一つの段階である。最初の列で、洋梨体が成長するにつれて放出物が衰え、離脱でだけ止まることがわかる。中間の段階には日付を定めていない。計算されていないからである（論文2、更新）。</p>
+</section>
+<section><span class="lab">10 · 検討して退けたもの</span><h2>検討して退けたもの — そしてその理由</h2>
+<ul>
+<li><strong>「古い揮発性物質の量を今日の試料から導く」 — 退けた：</strong>古い量ははるかに大きく、その大きな部分は失われた（論文2、更新）。試料は道筋の途中の駅であって、量そのものではない。</li>
+<li><strong>「あらゆる深さに気体の泡がある」 — 退けた：</strong>深部では揮発性物質は溶けている。泡と蒸気は圧力が下がったときにだけ現れる（論文2、更新）。</li>
+<li><strong>「洋梨体が成長し始めると放出物は止まる」 — 退けた：</strong>少なくはなるが、天体が付着している限り続き、離脱でだけ止まる。</li>
+<li><strong>たとえとしての「炭酸飲料の瓶」 — 退けた：</strong>それは瞬間的な出来事であり、これは過程である。</li>
+<li><strong>「循環そのものが系から熱を取り除く」 — 正確ではない：</strong>循環は熱を内から表面へ運ぶ。宇宙へ逃げる速さは大気、すなわち毛布が定める。</li>
+<li><strong>「揮発性物質の圧力だけが洋梨体を持ち上げる」 — 唯一の説明としては採用しない：</strong>深部では揮発性物質は溶けており、泡は表面近くでだけ膨張する。持ち上げには圧力の差と仕事が必要である（項目<a href="enc_buoyancy_ja.html">B-1.14</a>を参照）。</li>
+<li><strong>「水の質量の損失が共回転線を動かす」 — 確かめて退けた：</strong>海洋1個分は線を約1 km動かす。揮発性物質が線に与える効果は半径を通る（項目<a href="enc_thermexp_ja.html">B-1.18</a>を参照）。</li>
+<li>「固く冷たい岩石が45億年かけて深部までゆっくり乾く」 — 深部の仕組みとしては採用しない。水は冷たい岩石をあまりにゆっくりとしか通らない。深部の乾燥は、物質が熱く液体であったとき、建設の間に蒸気の噴出口を通して起きた。残ったものはその後、主に噴出の中で去った。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>月が揮発性物質に乏しいのは熱のためだけではない。建設の間に揮発性物質がそこを通って逃げ（それは蒸気の噴出口だった）、その後も去り続けたからである。</li>
+<li>早く投げ出された物質は、後に投げ出された物質より揮発性物質に富む。確認：同じ源から来た年代の異なる岩石単位で、揮発性と非揮発性の比が時間と共に下がるかどうか。</li>
+<li><strong>確認：</strong>表側対裏側。モデルの円錐は海で広く、海の大部分は表側にある。両側の間の揮発性物質と同位体の隔たりはどれだけであるべきか。嫦娥6号はより乾き、カリウムがより重い裏側を見いだし、研究者たちはそれを南の盆地を作った衝突に帰している（He et al., 2025、Tian et al., 2026）。モデルはここで何を予測するかを計算しなければならない。</li>
+<li><strong>確認：</strong>海の下のGRAIL重力地図。海で広く内へ向かって狭い円錐に合う構造を含むかどうか。</li>
+<li><strong>要件：</strong>建設の窓全体にわたる一つの収支。どれだけの岩石と揮発性物質が洋梨体に入り、どれだけが残り、どれだけが戻り、どれだけが逃げるのか。そして同じ計算の中で、どれだけの熱が入って出ていくのか。</li>
+<li><strong>要件：</strong>大気がまだ熱いうちに、熱い基部の上の硬い殻が6億年間どのように記録を保つのか、そしてそれが44億年前のジルコン結晶とどう合うのかを示すこと。</li>
+<li><strong>未解決：</strong>揮発性物質がどれだけあり、各深さでどの状態にあり、どれほど速く失われたのか。</li>
+<li><strong>未解決：</strong>蒸気の大気を通る熱流束と冷却の期間（論文2、更新）。</li>
+<li><strong>時間だけでは説明できないこと：</strong>時間の経過だけでは深部は乾かない。深部を乾かすには、熱く液体の物質と出口、ここでは建設の間の蒸気の噴出口が必要である。そして高い圧力だけでは持続する持ち上げの仕組みにはならない。</li>
+<li><strong>線と逃げ出し：</strong>共回転線を越える物質は地球のまわりの軌道上にある。それはまだ地球・月系を去ることを意味しない。どれだけの揮発性物質が系を去ったかを知るには、通過量を行き先に分けなければならない。地球への帰還、月での凝結、再吸収、宇宙への逃げ出しである。</li>
+<li><strong>科学における未解決の論争：</strong>潮汐に助けられた蒸気の逃げ出しについての文献には、計算された逃げ出しの速さと同位体分別が許すものとの間に隔たりがある。モデルの収支は両方を満たさなければならない。</li>
+<li><strong>何が反証となるか：</strong>月を通る揮発性物質の通過が、保存則に矛盾することなく時間の窓の中で必要な乾燥を与えられないことを示す、明示的な質量とエネルギーの収支。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_volatiles_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">13 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_thermexp_ja.html">B-1.18 · 親天体の熱膨張</a> · <a href="enc_buoyancy_ja.html">B-1.14 · 浮力：軽い物質は上昇する</a> · <a href="enc_sorting_ja.html">B-1.10 · 分化</a> · <a href="enc_sortend_ja.html">B-1.20 · 分化が最終状態に与える影響</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper02_ja.html">論文2 · LEF機構：原理</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Saal, A. E., Hauri, E. H., Lo Cascio, M., Van Orman, J. A., Rutherford, M. C., &amp; Cooper, R. F. (2008). Volatile content of lunar volcanic glasses and the presence of water in the Moon's interior. Nature, 454, 192–195. <a href="https://doi.org/10.1038/nature07047" rel="noopener">doi.org/10.1038/nature07047</a></li><li>Hauri, E. H., Weinreich, T., Saal, A. E., Rutherford, M. C., &amp; Van Orman, J. A. (2011). High pre-eruptive water contents preserved in lunar melt inclusions. Science, 333(6039), 213-215. <a href="https://doi.org/10.1126/science.1204626" rel="noopener">doi.org/10.1126/science.1204626</a></li><li>Saal, A. E., Hauri, E. H., Van Orman, J. A., &amp; Rutherford, M. J. (2013). Hydrogen isotopes in lunar volcanic glasses and melt inclusions reveal a carbonaceous chondrite heritage. Science, 340, 1317–1320. <a href="https://archive2.news.brown.edu/2007-2015/articles/2013/05/moonwater.html" rel="noopener">archive2.news.brown.edu/2007-2015/articles/2013/05/moonwater.html</a></li><li>Hu, S., et al. (2021). A dry lunar mantle reservoir for young mare basalts of Chang’e-5. Nature, 600, 49–53. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8636271/" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC8636271/</a></li><li>He, H., Li, L., Hu, S., et al. (2025). Water abundance in the lunar farside mantle. Nature, 643, 366–370. <a href="https://doi.org/10.1038/s41586-025-08870-x" rel="noopener">doi.org/10.1038/s41586-025-08870-x</a></li><li>Li, S., Lucey, P. G., Milliken, R. E., et al. (2018). Direct evidence of surface exposed water ice in the lunar polar regions. PNAS, 115, 8907–8912. <a href="https://doi.org/10.1073/pnas.1802345115" rel="noopener">doi.org/10.1073/pnas.1802345115</a></li><li>Füri, E., Barry, P. H., Taylor, L. A., &amp; Marty, B. (2015). Indigenous nitrogen in the Moon: Constraints from coupled nitrogen–noble gas analyses of mare basalts. Earth and Planetary Science Letters, 431, 195–205. <a href="https://doi.org/10.1016/j.epsl.2015.09.022" rel="noopener">doi.org/10.1016/j.epsl.2015.09.022</a></li><li>Dai, W., Moynier, F., Long, Z.-Y., Fang, L., Day, J. M. D., Paquet, M., &amp; Siebert, J. (2025). A whole-scale volatile-depleted lunar interior. PNAS, 122(22), e2422726122. <a href="https://doi.org/10.1073/pnas.2422726122" rel="noopener">doi.org/10.1073/pnas.2422726122</a></li><li>Tian, H.-C., et al. (2026). Isotopic evidence for volatile loss driven by South Pole–Aitken basin–forming impact. PNAS, 123(3), e2515408123. <a href="https://doi.org/10.1073/pnas.2515408123" rel="noopener">doi.org/10.1073/pnas.2515408123</a></li><li>Lu, W., Yang, Y.-N., Long, T., Xian, H., Li, Y., &amp; Du, Z. (2025). Substantial water retained early in Earth's deep mantle. Science, 390, 1177–1180. <a href="https://doi.org/10.1126/science.adx5883" rel="noopener">doi.org/10.1126/science.adx5883</a></li><li>Charnoz, S., Sossi, P. A., Lee, Y.-N., Siebert, J., Hyodo, R., Allibert, L., et al. (2021). Tidal pull of the Earth strips the proto-Moon of its volatiles. Icarus, 364, 114451. <a href="https://doi.org/10.1016/j.icarus.2021.114451" rel="noopener">doi.org/10.1016/j.icarus.2021.114451</a></li><li>Sossi, P. A., Moynier, F., &amp; van Zuilen, K. (2018). Volatile loss following cooling and accretion of the Moon revealed by chromium isotopes. PNAS, 115(43), 10920–10925. <a href="https://doi.org/10.1073/pnas.1809060115" rel="noopener">doi.org/10.1073/pnas.1809060115</a></li><li>Marcq, E., Salvador, A., Massol, H., &amp; Davaille, A. (2017). Thermal radiation of magma ocean planets using a 1-D radiative-convective model of H2O–CO2 atmospheres. Journal of Geophysical Research: Planets, 122, 1539–1553. <a href="https://doi.org/10.1002/2016JE005224" rel="noopener">doi.org/10.1002/2016JE005224</a></li><li>Lebrun, T., Massol, H., Chassefière, E., et al. (2013). Thermal evolution of an early magma ocean in interaction with the atmosphere. Journal of Geophysical Research: Planets, 118, 1155–1176. <a href="https://doi.org/10.1002/jgre.20068" rel="noopener">doi.org/10.1002/jgre.20068</a></li><li>Hamano, K., Kawahara, H., Abe, Y., Onishi, M., &amp; Hashimoto, G. L. (2015). Lifetime and spectral evolution of a magma ocean with a steam atmosphere. The Astrophysical Journal, 806, 216. <a href="https://doi.org/10.1088/0004-637X/806/2/216" rel="noopener">doi.org/10.1088/0004-637X/806/2/216</a></li><li>van Dijk, M. R., Nicholls, H., &amp; Lichtenberg, T. (2026). Onset of habitable conditions on the Hadean Earth set by feedback between tides and greenhouse forcing. The Planetary Science Journal, 7, 94. <a href="https://arxiv.org/abs/2511.00952" rel="noopener">arxiv.org/abs/2511.00952</a></li><li>Wilde, S. A., Valley, J. W., Peck, W. H., &amp; Graham, C. M. (2001). Evidence from detrital zircons for the existence of continental crust and oceans on the Earth 4.4 Gyr ago. Nature, 409, 175–178. <a href="https://doi.org/10.1038/35051550" rel="noopener">doi.org/10.1038/35051550</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
