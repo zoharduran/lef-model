@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>蒸汽大气 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.11：从年轻地球抛出的物质两次穿过蒸汽包层。一个一千米的团块以其速度的约0.51出来，一个100米的团块被拦下，而一个10千米的团块几乎不减速——蒸汽筛选出了大团块。" name="description"/>
+<link href="https://lef-model.com/enc_cvapour_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_cvapour_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_cvapour_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_cvapour_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_cvapour_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_cvapour_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_cvapour_en.html" hreflang="x-default" rel="alternate"/><meta content="7dd10912648c481a" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.11</span> · <a href="LEF_enc_cvapour_ZH.pdf">PDF</a> · <a href="enc_cvapour_he.html" hreflang="he">עברית</a> · <a href="enc_cvapour_en.html" hreflang="en">English</a> · <a href="enc_cvapour_es.html" hreflang="es">Español</a> · <a href="enc_cvapour_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑</p>
+<h1>蒸汽大气：同样的气体既抛射又减速</h1>
+<p>谜题条目 · C-1.3.11 · 依据论文1和6以及11月24日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑与两极 → 蒸汽大气 · 在故事中：<a href="enc_story_zh.html#c6">A-06</a>至<a href="enc_story_zh.html#c10">A-10</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>年轻的地球非常炽热，其物质中的水不是液态的：它用一层厚厚的蒸汽包层包裹着行星。从喷口抛出的物质两次穿过这一包层——上升时一次，下降时一次——它推开的每一层气体都使它减速。决定环形坑大小和冲击压力的正是着陆速度。物质在蒸汽中损失了多少速度？帮助抛出它的同样的气体，难道不会在途中阻挡它吗？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>论文6的算例：</strong>一个直径一千米的球形天体，密度2,700 kg/m³，阻力系数C_D = 1——弹道系数B = <bdi dir="ltr">1.8×10⁶</bdi> kg/m²（论文6）。</li>
+<li>在8.25 m/s²的重力下，两次近乎竖直地穿过一个底部压力为100巴的蒸汽层：气柱等于B的1.35倍，速度降到在真空中时的约0.51（论文6）。</li>
+<li>一个以每秒5千米抛出的天体以这种方式在约每秒2.5千米时着陆——仍然产生超过12.96 GPa的冲击压力，这是每秒2千米速度对应的值（C-1.3.10；论文6）。</li>
+<li>100巴只是一个示例值，而不是对早期大气压力的重建（论文6）。</li>
+<li>论文1描述了炽热表面之上数百巴的蒸汽大气（论文1）。</li>
+<li><strong>在模型中：</strong>年轻地球的表面没有液态水；一部分水在物质内部，一部分在物质之外——在大气与沸腾的熔岩之间（2026年11月24日；B-1.01）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：雨和雾</h2>
+<p>在暴风雨中，大雨滴和雾一起落下。大雨滴落得很快，打湿了人行道；雾悬在空中，不会落下。差别在于每一滴背后有多少质量来对抗它所推开的空气。穿过蒸汽抛出的物质也是如此：大而致密的团块几乎不减速地穿过，而细小的喷雾被拦下。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>阻力的物理——一个质量相对于它所推开的气柱较小的天体会以指数方式减速；大而致密的天体比小天体更容易穿过厚厚的大气；年轻炽热地球周围的蒸汽大气在研究中也被接受。</li>
+<li>在公认的研究中，地球的早期大气与月球的撞击坑没有联系，因为形成撞击坑的天体来自太空。</li>
+<li>阻力方程和弹道系数取自经典物理学。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，形成部分环形坑的物质来自地球或其蒸汽包层附近——因此蒸汽是检验的一部分：它决定了哪些物质到达，以什么速度到达。</li>
+<li>新意在于：把蒸汽纳入环形坑的账目，以及矛盾的原理：同样的气体帮助抛出，又阻碍飞行。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 弹道系数</h3>
+<p>在天体前表面每平方米后面站着的质量。炮弹的系数大，羽毛的系数小。</p>
+<h3>2. 气柱</h3>
+<p>沿路径每平方米的气体质量。在静止的大气中，它等于底部压力除以重力。物质两次穿过这一气柱。</p>
+<h3>3. 减速</h3>
+<p>只要天体遇到的气体少于它每平方米的质量，天体就几乎不减速。当两者相近时，速度以指数方式下降。在例子中——降到约一半。</p>
+<h3>4. 大的穿过，小的被拦下</h3>
+<p>弹道系数随天体的大小而增大。一个直径10千米的团块几乎感觉不到蒸汽；液滴和喷雾在其中被拦下。因此蒸汽起筛选作用：到达并形成环形坑的物质主要是大团块。</p>
+<h3>5. 气体——两面作用</h3>
+<p>在喷口处从物质中释放的气体帮助抛出了它（C-1.3.10）。但同样的气体建起了物质必须穿过的蒸汽包层。更多的气体意味着更强的抛出和更艰难的飞行。模型需要一个气体量、团块大小和蒸汽压力的范围，在其中两个过程能够共同起作用。</p>
+<h3>6. 有多少蒸汽，有多热</h3>
+<p>如果今天海洋中所有的水都以蒸汽的形式在空中，表面压力将约为270巴。但大部分水仍在物质内部，只有一部分在空中。无论如何，只有当表面比该压力下的沸点更冷时，液态水才能留在表面上——25巴时为224°C，200巴时为366°C——而表面要热得多。而且厚厚的蒸汽大气有一个上限：它向太空释放的最多约为每平方米280瓦。只要从下方升起的热量多于这个值，表面就保持灼热——这就是为什么最炽热、最早的时期也正是无法保存任何记录的时期（B-5.04）。</p>
+<h3>7. 越高——蒸汽越少</h3>
+<p>例子中的气柱是从底部量起的。落在已经高高位于梨形体上的外壳上的物质只穿过了气柱的一部分——这一量取决于高度，尚未计算。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>弹道系数：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mi>m</mi><mrow><msub><mi>C</mi><mi>D</mi></msub><mtext> </mtext><mi>A</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">B=\frac{m}{C_D\,A}</annotation></semantics></math></span></div></div>
+<p>在静止大气中一次穿过的气柱：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mfrac><msub><mi>P</mi><mtext>base</mtext></msub><mi>g</mi></mfrac></mrow><annotation encoding="application/x-tex">\Sigma=\frac{P_{\text{base}}}{g}</annotation></semantics></math></span></div></div>
+<p>穿过后的速度比：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>v</mi><mtext>out</mtext></msub><msub><mi>v</mi><mtext>in</mtext></msub></mfrac><mo>=</mo><mi>exp</mi><mo>⁡</mo><mtext> ⁣</mtext><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mi mathvariant="normal">Σ</mi><mrow><mn>2</mn><mi>B</mi></mrow></mfrac><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{v_{\text{out}}}{v_{\text{in}}}=\exp\!\left(-\frac{\Sigma}{2B}\right)</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>大环形坑——来自大团块——的保存比例高于同一时期的小环形坑。</li>
+<li>冲击压力与减速后的速度相匹配，而不是与出射速度相匹配。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>一次计算表明，不存在一个气体量、团块大小和蒸汽压力的范围，在其中物质既被抛出，又以环形坑所需的速度到达。</li>
+<li><strong>悬而未决：</strong>年轻地球的实际蒸汽压力尚未重建——它取决于已经离开物质的水的比例；在真实的轨迹中，重力和阻力必须一起求解，加热、团块的破碎和气体的运动也会改变B；以及落在梨形体高处或相连天体上的物质所穿过的蒸汽厚度的问题。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>早期的小环形坑将特别缺乏</li>
+<li><strong>检验：</strong>最古老地体与较年轻地体中大小分布的对比</li>
+<li><strong>会推翻它的：</strong>古老地体中小环形坑过量</li>
+</ul>
+</section>
+<section><span class="lab">10 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 谁穿过，谁被拦下</span><p>一个直径一千米的团块：质量2,700 × (4/3) × 3.14 × 500³ ≈ <bdi dir="ltr">1.41×10¹²</bdi>千克；横截面3.14 × 500² ≈ <bdi dir="ltr">7.85×10⁵</bdi>平方米；B ≈ <bdi dir="ltr">1.8×10⁶</bdi> kg/m²。两次穿过的气柱：2 × 10⁷帕 / 8.25 ≈ <bdi dir="ltr">2.42×10⁶</bdi> kg/m²。比值：2.42 / 1.8 ≈ 1.35，速度：exp(−0.67) ≈ 0.51。现在看一个直径100米的团块：B小十倍，比值13.5，速度exp(−6.7) ≈ 0.001——它被拦下了。而一个直径10千米的团块：B大十倍，速度exp(−0.067) ≈ 0.93——几乎没有减速。</p></div>
+</section>
+<section><span class="lab">11 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>弹道系数，1千米团块</td><td><bdi dir="ltr">1.8×10⁶</bdi> kg/m²</td><td>论文6</td></tr><tr><td>气柱 / B，两次穿过，100巴，g = 8.25</td><td>约1.35</td><td>论文6</td></tr><tr><td>速度比，1千米团块</td><td>约0.51</td><td>论文6</td></tr><tr><td>穿过蒸汽后的每秒5千米</td><td>约每秒2.5千米；压力高于12.96 GPa</td><td>论文6</td></tr><tr><td>速度比，100米 / 10千米团块</td><td>约0.001 / 约0.93</td><td>计算，2026年11月27日</td></tr><tr><td>如果所有海洋都在空中时的压力</td><td>约270巴</td><td>计算，2026年11月24日</td></tr><tr><td>25 / 50 / 100 / 200巴时的沸腾温度</td><td>224 / 264 / 311 / 366°C</td><td>计算，2026年11月24日</td></tr><tr><td>蒸汽大气的辐射上限</td><td>约280 W/m²</td><td>计算，2026年11月24日</td></tr><tr><td>核形成的热量：一百万年时 / 一千万年时</td><td>约1,100 / 约110 W/m²</td><td>计算，2026年11月24日</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c6">A-06</a> · 第0阶段 · 年轻的地球；<a href="enc_story_zh.html#c7">A-07</a> · 第1阶段 · 隆起；<a href="enc_story_zh.html#c9">A-09</a> · 第3阶段 · 梨形体；<a href="enc_story_zh.html#c10">A-10</a> · 第4阶段 · 变圆。</li>
+<li><strong>相关概念：</strong><a href="enc_hotfast_zh.html">B-1.01 · 炽热、柔软、快速自转的地球</a> · <a href="enc_foam_zh.html">B-1.03 · 泡沫化岩浆</a> · <a href="enc_vent_zh.html">B-3.08 · 梨形体作为蒸汽喷口</a> · <a href="enc_returned_zh.html">B-5.02 · 返回物质</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_cshock_zh.html">C-1.3.10 · 出射速度与冲击压力：即使每秒2千米也会产生冲击</a> · <a href="enc_cmass_zh.html">C-1.3.04 · 环形坑大小与天体质量</a> · <a href="enc_cgravity_en.html">C-1.3.12 · g = 8.25：记录可能保存的地方</a>。</li>
+<li><strong>检验：</strong><a href="enc_sim3d_en.html">D-1.04 · 三维模拟：在一次计算中包含所有阶段</a>。</li>
+<li><strong>通往下文之门：</strong>蒸汽柱是在8.25 m/s²的重力下计算的——年轻地球赤道表面的重力。这个数字对环形坑说明了什么，为什么恰恰在那里没有保存记录？<a href="enc_cgravity_en.html">C-1.3.12 · g = 8.25：记录可能保存的地方</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_cvapour_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper06_zh.html">论文6 · 撞击坑</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
