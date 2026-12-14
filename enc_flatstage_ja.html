@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>平らな段階と収束するシアル — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-3.05：平らな段階。熱く柔軟で湿ったシアル、沸き立つ溶岩が丘の中心へ登り、1.4〜2.4倍内へ収束した。至る所で泡立ちがあったが、嵐も記録もなかった。記録は洋梨体と固い表面と共に初めて始まる。" name="description"/>
+<link href="https://lef-model.com/enc_flatstage_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_flatstage_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_en.html" hreflang="x-default" rel="alternate"/><meta content="498ea0aea993ff52" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-3.05</span> · <a href="LEF_enc_flatstage_JA.pdf">PDF</a> · <a href="enc_flatstage_he.html" hreflang="he">עברית</a> · <a href="enc_flatstage_en.html" hreflang="en">English</a> · <a href="enc_flatstage_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 洋梨体とその先端の天体</p>
+<h1>平らな段階と収束するシアル</h1>
+<p>基本概念の項目 · B-3.05 · 論文1と3と11月24日の決定に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 3. 洋梨体とその先端の天体 → 平らな段階と収束するシアル · 物語の中では：<a href="enc_story_ja.html#c7">A-07</a>から<a href="enc_story_ja.html#c8">A-08</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>ドームが上がる前の段階。供給領域、すなわち太平洋ほどの大きさの巨大な区域の上にシアルがあった。はっきりした乾いた層ではなく、柔軟で熱く湿った物質、沸き立つ溶岩である。領域の中心が上がり始めると、この溶岩はあらゆる方向から形成されつつある丘の中心へ登り、シアルは内へ収束した。中心を持ち上げると内へ引き寄せられるテーブルの上のテーブルクロスのように。この段階では至る所に泡立ちと溶岩があったが、まだ「マグマの嵐」はなかった。物質の上向きの強い噴き上げはなく、クレーターの記録はまだ書かれていなかった。</p>
+</section>
+<section><span class="lab">02 · たとえ</span><h2>一つのたとえ：テーブルの上のテーブルクロス</h2>
+<p>テーブルの上に広げた大きなテーブルクロスを思い描いてほしい。その中心を手で持ち上げると、テーブルクロスは伸びない。あらゆる側から内へ引き寄せられ、その縁にひだができる。これがまさに、シアルが丘の上昇の初めにその中心へ収束した仕方である。ただしシアルは乾いた布ではなかった。それは丘の中心へ流れ登る沸き立つ溶岩であった。</p>
+</section>
+<section><span class="lab">03 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li>球はしわを寄せたり伸ばしたりせずに平らな布で覆うことはできない。カール・フリードリヒ・ガウス（1827年）のよく知られた幾何学の定理である。そのためドームになる平らな層は内へ引き寄せられなければならない。</li>
+<li>今日の火山はガスを放出する二つの異なる仕方を示す。ハワイでは溶岩は熱く流動的で、ガスは比較的静かに、泡立ちと高さ数百メートルの溶岩噴泉を通して放出される。それに対して、セントヘレンズ山とピナツボ山では物質は粘り気があり、その上に固い栓がある。ガスは閉じ込められ、圧力は高まり、栓が破れると物質はすさまじい力で投げ出される。</li>
+<li>表面の上の高い圧力は、融けた物質の中に水を溶けたままに保ち、爆発的な噴火を抑える。表面の圧力が地球の92倍の金星では、そのような爆発的な噴火はまれである。</li>
+<li>厚い蒸気の大気は、1平方メートルあたり約280ワットより多くを宇宙へ放射することができない（地球について知られた値。重力と大気の組成に依存する）。熱がこれより高い割合で下から流れる限り、表面は赤熱したままである。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>若い地球は熱く、蒸気の大気に包まれていた。物質が宇宙へ力強く投げ出されるには、圧力が高まり集中する構造が必要である。そして熱く柔らかい物質はクレーターを保存できない。</li>
+<li>一般に受け入れられた研究には、熱く湿ったシアルが供給領域の上の単一の丘へあらゆる方向から収束した段階はない。</li>
+<li>ガスが放出される仕方、外部の圧力の影響、クレーターを保存する条件は科学文献から取られている。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li>LEFモデルでは、これは過程の終わりに月の地殻になる物質の出発点である。</li>
+<li>LEFが加えるもの：シアルが丘に収束し、クレーターの記録がまだ始まっていなかった平らな段階。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 熱く柔軟で湿ったシアル</h3>
+<p>供給領域の上にシアルがあった。軽く熱く柔軟で湿った物質、沸き立つ溶岩である。それははっきりした乾いた層ではなかった。その下と内部には水とガスに富む物質があった。これが過程の終わりに月の地殻になる物質である。</p>
+<h3>2. 水はどこにあったか</h3>
+<p>海洋はまだ形成されていなかった。水の多くはまだ物質の中に閉じ込められ、それと混ざっていた。別の一部はすでにそこから放出され、物質の外、沸き立つ溶岩と大気の間にあった。表面に液体の水はまったくなかった。そのような温度と圧力では、溶岩の上の水は濃い蒸気であり、221バールを超える圧力と374度を超える温度では「超臨界水」、すなわち液体でも気体でもないものであった。</p>
+<h3>3. 泡立ち — ある。嵐 — まだない</h3>
+<p>粘性の低い熱い物質では、泡は容易に形成され、成長し、表面へ上がる。そのためこの初期の段階では至る所に泡立ちと溶岩があった。しかし物質が毎秒数キロメートルで上へ投げられるには、圧力が高まる構造と、それを集中させる開口が必要である。平らな段階では圧力は至る所で拡散的に放出され、圧力が高まる単一の焦点はなかった。</p>
+<h3>4. 海はない</h3>
+<p>この段階には海もなかった。地球は速く自転し、その外側の部分も動いていた。どの方向にかはまだわからない。それはまだ分化しておらず、赤熱していた。海には地殻、すなわちその縁を定める固いものが必要である。すべてが沸き立つ混ざった溶岩で、圧力が領域全体に広がっていた限り、至る所に泡立ちがあった。物質はたえず出て行っては戻ってきたが、海も記録もなかった（<a href="enc_record_en.html">B-5.04 · クレーターと記録</a>）。</p>
+<h3>5. 大気が泡を抑える</h3>
+<p>若い地球の上には数百バールの圧力の濃い蒸気の大気があった。そのような高い外部の圧力は、融けた物質の中により多くの水を溶けたままに保つので、その中に形成される泡は少なく、噴火はずっと静かである。</p>
+<h3>6. そして記録はない</h3>
+<p>物質がここかしこで噴き上げられたとしても、熱い表面はクレーターを保存できない。柔らかい物質では直径100 kmのクレーターは数千年のうちに消され、融けた物質ではほとんどすぐに消される（B-1.07を参照）。時間を通じた地質学的記録は非常に固い物質の中に保存される。B-1.07の計算の条件のもとでは、約10²³ Pa·s以上の粘性が必要である（しきい値は重力、クレーターの大きさ、期間に依存する）。そして蒸気の大気が宇宙へ放出できるより多くの熱が下から上がる限り、表面は赤熱したままであった。</p>
+<h3>7. シアルは内へ収束した</h3>
+<p>太平洋の面積、縁海を除いて約<bdi dir="ltr">1.0×10¹⁴</bdi> m²、縁海を含めて約<bdi dir="ltr">1.65×10¹⁴</bdi> m²は、シアルが最終的に覆う上部ドームの面積（<bdi dir="ltr">7.0×10¹³</bdi> m²）の1.4〜2.4倍である。そのため領域の中心が上がり始めると、シアルはあらゆる方向からそれへ流れ登り、最大約2倍内へ収束した。したがって盆地は、ドームそのものの足跡ではなく、収束する物質の源の領域を示している。この段階ではシアルは長い距離を滑らない。洋梨体を滑り上がることは後の段階で起こる（B-3.04を参照）。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 240"><rect fill="#b5562e" height="34" width="378.5" x="40" y="30"></rect><text fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="426.5" y="52.0">1.65×10¹⁴</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="670.0" y="52.0">太平洋、縁海を含む</text><rect fill="#d08a68" height="34" width="229.4" x="40" y="90"></rect><text fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="277.4" y="112.0">1×10¹⁴</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="670.0" y="112.0">太平洋、縁海を除く</text><rect fill="#2a5d8f" height="34" width="160.6" x="40" y="150"></rect><text fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="208.6" y="172.0">0.7×10¹⁴</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="670.0" y="172.0">上部ドーム</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="340.0" y="222.0">面積（m²） · 1.4〜2.4倍 — シアルは内へ収束した</text></svg><figcaption>源の領域はドームより大きい：シアルの源の領域である太平洋の面積は、シアルが最終的に覆った上部ドームの面積の1.4〜2.4倍である。そのため領域の中心が上がり始めると、沸き立つシアルはあらゆる方向からそれへ流れ登り、内へ収束した。</figcaption></figure>
+<h3>8. 何がシアルを内へ引き寄せたか</h3>
+<p>隆起の位置を定めた鉄の集中（B-3.01を参照）はその上の水準をわずかに上げ、熱く軽く湿ったシアルはあらゆる方向からそれへ流れた。これが平らな段階の内への収束を、それを駆動する力の観点から見たものである。</p>
+<h3>9. 記録はいつ始まるか</h3>
+<p>記録は二つの条件が共に成り立つときに初めて始まる。内部の圧力を噴出口へ集中させる洋梨体、開く栓のように。そしてクレーターを保存するのに十分固い表面である。この状態は、外の宇宙に面して冷えた、洋梨体の先端で築かれている天体の表面に生じる。そのとき嵐が噴き出す。物質は噴出口から投げ出され、天体の上に落ちて戻り、そこにクレーターを掘る。小さなクレーターは天体がまだわずかに扁平だった早い時期に形成された。大きなクレーターは最大の扁平さに近い時期に形成された。</p>
+</section>
+<section><span class="lab">07 · 主要な式</span><h2>主要な式</h2>
+<div class="eqs">
+<p>収束比 — 源の領域の面積とドームの面積の比：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>A</mi><mtext>source</mtext></msub><msub><mi>A</mi><mtext>dome</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><mn>1.0</mn><mtext>–</mtext><mn>1.65</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>14</mn></msup></mrow><mrow><mn>7.0</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>13</mn></msup></mrow></mfrac><mo>=</mo><mn>1.4</mn><mtext>–</mtext><mn>2.4</mn></mrow><annotation encoding="application/x-tex">\frac{A_{\text{source}}}{A_{\text{dome}}}=\frac{1.0\text{–}1.65\times10^{14}}{7.0\times10^{13}}=1.4\text{–}2.4</annotation></semantics></math></span></div></div>
+<p>すべての海洋の蒸気がつくるであろう表面の圧力（M_w — 水の質量）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mi>w</mi></msub><mtext> </mtext><mi>g</mi></mrow><mrow><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mn>270</mn><mtext> bar</mtext></mrow><annotation encoding="application/x-tex">P=\frac{M_w\,g}{4\pi R^2}\approx 270\ \text{bar}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 現実における痕跡</span><h2>現実における痕跡</h2>
+<ul>
+<li><strong>太平洋 — 収束するシアルの源の領域：</strong>単一の盆地で、ドームの面積の1.4〜2.4倍。</li>
+<li>月の裏側の地殻。収束し、ドームと共に上がり、そこで冷えて地殻になったシアル。</li>
+<li><strong>論文が記す困難：</strong>今日の太平洋の海底は1億8000万年より若い。この読みは、その下にあるリソスフェアのより深く古い非対称性を指している。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 物語の中で</span><h2>物語の中で働く場所</h2>
+<p>段階1（<a href="enc_story_ja.html#c7">A-07</a>）：隆起が生まれる。沸き立つシアルが泡立ち、丘の中心へ登る。段階2（<a href="enc_story_ja.html#c8">A-08</a>）：ドームが上がる。その上で、そして後に先端の天体の上で、記録が始まる。</p>
+</section>
+<section><span class="lab">10 · 解決すること</span><h2>どの問題を解決するか</h2>
+<ul>
+<li><strong>月の地殻の物質はどこから来たのか：</strong>太平洋ほどの大きさの領域を覆い、丘に収束したシアルから。</li>
+<li><strong>なぜ最も早い熱い時期の記録がないのか：</strong>圧力を集中させる構造がなく、表面はクレーターを保存するには熱すぎた。</li>
+<li><strong>記録はいつ始まったのか：</strong>洋梨体の出現と、先端の天体の上の固い表面の形成と共に。</li>
+</ul>
+</section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、そして何が反証となるか</h2>
+<ul>
+<li><strong>面積の検証：</strong>太平洋の源の領域の面積（約10¹⁴ m²）とドームの面積（約7×10¹³ m²）の比は収束の検証である。シアルの組成と厚さと合わせて、完全な質量収支に変えることができる。</li>
+<li><strong>記録の検証：</strong>保存されたクレーターはドームが上がって冷えた後に初めて始まる。柔らかいままだった物質の中に、上昇以前のクレーターの記録は期待されない。</li>
+<li><strong>圧力の検証：</strong>270バールは物差しである。海洋の水がすべて蒸気であった場合の圧力である。そのような高い圧力は爆発的な噴火を抑え、水を溶けたままに保つ。そしてこれが平らな段階を噴出口の段階から区別するものである。</li>
+<li><strong>何が反証となるか：</strong>極のクレーターの密度が解放に続く丸まりなしに形成されたという証拠、あるいは月の解放が共回転線を越えるずっと前に起こったという証拠。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 実験ボックス</span><h2>実験ボックス：自分で試してみよう</h2>
+<div class="callout"><span class="tag">実験ボックス · テーブルの上のタオル</span><p>テーブルの上に大きなタオルを広げ、ペンでその上に互いに等しい距離でいくつかの点を記そう。次にタオルの中心を指で数センチメートル持ち上げる。縁の点が互いに近づき、タオルにひだができたことに気づくであろう。次に平らなタオルをボールの上にかぶせてみよう。何をしてもしわが寄る。これがまさにドームになる平らな層のふるまいである。</p></div>
+</section>
+<section><span class="lab">12 · 歴史</span><h2>考えの短い歴史</h2>
+<p>ガウスは1827年に、平らな布はしわを寄せたり伸ばしたりせずに球の上に広げることはできないことを証明した。だから地球の平らな地図はどれもゆがんでいる。20世紀の火山学は、熱い溶岩の静かな噴火と爆発的な噴火を区別した。LEFモデルでは、この二つの考えが平らな段階で出会う。シアルは内へ収束し、圧力はまだ静かに放出される。</p>
+</section>
+<section><span class="lab">13 · 一覧</span><h2>実験まとめ表</h2>
+<div class="tw"><table class="lab"><tr><th>パラメータ</th><th>値</th><th>出典</th></tr><tr><td>源の領域の面積（縁海を除く / 含む）</td><td>1.0 / 1.65 ×10¹⁴ m²</td><td>論文3 §B.1</td></tr><tr><td>上部ドームの面積</td><td><bdi dir="ltr">7.0×10¹³</bdi> m²</td><td>論文3 §B.2</td></tr><tr><td>収束比</td><td><bdi dir="ltr">1.4–2.4</bdi></td><td>論文3 §B.1</td></tr><tr><td>蒸気の大気の圧力</td><td>数百バール</td><td>論文1</td></tr><tr><td>すべての海洋が蒸気だった場合の圧力</td><td>約270バール</td><td>計算、2026年11月24日</td></tr><tr><td>超臨界水</td><td>221バール、374°Cを超える</td><td>水のデータ</td></tr><tr><td>蒸気の大気の放射の上限</td><td>約280 W/m²</td><td>文献</td></tr><tr><td>記録が保存される粘性</td><td>10²³ Pa·s以上</td><td>B-1.07</td></tr></table></div>
+</section>
+<section><span class="lab">14 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>物語の中では：</strong><a href="enc_story_ja.html#c7">A-07</a> · 段階1、<a href="enc_story_ja.html#c8">A-08</a> · 段階2。</li>
+<li><strong>関連する概念：</strong><a href="enc_foam_ja.html">B-1.03 · 発泡マグマ</a> · <a href="enc_viscosity_ja.html">B-1.07 · 温度、粘性、時間</a> · <a href="enc_bulgeonset_ja.html">B-3.01 · 隆起の始まり</a> · <a href="enc_sialslide_ja.html">B-3.04 · シアルはシマの上を滑る</a> · <a href="enc_shelltip_en.html">B-3.06 · 成長する月の地殻は先端に座し、熱い物質がその下と内部へ流れ込む</a>。</li>
+<li><strong>謎：</strong><a href="enc_cvapour_en.html">C-1.3.11 · 蒸気の大気</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 次へ</span><h2>次への扉</h2>
+<p>シアルは収束し、ドームは上がった。洋梨体の先端で、宇宙に面して、天体は上から冷え始める。そして熱く動く物質の上に固い表面が形成される。両者がどのように共に存在するのか — <a href="enc_shelltip_en.html">B-3.06 · 成長する月の地殻は先端に座し、熱い物質がその下と内部へ流れ込む</a>。</p>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_flatstage_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper01_ja.html">論文1 · モデル</a></li><li><a href="paper03_ja.html">論文3 · LEF機構：実際</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Goldblatt, C., Robinson, T. D., Zahnle, K. J., &amp; Crisp, D. (2013). Low simulated radiation limit for runaway greenhouse climates. Nature Geoscience, 6, 661–667. <a href="https://doi.org/10.1038/ngeo1892" rel="noopener">doi.org/10.1038/ngeo1892</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
