@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>每颗行星周围的两条线 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-6.03：每颗行星周围都有两条线——共转线决定物质去往何处，洛希极限决定物质能否聚合；巨行星的环位于共转线周围，土星A环的边缘位于冰的洛希极限处。" name="description"/>
+<link href="https://lef-model.com/enc_twolines_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_twolines_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_twolines_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_twolines_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_twolines_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_twolines_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_twolines_en.html" hreflang="x-default" rel="alternate"/><meta content="a7823bb4cae4b5c8" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-6.03</span> · <a href="LEF_enc_twolines_ZH.pdf">PDF</a> · <a href="enc_twolines_he.html" hreflang="he">עברית</a> · <a href="enc_twolines_en.html" hreflang="en">English</a> · <a href="enc_twolines_es.html" hreflang="es">Español</a> · <a href="enc_twolines_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 太阳系的工具</p>
+<h1>每颗行星周围的两条线：共转线与洛希极限</h1>
+<p>基本概念条目 · B-6.03 · 依据论文12以及11月10日和11月26日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 6. 太阳系的工具 → 每颗行星周围的两条线 · 在故事中：<a href="enc_story_zh.html#c12">A-12</a>和<a href="enc_story_zh.html#c14">A-14</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>每颗行星周围都有两条假想的线。第一条是共转线：在这个高度上，一个在轨道上运行的天体绕行星一周所用的时间，等于行星绕自身轴转一圈的时间。在它之下，物质被制动并下降到行星上；在它之上，物质被向外推。第二条是洛希极限：在这个距离之内，行星的潮汐力胜过一个柔软天体的自身引力，任何团块都无法聚合。这两条线一起决定了已经离开行星的物质会发生什么：它是成为一颗卫星、一道环，还是返回行星。这两条线都不是LEF的发明；新的是按照所有环和卫星相对于这两条线的位置来同时解读它们。</p>
+</section>
+<section><span class="lab">02 · 一个意象</span><h2>意象：一条传送带和一台粉碎机</h2>
+<p>第一条线就像一条传送带，在它上面朝一个方向移动，在它下面朝相反方向移动：上面的被带向外，下面的被拖向内。第二条线就像一台粉碎机：进入它之下的一切都被打碎成碎块，在那里没有任何东西能结合成一个团块。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>巨行星的环位于共转线之下或其周围：</strong>以共转线距离为单位，在0.50到1.41之间（论文12）。</li>
+<li>在土星，共转线位于111,600千米处。D环到A环从66,900千米延伸到136,800千米。A环的外缘位于136,800千米，几乎就在冰的洛希极限处，约为131,000到135,300千米（取决于土星半径和密度的选择：用平均半径和平均密度得到约131,000）。</li>
+<li>"轮辐"——B环中带电尘埃形成的暗带——出现在102,000到112,000千米之间：它们一直延伸到共转线。</li>
+<li><strong>在A环中，在共转线之外，有几十个"螺旋桨"：</strong>直径约100米的团块，它们在环中为自己清出一条通道。</li>
+<li>在太阳系中，没有在任何卫星周围发现过环。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>两条线都存在，并用这里所用的相同公式计算；潮汐制动共转线之下的天体，推动其上的天体；在洛希极限之内，一个柔软的团块无法聚合。</li>
+<li>在公认的研究中，环大多是残余物——来自一颗解体的卫星，或来自未能聚合的物质——而一道扩散到洛希极限之外的环能够建造卫星。</li>
+<li>公式和距离取自测量。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，所有环物质都离开了母行星，直接地或经由卫星，而且环不建造卫星。</li>
+<li>新的是：三条规则，按照每道环相对于两条线的位置来解读它。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 第一条线——物质去往何处</h3>
+<p>在共转线之下，一个天体的轨道运行比行星的自转更快。它在行星上引起的潮汐隆起落后于它并制动它，于是它向内下降。在共转线之上，一个天体的轨道运行较慢；隆起跑在它前面，使它加速，它向外上升。对于带电尘埃，与行星一起转动的磁场也以同样的方式起作用。这就是为什么B环中的轮辐一直延伸到共转线。</p>
+<h3>2. 第二条线——物质能否聚合</h3>
+<p>在洛希极限之内，每一个向内越过它的柔软团块都会被打碎，并在碰撞中被研磨成碎石和尘埃。在它之外，一个团块可以维持自身的完整。</p>
+<h3>3. 三条规则</h3>
+<ul>
+<li><strong>在共转线之外——卫星的环：</strong>由卫星抛出的物质，例如土星的E环，由土卫二供给。</li>
+<li>在共转线之内——由行星本身以及卫星供给的环。</li>
+<li>所有的环都由离开母行星的物质构成，直接地或经由从母行星诞生的卫星。从外部捕获的卫星不属于这一规则。</li>
+</ul>
+<h3>4. 为什么A环终止于洛希极限</h3>
+<p>原因并非偶然。在洛希极限之内，每一个向内越过它的天体都会被打碎和研磨，因此环只能存在于那里。在极限之外，没有任何卫星由环物质聚合而成——因为环不建造卫星（B-6.05）。整个A环位于共转线之外：它扩散越过了共转线，含有小卫星和大团块——螺旋桨——共转线把它们向外推，而不是让它们落到行星上。</p>
+<h3>5. 小天体</h3>
+<p>太阳系边缘的三个小天体有环，这些环位于共转线之上很远处，靠近这样一个距离：在那里一个颗粒绕行一圈的时间里，天体自转三圈。它们被放在一边，不属于行星的规则。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>共转线：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>c</mi></msub><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>G</mi><mtext> </mtext><mi>M</mi></mrow><msup><mi mathvariant="normal">Ω</mi><mn>2</mn></msup></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">a_c=\left(\frac{G\,M}{\Omega^2}\right)^{1/3}</annotation></semantics></math></span></div></div>
+<p>冰颗粒的洛希极限（R——行星的半径，ρ——其平均密度，ρ_ice = 900 kg/m³）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>R</mi></msub><mo>≈</mo><mn>2.46</mn><mtext> </mtext><mi>R</mi><msup><mrow><mo fence="true">(</mo><mfrac><mi>ρ</mi><msub><mi>ρ</mi><mtext>ice</mtext></msub></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">a_R\approx 2.46\,R\left(\frac{\rho}{\rho_{\text{ice}}}\right)^{1/3}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>巨行星的环位于共转线之下或其周围；共转线之下的部分下降到行星上。</li>
+<li>A环的边缘位于冰的洛希极限处。</li>
+<li>轮辐一直延伸到共转线。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：我们的月球的中心越过共转线，月球被释放并被向外推。第7阶段（<a href="enc_story_zh.html#c14">A-14</a>）：月球远去并离开洛希极限——在那里，它作为一个独立天体的考验开始了（B-2.05）。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>为什么巨行星的环位于共转线周围：</strong>在它之下物质下降，在它之上物质被向外推。</li>
+<li><strong>为什么A环终止于洛希极限：</strong>在它之内一切都被研磨，在它之外环不建造卫星。</li>
+<li><strong>为什么轮辐止于共转线：</strong>磁场与行星一起转动，而共转线是分界。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>环与卫星检验：</strong>"环不建造卫星"这条规则需要一个定义：一颗已有卫星依靠环物质的增长是否也被排除。卡西尼号对环卫星上吸积的观测就是检验。</li>
+<li><strong>流动检验：</strong>卡西尼号测量到从环流入大气的向内流动；来自行星的向外供给需要单独的证据。</li>
+<li><strong>什么会推翻它：</strong>一颗在洛希极限之外由环形成、并且其发展过程被测量到的卫星。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 土星的共转线</span><p>土星的共转线位于哪里？土星的质量是<bdi dir="ltr">5.68×10²⁶</bdi> kg，一天10.6小时，即Ω = 2π / 38,160秒 ≈ 每秒<bdi dir="ltr">1.65×10⁻⁴</bdi>。因此a_c = (<bdi dir="ltr">6.674×10⁻¹¹</bdi> × <bdi dir="ltr">5.68×10²⁶</bdi> / (<bdi dir="ltr">1.65×10⁻⁴</bdi>)²)^⅓ ≈ (<bdi dir="ltr">1.39×10²⁴</bdi>)^⅓ ≈ 112,000千米——在B环的中部，靠近轮辐终止的地方。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>1848年，爱德华·洛希计算了一个流体天体在其内会被潮汐撕裂的距离，并提出土星的环是一颗解体的卫星。轨道周期等于一天长度的高度在轨道力学中早已为人所知，今天它被用于卫星的地球静止轨道。1980年，Goldreich和Tremaine表明，环把角动量传递给位于其边缘的卫星。卡西尼号在<bdi dir="ltr">2004–2017年</bdi>近距离测量了土星的环。在LEF模型中，这两条线一起决定了所有离开行星的物质会发生什么。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>行星</th><th>共转线（千米）</th><th>环的范围（千米）</th><th>以共转线为单位的环</th><th>以共转线为单位的冰的洛希极限</th></tr><tr><td>木星</td><td>160,000</td><td><bdi dir="ltr">92,000–226,000</bdi></td><td><bdi dir="ltr">0.57–1.41</bdi></td><td>1.25</td></tr><tr><td>土星</td><td>111,600</td><td><bdi dir="ltr">66,900–136,800</bdi></td><td><bdi dir="ltr">0.60–1.23</bdi></td><td>1.21</td></tr><tr><td>天王星</td><td>82,700</td><td><bdi dir="ltr">41,800–51,100</bdi></td><td><bdi dir="ltr">0.51–0.62</bdi></td><td>0.85</td></tr><tr><td>海王星</td><td>83,500</td><td><bdi dir="ltr">41,900–62,900</bdi></td><td><bdi dir="ltr">0.50–0.75</bdi></td><td>0.89</td></tr></table></div>
+<p>（论文12，A.3）</p>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>土星A环外缘 / 冰的洛希极限</td><td>136,800 / 135,300千米</td><td>论文12</td></tr><tr><td>B环中的轮辐 / 共转线</td><td><bdi dir="ltr">102,000–112,000</bdi> / 111,600千米</td><td>论文12</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c12">A-12</a> · 第5阶段；<a href="enc_story_zh.html#c14">A-14</a> · 第7阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_corotation_zh.html">B-2.02 · 共转线</a> · <a href="enc_roche_zh.html">B-2.05 · 洛希极限</a> · <a href="enc_threshold_en.html">B-6.04 · 13.4小时的阈值日长</a> · <a href="enc_conveyor_en.html">B-6.05 · 破碎、研磨的环：传送带</a>。</li>
+<li><strong>谜题：</strong><a href="enc_ringsrc_en.html">C-4.3.01 · 环物质的来源：一切来自母体</a> · C-4.3.02 · 土星的平衡流：古老过程中的年轻环 · <a href="enc_smallrings_en.html">C-4.3.06 · 有环的小天体：妊神星、女凯龙星、创神星与喀戎</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>如果这两条线决定了环将在哪里——那么共转线什么时候位于洛希极限之内？结果表明，这只取决于一天的长度：<a href="enc_threshold_en.html">B-6.04 · 13.4小时的阈值日长</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_twolines_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper12_zh.html">论文12 · 行星环</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Roche, É. (1849). La figure d’une masse fluide soumise à l’attraction d’un point éloigné. Mémoires de l’Académie des Sciences de Montpellier, 1, 243–262. <a href="https://mathshistory.st-andrews.ac.uk/Extras/Tisserand_Roche/" rel="noopener">mathshistory.st-andrews.ac.uk/Extras/Tisserand_Roche/</a></li><li>Goldreich, P., &amp; Tremaine, S. (1980). Disk–satellite interactions. The Astrophysical Journal, 241, 425–441. <a href="https://doi.org/10.1086/158356" rel="noopener">doi.org/10.1086/158356</a></li><li>Tiscareno, M. S., et al. (2006). 100-metre-diameter moonlets in Saturn’s A ring from observations of ‘propeller’ structures. Nature, 440, 648–650. <a href="https://doi.org/10.1038/nature04581" rel="noopener">doi.org/10.1038/nature04581</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
