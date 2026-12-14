@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>단열 근사 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 B-4.08: 라플라스 면, 세차, 단열 근사 — 궤도는 언제 움직이는 평면을 따라가며, 왜 이것만으로는 22.5°에서 5.145°로의 경사 하락이 설명되지 않는가. 처음에 똑바른 축, LEF 감쇠 법칙, 그리고 다른 법칙들과 비교하는 표." name="description"/>
+<link href="https://lef-model.com/enc_adiabatic_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_adiabatic_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_en.html" hreflang="x-default" rel="alternate"/><meta content="aef9a43b11f033ae" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">B-4.08</span> · <a href="LEF_enc_adiabatic_KO.pdf">PDF</a> · <a href="enc_adiabatic_he.html" hreflang="he">עברית</a> · <a href="enc_adiabatic_en.html" hreflang="en">English</a> · <a href="enc_adiabatic_es.html" hreflang="es">Español</a> · <a href="enc_adiabatic_ru.html" hreflang="ru">Русский</a> · <a href="enc_adiabatic_ja.html" hreflang="ja">日本語</a> · <a href="enc_adiabatic_zh.html" hreflang="zh">中文</a> · <a href="enc_adiabatic_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_adiabatic_fr.html" hreflang="fr">Français</a> · <a href="enc_adiabatic_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 도구 상자 · 궤도</p>
+<h1>단열 근사: 천천히 도는 평면, 그리고 그것을 따라가는 궤도</h1>
+<p>개념 항목 · B-4.08 · 논문 4에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_adiabatic_KO.pdf">PDF로 읽기</a><a href="LEF_enc_adiabatic_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 도구 상자 → 4. 궤도 → 단열 근사 · 이야기 속에서: <a href="enc_story_ko.html#c8">단계 2 (A-08)</a></p></div>
+</section>
+<section><span class="lab">01 · 이것은 무엇인가</span><h2>이것은 무엇인가</h2>
+<p>달 궤도의 평면은 가만히 서 있지 않다. 힘들이 그것을 비틀며, 궤도의 축은 중심 방향 둘레를 천천히 돈다. 수직 둘레를 도는 기울어진 팽이의 축처럼. 이 느린 움직임을 세차라 부른다. 지구 가까이에서는 적도 융기가 우세하며, 궤도는 적도 둘레로 세차한다. 멀리에서는 태양이 우세하며, 궤도는 태양 둘레 지구 궤도의 평면 둘레로 세차한다. 적도와 황도가 같은 평면에 있지 않을 때 중심 평면은 거리에 따라 그 사이에서 휜다. "단열 근사"는 말한다. 이 평면이 세차에 비해 천천히 바뀌면 궤도는 그것을 따라간다. 이 항목은 이 근사를 언제 쓸 수 있으며, 그것이 무엇을 말하는지 — 그리고 무엇을 말하지 않는지 — 설명한다. 그것만으로는 경사의 하락을 설명하지 않는다.</p>
+<ul>
+<li><strong>용어 — 세차:</strong> 중심 방향 둘레로 궤도 축이 천천히 도는 것.</li>
+<li><strong>용어 — 라플라스 면:</strong> 각 거리에서 궤도가 그 둘레로 세차하는 평면. 가까이에서는 — 적도, 멀리에서는 — 태양의 평면. 둘 사이에 각이 있으면 그 사이에서 휜다.</li>
+<li><strong>용어 — 황도면:</strong> 태양 둘레 지구 궤도의 평면.</li>
+<li><strong>용어 — 지구의 자전축 기울기:</strong> 자전축과 황도의 수직 사이의 각 — 적도와 황도 사이의 각이기도 하다.</li>
+<li><strong>용어 — 감쇠 법칙:</strong> 달이 멀어지면서 궤도 경사가 떨어지는 법칙. 그것은 단열적 따라감과 별개다.</li>
+</ul>
+<p>이 항목은 다음 물음을 다룬다. 라플라스 면은 무엇인가, 궤도는 언제 그것을 "따라가는가", 달은 전이에 대해 어디서 시작했는가, 그리고 경사는 거리와 함께 어떻게 떨어지는가.</p>
+<p>이 항목은 방출 상태(항목 <a href="enc_releasestate_ko.html">B-4.07</a> 참조), 22.5°의 위도(항목 <a href="enc_paleolat_en.html">B-4.11</a> 참조), 멀어지는 속도(항목 <a href="enc_recessrate_en.html">B-4.09</a> 참조), 또는 마그마 바다의 스위치(항목 <a href="enc_mocap_ko.html">B-1.22</a> 참조)를 다루지 않는다.</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li>달 궤도의 평면은 오늘 황도면에 5.145° 기울어 있으며, 18.6년마다 한 번 그 둘레로 세차한다(NASA).</li>
+<li>지구의 자전축은 오늘 황도의 수직에서 23.44° 기울어 있다. 즉 적도는 황도에 23.44° 기울어 있다. 그리고 약 26,000년마다 한 번 세차한다(USNO).</li>
+<li>지구 가까운 위성은 적도의 융기 때문에 적도 둘레로 세차한다. 거대 행성의 먼 위성은 태양의 평면 둘레로 세차한다.</li>
+<li><strong>지구의 융기는 계수 J₂로 잰다:</strong> 오늘 약 0.00108. 그것은 자전 속도의 제곱과 함께 커진다. 5.77시간의 하루에서 약 0.0186(NASA; 계산).</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>라플라스 면은 행성의 융기와 태양의 결합된 영향 아래 궤도가 그 둘레로 세차하는 평면을 묘사한다. 두 영향이 같아지는 거리 — "라플라스 반지름" — 는 행성의 융기, 반지름, 태양으로부터의 거리에 달려 있다(Tremaine et al., 2009).</li>
+<li>이 거리에는 2의 5분의 1제곱 — 약 15% — 만큼 다른 두 관례가 있다. 그래서 "14.8 반지름"과 "17 반지름"은 같은 곳을 묘사할 수 있다(Tremaine et al., 2009; Saillenfest &amp; Lari 2021).</li>
+<li>평면이 세차 시간에 비해 천천히 바뀌면, 대략 보존되는 양이 있으며 궤도는 평면을 따라간다(Goldreich 1965). 이것은 모든 궤도에서 각의 정확한 보존이 아니다. 약 68.9°의 불안정 문턱(Tremaine et al., 2009)은 행성 축의 기울기에 관한 것이지, 달 궤도의 경사에 관한 것이 아니다.</li>
+<li>따라감만으로는 경사가 줄지 않는다. 그것을 줄이는 것은 조석이며, 감소의 속도는 조석 모델에 달려 있다. 지구에만 있는 조석의 단순한 계산(일정한 시간 지연, 고정된 축, 원궤도)에서, 지구가 궤도보다 훨씬 빨리 돌 때 경사는 천천히 떨어진다. 경사의 상대적 변화는 거리의 상대적 변화의 4분의 1이다(Correia et al., 2011).</li>
+<li>충돌 모델에서 달은 적도면에서 시작한다. 지구가 강하게 기울어진 시나리오에서 라플라스 평면 전이와 공명은 큰 경사를 만들고 그것을 바꿀 수 있다(Ćuk et al., 2016; 2021).</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li><strong>처음의 지구 축:</strong> 모델은 처음에 지구의 축이 황도면에 수직이었다고 가정한다. 단순하고 질서 있는 처음 상태. 이것은 뜻한다. 처음에 적도와 황도는 같은 평면에 있고, 라플라스 면은 휘지 않는다. 22.5°는 하나의 평면에 대해 재며, 라플라스 면은 지구의 축이 기울 때에야 역할을 하기 시작한다.</li>
+<li><strong>달은 적도 지대 깊이에서 시작한다:</strong> 5.77시간의 하루에서 라플라스 반지름은 관례에 따라 지구 반지름의 약 15~17배 — 약 95,000~109,000 km — 다. 17,496 km에서의 방출은 그 길의 약 6분의 1에 있다(논문 4; 계산).</li>
+<li><strong>전이는 구조에 달려 있다:</strong> 전이가 어디인지 알려면 지구가 얼마나 빨리 도는지만이 아니라 얼마나 불룩한지 알아야 한다. 얼마나 불룩한지는 핵, 모양, 냉각에 달려 있다(논문 4; 항목 B-1.17 참조). 그리고 자전이 느려지면서 융기는 줄고 전이는 안으로 움직인다.</li>
+<li><strong>근사는 정하지 않는다:</strong> 축소된 계산은 정확한 전이 거리를 정하지 않으며, 적도에 대한 각을 황도에 대한 각으로 일대일 "옮기지" 않는다. 지구의 축과 달 궤도의 공동 진화는 앞으로의 작업이다(논문 4).</li>
+<li><strong>LEF 감쇠 법칙:</strong> 경사는 그 탄젠트가 거리의 제곱근에 반비례하여 줄도록 거리와 함께 떨어진다. 약 18,200 km의 22.5°에서 384,400 km의 5.145°로(논문 4). 이것은 모델의 축소된 계산의 가정이지, 단열 근사의 결과가 아니다.</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 처음에 — 하나의 평면</h3>
+<p>달은 약 17,500 km에서 22.5° 기울어진 채 방출된다. 모델의 가정에 따르면 지구의 축은 똑바르며, 적도와 황도는 같은 평면에 있다. 그리고 경사는 그것에 대해 잰다.</p>
+<h3>2. 느린 멀어짐</h3>
+<p>조석은 달을 천천히 바깥으로 민다. 궤도마다 거리는 조금 커지고, 경사는 감쇠 법칙에 따라 조금 떨어진다.</p>
+<h3>3. 지구의 축이 기운다</h3>
+<p>오늘의 23.44°에 이르려면 지구의 축이 기울어야 한다. 적도와 황도 사이에 각이 생기는 순간부터 라플라스 면은 그 사이에서 휘기 시작한다.</p>
+<h3>4. 따라감</h3>
+<p>평면이 세차에 비해 천천히 돈다면 — 평면이 조금 움직이는 동안 궤도가 많은 세차 주기를 마친다면 — 궤도는 그것을 따라간다. 천천히 기울어지는 받침 둘레를 계속 도는 팽이처럼.</p>
+<h3>5. 멀리에서 — 태양이 우세하다</h3>
+<p>라플라스 반지름 너머에서 궤도는 오늘처럼 황도면 둘레로 세차한다.</p>
+<h3>6. 열려 있는 것</h3>
+<p>근사는 모든 것이 느리고 매끄러울 때 무슨 일이 일어나는지 말한다. 실제로 무슨 일이 일어났는지 알려면 — 지구 축의 기울기, 교점선, 이심률, 속도와 함께 — 완전한 적분이 필요하다.</p>
+</section>
+<section><span class="lab">06 · 표</span><h2>표: 거리에 따른 경사 — LEF 감쇠 법칙과 다른 법칙들의 비교</h2>
+<div class="tw"><table class="lab"><tr><th>달의 거리</th><th>지구 반지름 단위</th><th>LEF: 탄젠트, 2분의 1제곱</th><th>사인, 2분의 1제곱</th><th>지구에만 있는 조석: 사인, 4분의 1제곱</th></tr><tr><td>18,163 km (처음 궤도)</td><td>2.85</td><td>22.50°</td><td>22.50°</td><td>22.50°</td></tr><tr><td>30,000 km</td><td>4.71</td><td>17.86°</td><td>17.32°</td><td>19.73°</td></tr><tr><td>60,000 km</td><td>9.42</td><td>12.84°</td><td>12.15°</td><td>16.49°</td></tr><tr><td>약 109,000 km (라플라스 반지름, 한 관례)</td><td>17.1</td><td>9.60°</td><td>8.99°</td><td>14.15°</td></tr><tr><td>200,000 km</td><td>31.4</td><td>7.12°</td><td>6.62°</td><td>12.13°</td></tr><tr><td>384,400 km (오늘)</td><td>60.3</td><td>5.14°</td><td>4.77°</td><td>10.28°</td></tr></table></div>
+<p>표는 위에서 아래로 읽는다. 달이 멀수록 경사는 작다. 첫 열은 LEF 법칙이다. 그것은 오늘의 거리에서 관측값인 5.14°에 이른다(논문 4). 다른 두 열은 결과가 법칙에 얼마나 달려 있는지 보여 준다. 같은 제곱의 사인 법칙은 4.77°를 주고, 지구에만 있는 조석의 단순한 계산은 훨씬 느린 하락 — 10.28° — 을 준다. 즉 5.145°에 이르려면 지구에만 있는 조석이 주는 것보다 강한 감쇠가 필요하다(계산).</p>
+</section>
+<section><span class="lab">07 · 검토하고 기각한 것</span><h2>무엇을 검토하고 배제했는가 — 그리고 왜</h2>
+<ul>
+<li><strong>"단열 근사는 각을 정확히 보존한다" — 옳지 않음:</strong> 그것은 모든 궤도에서의 각이 아니라 어떤 양을 대략 보존한다.</li>
+<li><strong>"단열 근사는 22.5°에서 5.145°로의 하락을 설명한다" — 아니다:</strong> 따라감은 움직이는 평면에 대한 각을 지킨다. 하락은 따로 끌어내야 할 감쇠 법칙에서 온다.</li>
+<li><strong>"라플라스 면은 처음부터 휜다" — 모델의 가정에서는 아님:</strong> 지구의 축이 똑바를 때 적도와 황도는 같은 평면이다.</li>
+<li><strong>"전이는 정확히 지구 반지름의 14.8배에서 일어난다" — 정해지지 않음:</strong> 14.8과 17은 두 관례이며, 거리는 융기와 시간에 달려 있다.</li>
+<li>"탄젠트 대신 사인 법칙" — 모델에서 채택하지 않음. 그러나 "사인은 작은 각에서만 유효하다"는 논증은 옳지 않다. 사인과 탄젠트 사이의 선택은 운동 방정식에서 온다. 작은 각에서는 둘 다 각 자체와 같다.</li>
+<li><strong>"지구의 축은 황도면에 23.44° 기울어 있다" — 잘못된 표현:</strong> 23.44°는 황도의 수직에서 잰다. 평면 자체에서 각은 약 66.56°다.</li>
+</ul>
+</section>
+<section><span class="lab">08 · 예측 · 열린 문제</span><h2>모델이 예측하는 것과 열려 있는 것</h2>
+<ul>
+<li>LEF의 달은 적도가 우세한 지대에서, 적도와 황도와 한 평면에서, 22.5°로 시작한다.</li>
+<li><strong>요구 조건 — 감쇠 법칙:</strong> 2분의 1제곱의 탄젠트 법칙을 지구와 달의 명시적 조석 모델에서 끌어내고, 왜 그것이 지구에만 있는 조석의 단순한 계산(4분의 1제곱, 오늘 약 10.3°)보다 빨리 경사를 줄이는지 보이는 것. 반증 검증: 합리적인 물질의 모든 범위에서 경사가 약 8° 위에 머문다면, LEF 법칙은 성립하지 않는다.</li>
+<li><strong>요구 조건 — 지구의 축:</strong> 그것이 똑바로 시작했다면, 무엇이 그것을 23.44°로 기울였는지 설명해야 한다. 정확히 0°에서는 그것을 기울이는 돌림힘이 거의 사라진다. 처음 섭동이나 공명이 필요하다.</li>
+<li><strong>열린 문제:</strong> 지구의 융기, 태양, 두 천체의 축을 포함하는 완전한 적분(논문 14, 주제 24).</li>
+<li><strong>열린 문제:</strong> 달이 정확히 어디서 라플라스 반지름을 지났으며, 이것이 지구의 축에 무엇을 했는가.</li>
+</ul>
+</section>
+<section><span class="lab">10 · 링크</span><h2>링크</h2>
+<ul>
+<li><strong>관련 개념:</strong> <a href="enc_releasestate_ko.html">B-4.07 · 방출 상태: 속도, 거리, 이심률</a> · <a href="enc_mocap_ko.html">B-1.22 · 한쪽 덮개를 위한 마그마 바다의 스위치</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper04_ko.html">논문 4 · 궤도</a></li><li><a href="paper14_ko.html">논문 14 · 연구 주제</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>U.S. Naval Observatory. The Seasons and the Earth's Orbit. <a href="https://aa.usno.navy.mil/faq/seasons_orbit" rel="noopener">aa.usno.navy.mil/faq/seasons_orbit</a></li><li>Tremaine, S., Touma, J., &amp; Namouni, F. (2009). Satellite dynamics on the Laplace surface. The Astronomical Journal, 137, 3706–3717. <a href="https://arxiv.org/abs/0809.0237" rel="noopener">arxiv.org/abs/0809.0237</a></li><li>Goldreich, P. (1965). Inclination of satellite orbits about an oblate precessing planet. The Astronomical Journal, 70, 5–9. <a href="https://doi.org/10.1086/109673" rel="noopener">doi.org/10.1086/109673</a></li><li>Saillenfest, M., &amp; Lari, G. (2021). Future destabilisation of Titan as a result of Saturn's tilting. Astronomy &amp; Astrophysics, 654, A83. <a href="https://doi.org/10.1051/0004-6361/202141467" rel="noopener">doi.org/10.1051/0004-6361/202141467</a></li><li>Correia, A. C. M., Laskar, J., Farago, F., &amp; Boué, G. (2011). Tidal evolution of hierarchical and inclined systems. Celestial Mechanics and Dynamical Astronomy, 111, 105–130. <a href="https://doi.org/10.1007/s10569-011-9368-9" rel="noopener">doi.org/10.1007/s10569-011-9368-9</a></li><li>Touma, J., &amp; Wisdom, J. (1998). Resonances in the early evolution of the Earth–Moon system. The Astronomical Journal, 115, 1653–1663. <a href="https://doi.org/10.1086/300312" rel="noopener">doi.org/10.1086/300312</a></li><li>Ćuk, M., Hamilton, D. P., Lock, S. J., &amp; Stewart, S. T. (2016). Tidal evolution of the Moon from a high-obliquity, high-angular-momentum Earth. Nature, 539, 402–406. <a href="https://doi.org/10.1038/nature19846" rel="noopener">doi.org/10.1038/nature19846</a></li><li>Ćuk, M., Lock, S. J., Stewart, S. T., &amp; Hamilton, D. P. (2021). Tidal evolution of the Earth–Moon system with a high initial obliquity. The Planetary Science Journal, 2, 147. <a href="https://doi.org/10.3847/PSJ/ac12d1" rel="noopener">doi.org/10.3847/PSJ/ac12d1</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="adiabatic" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
