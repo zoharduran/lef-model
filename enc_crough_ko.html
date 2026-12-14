@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>평탄함과 거칠기 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-1.3.17: 앞선 반구의 바닥은 뒤따르는 반구보다 1.5배 거칠고 평평한 넓이가 3분의 1이며, 앞면이 모두 중 가장 평평하다. 바닥은 착지 충격과 달의 바다 가까이의 아래로부터의 채움을 기록한다. 우주에서 온 먼지는 차이를 설명하지 못한다." name="description"/>
+<link href="https://lef-model.com/enc_crough_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_crough_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_crough_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_crough_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_crough_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_crough_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_crough_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_crough_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_crough_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_crough_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_crough_en.html" hreflang="x-default" rel="alternate"/><meta content="1464739d80f9421c" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-1.3.17</span> · <a href="LEF_enc_crough_KO.pdf">PDF</a> · <a href="enc_crough_he.html" hreflang="he">עברית</a> · <a href="enc_crough_en.html" hreflang="en">English</a> · <a href="enc_crough_es.html" hreflang="es">Español</a> · <a href="enc_crough_ru.html" hreflang="ru">Русский</a> · <a href="enc_crough_ja.html" hreflang="ja">日本語</a> · <a href="enc_crough_zh.html" hreflang="zh">中文</a> · <a href="enc_crough_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_crough_fr.html" hreflang="fr">Français</a> · <a href="enc_crough_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 달 · 충돌구</p>
+<h1>평탄함과 거칠기: 충격과 아래로부터의 채움</h1>
+<p>수수께끼 항목 · C-1.3.17 · 논문 6과 10.10의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_crough_KO.pdf">PDF로 읽기</a><a href="LEF_enc_crough_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 1. 달 → 1.3 충돌구와 극 → 평탄함과 거칠기 · 이야기 속에서: <a href="enc_story_ko.html#c9">A-09</a>에서 <a href="enc_story_ko.html#c15">A-15</a>까지</p></div>
+</section>
+<section><span class="lab">01 · 수수께끼</span><h2>수수께끼</h2>
+<p>충돌구의 바닥은 평평하고 매끈할 수도, 부서지고 거칠 수도 있다. 받아들여진 연구에서 거친 바닥은 주로 젊은 바닥이고, 매끈한 바닥은 시간이 지나며 — 예를 들어 우주에서 쌓인 먼지로 — 메워지거나 닳은 것이다. 그런데 같은 크기의 충돌구에서 앞선 반구의 바닥은 뒤따르는 반구보다 1.5배 거칠고, 평평한 넓이가 3분의 1이다. 그리고 앞면에서 바닥은 모두 중 가장 평평하다. 무엇이 바닥을 매끈하게, 또는 거칠게 만들었는가?</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li>적도 위 같은 네 30° 모자에서, 달의 바다, SPA, 분지 없이. 각 크기 무리의 더 잘 보존된 절반에서(논문 6).</li>
+<li>평평한(비탈 2° 미만) 바닥의 비율, 지름 <bdi dir="ltr">20~30</bdi> km 충돌구: 앞선 반구 0.04, 뒷면 0.14, 뒤따르는 반구 0.11, 앞면 0.09. 앞선 나누기 뒤따르는 0.34(<bdi dir="ltr">0.26~0.49</bdi>)(논문 6).</li>
+<li><strong>거칠기 — 500 m 걸음에 걸친 비탈의 흩어짐:</strong> 앞선 반구 4.5°, 뒷면 2.7°, 뒤따르는 반구 3.0°, 앞면 3.6°. 앞선 나누기 뒤따르는 1.50(<bdi dir="ltr">1.25~1.68</bdi>)(논문 6).</li>
+<li><strong>얕은 것을 포함한 모든 충돌구에서:</strong> 가장 큰 평평한 넓이는 앞면에 있다 — 0.17. 그리고 모든 크기 무리에서 — 0.17, 0.16, 0.20, 뒤따르는 반구와 뒷면의 <bdi dir="ltr">0.13~0.16</bdi>에 비해(논문 6).</li>
+<li><strong>충돌구마다, 바닥 거칠기와 테두리 뜀 사이의 상관:</strong> 앞선 반구 0.40, 뒤따르는 반구 0.30, 뒷면 0.15, 앞면 0.02(논문 6).</li>
+<li>얕은 충돌구 대 깊은 충돌구에서, 앞선 반구 대 뒤따르는 반구의 거칠기: <bdi dir="ltr">20~30</bdi> km에서 1.50에 비해 1.40. <bdi dir="ltr">30~50</bdi> km에서 1.43에 비해 1.12(논문 6).</li>
+</ul>
+</section>
+<section><span class="lab">03 · 비유</span><h2>비유: 젖은 모래 위의 발자국</h2>
+<p>해변, 물가 가까이에서 누군가 세게 달려 깊고 들쭉날쭉한 발자국을 남겼고, 다른 누군가는 느긋하게 걸었다. 그 뒤 물이 모래를 지나 아래서 솟아 발자국을 메운다. 물 가까이의 발자국은 메워져 평평해진다. 물에서 먼 달린 발자국은 들쭉날쭉하게 남는다. 바닥도 그렇다. 센 착지는 부서진 바닥을 남겼고, 달의 바다 가까이에서 아래로부터 솟은 물질이 그것을 평평하게 했다.</p>
+</section>
+<section><span class="lab">04 · 다른 설명들과 LEF</span><h2>다른 설명들과 LEF 설명</h2>
+<ul>
+<li><strong>합의된 것:</strong> 착지 자체가 바닥을 부술 수 있다. 달의 바다 가까이의 많은 바닥은 평평하다. 우주에서 온 먼지는 시간이 지나며 달 표면에 쌓인다.</li>
+<li><strong>다른 것:</strong> 받아들여진 연구에서 앞선 반구가 다르다면, 그것은 우주에서 오는 천체와 먼지를 더 많이 만나기 때문이다. LEF 모델에서 바닥은 두 과정을 기록한다. 그 위에 떨어지는 물질 속으로 달려 들어간 앞선 반구에서 가장 센 착지 충격. 그리고 달의 바다 가까운 앞면에서 가장 센 아래로부터의 채움.</li>
+<li><strong>가져온 것과 새로운 것:</strong> 고도 모델(SLDEM2015)과 충돌구 목록(Robbins)은 과학 문헌에서 가져온다. 새로운 것: 달의 바다를 빼고 같은 크기의 충돌구에서 네 경도의 평탄함과 거칠기를 재는 것 — 그리고 세 해석을 서로 맞대어 시험해, 자료가 그 사이를 정하게 하는 것.</li>
+</ul>
+</section>
+<section><span class="lab">05 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 세 해석, 세 시험</h3>
+<p>거칠거나 매끈한 바닥에 대한 세 가지 가능한 설명 — 그리고 자료는 각각을 따로 된 방식으로 시험한다.</p>
+<h3>2. 착지 충격 — 지지됨</h3>
+<p>착지 충격이 테두리를 부수고 바닥을 거칠게 했다면, 둘은 각 충돌구 안에서 함께 가야 한다 — 그리고 착지가 가장 셌던 곳에서 가장 강하게. 실제로 그것이 발견되었다. 상관은 앞선 반구에서 0.40이고 앞면에서 0.02로 떨어진다, 테두리에서 발견된 착지 세기와 같은 순서로(C-1.3.13).</p>
+<h3>3. 아래로부터의 채움 — 지지됨</h3>
+<p>달의 바다가 아래서 바닥을 평평하게 했다면, 가장 평평한 바닥은 달의 바다가 있는 곳 — 앞면 — 에 있어야 한다. 실제로 그것이 모든 크기 무리에서 발견되었다. 얕고 매끈한 바닥은 만들어지는 중의 달의 바다다(C-1.3.05).</p>
+<h3>4. 우주에서 온 먼지 — 지지되지 않음</h3>
+<p>우주에서 온 먼지가 앞선 반구의 바닥을 거칠게 했다면, 차이는 시간과 함께 커져야 한다. 더 오래 드러난 얕고 오래된 충돌구에서 더 크게. 반대가 발견되었다 — 차이는 얕은 충돌구에서 더 작다. 거칠기는 처음부터 있었다.</p>
+<h3>5. 닳음 — 신선함이 아니다</h3>
+<p>앞선 반구의 테두리는 또한 세월에 걸쳐 더 닳았다(C-1.3.13; 2026.10.10 제안). 그래서 거칠기는 각 크기 무리의 더 잘 보존된 절반에서만 재어진다. 나중 채움으로 매끈해진 바닥이 부드러운 착지처럼 보이지 않도록.</p>
+<h3>6. 두 해석을 함께</h3>
+<p>처음 두 해석은 서로 모순되지 않는다. 앞선 반구는 센 착지를 받았고, 그 바닥은 충격을 지닌다. 앞면은 달의 바다 가까이 놓였고, 그 바닥은 아래서 평평해졌다.</p>
+</section>
+<section><span class="lab">06 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>비탈 θ에서 길이 L 걸음에 걸친 높이 차. "평평한" 넓이 — 비탈 2° 미만:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><mi>L</mi><mtext> </mtext><mi>tan</mi><mo>⁡</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">\Delta h=L\,\tan\theta</annotation></semantics></math></span></div></div>
+<p>거칠기 — 500 m 걸음에 걸친 비탈의 표준 편차. 상관 — 0과 1 사이의 수:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>σ</mi><mtext>slope</mtext></msub><mtext>  </mtext><mo stretchy="false">(</mo><mi>L</mi><mo>=</mo><mn>500</mn><mtext> m</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma_{\text{slope}}\ \ (L=500\ \text{m})</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<ul>
+<li>가장 거친 바닥은 앞선 반구에 있다.</li>
+<li>가장 평평한 바닥은 달의 바다 가까운 앞면에 있다.</li>
+<li>바닥 거칠기는 부서진 테두리와 함께 간다 — 앞선 반구에서 가장 강하게.</li>
+</ul>
+</section>
+<section><span class="lab">08 · 무엇이 반증하는가</span><h2>무엇이 해석을 반증하며, 무엇이 아직 열려 있는가?</h2>
+<ul>
+<li><strong>반증하는 것:</strong> 시간과 함께 커지는 거칠기 — 바로 오래된 충돌구에서 더 큼. 또는 부서진 테두리와 함께 가지 않는 거친 바닥.</li>
+<li><strong>열린 문제:</strong> 달의 바다를 빼면 앞면의 땅 넓이는 작고, 거기 표본이 가장 작다. 그리고 같은 측정을 지름 <bdi dir="ltr">5~20</bdi> km 충돌구에서 해야 한다.</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 검증</span><h2>예측, 검증, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>예측:</strong> 앞선 반구의 바닥이 더 거칠 것이다</li>
+<li><strong>검증:</strong> 맞춘 크기의 바닥에 대한 균일한 거칠기 지수</li>
+<li><strong>반증하는 것:</strong> 거칠기 차이 없음</li>
+</ul>
+</section>
+<section><span class="lab">09 · 실험 상자</span><h2>실험 상자: 직접 계산해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 4.5°의 거칠기는 무엇을 뜻하는가</span><p>4.5°의 거칠기란 무엇인가? 500미터 걸음에서 4.5°의 비탈은 500 × tan(4.5°) ≈ 39미터의 높이 차다. 뒤따르는 반구에서 3.0° — 약 26미터. 그리고 "평평한" 넓이는 어떻게 보이는가? 2°의 비탈은 km당 약 35미터다. 앞선 반구의 바닥에서는 넓이의 4%만 그만큼 평평하다 — 뒤따르는 반구의 11%에 비해.</p></div>
+</section>
+<section><span class="lab">10 · 요약 표</span><h2>요약 표</h2>
+<div class="tw"><table class="lab"><tr><th>척도</th><th>값</th><th>출처</th></tr><tr><td>평평한 넓이, <bdi dir="ltr">20~30</bdi> km: 앞선 / 뒷면 / 뒤따르는 / 앞면</td><td>0.04 / 0.14 / 0.11 / 0.09</td><td>논문 6</td></tr><tr><td>앞선 나누기 뒤따르는, 평평한 넓이</td><td>0.34 (<bdi dir="ltr">0.26–0.49</bdi>)</td><td>논문 6</td></tr><tr><td>거칠기, <bdi dir="ltr">20~30</bdi> km</td><td>4.5° / 2.7° / 3.0° / 3.6°</td><td>논문 6</td></tr><tr><td>앞선 나누기 뒤따르는, 거칠기</td><td>1.50 (<bdi dir="ltr">1.25–1.68</bdi>)</td><td>논문 6</td></tr><tr><td>거칠기–테두리 상관: 앞선 / 뒤따르는 / 뒷면 / 앞면</td><td>0.40 / 0.30 / 0.15 / 0.02</td><td>논문 6</td></tr><tr><td>앞선 대 뒤따르는, 얕은 것 대 깊은 것, <bdi dir="ltr">30~50</bdi> km</td><td>1.12 / 1.43</td><td>논문 6</td></tr><tr><td>500 m에 걸친 4.5° / 3.0°의 거칠기</td><td>약 39 / 약 26 m</td><td>계산, 2026.11.27</td></tr></table></div>
+</section>
+<section><span class="lab">11 · 링크와 다음</span><h2>링크와 다음으로 가는 문</h2>
+<ul>
+<li><strong>이야기 속에서:</strong> <a href="enc_story_ko.html#c9">A-09</a> · 단계 3 · 배 모양체; <a href="enc_story_ko.html#c10">A-10</a> · 단계 4 · 둥글어짐; <a href="enc_story_ko.html#c15">A-15</a> · 단계 8 · 오늘.</li>
+<li><strong>관련 개념:</strong> <a href="enc_mare_ko.html">B-5.01 · 달의 바다란 무엇인가</a> · <a href="enc_returned_ko.html">B-5.02 · 되돌아오는 물질</a> · <a href="enc_record_ko.html">B-5.04 · 충돌구와 기록</a>.</li>
+<li><strong>가까운 수수께끼:</strong> <a href="enc_crim_ko.html">C-1.3.13 · 네 경도의 가장자리</a> · <a href="enc_cleadtrail_ko.html">C-1.3.08 · 앞선 쪽 대 뒤따르는 쪽</a> · <a href="enc_cstates_ko.html">C-1.3.05 · 녹은 것, 번진 것, 날카로운 것</a> · <a href="enc_cfloor_ko.html">C-1.3.15 · 지면 아래의 바닥</a>.</li>
+<li><strong>검증:</strong> <a href="enc_pubdata_en.html">D-2.06 · 공개 자료</a>.</li>
+<li><strong>다음으로 가는 문:</strong> 달의 바다 바닥의 작고 날카로운 충돌구는 모든 것이 언 뒤 마지막에 생겼다. 누가 그것들을 던졌는가? <a href="enc_clast_en.html">C-1.3.18 · 마지막 흩뿌리개로서의 지구</a>.</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper06_ko.html">논문 6 · 충돌구</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Barker, M. K., et al. (2016). A new lunar digital elevation model from the Lunar Orbiter Laser Altimeter and SELENE Terrain Camera. Icarus, 273, 346–355. <a href="https://ntrs.nasa.gov/citations/20170002253" rel="noopener">ntrs.nasa.gov/citations/20170002253</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="crough" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
