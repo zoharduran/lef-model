@@ -81,15 +81,19 @@ CSS='<style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margi
 def tocof(L):
     return f'encyclopedia-toc-{L}.html' if os.path.exists(f'encyclopedia-toc-{L}.html') else f'encyclopedia-{L}.html'
 pchanged=0
-for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-foreword-*.html')):
+def storyidx(L): return 'story.html' if L=='en' else f'story-{L}.html'
+for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-foreword-*.html'))+sorted(glob.glob('story[0-9][0-9]_*.html')):
     s=open(f,encoding='utf-8').read(); o=s
-    m=re.search(r'href="(LEF_enc_[a-z0-9]+_[A-Z]{2}\.pdf)"',s)
+    m=re.search(r'href="(LEF_(?:enc_[a-z0-9]+|story[0-9]+)_[A-Z]{2}\.pdf)"',s)
     if not m: continue
     pdf=m.group(1); L=pdf[-6:-4].lower(); rd,dl,tc=LBL.get(L,LBL['en'])
+    if f.startswith('story'):
+        _toc=storyidx(L)
+    else: _toc=tocof(L)
     if '<header class="hero">' in s:
         s=re.sub(r'<div class="pdfbtns">.*?</div>','',s,flags=re.S)
         if CSS not in s: s=re.sub(r'<style id="pdfbtns-css">.*?</style>','',s,flags=re.S)
-        row=f'<div class="pdfbtns"><a class="rd" href="pdf.html?f={pdf}">{rd}</a><a href="{pdf}" download>{dl}</a><a href="{tocof(L)}">{tc}</a></div>'
+        row=f'<div class="pdfbtns"><a class="rd" href="pdf.html?f={pdf}">{rd}</a><a href="{pdf}" download>{dl}</a><a href="{_toc}">{tc}</a></div>'
         s2,k=re.subn(r'(<header class="hero"><div class="in">.*?)(\s*</div></header>)',lambda mm:mm.group(1)+row+mm.group(2),s,count=1,flags=re.S)
         if k==1:
             s=s2 if CSS in s2 else s2.replace('</head>',CSS+'</head>',1)
