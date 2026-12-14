@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>宽阔的基部：力学支撑与脱离点 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.49：梨形体顶端上的天体位于洛希极限以内——潮汐本应把它撕碎。维持住它的是一个宽阔的基部，宽6,000千米，后来变窄到3,000千米，就像挂在注射器尖端的一滴黏稠液滴。在质心到达共转线的那一刻，基部松开了。" name="description"/>
+<link href="https://lef-model.com/enc_broadbase_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_broadbase_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_broadbase_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_broadbase_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_broadbase_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_broadbase_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_broadbase_en.html" hreflang="x-default" rel="alternate"/><meta content="d0955dbc7ff6659a" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.49</span> · <a href="LEF_enc_broadbase_ZH.pdf">PDF</a> · <a href="enc_broadbase_he.html" hreflang="he">עברית</a> · <a href="enc_broadbase_en.html" hreflang="en">English</a> · <a href="enc_broadbase_es.html" hreflang="es">Español</a> · <a href="enc_broadbase_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑 · 两极</p>
+<h1>宽阔的基部：是什么在洛希极限以内维持住了天体</h1>
+<p>条目 · C-1.3.49 · 依据论文3、7和13</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑 → 宽阔的基部：力学支撑与脱离点 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a></p></div>
+</section>
+<section><span class="lab">01 · 这是什么</span><h2>这是什么</h2>
+<p>当天体坐在梨形体的顶端时，它离地球非常近——在洛希极限以内，即潮汐强于一个流体天体的自身引力、能把它撕碎的距离。那么它为什么没有破碎？按照论文7，因为它不是一个自由的流体：它坐在一个宽阔的基部上——起初宽6,000千米，后来3,000千米。意象是一个放在顶部呈穹顶形的柱子上的足球：当球被压在穹顶上时，就有两个穹顶——一个接触柱子，第二个、外面的一个坐在它上面。基部承担了潮汐所要求的与天体引力所能提供的之间的差额。当附着点再也承受不住压力时，天体弹了出去，越过了共转线。</p>
+<ul>
+<li><strong>术语——洛希极限：</strong>在其以内，一个大天体的潮汐能把一个没有强度的小天体撕碎的距离（见条目<a href="enc_roche_zh.html">B-2.05</a>）。</li>
+<li><strong>术语——载荷指数（k）：</strong>作用于天体的潮汐相对于其自身引力有多强——地球质量除以（π · 天体密度 · 距离的立方）。超过0.09，自由流体就会破碎。</li>
+<li><strong>术语——接缝：</strong>基部变窄的那条线，位于天体与梨形体之间。它靠近地球，不同于天体的两极，后者位于半个直径之外。</li>
+</ul>
+<p>本条目讨论的问题：为什么天体在洛希极限以内没有破碎；基部如何变化；以及在脱离的时刻发生了什么。</p>
+<p>本条目不讨论洛希极限本身（见条目<a href="enc_roche_zh.html">B-2.05</a>），不讨论从附着到轨道的过渡（见条目<a href="enc_linetoorbit_zh.html">B-2.09</a>），不讨论引力作为引擎（见条目<a href="enc_gravengine_zh.html">C-1.3.48</a>），也不讨论什么在动、什么不动（见条目<a href="enc_whatmoves_zh.html">B-3.13</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>今天的地球周围，月球的流体洛希极限约为18,000千米；刚体洛希极限约为9,500千米（取决于密度）。</li>
+<li>苏梅克–列维9号彗星于1992年在洛希极限以内近距离经过木星时破碎，碎成约21块。</li>
+<li>非常靠近其行星的小卫星——例如土星的土卫十八和土卫十五——因为有强度而在流体洛希极限以内幸存下来。但在一个小天体中内部压力很小，因此一点点强度就够了；在一个月球大小的天体中则不然。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>一个在洛希极限以内的自由流体天体会破碎。一个有强度的固态天体可以在其中幸存。</li>
+<li>在撞击模型中，月球是在洛希极限以外、由曾在洛希极限以内并向外扩散的物质构建的。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>载荷高于流体阈值：</strong>在整个分离过程中，天体上的潮汐载荷都高于自由流体的阈值（0.09）。在顶峰——当天体成为一个独立的天体时，在刚体洛希极限（12,994千米）处——它达到0.67，是阈值的七倍（论文7；表中数值通过计算重建，2026年12月7日）。</li>
+<li><strong>基部维持住了：</strong>在坐着的阶段，天体不是一个自由的流体卫星。它坐在一个宽阔、炽热而厚重的基部上，由基部承担载荷（论文7）。</li>
+<li><strong>一个月球大小的基部：</strong>一个基部宽6,000千米、密度为每立方米1,300千克的半球，重量几乎正好是一个月球质量（计算，2026年12月7日）。</li>
+<li><strong>基部变窄：</strong>基部从6,000千米变窄到3,000千米，形成了接缝——与两极无关。两极留在原处。下方的穹顶随着最初的变圆逐渐剥离，天体在3,000千米上坐了很长时间。这是一个连续的过程。天体保持稳定，因为载荷随距离急剧下降——与距离的立方成反比（论文7）。</li>
+<li><strong>力"松手"之后基部仍在维持：</strong>就引力和潮汐而言，天体已经是自由的了——但基部仍在维持着它。</li>
+<li><strong>压力与附着点：</strong>内部压力始终很强，被后来成为月球的那座山丘封在里面。它抬升了山丘，使隆起膨胀。在某一时刻，宽3,000千米的附着点再也承受不住压力——天体弹了出去，越过了共转线。</li>
+<li><strong>四个阶段，三代月海：</strong>第1阶段——完全平坦；第2阶段——升成一个半球；第3阶段——进一步升起；第4阶段——分离。在第1和第2阶段之间，中期和新的月海向古老月海的开口供给。在第2和第3阶段之间，中期月海被暴露出来。随着分离，新的大月海被暴露出来——物质只是在它们被覆盖时从中通过，它们自己从未挤出过物质。</li>
+<li><strong>释放之后——外壳：</strong>天体在流体极限以内很深处被释放（在释放时的密度下约23,200千米）。从这里开始，已经硬化的外壳与自身引力一起承担载荷（论文7）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 顶端的物质</h3>
+<p>物质在梨形体的顶端堆积，距地心约9,000千米。基部很宽——6,000千米。</p>
+<h3>2. 一个独立的天体</h3>
+<p>物质团变成一个独立的天体，是扁平的。顶峰时作用于它的潮汐载荷是自由流体所能承受的七倍。宽阔的基部维持住了。</p>
+<h3>3. 基部变窄</h3>
+<p>下方的穹顶剥离，基部变窄到3,000千米。潮汐随距离迅速减弱，天体保持稳定。</p>
+<h3>4. 压力冲破</h3>
+<p>内部压力使隆起膨胀，直到附着点再也承受不住。天体弹出，越过共转线。</p>
+<h3>5. 独自</h3>
+<p>现在没有了基部。外壳和自身引力承担载荷，直到天体移出流体极限。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表：按距离的潮汐载荷和基部宽度</h2>
+<div class="tw"><table class="lab"><tr><th>距离</th><th>阶段</th><th>密度</th><th>潮汐载荷（k）</th><th>基部宽度</th></tr><tr><td>8,991千米</td><td>附着在梨形体顶端的物质团</td><td>1,300 kg/m³</td><td>2.01</td><td>6,000千米</td></tr><tr><td>12,994千米</td><td>一个独立的天体，扁平（刚体洛希极限）</td><td>1,300 kg/m³</td><td>0.67——顶峰</td><td>6,000千米</td></tr><tr><td>约14,100千米</td><td>背面越过共转线</td><td>约1,500 kg/m³</td><td>0.45</td><td>约4,000千米</td></tr><tr><td>16,400千米</td><td>质心在共转线上</td><td>约1,700 kg/m³</td><td>0.25</td><td>3,000千米，并弹出</td></tr><tr><td>约23,200千米</td><td>释放时密度下的流体极限</td><td>约1,700 kg/m³</td><td>0.09</td><td>——（外壳维持）</td></tr></table></div>
+<p>表格从上到下：随着天体远离，潮汐载荷下降，基部变窄。流体阈值0.09要到释放之后很久才达到——在此之前，先是基部、然后是外壳在维持。k值是用今天地球的质量计算的（论文7；计算，2026年12月7日）。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"天体在洛希极限以内是一个自由流体"——被排除：</strong>它会破碎；宽阔的基部和外壳维持住了它（论文7）。</li>
+<li><strong>"一根窄管维持住了天体"——被排除：</strong>只有一个宽阔、炽热而厚重的基部才能承担载荷（论文3；见条目B-2.10）。</li>
+<li><strong>"接缝就是两极"——被排除：</strong>接缝在下方，靠近地球；两极位于半个直径之外，留在原处。</li>
+<li><strong>"小卫星证明月球大小的天体能幸存"——不够：</strong>在小天体中一点点强度就够了；在月球大小的天体中需要基部。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>在正面的接触区将有被撕裂的基部的证据——薄而热的月壳，以及被拉出的物质。</li>
+<li><strong>要求：</strong>沿整个过程完整计算基部、天体和外壳中的应力——包括厚度、温度、强度和时间（论文14，课题12、13、18）。</li>
+<li><strong>要求：</strong>计算附着点在压力下失效的时刻，以及越过共转线的210千米。</li>
+<li><strong>要求：</strong>重建半球与太平洋之间的联系。一个基部宽6,000千米的半球的表面积约为5,700万平方千米，今天的太平洋约1.6亿平方千米；这一联系取决于变形和源区的边界。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_broadbase_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>检验：</strong>一个针对附着的、旋转的、黏性天体的力、力矩、能量和角动量模型——显示出越过共转线的分离。</li>
+<li><strong>会推翻它的：</strong>如果计算表明一个宽阔而炽热的基部无法承受直到分离为止的潮汐应力（约0.9 GPa）。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_roche_zh.html">B-2.05 · 洛希极限</a> · <a href="enc_linetoorbit_zh.html">B-2.09 · 从共转线到轨道：附着与轨道之间的边界</a> · <a href="enc_whatmoves_zh.html">B-3.13 · 什么在动，什么不动</a></li>
+<li><strong>条目：</strong><a href="enc_gravengine_zh.html">C-1.3.48 · 引力作为引擎：坡度剖面与能量平衡</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper07_zh.html">论文7 · 两极</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Chandrasekhar, S. (1969). Ellipsoidal Figures of Equilibrium. Yale University Press. <a href="https://search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar" rel="noopener">search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar</a></li><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
