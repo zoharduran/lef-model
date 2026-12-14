@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>La porosité de SPA — L'Encyclopédie du modèle LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-fr.html"],.top .in>a[href="index-fr.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-fr.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-fr.html"]::before,.top .in>a[href="index-fr.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-fr.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-fr.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-fr.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-fr.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrée C-1.4.10 de l'Encyclopédie du modèle LEF : en surface, SPA est aussi poreux que les hautes terres, mais à 10 km de profondeur les vides de l'intérieur du bassin sont presque fermés. La pression ferme les vides également partout ; une forte fermeture à l'intérieur du bassin demande une chaleur qui y a persisté — et elle explique une bonne part de la profondeur manquante." name="description"/>
+<link href="https://lef-model.com/enc_spapores_fr.html" rel="canonical"/><link href="https://lef-model.com/enc_spapores_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spapores_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spapores_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spapores_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spapores_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_spapores_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_spapores_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="x-default" rel="alternate"/><meta content="c1699afec6c87ca9" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-fr.html">LE MODÈLE LEF</a><span><a href="encyclopedia-fr.html">L'Encyclopédie</a> · <a href="encyclopedia-toc-fr.html">Table des matières</a> · <span dir="ltr">C-1.4.10</span> · <a href="LEF_enc_spapores_FR.pdf">PDF</a> · <a href="enc_spapores_he.html" hreflang="he">עברית</a> · <a href="enc_spapores_en.html" hreflang="en">English</a> · <a href="enc_spapores_es.html" hreflang="es">Español</a> · <a href="enc_spapores_ru.html" hreflang="ru">Русский</a> · <a href="enc_spapores_ja.html" hreflang="ja">日本語</a> · <a href="enc_spapores_zh.html" hreflang="zh">中文</a> · <a href="enc_spapores_hi.html" hreflang="hi">हिन्दी</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCYCLOPÉDIE LEF · L'ARBRE DES ÉNIGMES · LA LUNE · LE BASSIN SPA</p>
+<h1>La porosité de SPA : le chauffage par le bas et les vides laissés en profondeur</h1>
+<p>Entrée énigme · C-1.4.10 · D'après l'article 8 et les décisions du 5.10, du 9.10 et du 17.10</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_spapores_FR.pdf">Lire en PDF</a><a download="" href="LEF_enc_spapores_FR.pdf">Télécharger le PDF</a><a href="encyclopedia-toc-fr.html">Table des matières</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position dans la hiérarchie</span><p style="margin:0">Le modèle LEF → L'Arbre des énigmes → 1. La Lune → 1.4 Le bassin SPA → La porosité de SPA · Dans l'histoire : de <a href="enc_story_fr.html#c9">A-09</a> à <a href="enc_story_fr.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · L'ÉNIGME</span><h2>L'énigme</h2>
+<p>La porosité est la part du volume occupée par des vides dans la matière : espaces entre les grains, fissures, et vides laissés après l'échappement des volatils. Pour comprendre la densité du sol, il faut savoir à la fois de quoi la matière est faite et combien de vide elle contient. Une matière à grains lourds peut être poreuse ; une matière à grains plus légers peut être compacte.</p>
+<p>Dans SPA, le tableau en surface diffère du tableau en profondeur. Dans les calculs de l'article 8, la porosité attribuée à la surface est proche de celle des hautes terres de la face cachée. À 10 km de profondeur, en revanche, la région intérieure du bassin est pauvre en vides par rapport au bord et aux régions de comparaison. En s'éloignant de la région intérieure, la tendance générale est une augmentation de la porosité.</p>
+<p>Dans ce tableau se trouve un détail que l'explication doit intégrer : dans le modèle de profondeur linéaire, la porosité du cercle central est de 4,4 %, tandis que dans l'anneau adjacent, 10°–20°, elle est de 3,2 %. La région qui, selon LEF, a reçu l'échauffement le plus fort n'a pas besoin d'être la région où est restée la plus petite part de vides.</p>
+<p>L'explication LEF relie l'échauffement à la composition de la matière : l'échauffement est monté par en dessous et a réduit les vides en profondeur. Au centre, la matière du manteau garde mieux ses vides que la matière mêlée à la croûte. Plus à l'extérieur, l'échauffement reçu diminue régulièrement, et la part de vides restée augmente.</p>
+<p>L'énigme, en entier, est celle-ci : comment un intérieur compact s'est-il formé sous une couche supérieure poreuse, comment la porosité varie-t-elle à travers le bassin, et que nous dit la différence entre le centre et l'anneau adjacent sur la matière qui a subi le processus ?</p>
+</section>
+<section><span class="lab">02 · CE QUI EST MESURÉ</span><h2>Ce qui est mesuré</h2>
+<p>De la gravité aux vides</p>
+<p>GRAIL a mesuré le champ de gravité de la Lune. Une analyse combinée de la gravité, de la topographie et de la composition permet d'estimer la densité globale et une structure qui varie avec la profondeur. La porosité est déduite en comparant la densité globale à la densité des grains. Une valeur de porosité à une profondeur donnée est le résultat d'une inversion et d'un calcul, non un comptage direct des vides à cette profondeur.</p>
+<p>Les nombres détaillés ici sont les résultats de l'article 8, tels que fournis dans le matériel source de l'entrée. Leur origine méthodologique se trouve dans la littérature sur la gravité et la densité ; leur division en anneaux et en deux régions de comparaison est le traitement de l'article 8. Il faut distinguer les mesures satellitaires, les résultats du traitement et l'explication que propose le modèle.</p>
+<p>De même, l'expression « porosité de surface » désigne ici la valeur de surface du modèle de densité. Ce n'est pas une mesure directe sur les grains de la couche de poussière la plus haute.</p>
+<p>Les anneaux et les deux régions de comparaison</p>
+<p>Les anneaux du tableau ont été mesurés autour du centre géométrique :</p>
+<p>$53^\circ S,\qquad 191^\circ E$</p>
+<p>Ce sont des bandes de distance tracées sur la carte. Le cercle 0°–10° est la région intérieure ; les bandes suivantes sont des anneaux. Leurs limites sont des limites de la méthode de sommation, non des murs ou des marches dans la matière.</p>
+<p>La comparaison est gardée face à deux régions :</p>
+<p>Hautes terres de la face cachée — la région de comparaison pour les terrains élevés.</p>
+<p>Reste de la face cachée — la vaste région de comparaison définie dans le masque de l'article 8.</p>
+<p>Les deux régions sont nécessaires parce que le fond choisi change la taille de la différence. Leurs masques doivent être montrés sur la carte en deux couleurs, avec tout recouvrement entre eux marqué.</p>
+<p>Densité des grains</p>
+<div class="tw"><table class="lab"><tr><th>Région</th><th>Densité des grains, kg/m³</th></tr><tr><td>Centre de SPA</td><td>3,005</td></tr><tr><td>Bord de SPA</td><td>2,906</td></tr><tr><td>Hautes terres de la face cachée</td><td>2,897</td></tr><tr><td>Reste de la face cachée</td><td>~2,920</td></tr></table></div>
+<p>Source : article 8, tel que fourni.</p>
+<p>Les nombres décrivent la matière sans la contribution des vides à son volume. La composition plus lourde au centre doit donc être incluse dans le calcul avant d'attribuer une densité élevée à la fermeture des vides.</p>
+<p>Porosité attribuée à la surface</p>
+<div class="tw"><table class="lab"><tr><th>Région</th><th>Porosité</th></tr><tr><td>Anneaux de SPA</td><td>18.9%–19.7%</td></tr><tr><td>Hautes terres de la face cachée</td><td>20.3%</td></tr><tr><td>Reste de la face cachée</td><td>14.5%</td></tr></table></div>
+<p>Source : article 8, tel que fourni.</p>
+<p>En surface, la ressemblance est surtout avec les hautes terres de la face cachée. Par rapport au reste de la face cachée, les valeurs de SPA sont plus élevées. Les deux fonds doivent donc rester visibles dans chaque comparaison.</p>
+<p>Porosité à 10 km de profondeur</p>
+<div class="tw"><table class="lab"><tr><th>Distance au centre géométrique</th><th>Modèle exponentiel</th><th>Modèle linéaire</th></tr><tr><td>0°–10°</td><td>2.9%</td><td>4.4%</td></tr><tr><td>10°–20°</td><td>3.1%</td><td>3.2%</td></tr><tr><td>20°–30°</td><td>3.6%</td><td>5.1%</td></tr><tr><td>30°–40°</td><td>4.2%</td><td>6.2%</td></tr><tr><td>Bande du bord, 40°–50°</td><td>7.1%</td><td>8.8%</td></tr><tr><td>Hautes terres de la face cachée</td><td>6.2%</td><td>7.9%</td></tr><tr><td>Reste de la face cachée</td><td>9.6%</td><td>12.8%</td></tr></table></div>
+<p>Source : article 8, tel que fourni.</p>
+<p>Les deux modèles de profondeur montrent une région intérieure pauvre en vides par rapport au bord et aux deux régions de comparaison. L'emplacement du minimum intérieur dépend du modèle : dans le modèle exponentiel, il est dans le cercle central ; dans le modèle linéaire, dans l'anneau 10°–20°. Ce sont deux façons de décrire les mêmes données de base, non deux mesures indépendantes. Les paires 2,9 % / 4,4 % et 7,1 % / 8,8 % ne sont pas des intervalles d'erreur.</p>
+<p>Ce que signifie la diminution avec la profondeur</p>
+<p>Dans le modèle linéaire, la comparaison au centre va de 19,7 % en surface à 4,4 % à 10 km de profondeur : une diminution relative de près des quatre cinquièmes. Dans l'exemple des hautes terres fourni, la comparaison va de 20 % à 7,9 % : une diminution d'environ trois cinquièmes. 20 % est la valeur arrondie de l'exemple ; 20,3 % reste la valeur du tableau de surface.</p>
+<p>La comparaison décrit une différence entre profondeurs aujourd'hui. Pour la transformer en une quantité de vide qui s'est fermée au fil du temps, il faut définir la porosité initiale de la matière à chaque profondeur.</p>
+<p>Le lien avec la profondeur du bassin</p>
+<p>L'estimation fournie pour la fermeture des vides dans la plage <bdi dir="ltr">0–20</bdi> km donne un affaissement d'environ <bdi dir="ltr">0,5–1,2</bdi> km. La profondeur résiduelle que le modèle de croûte mince seul n'explique pas est :</p>
+<div class="tw"><table class="lab"><tr><th>Région</th><th>Profondeur résiduelle</th></tr><tr><td>0°–10°</td><td><bdi dir="ltr">1,1–1,8</bdi> km</td></tr><tr><td>10°–20°</td><td><bdi dir="ltr">0,5–1,2</bdi> km</td></tr><tr><td>Le bord</td><td><bdi dir="ltr">0,2–0,3</bdi> km</td></tr></table></div>
+<p>Source : article 8 ; C-1.4.11.</p>
+<p>Dans la division plus étroite fournie dans la discussion récente, le résidu est de <bdi dir="ltr">1,1–1,8</bdi> km dans la plage 0°–5°, de <bdi dir="ltr">1,0–1,6</bdi> km dans la plage 5°–10°, et de <bdi dir="ltr">0,6–1,2</bdi> km dans la plage 10°–15°. Ici aussi, le tableau est une transition progressive.</p>
+<p>Le centre géométrique et le foyer de chaleur</p>
+<p>Dans la lecture LEF actuelle, le foyer de chaleur est identifié au minimum de densité de cratères :</p>
+<p>$45.4^\circ S,\qquad 197.9^\circ E$</p>
+<p>C'est un point différent du centre géométrique autour duquel les tableaux de porosité ont été calculés. Le mot « centre » dans les tableaux se rapporte donc au cercle de mesure autour de 53° S, 191° E. Tester la prédiction autour du foyer de chaleur demande un traitement supplémentaire autour du foyer du modèle, et un examen séparé du centre du dôme et du centre de la région de croûte mince. La relation spatiale est détaillée dans C-1.4.01 et C-1.4.14.</p>
+</section>
+<section><span class="lab">03 · UNE IMAGE</span><h2>Une image : deux couches perforées au-dessus d'une source de chaleur</h2>
+<p>Imaginez un corps fait de matières qui répondent différemment à la charge. Les deux contiennent des vides. Une matière change plus facilement de forme quand elle est chaude ; l'autre conserve mieux sa structure dans les conditions examinées. Une source de chaleur se trouve sous le corps, et son influence est forte dans la région intérieure et diminue vers l'extérieur.</p>
+<p>En profondeur, l'échauffement et le poids de la matière au-dessus agissent ensemble. Là où la matière peut changer, les parois des vides se rapprochent, et le corps devient plus compact. Dans la partie supérieure, les volatils qui passent vers l'extérieur peuvent ouvrir des chemins et laisser des vides derrière eux. Ainsi on peut obtenir un corps dont la partie supérieure est plus poreuse que ses parties profondes.</p>
+<p>Placez maintenant la matière qui conserve mieux ses vides précisément au centre. Même si elle reçoit plus d'échauffement, elle peut garder plus de vides que la matière plus sensible à côté d'elle. Plus à l'extérieur, la diminution de l'échauffement devient le facteur dominant, et la porosité augmente.</p>
+<p>C'est une image de la suite de processus que propose LEF. La propriété que l'image donne à la matière centrale est exactement la propriété que le modèle doit définir et tester dans la matière lunaire.</p>
+</section>
+<section><span class="lab">04 · AUTRES EXPLICATIONS ET LEF</span><h2>Autres explications et l'explication LEF</h2>
+<p>La description dans la recherche admise</p>
+<p>La recherche sépare la densité due à la composition et la densité due à la porosité. La composition de SPA correspond à une densité des grains élevée, de l'ordre d'environ 3 000 kg/m³. L'analyse selon la profondeur indique une couche poreuse moins profonde dans le bassin que dans d'autres parties de la face cachée.</p>
+<p>Des études de bassins d'impact ont aussi trouvé des centres pauvres en porosité et des environs plus poreux. Les mécanismes examinés comprennent le compactage des vides par une onde de choc, la production de fonte et sa solidification, la fracturation et des couches d'éjecta. Une faible porosité au centre d'un bassin est donc un phénomène qui a des explications dans le cadre des processus d'impact.</p>
+<p>La description dans le modèle LEF</p>
+<p>SPA est le produit d'un échauffement antipodal en face des évents et du point de contact. L'échauffement a atteint la région par en dessous pendant que la Lune était attachée. Il a fait monter de la matière du manteau, affecté la croûte au-dessus, permis à la matière de glisser sur les côtés, et réduit le volume des vides en profondeur.</p>
+<p>La matière au centre et la matière autour répondent différemment. Au centre, le modèle place une matière du manteau qui garde mieux ses vides. Autour se trouve une matière mêlée à la croûte, dans laquelle la fermeture des vides peut être plus grande même quand l'échauffement est un peu plus faible. Plus loin, la diminution de l'échauffement permet de conserver une plus grande part de vides.</p>
+<p>Le test qui distingue</p>
+<p>Le test est un ajustement combiné : l'emplacement de la source de chaleur, la structure de la matière selon la profondeur, la porosité, l'épaisseur de croûte, la profondeur résiduelle et l'archive des cratères doivent tous s'accorder avec le même processus et un axe du temps défini.</p>
+<p>Ce qui est nouveau dans la lecture</p>
+<p>La lecture de profils radiaux de porosité existe déjà dans la littérature.</p>
+<p>L'apport proposé ici est la connexion de l'ensemble des anneaux et des deux régions de comparaison au mécanisme LEF : échauffement par en dessous, différence de matière entre le centre et ses environs, comparaison des vides avec la profondeur résiduelle, et test autour du foyer de chaleur défini dans le modèle. La validité de cette connexion dépend de la capacité à la calculer et à tester les prédictions qui en découlent.</p>
+</section>
+<section><span class="lab">05 · LE MÉCANISME</span><h2>Le mécanisme en mots</h2>
+<h3>1. La partie extérieure a été construite d'une matière qui a traversé plusieurs processus</h3>
+<p>Dans le modèle, la partie extérieure de la face cachée a été construite de matière sialique qui l'a atteinte et de matière qui revient déposée sur elle encore et encore. La matière éjectée au-delà de la face de la Lune sur la face cachée est revenue et y a atterri, a créé des cratères et ajouté des couches. La matière qui revient est définie ici comme une matière qui revient dans le système lunaire et n'en est pas définitivement perdue.</p>
+<p>Dans ce processus agissaient l'échauffement, la perte de volatils et le compactage. Les vides initiaux ne sont donc pas nécessairement nés d'un seul mécanisme : il y avait des espaces entre les morceaux de matière, des vides laissés après l'échappement des volatils, et des limites entre couches. Ce fond compte pour comprendre comment le sol a répondu à l'échauffement ultérieur.</p>
+<p>À côté de la matière de construction extérieure, l'explication actuelle place une montée de matière du manteau au centre de SPA. La coupe requise doit montrer les positions relatives de cette matière, de la croûte et de la matière qui revient.</p>
+<h3>2. La région a été active dès le début de son développement</h3>
+<p>Dans LEF, l'activité antipodale de SPA commence pendant l'attachement. Elle est liée aux évents et au point de contact par lesquels l'apport thermique depuis la Terre a eu lieu. La forme du bassin visible aujourd'hui conserve le résultat d'un processus qui a continué pendant que la forme de la Lune changeait.</p>
+<p>Il en découle aussi la possibilité qu'une partie des structures précoces actives dans la région aient plus tard perdu leurs limites. La question de savoir si une mare précoce a existé au centre est discutée plus bas ; l'activité antipodale précoce fait partie de l'explication actuelle.</p>
+<h3>3. L'échauffement est monté par en dessous</h3>
+<p>La chaleur a atteint les profondeurs de SPA et est montée de là. La question géométrique est jusqu'où l'échauffement est monté, quelles couches il a affectées, et comment il a varié à travers le bassin.</p>
+<p>Selon le modèle, l'échauffement a fait monter le manteau. La croûte au-dessus, sensible à l'échauffement, a glissé sur les côtés. L'effet a aussi varié avec l'épaisseur de la croûte : une couverture épaisse a modifié la réponse de surface, et une couverture mince a permis à l'effet de s'exprimer sur une autre surface et à un autre degré. Le centre de la forme extérieure, le centre de la croûte mince et le foyer de l'effacement des cratères peuvent donc se trouver à des endroits différents.</p>
+<p>Tant que la matière restait chaude et déformable, la charge au-dessus pouvait réduire ses vides. Une description quantitative du processus doit inclure la température, la pression, la durée d'échauffement, la composition et la pression de la matière dans les vides.</p>
+<h3>4. Au centre, échauffement et composition agissent ensemble</h3>
+<p>La prédiction d'origine était que le centre aurait moins de vides en profondeur, et qu'il en serait conservé davantage vers l'extérieur. La discussion récente ajoute l'effet de la matière elle-même.</p>
+<p>Au centre, le modèle place une matière du manteau qui garde mieux ses vides que la matière mêlée à la croûte qui l'entoure. Il explique ainsi les valeurs du modèle linéaire : 4,4 % dans le cercle intérieur contre 3,2 % dans l'anneau 10°–20°.</p>
+<p>L'intensité de l'échauffement et la part finale de vides sont des grandeurs différentes. Une matière peut subir un échauffement plus fort et finir pourtant le processus avec plus de vides, si sa réponse à la charge et à l'échauffement est différente. Le calculer demande à la fois un état initial et des propriétés de la matière ; une densité des grains élevée seule ne suffit pas.</p>
+<p>L'explication vise l'anomalie du profil linéaire. Le profil exponentiel montre 2,9 % au centre et 3,1 % dans l'anneau adjacent, et n'exige donc pas la même anomalie locale. Un test de composition doit déterminer si la différence entre les profils reflète une propriété réelle de la matière ou la méthode de reconstitution.</p>
+<h3>5. Plus de vides sont conservés vers l'extérieur</h3>
+<p>De l'anneau intérieur vers l'extérieur, la porosité en profondeur augmente dans les deux calculs. Dans le modèle linéaire, elle passe de 3,2 % à 5,1 %, 6,2 % et 8,8 %. Dans le modèle exponentiel, de 3,1 % à 3,6 %, 4,2 % et 7,1 %.</p>
+<p>LEF attribue la tendance à la diminution de l'échauffement reçu avec la distance au foyer de l'effet. La matière plus éloignée a subi moins de compactage thermique et a donc gardé une plus grande part de vides.</p>
+<p>« Plus de vides vers l'extérieur » décrit ici une fraction volumique plus élevée. Cela n'affirme pas que les vides eux-mêmes se sont déplacés du centre vers le bord.</p>
+<p>La transition spatiale est une rampe. Résumer les données en anneaux larges donne une valeur pour chaque bande, mais la matière change progressivement entre les bandes. La rampe doit être examinée selon la profondeur et la direction, puisque l'épaisseur et la composition de la croûte ne sont pas uniformes autour du bassin.</p>
+<h3>6. La couche supérieure a conservé une autre archive que les profondeurs</h3>
+<p>Dans le modèle, le passage des volatils et la vaporisation dans la partie supérieure ont créé des vides, tandis qu'en profondeur régnaient des conditions qui aidaient à les fermer. Une porosité relativement élevée dans la partie supérieure peut donc exister au-dessus d'une matière profonde plus dense.</p>
+<p>Il faut distinguer les chemins de passage qui se sont ouverts, les chemins qui se sont fermés plus tard, et les vides restés. Un chemin qui s'est fermé à chaud n'est pas un vide qui reste ouvert aujourd'hui. L'explication demande de montrer quels vides ont été conservés dans la couche supérieure et lesquels se sont fermés en dessous.</p>
+<p>La formulation actuelle du modèle inclut la possibilité d'une percée locale au centre, d'où une matière profonde est sortie et a coulé vers l'ouest et l'ouest-nord-ouest. Cette possibilité n'exige pas que tout le bassin ait été couvert par une mare continue ; la matière sortie a pu se déplacer ailleurs.</p>
+<p>Ailleurs, selon l'explication proposée, il y avait une couverture mince qui limitait l'exposition de la matière au vide. L'emplacement de la couverture, sa capacité à laisser passer les gaz et sa relation aux vides demandent une définition. Le lien avec la perte de volatils et la matière laissée sur le fond est détaillé dans C-1.4.05, C-1.4.07 et C-1.4.17.</p>
+<h3>7. Le refroidissement a fixé le résultat d'un changement de la matière</h3>
+<p>Avec le détachement, l'apport direct depuis la Terre a cessé. La chaleur restante a décliné, et la matière a refroidi. Dans le modèle, la région qui a subi l'échauffement le plus grand a aussi subi un plus grand changement de volume pendant le processus.</p>
+<p>Trois composantes différentes agissent ici : la fermeture des vides pendant que la matière était déformable ; la contraction de la matière en refroidissant ; et le déplacement ou la perte de matière de la colonne. C'est leur combinaison qui produit la hauteur finale.</p>
+<p>Une dépression permanente demande un changement qui est resté après le refroidissement. Dans LEF, le glissement latéral de la croûte, la fermeture des vides et la perte de matière fournissent les composantes du changement irréversible. L'échauffement pendant l'attachement façonne le processus ; le refroidissement qui suit achève et fixe son résultat.</p>
+<p>Le moment de la fermeture des vides n'est pas déterminé par la seule existence du refroidissement. Il faut calculer l'étape où la matière pouvait encore se compacter, et la possibilité que de nouvelles fissures se soient formées à une étape ultérieure.</p>
+<h3>8. La porosité et la profondeur résiduelle doivent s'accorder dans le même bilan</h3>
+<p>Fermer des vides réduit le volume de la colonne et peut donc abaisser sa surface. L'estimation de <bdi dir="ltr">0,5–1,2</bdi> km dans la plage <bdi dir="ltr">0–20</bdi> km est de l'ordre d'une partie de la profondeur résiduelle fournie.</p>
+<p>Dans l'anneau 10°–20°, la plage de profondeur résiduelle est de <bdi dir="ltr">0,5–1,2</bdi> km. Au centre, elle est de <bdi dir="ltr">1,1–1,8</bdi> km. Dans la formulation d'origine, la contribution du compactage au centre était décrite comme allant d'un tiers jusqu'à tout le résidu ; c'est une comparaison d'ordres de grandeur, non une correspondance prouvée pour chaque colonne de matière.</p>
+<p>Pour déterminer quelle part de la dépression est expliquée par les vides, il faut calculer le volume qui s'est fermé à chaque profondeur et dans chaque région, et le comparer à la topographie. Toute profondeur restante inexpliquée doit être examinée avec le mouvement de la croûte, la perte de volatils et les changements de densité. On ne doit pas attribuer tout le reste à la vaporisation sans bilan de masse.</p>
+<p>L'indépendance de la comparaison est aussi limitée : le calcul de porosité et le calcul d'épaisseur de croûte emploient une partie des mêmes données de gravité et des hypothèses de densité apparentées. C'est un test de cohérence conjoint, dans lequel il faut aussi calculer les erreurs partagées.</p>
+<h3>9. La matière réceptrice change l'archive des cratères</h3>
+<p>Dans le modèle, la matière qui revient a atterri sur des surfaces dans des états différents. Une matière chaude et molle peut modifier une archive déjà formée. Une matière qui a refroidi et est devenue plus compacte répond différemment à un nouvel atterrissage.</p>
+<p>Il en découle la prédiction que les cratères tardifs de la région intérieure montreront des bords plus hauts et une profondeur relative plus petite que les cratères formés dans la matière plus poreuse de la ceinture hors du bord. Cette prédiction demande une comparaison de cratères semblables en taille, en conditions d'atterrissage et en état de conservation, et un calcul de la réponse de la matière.</p>
+<p>La part de vides seule ne détermine pas la hauteur du bord ni la profondeur du fond. Il faut aussi tenir compte de la résistance de la matière, du litage, de l'échauffement ultérieur et de la vitesse de la matière qui atterrit. La discussion détaillée est dans C-1.4.01.</p>
+<p>Les délibérations en chemin</p>
+<p>Une mare précoce dont les limites ont changé. On a soulevé la possibilité qu'une mare précoce ait été active au centre, et qu'un échauffement prolongé ait changé ou effacé ses limites. La possibilité relie l'activité précoce à l'archive ultérieure. Dans la formulation actuelle, une percée locale est possible ; le statut d'une grande mare précoce demande encore une décision. Les traces de matière enfouie relèvent de C-1.4.09.</p>
+<p>Éjection par la rotation pendant et après l'étape de corotation. On a soulevé une distinction entre la matière poussée vers l'extérieur et des éjections tardives de matière projetée par la rotation après que la corotation a été atteinte. Elle est aussi liée à la question de savoir pourquoi la matière éjectée revient alors que la Lune reste en orbite. Une réponse demande des conditions initiales et des orbites séparées pour la matière et pour la Lune ; la valeur de porosité ne les détermine pas. Suite dans B-5.02 et dans les entrées sur la corotation et l'orbite.</p>
+<p>Le changement de forme de la Lune. Le changement d'emplacement et de forme de SPA pendant la libération de l'aplatissement relève d'un vaste mouvement du corps. La fermeture des vides relève du changement local de volume de la matière. Les deux processus doivent être combinés dans la coupe et l'axe du temps, en gardant la distinction entre eux. Suite dans C-1.4.15 et C-1.4.16.</p>
+<p>Inclinaison des bords et des fonds. Un test séparé a été proposé pour les cratères formés dans la fenêtre de temps proche de la corotation et de la fin de la tempête de magma. Dans cette hypothèse, dans l'anneau équatorial tourné vers l'extérieur, le fond est haut de son côté éloigné et bas de son côté proche, et les deux parois sont inclinées vers l'extérieur. Dans l'anneau tourné vers la Terre, le fond est haut de son côté proche et bas de son côté éloigné, et les parois sont inclinées vers la Terre. Le calcul doit aussi inclure la gravité de la Lune, qui compense une partie de l'effet proposé. Ces anneaux relèvent de la géométrie de la Lune par rapport à la Terre ; ils diffèrent des anneaux de mesure autour de SPA. Par la définition du test, SPA et les maria en sont exclus. La prédiction est gardée dans les entrées sur les cratères.</p>
+</section>
+<section><span class="lab">06 · ÉQUATIONS CLÉS</span><h2>Formules clés</h2>
+<div class="eqs">
+<p>Quand la masse de la matière dans les vides est négligeable :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}=\rho_{\mathrm{grain}}(1-\phi)</annotation></semantics></math></span></div></div>
+<p>Et donc :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>ϕ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\phi=1-\frac{\rho_{\mathrm{bulk}}}{\rho_{\mathrm{grain}}}}</annotation></semantics></math></span></div></div>
+<p>Quand les vides contiennent un fluide ou une autre matière dont la masse est significative :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>ϕ</mi><msub><mi>ρ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}} =(1-\phi)\rho_{\mathrm{solid}}+\phi\rho_{\mathrm{pore}}</annotation></semantics></math></span></div></div>
+<p>Le profil exponentiel s'écrit :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi><mi mathvariant="normal">/</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(z)=\phi_0 e^{-z/d}</annotation></semantics></math></span></div></div>
+<p>Dans une représentation linéaire de la densité :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}(z)=\rho_{\mathrm{bulk},0}+az</annotation></semantics></math></span></div></div>
+<p>Et donc, en supposant une densité des grains constante dans la colonne :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\phi(z)=1-\frac{\rho_{\mathrm{bulk},0}+az}{\rho_{\mathrm{grain}}}</annotation></semantics></math></span></div></div>
+<p>L'estimation simple de l'entrée est :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>≈</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mtext> </mtext><mi>H</mi></mrow><annotation encoding="application/x-tex">\Delta h\approx\Delta\phi\,H</annotation></semantics></math></span></div></div>
+<p>Pour une colonne de surface constante, dans laquelle la masse de matière solide est conservée et sa densité des grains ne change pas :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">(1-\phi_i)H_i=(1-\phi_f)H_f</annotation></semantics></math></span></div></div>
+<p>D'où :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mo>−</mo><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mfrac><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\Delta h=H_i-H_f =H_i\frac{\phi_i-\phi_f}{1-\phi_f}}</annotation></semantics></math></span></div></div>
+<p>Si l'on définit directement la fraction perdue du volume total initial, \epsilon_V , on obtient :</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>ϵ</mi><mi>V</mi></msub><msub><mi>H</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta h=\epsilon_V H_i</annotation></semantics></math></span></div></div>
+<p>Pression selon la profondeur</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P(z)=\int_0^z \rho_{\mathrm{bulk}}(z')\,g(z')\,dz'</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · DANS LA RÉALITÉ</span><h2>La signature dans la réalité</h2>
+<p>La signature que le modèle cherche à expliquer se compose de plusieurs parties liées :</p>
+<p>Une couche supérieure relativement poreuse : 18,9 %–19,7 % dans SPA, proche de 20,3 % dans les hautes terres de la face cachée.</p>
+<p>Une région intérieure pauvre en vides à 10 km de profondeur : 2,9 % / 4,4 % dans le cercle central, selon les modèles exponentiel et linéaire.</p>
+<p>Une tendance montante vers l'extérieur : jusqu'à 7,1 % / 8,8 % dans la bande du bord.</p>
+<p>Une différence intérieure dépendant du modèle : dans le modèle linéaire, l'anneau 10°–20° est plus bas que le centre ; dans le modèle exponentiel, le centre est le minimum.</p>
+<p>Une plus grande profondeur résiduelle dans la région intérieure : la faire correspondre à la fermeture des vides demande un bilan de volume et de masse.</p>
+<p>Une transition progressive : le modèle prédit une rampe dans la structure souterraine, à tester face à la transition dans l'archive des cratères.</p>
+<p>Ces données sont différentes formes d'une archive actuelle. L'explication LEF doit les reproduire ensemble, avec la même géométrie et des définitions de matière cohérentes.</p>
+</section>
+<section><span class="lab">08 · CE QUI LE RÉFUTERAIT</span><h2>Ce qui réfuterait cette lecture, et ce qui reste ouvert ?</h2>
+<p>Des tests qui peuvent réfuter des composantes de l'explication</p>
+<p>La différence en profondeur disparaît. Si une inversion gravimétrique incluant une composition qui varie avec la profondeur montre que la région intérieure n'est pas pauvre en vides par rapport aux deux régions de comparaison, la base de sa description comme une région ayant subi une fermeture accrue des vides disparaîtra.</p>
+<p>La différence de matière échoue. Si les matières et les conditions requises au centre et dans l'anneau adjacent ne peuvent pas produire l'ordre de porosité linéaire, l'explication de la conservation des vides dans la matière du manteau sera rejetée.</p>
+<p>La correspondance spatiale échoue. Si la structure selon la profondeur ne s'accorde pas avec le foyer de chaleur du modèle même après inclusion de l'épaisseur de croûte et de la composition, le lien entre l'échauffement antipodal et le profil des vides devra être changé.</p>
+<p>Un bilan volumique qui ne se ferme pas. Si le volume de vides qui peut disparaître est trop petit pour expliquer la contribution à l'affaissement qui lui est attribuée, la répartition des contributions entre compactage, mouvement de matière et perte de matière doit être corrigée.</p>
+<p>Exigences pour achever le test</p>
+<p>Il faut des coupes de la densité des grains et de la densité globale en fonction de la profondeur, des calculs séparés autour du centre géométrique et du foyer de chaleur, des masques explicites pour les deux régions de comparaison, et des estimations d'incertitude qui tiennent compte des dépendances entre les paramètres d'inversion.</p>
+<p>Un calcul thermique et mécanique est aussi nécessaire : combien de temps chaque matière est restée dans des conditions qui permettent la fermeture des vides, comment change la pression des volatils, et quand la structure se fixe. L'interprétation mantellique du centre demande de placer la matière proposée à la profondeur où la porosité est calculée.</p>
+<p>À l'étape du test, des cartes complètes et des coupes par direction devraient remplacer le recours aux seules moyennes par anneaux. Ainsi on peut tester à la fois la rampe et l'asymétrie créée par la croûte.</p>
+</section>
+<section><span class="lab">09 · ENCADRÉ LABO</span><h2>Encadré labo : calculez vous-même</h2>
+<div class="callout"><span class="tag">Encadré labo · De combien il s'affaisse</span><p>Une vérification d'une ligne du tableau : au centre, 2 412 / 3 005 ≈ 0,80 — c'est-à-dire environ 20 % de vide, comme mesuré (19,7 %). Maintenant l'affaissement : une matière qui perd 12 % de son volume quand ses vides se ferment devient 12 % plus mince. Une matière de 9 km d'épaisseur s'affaisse de 0,12 × 9 ≈ 1,1 km, et de 15 km — de 1,8 km : exactement la profondeur manquante au centre, <bdi dir="ltr">1,1–1,8</bdi> km.</p></div>
+</section>
+<section><span class="lab">10 · TABLEAU DE SYNTHÈSE</span><h2>Tableau de synthèse</h2>
+<div class="tw"><table class="lab"><tr><th>Mesure</th><th>Valeur fournie</th><th>Statut et sens</th></tr><tr><td>Densité des grains : centre / bord / hautes terres / reste de la face cachée</td><td>3 005 / 2 906 / 2 897 / ~2 920 kg/m³</td><td>Estimations de composition de l'article 8</td></tr><tr><td>Porosité de surface : SPA / hautes terres / reste de la face cachée</td><td>18.9%–19.7% / 20.3% / 14.5%</td><td>Valeurs de surface du modèle</td></tr><tr><td>Porosité à 10 km de profondeur, centre : exponentiel / linéaire</td><td>2.9% / 4.4%</td><td>Deux hypothèses de profondeur</td></tr><tr><td>Porosité à 10 km de profondeur, 10°–20° : exponentiel / linéaire</td><td>3.1% / 3.2%</td><td>Le minimum linéaire est ici</td></tr><tr><td>Porosité à 10 km de profondeur, 20°–30° : exponentiel / linéaire</td><td>3.6% / 5.1%</td><td>Montée vers l'extérieur</td></tr><tr><td>Porosité à 10 km de profondeur, 30°–40° : exponentiel / linéaire</td><td>4.2% / 6.2%</td><td>Montée vers l'extérieur</td></tr><tr><td>Porosité à 10 km de profondeur, 40°–50° : exponentiel / linéaire</td><td>7.1% / 8.8%</td><td>La bande du bord dans le tableau</td></tr><tr><td>Porosité à 10 km de profondeur, hautes terres : exponentiel / linéaire</td><td>6.2% / 7.9%</td><td>Région de comparaison</td></tr><tr><td>Porosité à 10 km de profondeur, reste de la face cachée : exponentiel / linéaire</td><td>9.6% / 12.8%</td><td>Région de comparaison</td></tr><tr><td>Diminution relative de la surface à 10 km : centre / hautes terres</td><td>Près des quatre cinquièmes / environ trois cinquièmes</td><td>Une différence spatiale le long de la coupe</td></tr><tr><td>Affaissement par compactage, <bdi dir="ltr">0–20</bdi> km</td><td>~<bdi dir="ltr">0,5–1,2</bdi> km</td><td>Estimation fournie dans l'article 8</td></tr><tr><td>Profondeur résiduelle : 0°–10° / 10°–20° / bord</td><td><bdi dir="ltr">1,1–1,8</bdi> / <bdi dir="ltr">0,5–1,2</bdi> / <bdi dir="ltr">0,2–0,3</bdi> km</td><td>Dépend du modèle de croûte et de densité</td></tr><tr><td>Perte de 12 % du volume total dans une colonne de 9 / 15 km</td><td>1,1 / 1,8 km</td><td>Exemple de calcul du 27.11.2026</td></tr><tr><td>Conservation des vides dans la matière du manteau au centre</td><td>Demande un calcul des propriétés de la matière</td><td>Explication LEF de l'anomalie linéaire</td></tr><tr><td>Source de l'échauffement</td><td>Par en dessous, antipodale aux évents et au point de contact</td><td>Mécanisme LEF</td></tr></table></div>
+</section>
+<section><span class="lab">12 · LIENS ET SUITE</span><h2>Liens et porte vers la suite</h2>
+<p>Notions liées : B-1.07 · Température, viscosité, temps ; <a href="enc_returned_fr.html">B-5.02 · La matière qui revient</a> ; les entrées sur la corotation et l'orbite.</p>
+<p>Énigmes liées : <a href="enc_ctwolayer_fr.html">C-1.3.29 · Une croûte à deux couches</a> ; <a href="enc_spadeficit_fr.html">C-1.4.01 · Le manque de cratères au centre de SPA</a> ; C-1.4.02 · La source d'échauffement ; <a href="enc_spavolat_fr.html">C-1.4.05 · Un manteau qui a perdu ses volatils</a> ; C-1.4.07 · Le passage des volatils ; C-1.4.08 · Le magnétisme ; C-1.4.09 · Matière et structures enfouies ; C-1.4.14 · SPA comme objet spatial ; <a href="enc_spapole_en.html">C-1.4.15 · SPA et le pôle Sud</a> ; C-1.4.16 · La forme du bassin ; C-1.4.17 · Le fond et sa composition ; <a href="enc_porodepth_en.html">C-1.5.11 · La porosité selon la profondeur</a>.</p>
+<p>Tests : <a href="enc_grail_en.html">D-2.03 · GRAIL</a>.</p>
+<p>Une porte vers la suite : la porosité détermine quelle place les vides occupaient dans la matière. L'épaisseur de la croûte détermine combien de matière crustale est restée au-dessus du manteau. Les deux grandeurs doivent être combinées pour établir quelle part de la dépression s'est formée par compactage et quelle part par déplacement de matière. Suite dans <a href="enc_spacrust_en.html">C-1.4.11 · La croûte manquante de SPA</a>.</p>
+<p>Sources</p>
+<p>Source interne : article 8 · Pôle Sud–Aitken ; les tableaux de l'entrée d'origine ; discussion du 07.12.2026 ; les énoncés d'archive de la lettre. Les tableaux d'anneaux et les profondeurs résiduelles sont donnés selon la source interne fournie.</p>
+<p>Littérature externe et données — par titre, sans noms de personnes :</p>
+<p>The Crust of the Moon as Seen by GRAIL. Science, 339, <bdi dir="ltr">671–675,</bdi> 2013. Base du lien entre gravité, densité crustale et porosité. DOI : 10.1126/science.1231530.</p>
+<p>GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, <bdi dir="ltr">5771–5777,</bdi> 2014. Ajustement d'une structure de densité linéaire et exponentielle selon la profondeur. DOI : 10.1002/2014GL060240.</p>
+<p>Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003, 2012. Estimation de la densité des grains à partir de la composition et sa séparation d'avec la densité globale. DOI : 10.1029/2012JE004062.</p>
+<p>Gravity Field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) Mission. Science, 339, <bdi dir="ltr">668–671,</bdi> 2013. Mesure du champ de gravité sur laquelle repose le traitement géophysique. DOI : 10.1126/science.1231507.</p>
+<p>Crustal Porosity of Lunar Impact Basins. Journal of Geophysical Research: Planets, 125, e2019JE006335, 2020. Profils de porosité dans les bassins et explications du compactage au centre et de la porosité plus élevée autour. DOI : 10.1029/2019JE006335.</p>
+</section>
+<section id="sources"><span class="lab">SOURCES</span><h2>Sources</h2>
+<h3>Articles du modèle LEF</h3>
+<ul><li><a href="paper08_fr.html">Article 8 · Pôle Sud–Aitken</a></li></ul>
+<h3>Littérature externe et données</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Besserer, J., et al. (2014). GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, 5771–5777. <a href="https://doi.org/10.1002/2014GL060240" rel="noopener">doi.org/10.1002/2014GL060240</a></li><li>Huang, Q., &amp; Wieczorek, M. A. (2012). Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003. <a href="https://doi.org/10.1029/2012JE004062" rel="noopener">doi.org/10.1029/2012JE004062</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Les calculs marqués « calcul » avec une date ont été faits pour cette entrée, à partir des données et des sources ci-dessus.</p>
+</section>
+<p class="rawedit" dir="rtl"><a data-raw="spapores" href="#" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
