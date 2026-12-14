@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPA作为独立的空间对象 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.4.14：为什么不能用一个数字来描述SPA。在两个独立目录中按环计数，显示出一个亏损的核心（为周围的0.59–0.65）以及三个接近周围的环。" name="description"/>
+<link href="https://lef-model.com/enc_spaobject_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_spaobject_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spaobject_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spaobject_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spaobject_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spaobject_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spaobject_en.html" hreflang="x-default" rel="alternate"/><meta content="6771111c3010f009" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.4.14</span> · <a href="LEF_enc_spaobject_ZH.pdf">PDF</a> · <a href="enc_spaobject_he.html" hreflang="he">עברית</a> · <a href="enc_spaobject_en.html" hreflang="en">English</a> · <a href="enc_spaobject_es.html" hreflang="es">Español</a> · <a href="enc_spaobject_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · SPA盆地</p>
+<h1>SPA作为独立的空间对象：亏损的核心与几乎完整的边缘</h1>
+<p>条目 · C-1.4.14 · 依据论文7和论文8</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.4 SPA盆地 → SPA作为独立的空间对象 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a></p></div>
+</section>
+<section><span class="lab">01 · 这是什么</span><h2>这是什么</h2>
+<p>南极–艾特肯盆地（SPA）在月球背面延伸于一大片面积之上，并伸入南极区域。在考察两极的环形坑密度时，这一面积会影响结果。然而SPA本身有一个结构：一个环形坑密度低的核心，以及围绕它的密度较高、更接近周围的带。要理解这一结构，必须给每个部分以其位置。</p>
+<p>由此决定把SPA作为一个独立的空间对象来研究。这一术语指一个具有范围、参考中心、内部划分和比较基础的研究单元。每一项在计算中都有其作用。盆地不是由一个单一的平均数来描述，而是由密度从中心向外的变化来描述，后来也按方向来描述。</p>
+<p>计数环是地图上标在距预设中心两个角距离之间的一条带。例如，10°–20°环包括距中心的距离位于这两个界限之间的面积。在每条带中，计数环形坑并除以该带在月球表面上的面积。这些是计算上的边界。盆地的山脉环、物质成分中的环以及环形坑的坑缘有各自的定义。</p>
+<p>计算核心是内圆0°–10°。它有一个中心，没有空洞。它的大小是在每个方向上距中心约300千米，直径约600千米。本条目中的"核心"一词指的是SPA地图上的一个区域；月球的内核是另一个主题。</p>
+<p>局部比值是某一范围内的环形坑密度除以比较环39.57°–50°中的密度。比值1.00表示与比较环相同的密度。比值描述的是今天记录的环形坑。要把它变成存活环形坑的百分比，还需要知道原始族群是什么。</p>
+<p>区分计数中的三种操作对理解本条目至关重要：</p>
+<div class="tw"><table class="lab"><tr><th>操作</th><th>计数中改变了什么</th><th>面积发生了什么</th></tr><tr><td>从目录中去除SPA本身的记录</td><td>减去大盆地的记录；其表面上的环形坑保留</td><td>盆地的面积仍在分析范围之内</td></tr><tr><td>从区域比较中去除SPA范围</td><td>减去中心位于所定义范围内的环形坑</td><td>被去除的面积也从分母中减去</td></tr><tr><td>就SPA本身进行研究</td><td>盆地表面上的环形坑是研究的族群</td><td>面积被划分为一个中央圆和若干环，或其他确定的范围</td></tr></table></div>
+<p>论文7考察为什么两极的环形坑更拥挤，依据的是在极冠和其他区域中的计数。这是一个不同于接缝处或附着底部可能存在的拥挤的问题。论文8考察SPA本身及其内部结构。这一分离使得可以询问，当去除SPA范围时两极之间的比较会发生什么，以及在被去除的范围内发生了什么。密度测量和形状测量可以相互补充；两者本身都不能提供驱使物质移向两极的机制。</p>
+<p>本条目讨论计数方法、两个目录、环的含义以及模型对它们之间差异的解释。加热中心和环形坑亏缺详见C-1.4.01；加热源见C-1.4.02；与南极的联系见C-1.4.15；盆地的形状见C-1.4.16；底面的成分见C-1.4.17。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<p>工作范围与每个环的面积</p>
+<p>几何参考中心A位于南纬53°、东经191°。一项发表于2009年的几何描述用一个约2,400乘2,050千米的椭圆来描述SPA。</p>
+<p>为了本系列的计数，设定了一个半径39.57°的工作圆。它由半长轴1,200千米相对于月球半径1,737.4千米推导而来。这是一个固定的计算边界，可以以同样的方式应用于两个目录。地质坑缘不必在每个方向上都遵循它。</p>
+<p>球面上一个环的面积计算如下：</p>
+<p>\[ S=2\pi R^2\left(\cos\theta_{\mathrm{in}}-\cos\theta_{\mathrm{out}}\right). \]</p>
+<p>这里R是月球半径，两个角是环的内外边界。每百万平方千米的环形坑密度为：</p>
+<p>\[ n=10^6\frac{N}{S}. \]</p>
+<p>N是中心位于范围之内、直径满足所选阈值的环形坑数量。在所有范围中适用同样的位置定义、同样的直径阈值和同样的过滤。当去除月海或其他范围时，使用实际剩余的面积。</p>
+<p>SPA占60°以外两个极冠面积24%这一数字属于论文7的工作掩膜。最新的讨论强调，计数圆和地质盆地必须在地图上作为不同的线出现。为工作圆计算的百分比，在不重新计算重叠的情况下，不得转移到地质轮廓上。</p>
+<p>什么进入目录</p>
+<p>计数描述的是按照制图数据和目录规则今天能够识别的环形坑。它不是曾经存在过的所有环形坑的清单。一个起伏已大大减弱的结构可能不被收入；一个仍可识别的结构即使磨损或部分被覆盖也可以被收入。在2010年目录方法的描述中，当坑缘和中央凹陷可以测量时，这样的环形坑也被收入。</p>
+<p>因此需要区分记录的结构数量、它们的保存状态以及不再能识别的族群。可见的记录也可以包括在表面主要变化之后形成的环形坑。研究亏缺需要以同样的方式在核心、各环和对照中检查检测阈值和族群的混合。</p>
+<p>"直径"一词也需要一个单一的定义。一个椭圆环形坑的长直径、面积等效直径、SPA的长轴以及整个天体的变平是不同的量。20和40千米的阈值适用于目录中所选的直径字段。用环形坑的长轴代替它会改变样本，因此需要单独的计算。</p>
+<p>没有确定的尺寸阈值和覆盖范围，就没有"所有环形坑"的单一数字。月海的清单也取决于所计数的单元：一个命名的盆地、一个连续的玄武岩表面、一小块玄武岩斑块，或模型中被提议为喷口的一处地点。数字5,185属于特定的目录；月海研究中34个喷口的列表是一个选定的研究列表。两个数字都不是月球上所有类型特征的完整清单。</p>
+<p>第一项测量——2019年目录</p>
+<p>第一个目录是通过人工检查来自若干仪器的图像和高度数据而构建的。结合不同来源和光照有助于识别处于不同保存状态的结构。LOLA数据也参与了它的构建。</p>
+<p>在论文7的计算中，在中央0°–10°圆中，在288,000平方千米的面积内记录了38个直径20千米及以上的环形坑。密度为每百万平方千米132个，与比较环之比为0.59。这是一个相对于其周围缺少环形坑的区域，其中有一个真实的环形坑族群。</p>
+<p>在10°–20°环中，密度上升到193。在接下来的两个环中为200和202。在比较环中为222。因此主要的差异在中央圆与其周围的范围之间；工作圆内的三个环彼此之间比与核心之间更接近。</p>
+<p>在40千米及以上的阈值下，得到同样的空间顺序：核心中52，周围的内环中<bdi dir="ltr">68–71</bdi>，比较环中75。在这一阈值下核心中只包括15个环形坑。因此环形坑数量的微小变化在这里对密度有更大的影响。</p>
+<p>第二项测量——2010年目录</p>
+<p>第二个目录是在一项独立的制图工作中构建的，主要基于LOLA的高度和地貌图。调查在几个尺度上进行，在需要澄清形状或边界时使用了图像。方法的原始描述报告了5,185个环形坑。</p>
+<p>按照2026年12月7日的计算记录，重复计数使用了随DeepMoon分发的目录副本。SPA本身的记录（直径2,050千米）被去除。其表面上的环形坑保留在计数中。环的边界、参考中心和直径阈值都保持不变。</p>
+<p>在20千米及以上的阈值下，核心中记录了32个环形坑，密度111，比值0.65。在接下来的三个环中，密度为148、152和144，比值为0.87、0.89和0.84。在40千米及以上的阈值下，核心中记录了11个环形坑，密度38，比值0.52。这里核心之外的密度也更高。</p>
+<p>本条目中所有环的密度都取自本系列的结果以及信中包含的计数记录。对目录的文献核实以及对几何算术的检查并不是对环形坑记录的新计数。</p>
+<p>两项测量的共同之处</p>
+<p>两个目录都给出同样的总体结构：一个亏损的核心，其外密度上升，以及三个彼此差异相对于与核心的差异很小的环。数字并不相同。第一个目录中记录的环形坑更多，识别和测量的方法部分不同。</p>
+<p>这是一个重要的重复：这一结构不是使用单一目录的结果。独立性是指目录工作的独立。两个目录描述的是同一个表面，部分环形坑为两者所共有，部分高度数据也是共享的。因此它们的一致是对制图方法的稳健性检验，其统计权重必须据此计算。</p>
+<p>两个直径阈值也起着确定的作用。它们检验当计数仅限于较大的环形坑时图景是否持续。40千米及以上的环形坑组包含在20千米及以上的组中。</p>
+<p>为什么盆地平均值掩盖了核心</p>
+<p>核心只占工作圆面积的6.6%，用文字取整约为7%。盆地平均值按面积对每个范围加权：</p>
+<p>因此广阔的边缘主导了结果。在第一个目录中，得到每百万平方千米约195个的平均值，与比较环之比为0.88。这个数字很好地描述了一个面积平均值，但它没有描述比值为0.59的核心。仅用0.88来描述盆地，掩盖了人们试图解释的内部划分。</p>
+<p>论文8还报告了在去除月海及其周围200千米晕圈的地面上的检验：126对248，比值0.51。这是一项有其自身掩膜和比较基础的检验。不得用它来取代完整圆的环数字。</p>
+<p>坑缘、底面与峰——不同的量度</p>
+<p>环形坑形状的量度被加到环形坑密度之上。单一的深度不足以确定结构的哪一部分改变了。</p>
+<div class="tw"><table class="lab"><tr><th>量度</th><th>测量的定义</th><th>它检验的问题</th></tr><tr><td>坑缘高度</td><td>相对于重建的外部表面的坑缘线</td><td>坑缘是升高了、降低了还是保持原样？</td></tr><tr><td>底面高度</td><td>相对于同一表面的底面高度，不包括中央峰</td><td>底面是升高了、下沉了还是被覆盖了？</td></tr><tr><td>环形坑深度</td><td>坑缘与底面之间的差</td><td>剩下了什么相对起伏？</td></tr><tr><td>峰高</td><td>峰顶相对于周围底面的高度</td><td>中央起伏发生了什么？</td></tr><tr><td>倾斜与方向性</td><td>在确定轴系中底面和坑壁的坡度</td><td>是否存在按侧面或方向的系统性变化？</td></tr></table></div>
+<p>如果底面升高而坑缘线保持在同样的高度，深度就减少。如果坑缘线降低而底面保持不动，深度也减少。区分需要一个共同的参考水平面、剖面以及层结构的标记。对月球坑缘的研究使用对外部表面的重建，来测量相对于环形坑形成之前状态的抬升。</p>
+<p>在档案中包含的另一份报告中，在不改变样本或掩膜的情况下，用两种底面定义重新考察了1,457个环形坑。这是270°E和90°E附近范围之间深度的比较。它不是SPA的计数。按照报告，在去除中央起伏之后，深度比的所有置信区间在两个掩膜和两种底面定义中都包含1。以下例子来自同一研究的掩膜B，对于延伸到0.4R的内部底面，按报告的记法，其定义有待补全：</p>
+<div class="tw"><table class="lab"><tr><th>直径，千米</th><th>去除峰之前的深度比</th><th>去除峰之后的比值</th><th>去除后的95%置信区间</th></tr><tr><td><bdi dir="ltr">20–30</bdi></td><td>0.974</td><td>0.933</td><td><bdi dir="ltr">0.790–1.133</bdi></td></tr><tr><td><bdi dir="ltr">30–50</bdi></td><td>0.795</td><td>0.906</td><td><bdi dir="ltr">0.740–1.036</bdi></td></tr><tr><td><bdi dir="ltr">50–100</bdi></td><td>0.789</td><td>0.839</td><td><bdi dir="ltr">0.646–1.070</bdi></td></tr></table></div>
+<p>报告分别描述了坑缘高度和底面高度、一个不使用深度的保存分类，以及八个附有地图和剖面的例子。其中425个案例被标记为峰边界不确定，并给出了不含它们的检验。这些不是SPA表中50°–60°环中的425个环形坑。完整报告和测量文件没有附在补充材料中，因此这些数字作为报告的档案结果给出。置信区间并不能证明相等，但在同一检验中，它们在校正之后并未确立深度差异。对SPA方法的教训是明确的：峰和底面必须分开测量。</p>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<p>公认的研究把SPA描述为一个古老的撞击盆地。一项发表于2025年的样品研究依据对苏长质物质的定年及其在地质和岩石学上归属于撞击产物，提出造成它的事件年龄约为42.5亿年。同一研究报告了Ni/Co比为<bdi dir="ltr">8.5–22.9</bdi>的铁–镍金属，被解读为撞击体对熔融物贡献的证据。因此，是否发现了月外物质证据的问题在这里得到一个肯定而确定的回答：报告了这样一个化学印记，并为其提出了撞击体贡献的解读。这不是没有检验或没有报告的情况。</p>
+<p>盆地的不均匀性也从地形和成分制图中得知。一项2018年的成分研究区分了四个大致同心的区带：一个含富钙和富铁辉石的中央区带；一个富镁质辉石的环；一个含辉石物质与长石质物质混合的不均匀环；以及一个主要由长石质物质主导的外部区带。这些单元的边界是根据矿物学制图设定的。</p>
+<p>一项2012年的计数研究发现，在SPA内部，从20千米到约<bdi dir="ltr">60–80</bdi>千米范围内的环形坑密度低于其外部的高地。对于更大的环形坑，密度相似或略高。在这项计数中已经去除了出露的月海和平原。所讨论的解释包括后来盆地的溅射物、未被完全制图的古老火山平原以及环形坑饱和的效应。</p>
+<p>形状的定义也取决于所测量的性质。一项2025年的研究描述了重力和地形中向南的变细。另一项2025年的研究基于201个被提议的环残余，得到至多1.06的椭率。这些研究考察不同的地质标记，并提出不同的撞击几何。在为计数选择边界时，也需要区分地形轮廓、重力印记和环残余。</p>
+<p>在地质术语中，月海是由上升并铺展在表面上的岩浆物质形成的玄武岩平原，有时位于古老的撞击盆地之内。盆地、其中的充填以及充填之上的后来环形坑是不同的单元。一小块玄武岩斑块可以是充填系统的一部分，而不是一个独立的盆地。</p>
+<p>形成撞击坑的过程包括压缩、挖掘以及对所产生坑腔的改变。在复杂环形坑中，还有中央物质的抬升和坑壁的坍塌。升高的坑缘、底面和中央峰在这一框架内发育，但它们不是同一个量度。解释并不简化为仅仅"边缘升起"的描述或一个简单的弹性回弹。复制到档案背景中的<bdi dir="ltr">2–4</bdi>千米阈值指的是地球；它不是一个可以应用于这里样本的月球阈值。</p></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<p>SPA是一个对跖加热的范围</p>
+<p>在LEF模型中，SPA是喷口对面和接触点对面对跖加热的产物。在天体附着于地球期间，加热来自内部，从下方朝向背面的物质。"燃烧器"是模型对热供给区域及其作用方向的称呼。</p>
+<p>模型认为SPA的活动始于一个早期阶段。今天所见的面积经历了加热、形状改变、物质移动和冷却的历史。在这幅图景中，表面上的环形坑可以携带来自不同时期的记录，返回到天体表面的物质在其发育期间增加了记录。环形坑起源的细节在环形坑条目中讨论；这里考察的是SPA各部分中留下的记录之间的差异。</p>
+<p>SPA的印记在模型中被归于附着期间来自地球的加热。释放之后活动的平息以及天体后来的冷却是进一步的阶段。仅凭冷却的持续时间并不能取代造成空间差异的加热源。</p>
+<p>供给的历史与留下的族群</p>
+<p>在模型中，天体的发育及其喷口的出露决定了哪些物质在何时到达表面。对形成阶段的描述使用了一个向半球形结构的隆起。在这一描述中，中间阶段的底部直径约为6,000千米，释放时的附着范围约为3,000千米。中间表面的布局在模型中与太平洋的范围相联系。完整的几何重建属于附着条目；这里重要的是在覆盖层之下输送物质的喷口与向表面抛射的喷口之间的作用划分。</p>
+<div class="tw"><table class="lab"><tr><th>供给描述中的阶段</th><th>模型中表面和喷口的状态</th></tr><tr><td>1——平坦表面</td><td>后来被识别为中期和新月海的喷口把物质输送给老喷口；物质作为流动或作为返回表面的物质出现</td></tr><tr><td>2——向半球的隆起</td><td>通过喷口的供给继续；描述提到约七个口，在过渡阶段约四或五个</td></tr><tr><td>3——被称为"隆起到24%"的阶段</td><td>中期月海在第2和第3阶段之间出露；必须确定它们在出露之后是否也向外抛射了物质</td></tr><tr><td>4——释放</td><td>在第3和第4阶段之间，新的大型喷口出露；在这一描述中，它们在被覆盖时输送物质，出露之后已经过了岩浆风暴，没有向外抛射</td></tr></table></div>
+<p>第3阶段中24%的几何含义在所提供的材料中没有定义，因此需要在形成条目中加以定义。它与SPA与极冠的24%重叠以及比较环中正面的24%是分开的。</p>
+<p>为了对月海的世代进行分类，提出了目视标志：老月海主要在两侧的银色表面，新月海主要在中心的平滑光亮表面，以及中期月海周围带环的结构。这些是分类的提议。必须在带图例并区分正面和背面的圆柱地图上识别这些单元，然后检查年代顺序。仅凭亮度和平滑度并不是定年。</p>
+<p>模型中后来的区分是在来自地球的供给结束与月球压力的衰减之间。释放之后，近侧月海被描述为封闭，而在侧面或远处的月海中，活动的可能性保留了一段时间。变平和压力的减少与向抛射较少量物质的过渡以及小环形坑的形成相联系。物质可以通过现有的喷口；新喷口的可能性也保留着。这是模型要求检验的一个事件序列，而不是把小直径本身变成年龄的标志。</p>
+<p>小的可以散布在一个广泛的范围内，来自几个月海。大的在同一研究问题下考察：在强烈活动时期，在模型中它们可以与月海物质合并而不留下可识别的结构；到岩浆风暴末期，大部分表面已经冻结，更多的小结构被保存下来。大环形坑的稀少既可以反映着陆物质族群的变化，也可以反映其保存的变化。两种贡献必须分开。</p>
+<p class="chk">在月海研究的讨论中，提到了3个锐利的环形坑，归于晚期的地球物质，以及接触平原上33个变弱的结构，归于风暴中期之后到达的地球物质。后者的大小用文字估计为中等及以上。这些是从另一项研究报告的组，其标识和样本阈值需要补全；不得把它们加到SPA的数字上。它们在这里的作用是说明区分物质来源、其到达时间以及它所着陆的基底的要求。</p>
+<p>记录受损意味着什么</p>
+<p>模型区分两种状态。在一种中，落在一个活跃月海中的物质被熔化、分散并与其物质合并；环形坑结构消失了，可能有物质残余而没有一个完整的被掩埋体。在第二种中，平原的加热削弱了坑缘，但结构的一部分保留下来并可见。"消失了的结构"和"变弱了的坑缘"这两个术语表示必须分开分类的不同结果。</p>
+<p>在月海研究中，接触平原的加热被归于其下方来自地球的供给；在落入雨海的结构中，局部加热被归于底面下方的月球物质。在考察SPA的历史时，也需要区分加热源，以及区分活跃的基底与已经冷却的基底。</p>
+<p>按照模型的描述，返回并落在背面层上的炽热物质可以压实它们、加热它们并降低底面。在正面的描述中，增加一层可以使底面相对于其周围升高。中央峰的高度另外与结构的能量响应相联系。在模型中，自转的作用也被提出来解释正面和背面的压实以及坑缘和峰高度的变化；这一变化与底面高度分开检验。</p>
+<p>在更致密、更刚硬、更冷的物质上，模型提议检验着陆物质是否穿透较少并留下更高的起伏。这是一个依赖于靶性质和到达条件的预测。它不允许仅凭坑缘高度识别年龄。后随侧的坑缘因方向性暴露而保存得更好、前导侧的坑缘变化更大这一假说，也需要对方向和保存进行单独的检验。</p>
+<p>为什么各环彼此不同</p>
+<p>模型把核心与边缘之间的差异与加热的强度及其作用的持续时间联系起来。靠近加热焦点，物质改变得更多，早期环形坑记录削弱得更多。离焦点越远，加热效应越弱，保存下来的记录部分越大。</p>
+<p>在模型中，差异也延续到冷却阶段：外部先冷却，而中心更久地保持其热量，最后冷却。这样，各范围在物质及其上的记录能够改变多久这一点上也有所不同。</p>
+<p>在模型中，过程从中心向外进行：核心中更强的热抹除，再往外更好的保存。不得推断核心中的每个环形坑都消失了，或边缘中的每个环形坑都被保存了。"抹除"在这里描述模型所提出的一个过程。"低密度"描述计数。"弱记录"需要对环形坑形状和保存的检验。</p>
+<p>同一目录中各环之间的差异是物理问题。两个目录之间的差异是识别和测量的问题。把它们分开使得可以理解，为什么密度值可以在表之间变化，而空间图景却重复出现。</p>
+<p>"几乎完整的边缘"这一表述在模型中描述的是核心之外相对较好的保存。要量化每个地方损失了多少早期环形坑，需要重建曾在那里的族群以及之后增加的环形坑。</p>
+<p>斜坡</p>
+<p>模型描述一个连续的热过渡，一个斜坡，它可能是陡峭的。当它被划分为宽的范围时，每个范围由一个单一平均值代表，图形呈现台阶的形式。</p>
+<p>编辑上的决定是把斜坡作为模型的解释来呈现。计数给出一个亏损的核心以及其外的总体上升。要确定过渡的宽度、陡度以及它在不同方向之间的差异，需要一个包含每个范围中环形坑数量和面积的详细剖面。不得把一条认为锐利边界不存在的笼统规则应用于所有自然现象。</p>
+<p>形状中心与加热中心</p>
+<p>A是定义最初各环所用的中心。它为计数提供了一个可重复的几何框架。在模型中，加热焦点被确认为B，即环形坑最小值：南纬45.4°，东经197.9°，位于A北-东北方约270千米。</p>
+<p>这些是不同的作用。盆地形状的中心受受影响面积总范围的影响；加热焦点指的是模型从中解释记录受损的地方。因此不应事先要求两者重合。</p>
+<p>所采纳的解释是不同厚度物质的不同响应。在东北方，与背面的厚月壳是连续的。在模型中，这一厚度在更大程度上保护了外部记录，尽管加热沿这一方向也有效应。在南-西南方，薄的物质在更广的范围内作出响应。结果，形状中心偏向受影响范围更大的部分，而B仍是所提出的加热焦点。</p>
+<p>在这一机制中，不需要增加燃烧器的移动来解释两个中心之间的偏移。SPA在从变平中释放期间形状的整体变化问题另行讨论。上部物质的流动也是一个有其自身定义和时间的过程。</p>
+<p>本系列的记录给出薄月壳范围向东北方的较短延伸24°和向南方的较大延伸37°，以及位于A南-西南方约105千米的薄区中心。这些是一个特定月壳模型的数据；检验它们在各月壳模型之间的稳定性是一项明确的要求。</p>
+<p>B、穹顶中心与G</p>
+<p>G标出为分析而选的薄区中心。它不一定是局部最薄的点。穹顶中心（南纬51.4°，东经196.8°）是另一个中心。所有中心都必须显示在同一张地图上，并必须以同样的方式围绕每一个进行环形坑计数。</p>
+<p>按照2010年目录中的计数记录，在20千米及以上的阈值下，保留所有地形时：</p>
+<div class="tw"><table class="lab"><tr><th>圆心</th><th>10°圆中的环形坑</th><th>10°圆中的密度，每百万平方千米</th><th>5°圆中的密度，每百万平方千米</th></tr><tr><td>B——环形坑最小值</td><td>25</td><td>87</td><td>69</td></tr><tr><td>穹顶中心</td><td>28</td><td>97</td><td>83</td></tr><tr><td>A——几何中心</td><td>32</td><td>111</td><td>97</td></tr><tr><td>G——薄区的中心</td><td>42</td><td>146</td><td>125</td></tr></table></div>
+<p>在模型中，B代表加热特别削弱环形坑记录的地方。G代表月壳结构以不同程度改变的地方。物质的响应也取决于它的厚度和成分，因此不要求两个标记达到同一个最小值。</p>
+<p>讨论还把B与喷口的几何联系起来：经度197.9°接近澄海对跖点的经度198.8°；两点之间的距离为607千米。从B到嫦娥六号着陆点的距离为212千米。这些是在当前地图框架中的位置关系。把它们归于附着期间的一条加热路径，需要重建那个阶段的几何，详见C-1.4.01和C-1.4.02。</p>
+<p>中心与参考系统的清单</p>
+<p>每个中心在进入地图之前都要得到定义。除A、B、穹顶中心和G之外，在有数据的地方，还应显示质量异常的中心、月海和喷口的中心、钍和磁性焦点，以及所提出的、起源于地球中心的附着轴与月球天体的交点。质量中心、形状中心和计数最小值不可互换。一个没有定义和坐标的中心不得在图中被赋予一个估计的位置。</p>
+<p>早期的提议考察了月球的核使一条起源于地球的轴发生偏转的可能性，以及地球结构的变化影响月球重心的可能性。这些提议需要定义这是自转轴、附着线、热供给方向还是质量响应。它们并不能取代通过不同厚度物质的响应对A–B偏移的最新解释。</p>
+<p>还为重建接触点提出了一个地球上的几何：结构的底部和喷口朝向美国，日本区域在坍塌的后部，前部的拉伸留下了带。结构被描述为向后倾斜，其顶端和月球天体相对于底部滞后；底部的位置被假设性地与称为LLVP的深部结构联系起来。这是附着和形状条目中的一个重建提议。把它转移到SPA地图上需要一个参考系统和运动的重建；在所附材料中没有测量地理和深部的匹配。</p>
+<p>深处的斜坡与按方向的划分</p>
+<p>模型预测加热效应的变化也会在表面以下出现。加热抬升了月幔，来自下方的推力和热膨胀把月壳物质推向两侧。对热敏感的物质向外滑动，冷却改变了体积和空隙。一个区域的拉伸可以促成它的变薄；增加的面积与损失的厚度之间的关系必须结合质量平衡来计算。今天的月壳厚度也包括后来的变化和返回物质的积累，因此本身并不衡量初始厚度。机制的细节见C-1.4.16。</p>
+<p>响应不必围绕中心对称。不同方向上不同的物质厚度可能在同一个环中留下不同的记录。最新讨论中包括的上部物质向西和西北的流动也需要按扇区检验。模型把附着期间的这一流动与释放之后形状的整体变化分开。</p>
+<p>在最新的立场中，保留了中心局部突破以及物质从那里流出的可能性。出露月海面积的有限大小不再作为对这一可能性的绝对否定。澄清可能的突破与档案中描述的早期中央月海之间的关系属于C-1.4.17。</p>
+<p>环形坑最小值、薄月壳中心、钍峰和磁性峰是不同的标记。把它们放在一起呈现可以检验它们之间的联系。仅凭环平均值会掩盖方向上的变化，并且不能把所有标记相互等同。</p>
+<p>为什么在厚的一侧留下了一座环状山丘的问题与冷却顺序一起考察：外部较早冷却，中心改变得更久。模型还提出内部边缘相对于外部保存部分的降低。要检验这一点，需要一张单独的结构环图，以及讨论中提到的八张图（一旦识别出它们的原始定义）。还需要按方向的剖面，以显示哪里存在隆起、哪里没有。必须比较高度、厚度和层结构，并确定改变的是绝对高度还是仅仅相对起伏。</p>
+<p>物质、成分以及围绕局部来源的环</p>
+<p>模型把在月海附近发现的物质归于来自该月海的供给。由此得出一个空间预测：月海物质的贡献，特别是铁和钛的印记，将在远离它的环中减少。这些是围绕局部喷口的环，它们与SPA的计数环是分开的。比较必须把月海、其周围的平原、环形坑底面以及坑缘之外的覆盖层分开。</p>
+<p>按照所提出的解释，着陆物质可以把表面上富含的物质推向外部，并暴露其下较贫的物质。因此一个贫铁或贫钛的底面可以位于较富的周围之中，即使着陆物质的来源是富的。需要对铁和钛分别进行检验，然后才对来源、混合和靶基底作出联合结论。</p>
+<p>弧的钍焦点处的两个环形坑被提出是来自中央月海、落在其附近的物质的产物。由此有另一项检验：所提出的来源与其周围环形坑之间成分图景的匹配。高钍是局部来源的一个候选标记；低钍提出了不同来源或不同混合的可能性。识别起源需要若干化学标记以及背景对照。这种到达与向西北的上部流动之间的关系在成分条目中考察。</p>
+<p>化学记录提到底面相对于平原有24%的钛过剩。模型的解释把比值的一部分归因于接触区之外对照平原的亏损，而不一定是环形坑底面的异常富集。在模型中，接触区域保持可移动的时间更长，并以更富的成分开始；一个遥远的区域冻结得更快，并以更贫的成分开始。对供给的描述区分路径中间较重的物质和路径末端较轻的物质，也考虑了钛和钍的不同分离。必须定义携带这些元素的物质以及它们分离的方式。化学上的24%属于其样本和对照，而不属于前面提到的面积百分比或几何阶段。</p>
+<p>不同取向的线状图案被提出作为在完全混合之前就冻结的物质以及在出离、流动和冷却期间方向改变的证据。早期关于明亮物质从暗色物质中升起的描述在讨论中随即得到更正。检验方向性和混合的要求被保留；物质的身份并不由图像的颜色单独决定。</p>
+<p>深部质量作为一个额外的对象来考察。模型的提议是，在一个广泛的范围内被向上推的物质后来沉向月球内部，当冷却和硬化增加时其运动停止。曾提出它的来源在中心，在一个与15°范围相联系的范围之内，并在下沉时向南偏转。15°作为张角还是半径的定义、质量的位置以及偏转机制需要在C-1.4.04中给出。不得仅因为所提出的大小相似就把深部质量与缺少环形坑的圆等同起来。</p>
+<p>与此同时，提出了一个假说：加热、挥发物释放和物质转移改变了氧的分布，下沉的物质携带着氧，在冷却之后留下了较贫的中央物质。必须定义这是关于氧的数量、含氧化合物还是氧化状态的主张，并必须与测量对照。这一假说保留在成分条目中，在这里不作为测得的化学发现来呈现。</p>
+<p>与两极拥挤的联系</p>
+<p>在模型中，天体在变平阶段的膨胀伴随着内部物质向外移动及其向赤道的铺展。在回到球形时，重物质向内移动被提出作为一种机制，它把覆盖层拖向两极并使其上的记录变得拥挤。如果峰值状态被保存下来，模型预测那里会有上升物质的化学印记。这是关于一个历史阶段的预测，它此后如何变化必须加以计算。</p>
+<p>在解释运动之前，需要极区计数来量化密度。然后必须把形状的几何变化、质量的移动以及作用于它的力联系起来。重力是否促成会聚的问题需要计算有效力及其方向；某一点的重力强度本身并不是沿表面的运动定律。12月7日的讨论把附着期间的塑形与释放之后从变平中的进一步释放分开。档案中明确更正的方向是朝向南极；仍有待定义在每个阶段移动的是什么——物质、轮廓的中心，还是变化天体上的坐标。定量检验以及与SPA的联系详见C-1.3.50和C-1.4.15。</p></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<p>定义问题。极区研究检验区域密度；SPA研究检验盆地的内部结构。每个问题都有一个记录在案的面积掩膜。</p>
+<p>定义一个中心和各范围。比较计数从A以及两个目录共用的边界开始。0°–10°核心作为一个单独的圆保留。</p>
+<p>计数并除以面积。宽环中大量的环形坑本身并不是高密度。每个范围得到一个合适的球面分母。</p>
+<p>使用另一个目录和另一个直径阈值重复计数。重复出现的图景是一个亏损的核心以及三个彼此更接近、也更接近周围的环。目录之间的差异保留在表中。</p>
+<p>把一个模型解释与图景相对照。在模型中，来自下方的对跖加热在焦点附近更多地、在远离焦点处更少地削弱了记录。其效应的变化造成一个斜坡。识别的丧失、坑缘的削弱、底面的改变以及后来环形坑的增加分开检验。</p>
+<p>检验中心和方向。围绕B重复剖面，与A、穹顶中心和G比较，并划分为扇区。通过计数中的最小值选择B需要一项单独的稳定性检验。</p>
+<p>回到区域比较。对于极区研究，去除所定义的范围，连同其环形坑和面积。在两个直径阈值下明确测量去除的结果。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：SPA中心周围各环中的密度</h2>
+<p>第一项测量——2019年目录；中心A。密度以每百万平方千米计。数字按论文7中给出的样子保留。</p>
+<div class="tw"><table class="lab"><tr><th>范围</th><th>相对于工作圆的位置</th><th>密度，≥20千米</th><th>局部比值</th><th>密度，≥40千米</th><th>局部比值</th></tr><tr><td>0°–10°</td><td>核心</td><td>132</td><td>0.59</td><td>52</td><td>0.69</td></tr><tr><td>10°–20°</td><td>核心之外的第一个环</td><td>193</td><td>0.87</td><td>68</td><td>0.90</td></tr><tr><td>20°–30°</td><td>在工作圆之内</td><td>200</td><td>0.90</td><td>70</td><td>0.93</td></tr><tr><td>30°–39.57°</td><td>直到工作圆的边界</td><td>202</td><td>0.91</td><td>71</td><td>0.95</td></tr><tr><td>39.57°–50°</td><td>比较环</td><td>222</td><td>1.00</td><td>75</td><td>1.00</td></tr><tr><td>50°–60°</td><td>一个额外的外环</td><td>212</td><td>0.95</td><td>72</td><td>0.96</td></tr></table></div>
+<p>比值原本是在密度取整之前计算的。核心之外、工作圆之内的三个环在20千米阈值下给出0.87、0.90和0.91。<bdi dir="ltr">0.90–0.91</bdi>的范围描述的是其中外侧的两个。在40千米阈值下，核心中环形坑数量少，需要在剖面旁显示不确定性。</p>
+</section>
+<section><span class="lab">07 · 表</span><h2>表：第二个目录中的同一计数（Head et al. 2010）</h2>
+<p>第二项测量——2010年目录；中心A；2026年12月7日的计算记录。密度以每百万平方千米计。</p>
+<div class="tw"><table class="lab"><tr><th>范围</th><th>数量，≥20千米</th><th>密度</th><th>局部比值</th><th>数量，≥40千米</th><th>密度</th><th>局部比值</th></tr><tr><td>0°–10°</td><td>32</td><td>111</td><td>0.65</td><td>11</td><td>38</td><td>0.52</td></tr><tr><td>10°–20°</td><td>127</td><td>148</td><td>0.87</td><td>56</td><td>65</td><td>0.89</td></tr><tr><td>20°–30°</td><td>212</td><td>152</td><td>0.89</td><td>89</td><td>64</td><td>0.86</td></tr><tr><td>30°–39.57°</td><td>260</td><td>144</td><td>0.84</td><td>117</td><td>65</td><td>0.88</td></tr><tr><td>39.57°–50°</td><td>414</td><td>171</td><td>1.00</td><td>179</td><td>74</td><td>1.00</td></tr><tr><td>50°–60°</td><td>425</td><td>157</td><td>0.92</td><td>176</td><td>65</td><td>0.88</td></tr></table></div>
+<p>这里核心也是亏损的，接下来的三个环彼此接近。不需要在0.89和0.90之间作选择：这些是不同目录工作的结果。密度171按所提供的表保留；它与根据记录的边界计算的面积之间的不匹配转交给编辑的问题。</p>
+<p>图1。每个圆显示围绕A的同一计算划分。橙色线是39.57°边界。每个范围中的颜色和数字表示与比较环密度之比。这是一张角距离示意图；地质轮廓和球面面积没有作为面积地图在其中显示。</p>
+</section>
+<section><span class="lab">08 · 考虑过并否定了</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<p>描述核心</p>
+<p>"空的核心"这一描述被定量描述"亏损的核心"所取代。在第一个目录的核心中，在20千米阈值下保留了比较环密度59%的密度。其中发现的环形坑是问题的一部分：哪些是早期的，哪些是晚期的，它们的记录处于什么状态。</p>
+<p>"抹除"也不是目录中低数字的自动替代。形状变弱的环形坑、被覆盖的环形坑以及不再能识别的环形坑必须分开检验。模型提出加热作为损坏记录的机制；检验必须区分其可能的结果。</p>
+<p>台阶与单一平均值</p>
+<p>"台阶，而不是斜坡"的表述被斜坡所取代。一个10°宽（约300千米）的环把一个宽阔的范围归结为一个单一平均值。它本身并不能确定密度在范围内如何变化。</p>
+<p>整个盆地的平均值对于关于整个盆地的问题仍然有用。当问题涉及核心与边缘之间的差异时，它不能起到剖面的作用。这就是为什么平均值和内部划分都被显示，各有其含义。</p>
+<p>仅去除核心与去除整个盆地</p>
+<p>对于极区分析，选择了整个盆地的工作边界。仅去除核心会使比较掩膜依赖于最亏损区域的定义。工作边界由几何推导而来，也可以应用于亏缺较弱的区域。</p>
+<p>优点是定义的一致性。去除本身并不能在每种情况下都保证一个"保守"的结果：剩余面积的密度可以根据所减去的东西而上升或下降。在论文7的计算中报告，去除SPA在20千米和40千米阈值下都增加了两极与赤道带之间的比值。完整的数字属于C-1.3.50。</p>
+<p>最新的讨论增加了一项要求：把工作圆与地质边界进行比较。这是对掩膜的敏感性检验，在南极冠中尤为重要，那里去除后留下的计数面积较小。在描述两极之间的比较时，按照样本大小和不确定性范围，选择了"彼此接近"的措辞。</p>
+<p>是月海造成了B与G之间的差异吗？</p>
+<p>在讨论中提出了月海影响比较的可能性：它们可能改变其周围的表面，在模型中也提出了由从中流出的物质增加环形坑。明确提出了一个问题：与月海的接近程度在各检验中心之间是否不同。</p>
+<p>在检验记录中，庞加莱位于南纬58°、东经163°，距G 423千米、距B 747千米。阿波罗按近似掩膜中心位于南纬37°、东经209°，距B 359千米、距G 715千米。因此与月海的接近不是单方面的：每个中心都更接近一个不同的盆地。</p>
+<p>检验去除了两个盆地范围以及它们周围200千米的晕圈。给出的范围半径约为庞加莱160千米、阿波罗262千米。这些是近似的圆形掩膜，不得自动等同于玄武岩边界。</p>
+<div class="tw"><table class="lab"><tr><th>中心</th><th>去除前的密度</th><th>去除后的密度</th><th>圆面积剩余的比例</th></tr><tr><td>G</td><td>146</td><td>119</td><td>67%</td></tr><tr><td>A</td><td>111</td><td>113</td><td>68%</td></tr><tr><td>B</td><td>87</td><td>108</td><td>35%</td></tr></table></div>
+<p>去除后，密度位于<bdi dir="ltr">108–119</bdi>范围内。在B周围只剩下11个环形坑。掩膜改变了所包括的环形坑，也改变了每个圆内剩下的面积和方向。</p>
+<p>模型的决定是保留完整的圆作为当前比较的基础，并把中心之间的差异归因于加热和物质的不同响应。按照这一解释，月海在其上可见的环形坑形成之前就停止了活动，而加热继续影响该区域。</p>
+<p>掩膜的结果仍是检验的一部分。它并不能证明月海没有影响。检验这一物理决定需要一个事件序列以及一个允许比较平行面积的空间对照。在极区研究中去除月海与在SPA完整圆分析中保留它们服务于不同的问题，两者都必须记录在案。</p>
+<p>月海与喷口的分类</p>
+<p>月海研究中34个地点的列表是通过观察选择的，在其背景中提到了重力图和梯度。选择并未事先以地点下方存在穹顶为条件。对与穹顶联系的检验必须保持这一选择顺序和原始列表，并单独记录每一项增补。</p>
+<p>每个地点需要两个字段：制图单元及其在模型中被提出的作用。这就是如何处理把阿波罗和奥本海默中的单元识别为月海或喷口的提议，以及把一个昵称为哥白尼H的月海单元与其边缘的一个环形坑分开识别的提议。在计数其底面上的环形坑之前，必须为每个单元确定坐标和边界。共同的名称或浅的底面本身并不能决定它是一个抛射物质的来源，还是一个接受物质的表面。</p>
+<p>掩膜必须说明它去除的是整个盆地、其中的玄武岩充填、小斑块，还是它们周围的晕圈。当问题是在月海活动之后其上形成了多少环形坑时，它的底面与坑缘和周围分开计数。这样，在检验晚期活动的假说时，就不会把不同的族群混在一个地点的名称之下。</p>
+<p>深度减小、加热与淹没</p>
+<p>低的起伏本身并不能在坑缘的改变与底面的升高之间作出决定。模型预测，在一个炽热的平原上，坑缘和峰的出露部分也会被侵蚀，锐利度的丧失有时会伴随高度的下降。在充填仅限于底面的情况下，留在其上方的峰的部分可以被保存。检验是绝对高度、锐利度、覆盖关系和成分的结合，同时检查充填的实际高度。</p>
+<p>还需要一项对大型结构主导样本的敏感性检验；虹湾被提到作为一个需要单独检验的案例。在预测的描述中写了"暗色的峰"，但推理也涉及锐利度的丧失。在这一术语的含义确定之前，颜色和形状分开测量。两者都不应被变成对方的名称。</p>
+<p>局部中心与总体加热焦点</p>
+<p>局部凹陷、局部穹顶、月海和月壳厚度的最小值可以影响地图，而不是整个盆地的加热焦点。在模型中，区域性加热也可能改变了其上方的局部结构。因此识别B需要对总体剖面和方向的检验，以及与其他中心的统一比较。</p>
+</section>
+<section><span class="lab">09 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<p>在所检验的环宽下的详细剖面</p>
+<p>最新的讨论在20千米及以上的阈值下增加了2010年目录的一个更详细的剖面。在内部区域它包括2.5°的环，再往外也有更宽的范围。所有边界和所有密度都按提供的样子在这里给出。</p>
+<div class="tw"><table class="lab"><tr><th>范围</th><th>每百万平方千米的密度</th></tr><tr><td>0°–5°</td><td>97</td></tr><tr><td>5°–7.5°</td><td>100</td></tr><tr><td>7.5°–10°</td><td>127</td></tr><tr><td>10°–12.5°</td><td>192</td></tr><tr><td>12.5°–15°</td><td>132</td></tr><tr><td>15°–17.5°</td><td>121</td></tr><tr><td>17.5°–20°</td><td>158</td></tr><tr><td>20°–25°</td><td>178</td></tr><tr><td>25°–30°</td><td>130</td></tr><tr><td>30°–35°</td><td>139</td></tr><tr><td>35°–39.57°</td><td>148</td></tr><tr><td>39.57°–45°</td><td>161</td></tr><tr><td>45°–50°</td><td>180</td></tr></table></div>
+<p>图2。每条水平线段显示其角范围上的平均值。剖面有起伏：10°之后的上升伴随着进一步的下降和上升。没有对数据拟合连续曲线。模型的要求是测量过渡的包络及其宽度以及不确定性，并把它与所提出的热斜坡进行比较。</p>
+<p>表面以下的斜坡</p>
+<p>模型的预测是在深处也有一个过渡，位于核心与第一个环10°–20°之间的过渡带之下。论文8的记录§B2给出了仅凭月壳模型不能解释的深度的计算残差：</p>
+<div class="tw"><table class="lab"><tr><th>范围</th><th>计算残差，千米</th></tr><tr><td>0°–5°</td><td><bdi dir="ltr">1.1–1.8</bdi></td></tr><tr><td>5°–10°</td><td><bdi dir="ltr">1.0–1.6</bdi></td></tr><tr><td>10°–15°</td><td><bdi dir="ltr">0.6–1.2</bdi></td></tr></table></div>
+<p>在报告的结果中，残差向外减小。它是通过把地形与一个结构模型进行比较推导出来的。所需的检验是从网格中重现这些范围、识别其计数中心，并把变化的位置与环形坑密度的变化进行比较。0°–15°的范围本身并不覆盖整个10°–20°的预测范围。</p>
+<p>月壳厚度、物质密度和孔隙度必须分开检验。最新的讨论给出，在10千米深处，中心的孔隙度为4.4%，10°–20°环中为3.2%。模型提出，成分差异改变了物质保留空隙的能力。因此预测并不要求每个结构量在每个环中以同样的方式变化。在比较之前必须定义成分、所测量的量和计算方法。</p>
+<p>围绕B重复所有的环</p>
+<p>围绕B的计数给出比围绕A更低的中央密度，但目前围绕B显示的是检验圆，而不是与两张主表平行的完整环剖面。要求是在两个目录中以同样的直径阈值、同样的边界和同样的掩膜补全剖面。</p>
+<p>B是通过密度的最小值选出的。为了使围绕它的检验在最小值本身的选择之外有意义，必须固定位置，并在未用于选择它的数据或标准中检验其稳定性。还需要一张可能位置范围的地图，而不只是一个标出的单一点。</p>
+<p>在纬度、侧面和地形类型上匹配的对照</p>
+<p>39.57°–50°比较环提供了一个定义简单的近邻对照。按照计算记录，它大致从南纬3°延伸到南纬87°，其面积约24%位于正面。因此它与SPA的接近并不能保证在地形组成和纬度上完全匹配。</p>
+<p>要求是对照SPA之外在纬度、月球侧面、成分和地形类型上匹配的区域重复比较。在盆地内，每个环必须划分为扇区，并显示每个扇区中剩余的面积。这样就可以检验，在考虑区域背景和方向变化时，斜坡是否仍然成立。</p>
+<p>分开尺寸、年龄与保存</p>
+<p>模型要求区分早期记录与在后来时间增加的环形坑。不得只对B应用年龄过滤器，然后与包括所有环形坑的中心进行比较。论文7 §D.3中的年轻环形坑组是为在所有范围中按同一规则检验而准备的。</p>
+<p>档案还报告了在去除月海和36个圆形喷口之后，对直径<bdi dir="ltr">10–20</bdi>千米环形坑数量与直径<bdi dir="ltr">20–80</bdi>千米环形坑数量之比的检验。在0°–10°核心中得到4.70，范围<bdi dir="ltr">3.27–7.32</bdi>；在SPA之外同纬度的对照中为2.33，范围<bdi dir="ltr">2.08–2.62</bdi>。沿剖面再往外，报告了2.92、2.60、2.79和2.70。这些是报告的尺寸分布结果，有其自身的掩膜。</p>
+<p>这项检验为进一步的工作提出了一个问题：环形坑族群的组成在中心与周围之间如何变化。仅凭尺寸并不是定年，坑缘的锐利度描述的是一种必须与年龄分开的保存状态。要识别一个晚期环形坑，必须考察叠置关系和地质背景，并检查方向性暴露或靶性质是否改变了它的形状。当比较大小相似、位于相似物质上的环形坑时，对坑缘、底面和峰的检验会有所贡献。这项检验中36个喷口的列表并不自动等同于月海研究中34个地点的列表。</p>
+<p>天体框架中的方向性检验</p>
+<p>除了把SPA划分为扇区之外，模型还提出了对前导侧、后随侧及其之间区域中坑缘和底面倾斜的单独检验。最初关于向背面倾斜的提议后来被细化为一个依赖于相对地球位置的预测：</p>
+<div class="tw"><table class="lab"><tr><th>模型描述中的范围</th><th>底面高度差的预期方向</th><th>坑壁的预期倾斜</th></tr><tr><td>朝向太空的外赤道带</td><td>底面在远端较高，在靠近地球的一端较低</td><td>两壁向外倾斜，朝向远侧</td></tr><tr><td>朝向地球的内赤道带</td><td>底面在靠近地球的一端较高，在远离地球的一端较低</td><td>坑壁向内倾斜，朝向地球</td></tr></table></div>
+<p>这些是天体和附着的轴系中的范围，而不是围绕A或B的环。要检验这一预测，必须定义它们的边界、自转阶段以及每个地方有效力的方向。在把区域坡度、坑壁和底面分开之后测量坡度。这一预测与环形坑研究和形状检验相结合；不得用它来代替SPA的密度剖面。</p>
+<p>有待完成的图和检验</p>
+<p>除了两张计数示意图之外，还需要一张显示各中心和地质轮廓的共同地图，包括工作圆、玄武岩边界、去除掩膜以及每个扇区中剩余的面积。应当增加一张单独的结构环示意图，识别所要求的八张图，并规划厚度和高度的剖面，以按方向检验隆起的存在与缺失。一个模型剖面应当分别显示热供给、物质移动和冷却阶段，并说明什么是计算出来的、什么是工作假定。</p>
+<p>成分检验需要同样分辨率、同样掩膜的铁、钛和钍地图。倾斜范围需要一个单独的轴系。档案中提到的图像和地图不是在这里检查过的文件；对图的要求保留了可测量的问题，而不把一张未作为核实而提供的图像呈现出来。</p>
+<p>评价解释的条件</p>
+<p>模型的热解释被要求在加热历史、物质响应和记录受损之间产生一个定量联系，并预测过渡的宽度和方向之间的变化。同一联系必须对照两个目录以及深处的结构量度进行检验。</p>
+<p>如果在对照和族群匹配之后中央亏缺消失，模型的这一部分将需要一个新的解释。如果在固定中心和计算方法之后在预测之处没有发现深处的过渡，斜坡之间相匹配的预测就将不成立。如果发现了方向性结构，解释也将被要求重现它。这样，SPA就从一个单一的数字变成了一个确定的空间检验系统。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_spaobject_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">11 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>条目：</strong> <a href="enc_spaintro_zh.html">C-1.4.13 · SPA：盆地、谜题与公认的解读</a> · <a href="enc_spadeficit_zh.html">C-1.4.01 · SPA中心缺少环形坑：来自下方的热将其抹去</a> · <a href="enc_spapole_en.html">C-1.4.15 · SPA与南极</a> · <a href="enc_bipolar_zh.html">C-1.3.50 · 双极密度比</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper07_zh.html">论文7 · 两极</a></li><li><a href="paper08_zh.html">论文8 · 南极–艾特肯</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Moriarty, D. P., &amp; Pieters, C. M. (2018). The character of South Pole-Aitken basin: Patterns of surface and subsurface composition. Journal of Geophysical Research: Planets, 123, 729-747. <a href="https://doi.org/10.1002/2017JE005364" rel="noopener">doi.org/10.1002/2017JE005364</a></li><li>Fassett, C. I., et al. (2012). Lunar impact basins: Stratigraphy, sequence and ages from superposed impact crater populations measured from Lunar Orbiter Laser Altimeter (LOLA) data. JGR Planets, 117, E00H06. <a href="https://doi.org/10.1029/2011JE003951" rel="noopener">doi.org/10.1029/2011JE003951</a></li><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Head, J. W., et al. (2010). Global distribution of large lunar craters: Implications for resurfacing and impactor populations. Science, 329(5998), 1504-1507. <a href="https://doi.org/10.1126/science.1195050" rel="noopener">doi.org/10.1126/science.1195050</a></li><li>Silburt, A., et al. (2019). Lunar crater identification via deep learning. Icarus, 317, 27-38.（分发了第二种计数所用的Head et al. 2010目录） <a href="https://doi.org/10.1016/j.icarus.2018.06.022" rel="noopener">doi.org/10.1016/j.icarus.2018.06.022</a></li><li>Su, B., et al. (2025). South Pole–Aitken massive impact 4.25 billion years ago revealed by Chang’e-6 samples. National Science Review, 12, nwaf103. <a href="https://doi.org/10.1093/nsr/nwaf103" rel="noopener">doi.org/10.1093/nsr/nwaf103</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P=document.documentElement.lang||'en',T=P;
+if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
