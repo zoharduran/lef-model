@@ -137,11 +137,11 @@ if RAWJS and os.path.exists('raw/key.json'):
         cando=True
     except Exception:
         cando=False; print('WARNING: python "cryptography" missing (pip install cryptography); raw sections left in place')
-    files=sorted(glob.glob('enc_*_*.html'))
+    files=sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-foreword-*.html'))
     # Hebrew first, so the encrypted file exists before other languages drop their note
-    files.sort(key=lambda f: 0 if f.endswith('_he.html') else 1)
+    files.sort(key=lambda f: 0 if f.endswith(('_he.html','-he.html')) else 1)
     for f in files:
-        m=re.match(r'enc_([a-z0-9]+)_([a-z]{2})\.html$',f)
+        m=re.match(r'enc_([a-z0-9]+)_([a-z]{2})\.html$',f) or re.match(r'encyclopedia-(foreword)-([a-z]{2})\.html$',f)
         if not m: continue
         slug,L=m.group(1),m.group(2)
         s=open(f,encoding='utf-8').read(); o=s
