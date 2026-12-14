@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>온도, 점성, 시간 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 B-1.07: 온도, 점성, 시간 — 무엇이 흐르고 무엇이 보존되는가. 달의 바다 마그마에서 충돌구를 간직하는 지각까지, 그리고 왜 앞면은 무른 채로 남았는가." name="description"/>
+<link href="https://lef-model.com/enc_viscosity_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_viscosity_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_viscosity_en.html" hreflang="x-default" rel="alternate"/><meta content="64bdb3290035efa8" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">B-1.07</span> · <a href="LEF_enc_viscosity_KO.pdf">PDF</a> · <a href="enc_viscosity_he.html" hreflang="he">עברית</a> · <a href="enc_viscosity_en.html" hreflang="en">English</a> · <a href="enc_viscosity_es.html" hreflang="es">Español</a> · <a href="enc_viscosity_ru.html" hreflang="ru">Русский</a> · <a href="enc_viscosity_ja.html" hreflang="ja">日本語</a> · <a href="enc_viscosity_zh.html" hreflang="zh">中文</a> · <a href="enc_viscosity_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_viscosity_fr.html" hreflang="fr">Français</a> · <a href="enc_viscosity_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 도구 상자 · 핵심 개념</p>
+<h1>온도, 점성, 시간: 무엇이 흐르고 무엇이 보존되는가</h1>
+<p>개념 항목 · B-1.07 · 논문 3, 5, 6, 7, 8, 11, 13에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_viscosity_KO.pdf">PDF로 읽기</a><a href="LEF_enc_viscosity_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 도구 상자 → 1. 들어 올리는 힘 → 온도, 점성, 시간 · 이야기 속에서: <a href="enc_story_ko.html#c6">단계 0 (A-06)</a> ~ <a href="enc_story_ko.html#c16">단계 8 (A-16)</a></p></div>
+</section>
+<section><span class="lab">01 · 이것은 무엇인가</span><h2>이것은 무엇인가</h2>
+<p>점성은 물질이 흐름에 저항하는 정도다. 물은 점성이 매우 낮고, 꿀은 그보다 높으며, 지구 맨틀을 이루는 물질은 엄청나게 높다. 물리학에서 점성은 파스칼·초(Pa·s)로 잰다. 이 성질은 온도에 극도로 강하게 달려 있다. 뜨거운 물질은 무르고 흐르며, 차가운 물질은 단단하고 굳어 있다. 그러나 점성은 과정에 주어진 시간에도 달려 있다. 우리에게 완전히 고체로 보이는 물질도 충분히 오래 기다리기만 하면 천천히 흐른다. 이 세 변수 — 온도, 점성, 시간 — 가 LEF 모델에서 물질의 어느 부분이 흐르고, 어느 부분이 모양을 유지하며, 어떤 지형이 오늘까지 보존되는지를 정한다.</p>
+</section>
+<section><span class="lab">02 · 어떻게 작동하는가</span><h2>어떻게 작동하는가</h2>
+<p>자연의 모든 물질은 하나로 이어진 점성의 눈금 위에 놓을 수 있다. 눈금 맨 아래에는 몇 초 만에 흐르는 녹고 달아오른 물질이 있다. 그 위로는 몇 년, 수천 년, 수백만 년에 걸쳐 흐르는 물질이 있다. 그리고 맨 위에는 수백만 년이 지나도 움직이지 않는 차갑고 단단한 물질이 서 있다. 같은 물질도 눈금 위를 오갈 수 있다. 데워지면 눈금을 내려가 흐르고 움직이게 되고, 식으면 눈금을 올라가 단단해진다. 그래서 물리적 물음은 언제나 이중이다. 물질은 얼마나 뜨거운가, 그리고 시간은 얼마나 있는가.</p>
+</section>
+<section><span class="lab">03 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li>녹는점 가까이(약 1,200도)의 달 현무암 마그마는 점성이 약 1 Pa·s에 불과하다. 가벼운 기름처럼 액체이고 흐른다(아폴로 임무 시료에 대한 측정에서).</li>
+<li><strong>지구의 맨틀은 흐른다:</strong> 스칸디나비아 반도와 캐나다 북부는 그것을 누르던 두꺼운 빙상이 녹은 지 약 1만 년이 지난 오늘도 해마다 거의 1 cm씩 솟아오르고 있다. 이 융기 속도로부터 지구 맨틀의 점성이 계산되었다. 약 10²¹ Pa·s(Haskell 1935; Peltier 1981).</li>
+<li><strong>일상의 눈금:</strong> 물 약 10⁻³ Pa·s; 꿀 약 10 Pa·s; 빙하 얼음 약 10¹³ Pa·s; 지구의 상부 맨틀 10²⁰~10²¹ Pa·s; 하부 맨틀 약 10²² Pa·s; 차가운 바깥 껍질(암석권) 10²³ Pa·s 이상.</li>
+<li>맨틀 온도가 약 100도 오르면 점성은 대략 10분의 1로 낮아진다.</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>점성은 온도와 물 함량에 밀접하게 달려 있다. 행성의 맨틀은 오랜 기간에 걸쳐 천천히 흐른다. 충돌구는 단단한 지각에서만 시간이 지나도 보존된다. 그리고 뜨거운 마그마는 쉽게 흐른다.</li>
+<li>점성의 물리학과 실험실·지구물리 측정값은 통용되는 문헌에서 가져온 것이다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li>LEF 모델에서는 같은 점성의 법칙들이 형성의 전 과정을 다스린다. 어떤 물질이 배 모양체 안으로 흐르는지, 천체와 함께 솟는 지각에 어떤 지형이 보존되는지, 달의 앞면이 언제 무른 채로 남았고 언제 굳었는지.</li>
+<li>LEF의 새로운 점은 모델의 완전한 점성 눈금을 세운 것이다. 그 안에서 발달하는 천체의 모든 단계와 모든 층은 정해진 자리와 분명한 물리적 의미를 가진다.</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 모델의 점성 눈금</h3>
+<div class="tw"><table class="lab"><tr><th>무엇</th><th>점성 (Pa·s)</th><th>그 의미</th></tr><tr><td>녹는점 가까운 달의 바다 마그마</td><td>약 1</td><td>가벼운 기름처럼 흐른다. 그래서 바다 바닥은 매끄럽다</td></tr><tr><td>방출 순간의 접촉층</td><td>10¹³–10¹⁷</td><td>방출은 250년에서 250만 년 걸린다</td></tr><tr><td>끝을 먹여 살리는 물질</td><td>약 10¹⁹</td><td>쉽게 흐른다. 마찰로 잃는 압력은 무시할 만하다</td></tr><tr><td>편평화가 줄어들 때의 달 내부</td><td>10¹⁹~10²⁰ 또는 그 이하</td><td>부분 용융 상태에 가까워진다. 모양은 수백 년 안에 바뀐다</td></tr><tr><td>부착 단계의 달 내부</td><td>10²¹–10²²</td><td>천 년에서 만 년 안에 모양을 맞춘다</td></tr><tr><td>지각</td><td>10²³ 이상</td><td>폭 100 km의 충돌구를 1,000만 년 동안 보존한다</td></tr></table></div>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 360"><line stroke="#ece7da" x1="53.9" x2="53.9" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="53.92857142857143" y="332">10⁻³</text><line stroke="#ece7da" x1="95.7" x2="95.7" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="95.71428571428571" y="332">10⁰</text><line stroke="#ece7da" x1="137.5" x2="137.5" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="137.5" y="332">10³</text><line stroke="#ece7da" x1="179.3" x2="179.3" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="179.28571428571428" y="332">10⁶</text><line stroke="#ece7da" x1="221.1" x2="221.1" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="221.07142857142858" y="332">10⁹</text><line stroke="#ece7da" x1="262.9" x2="262.9" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="262.85714285714283" y="332">10¹²</text><line stroke="#ece7da" x1="304.6" x2="304.6" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="304.64285714285717" y="332">10¹⁵</text><line stroke="#ece7da" x1="346.4" x2="346.4" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="346.42857142857144" y="332">10¹⁸</text><line stroke="#ece7da" x1="388.2" x2="388.2" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="388.2142857142857" y="332">10²¹</text><line stroke="#ece7da" x1="430.0" x2="430.0" y1="20" y2="315"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="430.0" y="332">10²⁴</text><circle cx="53.9" cy="37" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="42">물</text><circle cx="95.7" cy="67" fill="#b5562e" r="7"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="72">달의 바다의 현무암 마그마</text><circle cx="109.6" cy="97" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="102">꿀</text><circle cx="276.8" cy="127" fill="#2a5d8f" r="7"></circle><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="132">빙하 얼음</text><rect fill="#b5562e" height="14" rx="7" width="55.7" x="276.8" y="150"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="162">방출 때의 접촉층</text><circle cx="360.4" cy="187" fill="#b5562e" r="7"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="192">공급 물질</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="360.4" y="210"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="222">달 내부 (편평화 감소)</text><rect fill="#2a5d8f" height="14" rx="7" width="27.9" x="374.3" y="240"></rect><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="252">오늘의 지구 맨틀</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="388.2" y="270"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="282">달 내부 (부착 단계)</text><rect fill="#b5562e" height="14" rx="7" width="13.9" x="416.1" y="300"></rect><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="600" text-anchor="end" x="670" y="312">지각</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="235.0" y="352">점성 (Pa·s, 로그 눈금: 눈금마다 1,000배)</text></svg><figcaption>점성의 눈금. 파란색 — 익숙한 물질과 지구에서의 측정값. 빨간색 — 모델의 값. 가벼운 기름처럼 흐르는 바다의 마그마에서, 수백만 년 동안 움직이지 않는 지각까지 — 10억의 10억 배의 차이.</figcaption></figure>
+<h3>2. 물질이 "고체"인지 "액체"인지는 시간이 정한다</h3>
+<p>모든 물질은 가해진 힘에 그 힘이 얼마나 오래 작용하느냐에 따라 두 가지로 반응한다. 힘이 짧게 작용하면 물질은 탄성 고체처럼 행동하여 되튄다. 힘이 충분히 오래 이어지면 물질은 굴복하여 흐른다. 고체 같은 행동과 흐르는 행동을 가르는 시간은 점성에 달려 있다.</p>
+<div class="tw"><table class="lab"><tr><th>점성 (Pa·s)</th><th>고체에서 흐름으로 바뀌는 데 걸리는 시간</th></tr><tr><td>10¹³</td><td>몇 분</td></tr><tr><td>10¹⁷</td><td>약 2주</td></tr><tr><td>10¹⁹</td><td>약 4.5년</td></tr><tr><td>10²¹</td><td>약 450년</td></tr><tr><td>10²³</td><td>약 45,000년</td></tr></table></div>
+<p>그러니 가장 단단하고 굳은 지각도 결국에는 "흐른다". 다만 그것은 수만 년 이상에 걸쳐서만 일어난다.</p>
+<h3>3. 충돌구는 얼마나 오래 보존되는가</h3>
+<p>지름 100 km의 충돌구는 물질의 점성과 국지 중력의 세기가 정하는 속도로 천천히 가라앉고 흐려진다.</p>
+<div class="tw"><table class="lab"><tr><th>점성 (Pa·s)</th><th>오늘의 달에서</th><th>배 모양체의 끝에서 (더 높은 중력)</th></tr><tr><td>10¹⁹</td><td>약 4,000년</td><td>약 800년</td></tr><tr><td>10²¹</td><td>약 40만 년</td><td>약 8만 년</td></tr><tr><td>10²³</td><td>약 4,000만 년</td><td>약 800만 년</td></tr></table></div>
+<p>그래서 천체와 함께 배 모양체의 끝까지 솟아오른 바깥 지각은 점성이 10²³ Pa·s 이상이어야 했다. 그렇지 않았다면 그 위에 찍힌 충돌구들은 솟아오르는 동안 이미 가라앉아 지워졌을 것이다.</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><line stroke="#ece7da" x1="90.0" x2="90.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="90.0" y="278">10¹⁹</text><line stroke="#ece7da" x1="217.5" x2="217.5" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="217.5" y="278">10²⁰</text><line stroke="#ece7da" x1="345.0" x2="345.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="345.0" y="278">10²¹</text><line stroke="#ece7da" x1="472.5" x2="472.5" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="472.5" y="278">10²²</text><line stroke="#ece7da" x1="600.0" x2="600.0" y1="30" y2="260"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="600.0" y="278">10²³</text><line stroke="#ece7da" x1="90" x2="600" y1="260.0" y2="260.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="264.0">100년</text><line stroke="#ece7da" x1="90" x2="600" y1="221.7" y2="221.7"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="225.66666666666669">1,000년</text><line stroke="#ece7da" x1="90" x2="600" y1="183.3" y2="183.3"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="187.33333333333334">1만</text><line stroke="#ece7da" x1="90" x2="600" y1="145.0" y2="145.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="149.0">10만</text><line stroke="#ece7da" x1="90" x2="600" y1="106.7" y2="106.7"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="110.66666666666669">100만</text><line stroke="#ece7da" x1="90" x2="600" y1="68.3" y2="68.3"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="72.33333333333331">1,000만</text><line stroke="#ece7da" x1="90" x2="600" y1="30.0" y2="30.0"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="82" y="34.0">1억</text><line stroke="#2a5d8f" stroke-width="2.5" x1="90.0" x2="600.0" y1="198.2" y2="44.9"></line><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="594.0" y="36.85774682525985">오늘의 달에서</text><line stroke="#b5562e" stroke-width="2.5" x1="90.0" x2="600.0" y1="225.3" y2="72.0"></line><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="594.0" y="87.95707262887277">배 모양체의 끝에서</text><line stroke="#1d2430" stroke-dasharray="5 4" x1="90" x2="600" y1="68.3" y2="68.3"></line><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="11.5" font-weight="700" text-anchor="start" x="96" y="62.333333333333314">솟아오른 시간 — 적어도 1,000만 년</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="345.0" y="300">지각의 점성 (Pa·s)</text></svg><figcaption>폭 100 km의 충돌구가 지각의 점성에 따라 얼마나 오래 보존되는가(두 축 모두 로그 눈금). 점성이 10²³ Pa·s 이상인 지각만이 적어도 1,000만 년 걸린 솟아오름 동안 그것을 간직한다.</figcaption></figure>
+<h3>4. 열원으로서의 지구</h3>
+<p>배 모양체에 붙어 있던 내내 달의 앞면은 달아오른 지구 — 약 2,000 켈빈 — 를 마주했고, 지구는 그 하늘의 약 5분의 1을 채웠다. 이 엄청난 열복사는 앞면 표면을 약 1,345 켈빈(섭씨 약 1,070도), 현무암의 녹는 온도에 가깝게 유지했다. 앞면은 굳을 수 없었고, 그 분출구들은 열린 채 활동했다. 반면 뒷면은 차가운 우주를 마주하고 굳었다. 이렇게 온도가 점성을 정했고, 점성이 어떤 지형이 보존될지를 정했다. 뒷면에는 많은 충돌구가, 앞면에는 매끄러운 바다가.</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 300"><defs><radialgradient id="eg"><stop offset="0" stop-color="#f6b26b"></stop><stop offset="1" stop-color="#c0392b"></stop></radialgradient></defs><circle cx="150" cy="150" fill="url(#eg)" r="110"></circle><text direction="ltr" fill="#fff" font-family="Heebo" font-size="14" font-weight="700" text-anchor="middle" x="150" y="145">지구</text><text direction="ltr" fill="#fff" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="150" y="165">약 2,000 K</text><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="100" y2="120.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="130" y2="138.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="160" y2="156.0"></line><line stroke="#e67e22" stroke-dasharray="6 5" stroke-width="2" x1="270" x2="400" y1="190" y2="174.0"></line><path d="M480 70 A80 80 0 0 0 480 230 Z" fill="#e8743b"></path><path d="M480 70 A80 80 0 0 1 480 230 Z" fill="#9db7cf"></path><circle cx="480" cy="150" fill="none" r="80" stroke="#1d2430" stroke-width="2"></circle><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="145">앞면</text><text direction="ltr" fill="#fff" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="163">약 1,345 K</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="518" y="145">뒷면</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="518" y="163">굳음</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="445" y="262">무름: 분출구는 열리고, 바다는 매끄럽다</text><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="560" y="262">단단함: 충돌구를 간직한다</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="11.5" font-weight="400" text-anchor="middle" x="335" y="290">개략도: 지구의 열복사가 앞면을 녹는 온도 가까이 유지했다</text></svg><figcaption>열원으로서의 지구. 부착 동안 약 2,000 K인 지구의 열복사는 달의 앞면을 약 1,345 K, 녹는점 가까이 유지했다. 앞면은 분출구가 열린 채 무르게 남았고, 뒷면은 우주를 마주해 굳으며 충돌구를 간직했다.</figcaption></figure>
+<h3>5. 무른 바닥 위의 단단한 지각</h3>
+<p>모델은 동시에 두 가지를 요구한다. 그 위의 충돌구를 간직하는 단단한 바깥 지각, 그리고 그 아래에서 지각이 배 모양체를 미끄러져 올라갈 수 있는 무른 바닥. 바닥을 무르게 하는 것은 물질 속에 갇힌 물이다. 물은 시알과 시마 사이의 경계를 매끄럽게 하고 점성을 크게 낮춘다.</p>
+<h3>6. 바다들은 호수처럼 얼었다</h3>
+<p>방출의 순간 바다들은 달아올라 있었고 점성이 매우 낮았다. 그래서 그 바닥은 언 호수의 표면처럼 매끄럽다. 바다들은 바깥 가장자리에서 안쪽으로 점차 식고 굳었으며, 세 물리적 단계를 거쳤다. 액체, 반고체의 곤죽, 단단한 고체. 액체 상태의 바다에 내려앉은 되돌아오는 물질은 완전히 삼켜졌다. 반고체의 곤죽 위에 내려앉은 물질은 그 위에 문질러졌다. 그리고 굳은 뒤에 내려앉은 물질은 그 안에 뚜렷한 충돌구를 남겼다. 바다가 철로 풍부해지면서 점성이 올라갔고, 그로부터 내던져진 물질은 더 짧은 거리에 이르렀다.</p>
+<h3>7. 무거운 천체는 천천히 가라앉는다</h3>
+<p>무른 물질 안의 무거운 천체는 점성이 정하는 속도로 아래로 가라앉는다. 반지름 50 km의 천체가 300 km를 가라앉는 데 걸리는 시간은 점성 10¹⁹ Pa·s에서 약 25만 년, 10²¹ Pa·s에서 약 2,500만 년, 10²² Pa·s에서 약 2억 5,000만 년, 10²³ Pa·s에서 약 24억 년이다. 뜨거운 물질에서 내부 분화는 빠르게 진행되고, 차가운 물질에서는 거의 멈춘다.</p>
+<h3>8. 탄생의 창</h3>
+<p>위성은 젊은 행성이 뜨겁고, 점성이 낮고, 아직 내부 분화를 마치지 않았으며, 빠르게 자전할 때만 태어난다. 행성이 식고, 점성이 올라가고, 물이 빠져나가고, 물질이 층으로 분화하면 기회의 창은 닫힌다.</p>
+<h3>9. 모양이 굳는다</h3>
+<p>방출 뒤 달은 점차 식었고, 그 내부의 점성은 10²³ Pa·s를 향해 올라갔다. 그 역학적 반응 시간은 수십만 년으로 길어졌고, 그래서 바깥 모양은 더 이상 자전의 느려짐을 따라갈 수 없었다. 그리고 그 자리에서 굳었다. 이것이 오늘까지 달에서 측정되는 화석 융기다.</p>
+</section>
+<section><span class="lab">07 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>물질이 하중 아래 탄성 고체로 반응하기를 멈추고 흐르기 시작하는 시간(맥스웰 시간 — 녹는 시간이 아니라 완화 시간; μ — 전단 탄성률):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>M</mi></msub><mo>=</mo><mfrac><mi>η</mi><mi>μ</mi></mfrac><mspace width="2em"></mspace><mo stretchy="false">(</mo><mi>μ</mi><mo>≈</mo><mn>7</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>10</mn></msup><mtext> Pa</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau_M=\frac{\eta}{\mu}\qquad(\mu\approx7\times10^{10}\ \text{Pa})</annotation></semantics></math></span></div></div>
+<p>폭 λ인 우묵한 곳의 완화 시간(ρ — 밀도, g — 중력):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>≈</mo><mfrac><mrow><mn>4</mn><mi>π</mi><mtext> </mtext><mi>η</mi></mrow><mrow><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>λ</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\tau\approx\frac{4\pi\,\eta}{\rho\,g\,\lambda}</annotation></semantics></math></span></div></div>
+<p>반지름 r인 조밀한 천체의 침강 속도(스토크스 법칙; Δρ — 밀도 차이):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><msup><mi>r</mi><mn>2</mn></msup></mrow><mrow><mn>9</mn><mtext> </mtext><mi>η</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">v=\frac{2\,\Delta\rho\,g\,r^2}{9\,\eta}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<ul>
+<li><strong>바다 바닥은 매끄럽고 큰 충돌구가 거의 없다:</strong> 되돌아오는 물질 대부분이 내려앉을 때 그것들은 액체였다.</li>
+<li><strong>뒷면은 충돌구로 붐빈다:</strong> 일찍 굳어 충돌구 지형을 보존했다.</li>
+<li><strong>달의 화석 융기:</strong> 달의 내부가 식고 단단해질 때 굳은 기하학적 모양.</li>
+<li><strong>지구는 아직 흐른다:</strong> 빙하가 녹은 지역에서 땅의 융기가 이어지고 있다.</li>
+</ul>
+</section>
+<section><span class="lab">09 · 이야기 속에서</span><h2>이야기에서 작용하는 곳</h2>
+<p>단계 0 (<a href="enc_story_ko.html#c6">A-06</a>): 뜨겁고 무르며 잘 섞인 지구. 단계 1~3 (<a href="enc_story_ko.html#c7">A-07</a> ~ <a href="enc_story_ko.html#c9">A-09</a>): 무른 물질은 배 모양체 안으로 흐르고, 단단한 지각은 천체와 함께 솟아 충돌구를 보존한다. 단계 4: 천체는 편평해지고 둥글어진다. 그 내부는 모양을 바꿀 만큼 무르다. 단계 5 (<a href="enc_story_ko.html#c12">A-12</a>): 방출 — 접촉층이 늘어나 열린다. 방출 뒤: 바다들이 굳고, 달의 모양이 굳는다.</p>
+</section>
+<section><span class="lab">10 · 해결하는 것</span><h2>어떤 문제를 해결하는가</h2>
+<ul>
+<li><strong>지구에서 생긴 충돌구들은 어떻게 솟아오름을 견뎠는가:</strong> 바깥 지각이 충분히 단단했다.</li>
+<li><strong>왜 앞면은 매끄럽고 뒷면은 충돌구로 붐비는가:</strong> 지구의 열복사가 앞면을 무르고 액체로 유지했다.</li>
+<li><strong>달은 어떻게 모양을 바꾸면서도 충돌구를 간직했는가:</strong> 단단한 바깥 지각 아래의 무르고 유연한 내부.</li>
+<li><strong>왜 위성 탄생의 기회의 창은 열리고 닫히는가:</strong> 행성이 식고 분화하면서 점성이 올라간다.</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 검증</span><h2>예측, 검증, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>층:</strong> 더 무른 매질 위의 매우 점성 높은 바깥 지각은 표면 모양의 보존과 내부 움직임을 동시에 가능하게 한다.</li>
+<li><strong>지역 간 차이:</strong> 열에 더 노출되었거나 더 오래 무른 채로 남은 지역은 이른 충돌구를 덜 보존할 것이다. 뒷면에 비해 앞면, 뒤따르는 쪽에 비해 앞선 쪽.</li>
+<li><strong>화석 모양:</strong> 점성이 힘과 자전의 변화 속도보다 빠르게 올라가면 '굳은' 전체 모양이 보존된다.</li>
+<li><strong>검증 방법:</strong> 열-역학 결합 모델; 높은 압력과 온도에서 물을 품은 규산염의 점성 측정; 서로 다른 시기에 식은 지역들의 충돌구 깊이와 단면 비교.</li>
+<li><strong>무엇이 반증하는가:</strong> 내부 물질이 움직이고, 접촉 지대가 무른 채로 남으며, 표면이 이미 충돌구를 보존하는 — 이 세 가지가 함께 성립하는 시간 창이 없다고 밝혀진다면.</li>
+</ul>
+</section>
+<section><span class="lab">11 · 실험 상자</span><h2>실험 상자: 직접 해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 차가운 꿀과 따뜻한 꿀</span><p>꿀 두 숟가락은 냉장고에 넣고, 다른 두 숟가락은 상온의 조리대 위에 두어라. 한 시간 뒤 네 숟가락을 한꺼번에 기울이고, 각 숟가락에서 꿀이 떨어지는 데 걸리는 시간을 재 보라. 차가운 꿀은 따뜻한 꿀보다 몇 배 느리게 흐른다. 똑같은 물질, 똑같은 양이고, 온도만 다르다. 이제 차가운 꿀 한 숟가락을 기울인 접시에 올려 밤새 두어 보라. 아침이면 차가운 꿀도 흘러내려 퍼진 것을 보게 된다. 첫눈에 고체로, 거의 굳은 것으로 보이는 것도 충분히 오래 기다리기만 하면 결국 흐른다.</p></div>
+</section>
+<section><span class="lab">12 · 역사</span><h2>생각의 짧은 역사</h2>
+<p>논문 3에서 바깥 지각은 뜨겁고 움직이는 내부 위에서 충돌구를 보존하려면 10²³ Pa·s 이상의 점성을 가져야 한다고 정해졌다. 논문 5에서는 지구의 열이 앞면을 녹는점 가까이 유지했음이 계산되었고, 분출구는 단단한 관이 아니라 점성의 차이로 경계가 정해지는 유체의 지역이라고 정해졌다. 논문 7에서는 방출 전후 달 내부의 점성 값이 정해졌다. 2026년 11월 23일 모든 값이 하나의 통일된 눈금으로 모였고, 고체에서 흐름으로의 전이 시간과 충돌구 완화 시간의 계산이 더해졌다.</p>
+</section>
+<section><span class="lab">13 · 한눈에</span><h2>실험 요약</h2>
+<div class="tw"><table class="lab"><tr><th>매개변수</th><th>값</th><th>출처</th></tr><tr><td>녹는점 가까운 달 현무암 마그마</td><td>약 1 Pa·s</td><td>아폴로 시료 (논문 5 G.3)</td></tr><tr><td>끝을 먹여 살리는 물질</td><td>약 10¹⁹ Pa·s</td><td>논문 3 §A.13</td></tr><tr><td>부착 단계의 달 내부</td><td>10²¹~10²² Pa·s</td><td>논문 7 C.7</td></tr><tr><td>지각</td><td>10²³ Pa·s 이상</td><td>논문 3 §B.3</td></tr><tr><td>오늘날 지구 맨틀의 점성</td><td>약 10²¹ Pa·s</td><td>Haskell 1935; Peltier 1981</td></tr><tr><td>부착 동안의 앞면 표면</td><td>약 1,345 K</td><td>논문 5 H.4</td></tr><tr><td>10²³ 지각 속의 100 km 충돌구</td><td>약 800만~4,000만 년 보존</td><td>계산, 2026.11.23</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 링크</span><h2>링크</h2>
+<ul>
+<li><strong>이야기 속에서:</strong> <a href="enc_story_ko.html#c6">A-06</a> · 단계 0; <a href="enc_story_ko.html#c7">A-07</a> · 단계 1; <a href="enc_story_ko.html#c12">A-12</a> · 단계 5.</li>
+<li><strong>관련 개념:</strong> <a href="enc_hotfast_ko.html">B-1.01 · 뜨겁고 무르며 빠른 지구</a> · <a href="enc_foam_ko.html">B-1.03 · 거품 마그마</a> · <a href="enc_feedrate_ko.html">B-1.05 · 공급률</a> · <a href="enc_thermalq_ko.html">B-1.06 · 열 역사와 Q</a> · <a href="enc_corotation_en.html">B-2.02 · 공회전선</a>.</li>
+<li><strong>검증:</strong> 열과 흐름의 결합 해 — 무른 경계면 위의 단단한 지각이 동시에; 높은 압력에서 젖은 물질의 점성 측정.</li>
+</ul>
+</section>
+<section><span class="lab">15 · 다음</span><h2>다음으로 가는 문</h2>
+<p>여기서 "들어 올리는 힘" 장이 끝난다. 다음 장은 선과 수지를 다룬다. 천체가 방출되는 곳, 그리고 그것이 얼마나 많은 각운동량을 가져가는가 — <a href="enc_darwingap_en.html">B-2.01 · 다윈의 속도 차이</a>.</p>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper03_ko.html">논문 3 · LEF 메커니즘의 실제</a></li><li><a href="paper05_ko.html">논문 5 · 달의 바다</a></li><li><a href="paper06_ko.html">논문 6 · 충돌구</a></li><li><a href="paper07_ko.html">논문 7 · 극지방</a></li><li><a href="paper08_ko.html">논문 8 · 남극–에이트켄</a></li><li><a href="paper11_ko.html">논문 11 · 위성의 탄생</a></li><li><a href="paper13_ko.html">논문 13 · 요구 조건</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Haskell, N. A. (1935). The motion of a viscous fluid under a surface load. Physics, 6, 265–269. <a href="https://doi.org/10.1063/1.1745329" rel="noopener">doi.org/10.1063/1.1745329</a></li><li>Peltier, W. R. (1981). Ice age geodynamics. Annual Review of Earth and Planetary Sciences, 9, 199–225. <a href="https://doi.org/10.1146/annurev.ea.09.050181.001215" rel="noopener">doi.org/10.1146/annurev.ea.09.050181.001215</a></li></ol>
+<p style="font-size:14px;color:#5b6676">"계산, 2026.11.23"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="viscosity" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
