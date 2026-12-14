@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>黏性接触 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-4.02：月球与梨形体之间的接触是一个炽热、黏稠的层，而不是胶。这样的层抵抗的是打开的速率，因此接触面缓慢而逐渐地打开——历时数年到数千年——直到完全脱离（斯特藩黏附，1874）。" name="description"/>
+<link href="https://lef-model.com/enc_stefan_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_stefan_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_stefan_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_stefan_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_stefan_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_stefan_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_stefan_en.html" hreflang="x-default" rel="alternate"/><meta content="eb24f7339cbdec19" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-4.02</span> · <a href="LEF_enc_stefan_ZH.pdf">PDF</a> · <a href="enc_stefan_he.html" hreflang="he">עברית</a> · <a href="enc_stefan_en.html" hreflang="en">English</a> · <a href="enc_stefan_es.html" hreflang="es">Español</a> · <a href="enc_stefan_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 释放及其后</p>
+<h1>黏性接触：一个缓慢打开的层</h1>
+<p>基本概念条目 · B-4.02 · 依据论文3以及11月25日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 4. 释放及其后 → 黏性接触 · 在故事中：<a href="enc_story_zh.html#c12">A-12</a>至<a href="enc_story_zh.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>月球与梨形体之间的接触区并不是一种断裂了的固体胶。它是位于两个天体之间的一个炽热、黏稠的层。这样的层很容易侧向滑动，却很难被直接拉开。它抵抗的不是拉力本身，而是间隙打开的速率：要使间隙增大，物质必须从边缘流入。因此接触面一路缓慢而逐渐地打开，直到完全脱离——这个过程持续了数年到数千年。在物理学中，这一现象被称为"斯特藩黏附"，以约瑟夫·斯特藩命名，他在1874年研究了它。</p>
+</section>
+<section><span class="lab">02 · 用简单的话说</span><h2>用简单的话说</h2>
+<p>当两个中间夹着黏稠层的表面被拉开时，层中的物质必须从侧面流入，以填补不断增大的间隙。当间隙狭窄时，流入很困难，打开非常缓慢。随着间隙打开并变宽，流动变得更容易。月球与梨形体之间的接触区正是这样打开的：缓慢而逐渐地，一路直到它们分开。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>在实验室实验中，中间夹着一薄层液体的两块板打开的速率，取决于黏度、板的尺寸和间隙的宽度——恰如斯特藩所计算的（Stefan 1874）。</li>
+<li><strong>同样的原理在机器的油膜中起作用：</strong>两个表面之间一个薄的黏性层在被挤压或打开时能承受巨大的负荷。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>黏性层的阻力取决于打开的速率、黏度、表面的大小和间隙的宽度。</li>
+<li>在公认的研究中，不存在这样的接触。</li>
+<li>斯特藩方程取自经典物理学。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，月球与梨形体由一个宽3,000千米的炽热黏稠层连接在一起。</li>
+<li>LEF模型增加的是：把它应用于解释月球从梨形体上的逐渐分离。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 一个层，而不是胶</h3>
+<p>宽3,000千米的接触区是一个黏度低的炽热层，它把两部分分隔开：上面的月球和下面的梨形体。这个层并不像一根会断的绳子那样把它们连在一起；它抵抗的是打开的速率。这个层从两侧受压：地球的压力经由梨形体从下方推入其中，月球的压力从它那一侧推入其中。</p>
+<h3>2. 容易滑动，难以拉开</h3>
+<p>这样一个黏稠的层让两个天体很容易彼此滑过。但要把它们垂直地分开，物质就必须从边缘流向中心，流过1,500千米。</p>
+<h3>3. 是什么在拉</h3>
+<p>当月球的质心越过共转线时，把它向外拉的力开始占上风，并且每再向外一米，它就增大一些（B-4.01）。</p>
+<h3>4. 是什么在抵抗</h3>
+<p>层的阻力随黏度越高、打开速率越快而越大，并随接触面直径显著增大：宽一倍的接触面阻力大16倍。相反，阻力随间隙打开而减小：宽一倍的间隙阻力小8倍。</p>
+<h3>5. 它缓慢地打开</h3>
+<p>接触面一路缓慢而逐渐地打开，直到完全脱离。决定月球在什么距离被释放的因素是层的厚度：当间隙增大到初始厚度的约三倍时，分离就完成了——这是模型的一个经验法则，而不是斯特藩的一般破裂定律。对于约105千米的层，它给出模型所采用的最终释放：越过共转线约210千米，约58%的体积越过了它。决定持续时间的因素是黏度。</p>
+<h3>6. 多长时间</h3>
+<p>对于厚20到105千米的层，打开持续了两年到约两万五千年，取决于黏度。也就是说，脱离不是一个单一的瞬间——而是一个持续的过程。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="80.0" y="288.0">20</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="211.8" y="288.0">40</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="343.5" y="288.0">60</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="475.3" y="288.0">80</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="607.1" y="288.0">100</text><line stroke="#5b6676" x1="80" x2="640" y1="270" y2="270"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="360.0" y="310.0">层的厚度（千米）</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" transform="rotate(-90 20 150.0)" x="20" y="150.0">打开时间（年）</text><line stroke="#ece7da" x1="80" x2="640" y1="270.0" y2="270.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="274.0">1</text><line stroke="#ece7da" x1="80" x2="640" y1="235.7" y2="235.7"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="239.7">10</text><line stroke="#ece7da" x1="80" x2="640" y1="201.4" y2="201.4"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="205.4">100</text><line stroke="#ece7da" x1="80" x2="640" y1="167.1" y2="167.1"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="171.1">1,000</text><line stroke="#ece7da" x1="80" x2="640" y1="132.9" y2="132.9"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="136.9">10,000</text><line stroke="#ece7da" x1="80" x2="640" y1="98.6" y2="98.6"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="102.6">100,000</text><line stroke="#ece7da" x1="80" x2="640" y1="64.3" y2="64.3"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="68.3">1,000,000</text><line stroke="#ece7da" x1="80" x2="640" y1="30.0" y2="30.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10" font-weight="400" text-anchor="end" x="72.0" y="34.0">10,000,000</text><polyline fill="none" points="80.0,187.6 86.6,189.8 93.2,191.9 99.8,193.9 106.4,195.8 112.9,197.6 119.5,199.3 126.1,201.0 132.7,202.6 139.3,204.2 145.9,205.7 152.5,207.2 159.1,208.6 165.6,210.0 172.2,211.3 178.8,212.6 185.4,213.9 192.0,215.1 198.6,216.3 205.2,217.4 211.8,218.6 218.4,219.7 224.9,220.7 231.5,221.8 238.1,222.8 244.7,223.8 251.3,224.8 257.9,225.8 264.5,226.7 271.1,227.6 277.6,228.5 284.2,229.4 290.8,230.3 297.4,231.1 304.0,232.0 310.6,232.8 317.2,233.6 323.8,234.4 330.4,235.2 336.9,235.9 343.5,236.7 350.1,237.4 356.7,238.1 363.3,238.9 369.9,239.6 376.5,240.3 383.1,240.9 389.6,241.6 396.2,242.3 402.8,242.9 409.4,243.6 416.0,244.2 422.6,244.8 429.2,245.4 435.8,246.1 442.4,246.7 448.9,247.2 455.5,247.8 462.1,248.4 468.7,249.0 475.3,249.5 481.9,250.1 488.5,250.6 495.1,251.2 501.6,251.7 508.2,252.2 514.8,252.8 521.4,253.3 528.0,253.8 534.6,254.3 541.2,254.8 547.8,255.3 554.4,255.8 560.9,256.3 567.5,256.7 574.1,257.2 580.7,257.7 587.3,258.1 593.9,258.6 600.5,259.1 607.1,259.5 613.6,259.9 620.2,260.4 626.8,260.8 633.4,261.3 640.0,261.7" stroke="#2f7d57" stroke-width="2.6"></polyline><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="356.7" y="228.1">黏度10¹³</text><polyline fill="none" points="80.0,119.0 86.6,121.2 93.2,123.3 99.8,125.3 106.4,127.2 112.9,129.0 119.5,130.8 126.1,132.4 132.7,134.1 139.3,135.6 145.9,137.1 152.5,138.6 159.1,140.0 165.6,141.4 172.2,142.7 178.8,144.0 185.4,145.3 192.0,146.5 198.6,147.7 205.2,148.9 211.8,150.0 218.4,151.1 224.9,152.2 231.5,153.2 238.1,154.3 244.7,155.3 251.3,156.2 257.9,157.2 264.5,158.1 271.1,159.1 277.6,160.0 284.2,160.9 290.8,161.7 297.4,162.6 304.0,163.4 310.6,164.2 317.2,165.0 323.8,165.8 330.4,166.6 336.9,167.4 343.5,168.1 350.1,168.8 356.7,169.6 363.3,170.3 369.9,171.0 376.5,171.7 383.1,172.4 389.6,173.0 396.2,173.7 402.8,174.4 409.4,175.0 416.0,175.6 422.6,176.3 429.2,176.9 435.8,177.5 442.4,178.1 448.9,178.7 455.5,179.3 462.1,179.8 468.7,180.4 475.3,181.0 481.9,181.5 488.5,182.1 495.1,182.6 501.6,183.1 508.2,183.7 514.8,184.2 521.4,184.7 528.0,185.2 534.6,185.7 541.2,186.2 547.8,186.7 554.4,187.2 560.9,187.7 567.5,188.2 574.1,188.6 580.7,189.1 587.3,189.6 593.9,190.0 600.5,190.5 607.1,190.9 613.6,191.4 620.2,191.8 626.8,192.3 633.4,192.7 640.0,193.1" stroke="#2a5d8f" stroke-width="2.6"></polyline><text direction="ltr" fill="#2a5d8f" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="356.7" y="159.6">黏度10¹⁵</text><polyline fill="none" points="80.0,50.5 86.6,52.6 93.2,54.7 99.8,56.7 106.4,58.6 112.9,60.4 119.5,62.2 126.1,63.9 132.7,65.5 139.3,67.1 145.9,68.6 152.5,70.0 159.1,71.5 165.6,72.8 172.2,74.2 178.8,75.5 185.4,76.7 192.0,77.9 198.6,79.1 205.2,80.3 211.8,81.4 218.4,82.5 224.9,83.6 231.5,84.7 238.1,85.7 244.7,86.7 251.3,87.7 257.9,88.6 264.5,89.6 271.1,90.5 277.6,91.4 284.2,92.3 290.8,93.1 297.4,94.0 304.0,94.8 310.6,95.7 317.2,96.5 323.8,97.2 330.4,98.0 336.9,98.8 343.5,99.5 350.1,100.3 356.7,101.0 363.3,101.7 369.9,102.4 376.5,103.1 383.1,103.8 389.6,104.5 396.2,105.1 402.8,105.8 409.4,106.4 416.0,107.1 422.6,107.7 429.2,108.3 435.8,108.9 442.4,109.5 448.9,110.1 455.5,110.7 462.1,111.3 468.7,111.8 475.3,112.4 481.9,112.9 488.5,113.5 495.1,114.0 501.6,114.6 508.2,115.1 514.8,115.6 521.4,116.1 528.0,116.6 534.6,117.2 541.2,117.7 547.8,118.1 554.4,118.6 560.9,119.1 567.5,119.6 574.1,120.1 580.7,120.5 587.3,121.0 593.9,121.5 600.5,121.9 607.1,122.4 613.6,122.8 620.2,123.2 626.8,123.7 633.4,124.1 640.0,124.5" stroke="#b5562e" stroke-width="2.6"></polyline><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="middle" x="356.7" y="91.0">黏度10¹⁷</text></svg><figcaption>接触面打开所需的时间，按层的厚度和黏度给出。厚的层打开得更快；更黏稠的层——更慢。在所有情况下，打开都是逐渐的：从两年到数百万年。</figcaption></figure>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>两个圆盘之间黏性层的阻力（斯特藩方程）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mn>3</mn><mi>π</mi><mtext> </mtext><mi>η</mi><mtext> </mtext><msup><mi>R</mi><mn>4</mn></msup><mtext> </mtext><mover accent="true"><mi>d</mi><mo>˙</mo></mover></mrow><mrow><mn>2</mn><mtext> </mtext><msup><mi>d</mi><mn>3</mn></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">F=\frac{3\pi\,\eta\,R^4\,\dot d}{2\,d^3}</annotation></semantics></math></span></div></div>
+<p>越过共转线后向外的拉力：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>=</mo><mi>m</mi><mo>⋅</mo><mn>3</mn><msup><mi>ω</mi><mn>2</mn></msup><mo>⋅</mo><mi mathvariant="normal">Δ</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">F=m\cdot 3\omega^2\cdot \Delta r</annotation></semantics></math></span></div></div>
+<p>释放时越过共转线的距离：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>r</mi><mo>≈</mo><mn>2</mn><mtext> </mtext><msub><mi>d</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">\Delta r\approx 2\,d_0</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>月球在稍稍越过共转线处被释放——这一发现与一个厚数十千米的层相一致。</li>
+<li>正面接触面的中心不同于月球的其余表面，它是环形坑最稀疏的区域——那是层一直附着到最后的地方。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第5阶段（<a href="enc_story_zh.html#c12">A-12</a>）：质心到达共转线；接触面在数年到数千年中缓慢打开；月球剥离开并被释放。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>一个巨大的天体如何在不撕裂其下方物质的情况下分离：</strong>层逐渐打开，而没有断裂。</li>
+<li><strong>为什么月球几乎就在共转线上离开：</strong>释放距离由层的厚度决定，而与到地心的距离相比它很小。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>脱离检验：</strong>必须表述一个物质上的脱离条件（强度、层的耗竭、空洞的形成），并表明它恰好在越过共转线约210千米处得到满足。</li>
+<li><strong>压力检验：</strong>接触面中心的压力差（约1.2吉帕）要求边缘被覆盖并处于压力之下，否则会形成空洞。填充间隙的物质的来源（来自边缘还是来自梨形体）是检验的一部分。</li>
+<li><strong>自转检验：</strong>垂直方向的黏性阻力并不传递角动量；在远离期间保持共同的自转，需要一个经由附着的额外力矩。</li>
+<li><strong>什么会推翻它：</strong>有证据表明接触面是在斯特藩定律不适用的条件下（一个完全刚性的外壳）一下子断裂的，或者打开时间与月海的年代学不相符。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 接触面打开需要多长时间</span><p>接触面打开所需的时间随黏度上升，并随厚度的立方下降：t ∝ η / d₀³。在论文3中：一个厚20千米、黏度为10¹⁵ Pa·s的层约在25,300年内打开。一个厚105千米的层需要多长时间？(20/105)³ ≈ 0.0069，因此25,300 × 0.0069 ≈ 175年。而在黏度10¹³时呢？少一百倍——不到两年。在10¹⁷时呢？多一百倍——约17,500年。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>奥地利物理学家约瑟夫·斯特藩在1874年测量了把中间夹着液体的两块板分开所需的力，并发现这个力取决于分离的速率，而不是取决于胶的强度。这是工程中一个著名的原理，存在于机器零件之间的油膜中。在LEF模型中，这一原理在3,000千米的尺度上起作用：月球与梨形体之间的接触面逐渐而缓慢地打开，直到完全脱离。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>接触面的宽度</td><td>3,000千米</td><td>论文3 §B.4</td></tr><tr><td>释放时越过共转线的距离</td><td>约为层厚度的两倍</td><td>论文3 §C.5</td></tr><tr><td>层的厚度</td><td>20到105千米</td><td>论文3 §C.5</td></tr><tr><td>打开时间（20千米；10¹³ / 10¹⁵ / 10¹⁷ Pa·s）</td><td>约250年 / 约25,300年 / 约250万年</td><td>论文3 §C.5</td></tr><tr><td>打开时间（105千米；10¹³ / 10¹⁵ / 10¹⁷ Pa·s）</td><td>不到两年 / 约175年 / 约17,500年</td><td>计算，2026年11月25日</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c12">A-12</a> · 第5阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_peel_zh.html">B-4.01 · 剥离</a> · <a href="enc_reldist_en.html">B-4.03 · 释放距离</a> · <a href="enc_corotation_zh.html">B-2.02 · 共转线</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>接触面打开了，月球在越过共转线后不久被释放。在多远之后——<a href="enc_reldist_en.html">B-4.03 · 释放距离</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_stefan_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Stefan, J. (1874). Versuche über die scheinbare Adhäsion. Sitzungsberichte der Akademie der Wissenschaften in Wien, Mathematisch-naturwissenschaftliche Classe, 69, 713–735. <a href="https://www.zobodat.at/pdf/SBAWW_69_0483-0485.pdf" rel="noopener">www.zobodat.at/pdf/SBAWW_69_0483-0485.pdf</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
