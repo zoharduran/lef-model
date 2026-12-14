@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPA의 공극률 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-1.4.10: 표면에서 SPA는 고지만큼 다공성이지만, 깊이 10 km에서 분지 안쪽의 빈틈은 거의 닫혀 있다. 압력은 어디서나 똑같이 빈틈을 닫는다. 분지 안쪽의 센 닫힘에는 거기 머문 열이 필요하다 — 그리고 그것이 사라진 깊이의 많은 부분을 설명한다." name="description"/>
+<link href="https://lef-model.com/enc_spapores_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_spapores_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spapores_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spapores_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spapores_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spapores_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_spapores_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_spapores_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_spapores_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="x-default" rel="alternate"/><meta content="c1699afec6c87ca9" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-1.4.10</span> · <a href="LEF_enc_spapores_KO.pdf">PDF</a> · <a href="enc_spapores_he.html" hreflang="he">עברית</a> · <a href="enc_spapores_en.html" hreflang="en">English</a> · <a href="enc_spapores_es.html" hreflang="es">Español</a> · <a href="enc_spapores_ru.html" hreflang="ru">Русский</a> · <a href="enc_spapores_ja.html" hreflang="ja">日本語</a> · <a href="enc_spapores_zh.html" hreflang="zh">中文</a> · <a href="enc_spapores_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_spapores_fr.html" hreflang="fr">Français</a> · <a href="enc_spapores_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 달 · SPA 분지</p>
+<h1>SPA의 공극률: 아래로부터의 가열과 깊은 곳에 남은 빈 공간</h1>
+<p>수수께끼 항목 · C-1.4.10 · 논문 8과 10.5, 10.9, 10.17의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_spapores_KO.pdf">PDF로 읽기</a><a href="LEF_enc_spapores_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 1. 달 → 1.4 SPA 분지 → SPA의 공극률 · 이야기 속에서: <a href="enc_story_ko.html#c9">A-09</a>에서 <a href="enc_story_ko.html#c15">A-15</a>까지</p></div>
+</section>
+<section><span class="lab">01 · 수수께끼</span><h2>수수께끼</h2>
+<p>공극률은 물질 안에서 빈틈이 차지하는 부피의 비율이다. 알갱이 사이의 공간, 균열, 휘발성 물질이 빠져나간 뒤 남은 빈틈. 땅의 밀도를 이해하려면 물질이 무엇으로 이뤄졌는지와 얼마의 빈틈을 담는지 둘 다 알아야 한다. 무거운 알갱이의 물질도 다공성일 수 있고, 더 가벼운 알갱이의 물질도 조밀할 수 있다.</p>
+<p>SPA에서 표면의 그림은 깊이의 그림과 다르다. 논문 8 계산에서 표면에 돌려진 공극률은 뒷면 고지의 것에 가깝다. 반면 깊이 10 km에서 분지의 안쪽 지역은 테두리와 비교 지역에 비해 빈틈이 가난하다. 안쪽 지역에서 바깥으로 갈수록, 일반 경향은 공극률의 증가다.</p>
+<p>이 그림 안에 설명이 수용해야 하는 세부가 있다. 선형 깊이 모델에서 중심 원의 공극률은 4.4%인 반면, 이웃 고리 10°~20°에서는 3.2%다. LEF에 따라 가장 센 가열을 받은 지역이 가장 작은 빈틈 비율이 남은 지역일 필요는 없다.</p>
+<p>LEF 설명은 가열을 물질의 조성에 잇는다. 가열은 아래에서 솟아 깊이의 빈틈을 줄였다. 중심에서 맨틀 물질은 지각과 섞인 물질보다 그 빈틈을 더 잘 지킨다. 더 바깥으로 갈수록 받은 가열은 꾸준히 줄고, 남은 빈틈의 비율은 커진다.</p>
+<p>수수께끼를 온전히 말하면 이렇다. 다공성 위층 아래 조밀한 내부가 어떻게 생겼는가, 공극률은 분지를 가로질러 어떻게 바뀌는가, 그리고 중심과 이웃 고리 사이의 차이는 과정을 겪은 물질에 대해 무엇을 말하는가?</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<p>중력에서 빈틈으로</p>
+<p>GRAIL은 달의 중력장을 쟀다. 중력, 지형, 조성의 결합 분석으로 전체 밀도와 깊이에 따라 바뀌는 구조를 추정할 수 있다. 공극률은 전체 밀도를 알갱이 밀도와 비교해 도출된다. 주어진 깊이의 공극률 값은 역산과 계산의 결과이지, 그 깊이에서 빈틈을 직접 센 것이 아니다.</p>
+<p>여기 자세한 수는 항목의 근원 자료에 주어진 대로의 논문 8 결과다. 그 방법론적 기원은 중력과 밀도에 대한 문헌에 있다. 그것을 고리와 두 비교 지역으로 나눈 것은 논문 8의 처리다. 위성 측정, 처리 결과, 모델이 제시하는 설명을 구별해야 한다.</p>
+<p>마찬가지로 여기서 "표면 공극률"이라는 표현은 밀도 모델의 표면값을 가리킨다. 그것은 가장 위 먼지층의 직접 알갱이 측정이 아니다.</p>
+<p>고리와 두 비교 지역</p>
+<p>표의 고리는 기하학적 중심 둘레로 재어졌다:</p>
+<p>$53^\circ S,\qquad 191^\circ E$</p>
+<p>이것은 지도에 그린 거리 띠다. 0°~10° 원이 안쪽 지역이며, 그 뒤 띠들은 고리다. 그 경계는 합산 방법의 경계이지, 물질 안의 벽이나 계단이 아니다.</p>
+<p>비교는 두 지역에 맞대어 지켜진다:</p>
+<p>뒷면 고지 — 높은 땅의 비교 지역.</p>
+<p>뒷면의 나머지 — 논문 8 마스크에 정의된 넓은 비교 지역.</p>
+<p>고른 배경이 차이의 크기를 바꾸므로 두 지역 모두 필요하다. 그 마스크는 지도에 두 색으로 보이고, 그 사이 겹침이 있으면 표시해야 한다.</p>
+<p>알갱이 밀도</p>
+<div class="tw"><table class="lab"><tr><th>지역</th><th>알갱이 밀도, kg/m³</th></tr><tr><td>SPA 중심</td><td>3,005</td></tr><tr><td>SPA 테두리</td><td>2,906</td></tr><tr><td>뒷면 고지</td><td>2,897</td></tr><tr><td>뒷면의 나머지</td><td>~2,920</td></tr></table></div>
+<p>출처: 주어진 대로의 논문 8.</p>
+<p>수는 빈틈의 부피 기여 없이 물질을 기술한다. 그래서 높은 밀도를 빈틈의 닫힘으로 돌리기 전에, 중심의 더 무거운 조성을 계산에 포함해야 한다.</p>
+<p>표면에 돌려진 공극률</p>
+<div class="tw"><table class="lab"><tr><th>지역</th><th>공극률</th></tr><tr><td>SPA 고리</td><td>18.9%–19.7%</td></tr><tr><td>뒷면 고지</td><td>20.3%</td></tr><tr><td>뒷면의 나머지</td><td>14.5%</td></tr></table></div>
+<p>출처: 주어진 대로의 논문 8.</p>
+<p>표면에서 비슷함은 주로 뒷면 고지와의 것이다. 뒷면의 나머지와 비교하면 SPA 값이 더 높다. 그래서 모든 비교에서 두 배경을 모두 보이게 지켜야 한다.</p>
+<p>깊이 10 km의 공극률</p>
+<div class="tw"><table class="lab"><tr><th>기하학적 중심에서의 거리</th><th>지수 모델</th><th>선형 모델</th></tr><tr><td>0°–10°</td><td>2.9%</td><td>4.4%</td></tr><tr><td>10°–20°</td><td>3.1%</td><td>3.2%</td></tr><tr><td>20°–30°</td><td>3.6%</td><td>5.1%</td></tr><tr><td>30°–40°</td><td>4.2%</td><td>6.2%</td></tr><tr><td>테두리 띠, 40°~50°</td><td>7.1%</td><td>8.8%</td></tr><tr><td>뒷면 고지</td><td>6.2%</td><td>7.9%</td></tr><tr><td>뒷면의 나머지</td><td>9.6%</td><td>12.8%</td></tr></table></div>
+<p>출처: 주어진 대로의 논문 8.</p>
+<p>두 깊이 모델 모두 테두리와 두 비교 지역에 비해 빈틈이 가난한 안쪽 지역을 보인다. 안쪽 최소의 위치는 모델에 달려 있다. 지수 모델에서는 중심 원에, 선형 모델에서는 10°~20° 고리에 있다. 이것은 같은 바탕 자료를 기술하는 두 방식이지, 두 독립 측정이 아니다. 2.9% / 4.4%와 7.1% / 8.8% 쌍은 오차 범위가 아니다.</p>
+<p>깊이에 따른 감소가 뜻하는 것</p>
+<p>선형 모델에서 중심의 비교는 표면 19.7%에서 깊이 10 km의 4.4%로다. 거의 5분의 4의 상대 감소. 주어진 고지 예에서 비교는 20%에서 7.9%로다. 약 5분의 3의 감소. 20%는 예의 반올림 값이며, 20.3%는 표면 표의 값으로 남는다.</p>
+<p>비교는 오늘 깊이 사이의 차이를 기술한다. 그것을 시간에 걸쳐 닫힌 빈틈의 양으로 바꾸려면 각 깊이에서 물질의 처음 공극률을 정의해야 한다.</p>
+<p>분지 깊이와의 연결</p>
+<p><bdi dir="ltr">0~20</bdi> km 범위의 빈틈 닫힘에 대해 주어진 추정은 약 <bdi dir="ltr">0.5~1.2</bdi> km의 가라앉음을 준다. 얇은 지각 모델만으로는 설명되지 않는 잔여 깊이는:</p>
+<div class="tw"><table class="lab"><tr><th>지역</th><th>잔여 깊이</th></tr><tr><td>0°–10°</td><td><bdi dir="ltr">1.1~1.8</bdi> km</td></tr><tr><td>10°–20°</td><td><bdi dir="ltr">0.5~1.2</bdi> km</td></tr><tr><td>테두리</td><td><bdi dir="ltr">0.2~0.3</bdi> km</td></tr></table></div>
+<p>출처: 논문 8; C-1.4.11.</p>
+<p>최근 논의에 주어진 더 좁은 나눔에서 잔차는 0°~5° 범위 <bdi dir="ltr">1.1~1.8</bdi> km, 5°~10° 범위 <bdi dir="ltr">1.0~1.6</bdi> km, 10°~15° 범위 <bdi dir="ltr">0.6~1.2</bdi> km다. 여기서도 그림은 점진적 전이다.</p>
+<p>기하학적 중심과 열 초점</p>
+<p>현재 LEF 읽기에서 열 초점은 충돌구 밀도의 최소점과 동일시된다:</p>
+<p>$45.4^\circ S,\qquad 197.9^\circ E$</p>
+<p>이것은 공극률 표가 계산된 기하학적 중심과 다른 점이다. 그래서 표의 "중심"이라는 낱말은 남위 53°, 동경 191° 둘레의 측정 원을 가리킨다. 열 초점 둘레에서 예측을 시험하려면 모델 초점 둘레의 추가 처리, 그리고 돔 중심과 얇은 지각 지역 중심의 따로 된 검토가 필요하다. 공간 관계는 C-1.4.01과 C-1.4.14에 자세히 적힌다.</p>
+</section>
+<section><span class="lab">03 · 비유</span><h2>비유: 열원 위의 구멍 난 두 층</h2>
+<p>하중에 다르게 응답하는 물질로 이뤄진 천체를 상상하라. 둘 다 빈틈을 담는다. 한 물질은 뜨거울 때 그 모양을 더 쉽게 바꾸고, 다른 물질은 검토된 조건 아래 그 구조를 더 잘 지킨다. 열원은 천체 아래 놓이며, 그 영향은 안쪽 지역에서 세고 바깥으로 줄어든다.</p>
+<p>깊이에서는 가열과 위 물질의 무게가 함께 작용한다. 물질이 바뀔 수 있는 곳에서 빈틈의 벽이 서로 가까워지고, 천체는 더 조밀해진다. 위 부분에서는 바깥으로 지나는 휘발성 물질이 경로를 열고 빈틈을 남길 수 있다. 이렇게 위 부분이 깊은 부분보다 더 다공성인 천체를 얻을 수 있다.</p>
+<p>이제 빈틈을 더 잘 지키는 물질을 바로 중심에 놓아라. 그것이 더 많은 가열을 받더라도, 그 옆의 더 민감한 물질보다 더 많은 빈틈을 지킬 수 있다. 더 바깥에서는 가열의 감소가 지배적 요인이 되고, 공극률이 오른다.</p>
+<p>이것이 LEF가 제안하는 과정 순서의 비유다. 비유가 중심 물질에 주는 성질은 정확히 모델이 달 물질에서 정의하고 시험해야 하는 성질이다.</p>
+</section>
+<section><span class="lab">04 · 다른 설명들과 LEF</span><h2>다른 설명들과 LEF 설명</h2>
+<p>받아들여진 연구의 기술</p>
+<p>연구는 조성에서 생기는 밀도와 공극률에서 생기는 밀도를 가른다. SPA의 조성은 약 3,000 kg/m³ 차수의 높은 알갱이 밀도에 대응한다. 깊이별 분석은 뒷면의 다른 부분에 비해 분지 안 더 얕은 다공성 층을 가리킨다.</p>
+<p>충돌 분지 연구도 공극률이 가난한 중심과 더 다공성인 둘레를 찾았다. 검토된 메커니즘은 충격파에 의한 빈틈 다짐, 녹은 물질의 생성과 그 굳음, 깨짐, 분출물 층을 포함한다. 그래서 분지 중심의 낮은 공극률은 충돌 과정의 틀 안에서 설명을 지닌 현상이다.</p>
+<p>LEF 모델의 기술</p>
+<p>SPA는 분출구와 접촉점 맞은편의 대척 가열의 산물이다. 가열은 달이 부착되어 있는 동안 아래에서 지역에 이르렀다. 그것은 맨틀 물질을 올리고, 그 위 지각에 영향을 주고, 물질이 옆으로 미끄러지게 하며, 깊이의 빈틈 부피를 줄였다.</p>
+<p>중심의 물질과 그 둘레 물질은 다르게 응답한다. 중심에 모델은 빈틈을 더 잘 지키는 맨틀 물질을 놓는다. 그 둘레에는 가열이 조금 약할 때에도 빈틈 닫힘이 더 클 수 있는 지각과 섞인 물질이 놓인다. 더 바깥에서는 가열의 감소가 더 큰 빈틈 비율을 보존하게 한다.</p>
+<p>구별하는 시험</p>
+<p>시험은 결합 맞춤이다. 가열원의 위치, 깊이별 물질 구조, 공극률, 지각 두께, 잔여 깊이, 충돌구 기록이 모두 같은 과정과 정의된 시간선에 맞아야 한다.</p>
+<p>읽기의 새로운 점</p>
+<p>반지름 방향 공극률 단면의 읽기는 이미 문헌에 있다.</p>
+<p>여기 제안된 기여는 고리 집합과 두 비교 지역을 LEF 메커니즘에 잇는 것이다. 아래로부터의 가열, 중심과 그 둘레 사이 물질 차이, 빈틈과 잔여 깊이의 비교, 그리고 모델에 정의된 열 초점 둘레의 시험. 이 연결의 타당성은 그것을 계산하고 그것에서 따라 나오는 예측을 시험할 수 있는 능력에 달려 있다.</p>
+</section>
+<section><span class="lab">05 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 바깥 부분은 여러 과정을 거친 물질로 지어졌다</h3>
+<p>모델에서 뒷면의 바깥 부분은 그것에 이른 시알 물질과 그 위에 거듭 놓인 되돌아온 물질로 지어졌다. 뒷면에서 달의 얼굴 너머로 분출된 물질은 돌아와 그 위에 내려앉아 충돌구를 만들고 층을 더했다. 되돌아온 물질은 여기서 달 계로 돌아오며 그것에서 영구히 잃어지지 않는 물질로 정의된다.</p>
+<p>이 과정 안에서 가열, 휘발성 물질 손실, 다짐이 작용했다. 그래서 처음 빈틈이 반드시 하나의 메커니즘에서 생긴 것은 아니다. 물질 조각 사이의 공간, 휘발성 물질이 빠져나간 뒤 남은 빈틈, 층 사이 경계가 있었다. 이 배경은 땅이 나중 가열에 어떻게 응답했는지 이해하는 데 중요하다.</p>
+<p>바깥 짓기 물질과 함께, 현재 설명은 SPA 중심에 맨틀 물질의 솟음을 놓는다. 요구되는 단면은 이 물질, 지각, 되돌아온 물질의 상대 위치를 보여야 한다.</p>
+<h3>2. 지역은 그 발달의 시작부터 활동했다</h3>
+<p>LEF에서 SPA의 대척 활동은 부착 동안 시작한다. 그것은 지구로부터의 열 공급이 일어난 분출구와 접촉점에 이어진다. 오늘 보이는 분지의 모양은 달의 모양이 바뀌는 동안 이어진 과정의 결과를 보존한다.</p>
+<p>여기서 지역에서 활동하던 이른 구조 일부가 나중에 경계를 잃었을 가능성도 따라 나온다. 중심에 이른 달의 바다가 있었는지의 질문은 아래에서 논의된다. 이른 대척 활동은 현재 설명의 일부다.</p>
+<h3>3. 가열은 아래에서 솟았다</h3>
+<p>열은 SPA의 깊은 곳에 이르러 거기서 위로 움직였다. 기하학적 질문은 가열이 얼마나 높이 이르렀는가, 어떤 층에 영향을 주었는가, 분지를 가로질러 어떻게 달라졌는가다.</p>
+<p>모델에 따르면 가열은 맨틀을 올렸다. 가열에 민감한 그 위의 지각은 옆으로 미끄러졌다. 효과는 지각 두께에 따라서도 달라졌다. 두꺼운 덮개는 표면 응답을 바꿨고, 얇은 덮개는 효과가 다른 넓이에 다른 정도로 드러나게 했다. 그래서 바깥 모양의 중심, 얇은 지각의 중심, 충돌구 지움의 초점은 다른 곳에 놓일 수 있다.</p>
+<p>물질이 뜨겁고 변형될 수 있는 동안, 그 위 하중이 그 빈틈을 줄일 수 있었다. 과정의 정량적 기술은 온도, 압력, 가열 지속, 조성, 빈틈 안 물질의 압력을 포함해야 한다.</p>
+<h3>4. 중심에서는 가열과 조성이 함께 작용한다</h3>
+<p>원래 예측은 중심이 깊이에서 빈틈이 더 적고 바깥으로 더 많이 보존되리라는 것이었다. 최근 논의는 물질 자체의 효과를 더한다.</p>
+<p>중심에 모델은 그 둘레 지각과 섞인 물질보다 빈틈을 더 잘 지키는 맨틀 물질을 놓는다. 이렇게 선형 모델의 값, 안쪽 원 4.4% 대 10°~20° 고리 3.2%를 설명한다.</p>
+<p>가열의 세기와 최종 빈틈 비율은 다른 양이다. 물질은 하중과 가열에 대한 응답이 다르면 더 센 가열을 겪고도 더 많은 빈틈으로 과정을 마칠 수 있다. 이것을 계산하려면 처음 상태와 물질 성질이 둘 다 필요하다. 높은 알갱이 밀도만으로는 충분하지 않다.</p>
+<p>설명은 선형 단면의 이상을 겨냥한다. 지수 단면은 중심 2.9%와 이웃 고리 3.1%를 보이므로, 같은 국지 이상을 요구하지 않는다. 조성의 시험은 단면 사이 차이가 물질의 실제 성질을 반영하는지 재구성 방법을 반영하는지 정해야 한다.</p>
+<h3>5. 바깥으로 더 많은 빈틈이 보존된다</h3>
+<p>안쪽 고리에서 바깥으로 깊이의 공극률은 두 계산 모두에서 오른다. 선형 모델에서는 3.2%에서 5.1%, 6.2%, 8.8%로 오른다. 지수 모델에서는 3.1%에서 3.6%, 4.2%, 7.1%로 오른다.</p>
+<p>LEF는 이 경향을 효과의 초점에서의 거리와 함께 받은 가열의 감소로 돌린다. 더 먼 물질은 열 다짐을 덜 겪었으므로 더 큰 빈틈 비율을 지켰다.</p>
+<p>"바깥으로 더 많은 빈틈"은 여기서 더 높은 부피 비율을 기술한다. 그것은 빈틈 자체가 중심에서 테두리로 움직였다고 주장하지 않는다.</p>
+<p>공간 전이는 경사로다. 넓은 고리로 자료를 요약하면 각 띠의 값을 주지만, 물질은 띠 사이에서 서서히 바뀐다. 지각의 두께와 조성이 분지 둘레로 고르지 않으므로, 경사로는 깊이별로, 그리고 방향별로 검토해야 한다.</p>
+<h3>6. 위층은 깊이와 다른 기록을 보존했다</h3>
+<p>모델에서 위 부분의 휘발성 물질 통과와 증발은 빈틈을 만들었고, 깊이에서는 그것을 닫는 데 도운 조건이 우세했다. 그래서 위 부분의 비교적 높은 공극률이 더 조밀한 깊은 물질 위에 있을 수 있다.</p>
+<p>열린 통과 경로, 나중에 닫힌 경로, 남은 빈틈을 구별해야 한다. 뜨거울 때 닫힌 경로는 오늘 열린 채 남은 빈틈이 아니다. 설명은 위층에서 어떤 빈틈이 보존되었고 그 아래에서 어떤 것이 닫혔는지 보여야 한다.</p>
+<p>모델의 현재 표현은 깊은 물질이 나와 서쪽과 서북서쪽으로 흐른 중심의 국지 터져 나옴의 가능성을 포함한다. 이 가능성은 분지 전체가 연속된 달의 바다로 덮였기를 요구하지 않는다. 나온 물질은 다른 곳으로 움직였을 수 있다.</p>
+<p>다른 곳에서는 제안된 설명에 따라, 물질의 진공 노출을 제한한 얇은 덮개가 있었다. 덮개의 위치, 기체를 통과시키는 능력, 빈틈과의 관계는 정의를 요구한다. 휘발성 손실과 바닥에 남은 물질과의 연결은 C-1.4.05, C-1.4.07, C-1.4.17에 자세히 적힌다.</p>
+<h3>7. 식음이 물질 변화의 결과를 고정했다</h3>
+<p>분리와 함께 지구로부터의 직접 공급이 멈췄다. 남은 열은 바랬고, 물질은 식었다. 모델에서 가장 큰 가열을 겪은 지역은 과정 동안 더 큰 부피 변화도 겪었다.</p>
+<p>여기서 세 다른 성분이 작용한다. 물질이 변형될 수 있는 동안의 빈틈 닫힘, 식으면서의 물질 수축, 기둥으로부터의 물질의 이동이나 손실. 최종 높이를 내는 것은 이것들의 결합이다.</p>
+<p>영구적 움푹함은 식은 뒤 남은 변화를 요구한다. LEF에서 지각의 옆 미끄러짐, 빈틈의 닫힘, 물질의 손실이 되돌릴 수 없는 변화의 성분을 준다. 부착 동안의 가열이 과정을 빚고, 뒤따르는 식음이 그 결과를 완성하고 고정한다.</p>
+<p>빈틈 닫힘의 시기는 식음의 존재만으로 정해지지 않는다. 물질이 아직 다져질 수 있던 단계와 나중 단계에 새 균열이 생겼을 가능성을 계산해야 한다.</p>
+<h3>8. 공극률과 잔여 깊이는 같은 수지에 맞아야 한다</h3>
+<p>빈틈을 닫으면 기둥의 부피가 줄어 그 표면이 낮아질 수 있다. <bdi dir="ltr">0~20</bdi> km 범위의 <bdi dir="ltr">0.5~1.2</bdi> km 추정은 주어진 잔여 깊이 일부의 차수다.</p>
+<p>10°~20° 고리에서 잔여 깊이 범위는 <bdi dir="ltr">0.5~1.2</bdi> km다. 중심에서는 <bdi dir="ltr">1.1~1.8</bdi> km다. 원래 표현에서 중심의 다짐 기여는 잔차의 3분의 1에서 전부까지로 기술되었다. 이것은 크기 차수의 비교이지, 물질의 모든 기둥에 대한 증명된 일치가 아니다.</p>
+<p>움푹함의 얼마가 빈틈으로 설명되는지 정하려면, 각 깊이와 각 지역에서 닫힌 부피를 계산해 지형과 비교해야 한다. 설명되지 않은 남은 깊이는 지각 움직임, 휘발성 손실, 밀도 변화와 함께 검토해야 한다. 질량 수지 없이 나머지 전부를 증발로 돌려서는 안 된다.</p>
+<p>비교의 독립성도 제한된다. 공극률 계산과 지각 두께 계산은 같은 중력 자료와 관련된 밀도 가정 일부를 쓴다. 이것은 공유된 오차도 계산해야 하는 결합 일관성 시험이다.</p>
+<h3>9. 받는 물질이 충돌구 기록을 바꾼다</h3>
+<p>모델에서 되돌아온 물질은 다른 상태의 표면에 내려앉았다. 뜨겁고 무른 물질은 이미 생긴 기록을 바꿀 수 있다. 식어서 더 조밀해진 물질은 새 착지에 다르게 응답한다.</p>
+<p>여기서 안쪽 지역의 늦은 충돌구가 테두리 밖 띠의 더 다공성인 물질에 생긴 충돌구보다 더 높은 테두리와 더 작은 상대 깊이를 보이리라는 예측이 따라 나온다. 이 예측은 크기, 착지 조건, 보존 상태가 비슷한 충돌구의 비교와 물질 응답의 계산을 요구한다.</p>
+<p>빈틈 비율만으로는 테두리 높이나 바닥 깊이가 정해지지 않는다. 물질 강도, 층짐, 나중 가열, 착지 물질의 속도도 고려해야 한다. 자세한 논의는 C-1.4.01에 있다.</p>
+<p>길을 따른 숙고</p>
+<p>경계가 바뀐 이른 달의 바다. 이른 달의 바다가 중심에서 활동했고, 오랜 가열이 그 경계를 바꾸거나 지웠을 가능성이 제기되었다. 그 가능성은 이른 활동을 나중 기록에 잇는다. 현재 표현에서 국지 터져 나옴은 가능하다. 큰 이른 달의 바다의 지위는 아직 결정을 요구한다. 묻힌 물질의 흔적은 C-1.4.09에 속한다.</p>
+<p>공회전 단계 동안과 그 뒤 자전에 의한 분출. 바깥으로 밀린 물질과 공회전에 이른 뒤 자전으로 던져진 물질의 늦은 분출 사이의 구별이 제기되었다. 그것은 달이 궤도에 남는 동안 분출된 물질이 왜 돌아오는지의 질문에도 이어진다. 답은 처음 조건과 물질과 달의 따로 된 궤도를 요구한다. 공극률 값은 그것을 정하지 않는다. B-5.02와 공회전 및 궤도 항목에서 이어진다.</p>
+<p>달 모양의 변화. 편평화에서 풀려날 때 SPA의 위치와 모양 변화는 천체의 넓은 움직임에 속한다. 빈틈 닫힘은 물질 부피의 국지 변화에 속한다. 두 과정은 그 사이 구별을 지키며 단면과 시간선에서 결합해야 한다. C-1.4.15와 C-1.4.16에서 이어진다.</p>
+<p>테두리와 바닥의 기울기. 공회전과 마그마 폭풍의 끝에 가까운 시간 창에 생긴 충돌구에 대해 따로 된 시험이 제안되었다. 이 가설에서 바깥을 향한 적도 고리에서는 바닥이 그 먼 쪽에서 높고 가까운 쪽에서 낮으며, 두 벽 모두 바깥으로 기운다. 지구를 향한 고리에서는 바닥이 그 가까운 쪽에서 높고 먼 쪽에서 낮으며, 벽은 지구 쪽으로 기운다. 계산은 제안된 효과 일부를 상쇄하는 달의 중력도 포함해야 한다. 이 고리들은 지구에 대한 달의 기하에 속한다. 그것은 SPA 둘레 측정 고리와 다르다. 시험의 정의상 SPA와 달의 바다는 그것에서 빠진다. 예측은 충돌구 항목에 지켜진다.</p>
+</section>
+<section><span class="lab">06 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>빈틈 안 물질의 질량이 무시할 만할 때:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}=\rho_{\mathrm{grain}}(1-\phi)</annotation></semantics></math></span></div></div>
+<p>따라서:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>ϕ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\phi=1-\frac{\rho_{\mathrm{bulk}}}{\rho_{\mathrm{grain}}}}</annotation></semantics></math></span></div></div>
+<p>빈틈이 질량이 무시할 수 없는 유체나 다른 물질을 담을 때:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>ϕ</mi><msub><mi>ρ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}} =(1-\phi)\rho_{\mathrm{solid}}+\phi\rho_{\mathrm{pore}}</annotation></semantics></math></span></div></div>
+<p>지수 단면은 다음과 같이 쓴다:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi><mi mathvariant="normal">/</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(z)=\phi_0 e^{-z/d}</annotation></semantics></math></span></div></div>
+<p>밀도의 선형 표현에서:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}(z)=\rho_{\mathrm{bulk},0}+az</annotation></semantics></math></span></div></div>
+<p>따라서 기둥의 알갱이 밀도가 일정하다고 가정하면:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\phi(z)=1-\frac{\rho_{\mathrm{bulk},0}+az}{\rho_{\mathrm{grain}}}</annotation></semantics></math></span></div></div>
+<p>항목의 단순 추정은:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>≈</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mtext> </mtext><mi>H</mi></mrow><annotation encoding="application/x-tex">\Delta h\approx\Delta\phi\,H</annotation></semantics></math></span></div></div>
+<p>넓이가 일정하고 고체 물질의 질량이 보존되며 그 알갱이 밀도가 바뀌지 않는 기둥에 대해:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">(1-\phi_i)H_i=(1-\phi_f)H_f</annotation></semantics></math></span></div></div>
+<p>그러므로:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mo>−</mo><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mfrac><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\Delta h=H_i-H_f =H_i\frac{\phi_i-\phi_f}{1-\phi_f}}</annotation></semantics></math></span></div></div>
+<p>처음 총부피에서 잃은 비율 \epsilon_V 를 직접 정의하면, 다음을 얻는다:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>ϵ</mi><mi>V</mi></msub><msub><mi>H</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta h=\epsilon_V H_i</annotation></semantics></math></span></div></div>
+<p>깊이에 따른 압력</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P(z)=\int_0^z \rho_{\mathrm{bulk}}(z')\,g(z')\,dz'</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<p>모델이 설명하려는 서명은 여러 관련 부분으로 이뤄진다:</p>
+<p>비교적 다공성인 위층: SPA에서 18.9%~19.7%, 뒷면 고지의 20.3%에 가까움.</p>
+<p>깊이 10 km에서 빈틈이 가난한 안쪽 지역: 지수와 선형 모델로 중심 원 2.9% / 4.4%.</p>
+<p>바깥으로 오르는 경향: 테두리 띠에서 7.1% / 8.8%까지.</p>
+<p>모델에 달린 안쪽 차이: 선형 모델에서는 10°~20° 고리가 중심보다 낮다. 지수 모델에서는 중심이 최소다.</p>
+<p>안쪽 지역의 더 큰 잔여 깊이: 그것을 빈틈 닫힘에 맞추려면 부피와 질량 수지가 필요하다.</p>
+<p>점진적 전이: 모델은 표면 아래 구조의 경사로를 예측하며, 충돌구 기록의 전이에 맞대어 시험한다.</p>
+<p>이 자료들은 오늘 기록의 다른 형태다. LEF 설명은 같은 기하와 일관된 물질 정의를 써서 그것들을 함께 재현해야 한다.</p>
+</section>
+<section><span class="lab">08 · 무엇이 반증하는가</span><h2>무엇이 해석을 반증하며, 무엇이 아직 열려 있는가?</h2>
+<p>설명의 성분을 반증할 수 있는 시험</p>
+<p>깊이의 차이가 사라진다. 깊이에 따라 바뀌는 조성을 포함한 중력 역산이 안쪽 지역이 두 비교 지역에 비해 빈틈이 가난하지 않음을 보이면, 그것을 강화된 빈틈 닫힘을 겪은 지역으로 기술하는 바탕이 없어질 것이다.</p>
+<p>물질 차이가 실패한다. 중심과 이웃 고리에 요구되는 물질과 조건이 선형 공극률 순서를 낼 수 없다면, 맨틀 물질의 빈틈 보존 설명은 기각될 것이다.</p>
+<p>공간적 맞춤이 실패한다. 지각 두께와 조성을 포함한 뒤에도 깊이별 구조가 모델의 열 초점에 맞지 않으면, 대척 가열과 빈틈 단면 사이 연결을 바꿔야 할 것이다.</p>
+<p>닫히지 않는 부피 수지. 사라질 수 있는 빈틈의 부피가 그것에 돌려진 가라앉음 기여를 설명하기에 너무 작으면, 다짐, 물질 움직임, 물질 손실 사이의 기여 나눔을 고쳐야 한다.</p>
+<p>시험을 완성하기 위한 요구 조건</p>
+<p>깊이의 함수로서 알갱이 밀도와 전체 밀도의 단면이 필요하며, 기하학적 중심과 열 초점 둘레의 따로 된 계산, 두 비교 지역의 명시적 마스크, 역산 매개변수 사이 의존성을 고려한 불확실성 추정도 필요하다.</p>
+<p>열과 역학 계산도 필요하다. 각 물질이 빈틈 닫힘을 허용하는 조건 아래 얼마나 오래 남았는가, 휘발성 물질의 압력이 어떻게 바뀌는가, 구조가 언제 고정되는가. 중심의 맨틀 해석은 공극률이 계산되는 깊이에 제안된 물질을 놓기를 요구한다.</p>
+<p>시험 단계에서는 고리 평균에만 기대는 대신 방향별 온전한 지도와 단면을 써야 한다. 이렇게 경사로와 지각이 만든 비대칭을 둘 다 시험할 수 있다.</p>
+</section>
+<section><span class="lab">09 · 실험 상자</span><h2>실험 상자: 직접 계산해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 얼마나 가라앉는가</span><p>표의 한 행 확인: 중심에서 2,412 / 3,005 ≈ 0.80 — 곧 잰 대로 약 20%가 비어 있다(19.7%). 이제 가라앉음: 빈틈이 닫힐 때 부피의 12%를 잃는 물질은 12% 얇아진다. 두께 9 km의 물질은 0.12 × 9 ≈ 1.1 km 가라앉고, 15 km 두께는 — 1.8 km: 정확히 중심의 사라진 깊이 <bdi dir="ltr">1.1~1.8</bdi> km.</p></div>
+</section>
+<section><span class="lab">10 · 요약 표</span><h2>요약 표</h2>
+<div class="tw"><table class="lab"><tr><th>척도</th><th>주어진 값</th><th>지위와 뜻</th></tr><tr><td>알갱이 밀도: 중심 / 테두리 / 고지 / 뒷면의 나머지</td><td>3,005 / 2,906 / 2,897 / ~2,920 kg/m³</td><td>논문 8의 조성 추정</td></tr><tr><td>표면 공극률: SPA / 고지 / 뒷면의 나머지</td><td>18.9%–19.7% / 20.3% / 14.5%</td><td>모델의 표면값</td></tr><tr><td>깊이 10 km 공극률, 중심: 지수 / 선형</td><td>2.9% / 4.4%</td><td>두 깊이 가정</td></tr><tr><td>깊이 10 km 공극률, 10°~20°: 지수 / 선형</td><td>3.1% / 3.2%</td><td>선형 최소는 여기</td></tr><tr><td>깊이 10 km 공극률, 20°~30°: 지수 / 선형</td><td>3.6% / 5.1%</td><td>바깥으로 오름</td></tr><tr><td>깊이 10 km 공극률, 30°~40°: 지수 / 선형</td><td>4.2% / 6.2%</td><td>바깥으로 오름</td></tr><tr><td>깊이 10 km 공극률, 40°~50°: 지수 / 선형</td><td>7.1% / 8.8%</td><td>표의 테두리 띠</td></tr><tr><td>깊이 10 km 공극률, 고지: 지수 / 선형</td><td>6.2% / 7.9%</td><td>비교 지역</td></tr><tr><td>깊이 10 km 공극률, 뒷면의 나머지: 지수 / 선형</td><td>9.6% / 12.8%</td><td>비교 지역</td></tr><tr><td>표면에서 10 km까지의 상대 감소: 중심 / 고지</td><td>거의 5분의 4 / 약 5분의 3</td><td>단면을 따른 공간 차이</td></tr><tr><td>다짐에 의한 가라앉음, <bdi dir="ltr">0~20</bdi> km</td><td>~<bdi dir="ltr">0.5~1.2</bdi> km</td><td>논문 8에 주어진 추정</td></tr><tr><td>잔여 깊이: 0°~10° / 10°~20° / 테두리</td><td><bdi dir="ltr">1.1~1.8</bdi> / <bdi dir="ltr">0.5~1.2</bdi> / <bdi dir="ltr">0.2~0.3</bdi> km</td><td>지각과 밀도 모델에 달려 있음</td></tr><tr><td>9 / 15 km 기둥에서 총부피 12%의 손실</td><td>1.1 / 1.8 km</td><td>2026.11.27의 계산 예</td></tr><tr><td>중심의 맨틀 물질에서의 빈틈 보존</td><td>물질 성질의 계산을 요구함</td><td>선형 이상의 LEF 설명</td></tr><tr><td>가열의 근원</td><td>아래에서, 분출구와 접촉점 맞은편</td><td>LEF 메커니즘</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 링크와 다음</span><h2>링크와 다음으로 가는 문</h2>
+<p>관련 개념: B-1.07 · 온도, 점성, 시간; <a href="enc_returned_ko.html">B-5.02 · 되돌아오는 물질</a>; 공회전과 궤도 항목.</p>
+<p>관련 수수께끼: <a href="enc_ctwolayer_ko.html">C-1.3.29 · 두 층의 지각</a>; <a href="enc_spadeficit_ko.html">C-1.4.01 · SPA 중심의 충돌구 부족</a>; C-1.4.02 · 가열원; <a href="enc_spavolat_ko.html">C-1.4.05 · 휘발성 물질을 잃은 맨틀</a>; C-1.4.07 · 휘발성 물질의 통과; C-1.4.08 · 자기; C-1.4.09 · 묻힌 물질과 구조; C-1.4.14 · 공간 대상으로서의 SPA; <a href="enc_spapole_en.html">C-1.4.15 · SPA와 남극</a>; C-1.4.16 · 분지의 모양; C-1.4.17 · 바닥과 그 조성; <a href="enc_porodepth_en.html">C-1.5.11 · 깊이에 따른 공극률</a>.</p>
+<p>검증: <a href="enc_grail_en.html">D-2.03 · GRAIL</a>.</p>
+<p>다음으로 가는 문: 공극률은 빈틈이 물질 안에서 얼마의 공간을 차지했는지 정한다. 지각 두께는 맨틀 위에 얼마의 지각 물질이 남았는지 정한다. 움푹함의 얼마가 다짐으로, 얼마가 물질의 이동으로 생겼는지 확립하려면 두 양을 결합해야 한다. <a href="enc_spacrust_en.html">C-1.4.11 · SPA의 사라진 지각</a>에서 이어진다.</p>
+<p>출처</p>
+<p>내부 출처: 논문 8 · 남극–에이트켄; 원래 항목의 표; 2026.12.7의 논의; 서신의 기록 보관소 진술. 고리 표와 잔여 깊이는 주어진 내부 출처에 따라 주어진다.</p>
+<p>외부 문헌과 데이터 — 개인 이름 없이 제목으로:</p>
+<p>The Crust of the Moon as Seen by GRAIL. Science, 339, <bdi dir="ltr">671–675,</bdi> 2013. Basis for the link between gravity, crustal density and porosity. DOI: 10.1126/science.1231530.</p>
+<p>GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, <bdi dir="ltr">5771–5777,</bdi> 2014. Fitting a linear and an exponential density structure by depth. DOI: 10.1002/2014GL060240.</p>
+<p>Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003, 2012. Estimating grain density from composition and separating it from bulk density. DOI: 10.1029/2012JE004062.</p>
+<p>Gravity Field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) Mission. Science, 339, <bdi dir="ltr">668–671,</bdi> 2013. Measurement of the gravity field on which geophysical processing is based. DOI: 10.1126/science.1231507.</p>
+<p>Crustal Porosity of Lunar Impact Basins. Journal of Geophysical Research: Planets, 125, e2019JE006335, 2020. Porosity profiles in basins and explanations for compaction at the centre and higher porosity around it. DOI: 10.1029/2019JE006335.</p>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper08_ko.html">논문 8 · 남극–에이트켄</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Besserer, J., et al. (2014). GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, 5771–5777. <a href="https://doi.org/10.1002/2014GL060240" rel="noopener">doi.org/10.1002/2014GL060240</a></li><li>Huang, Q., &amp; Wieczorek, M. A. (2012). Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003. <a href="https://doi.org/10.1029/2012JE004062" rel="noopener">doi.org/10.1029/2012JE004062</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="spapores" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
