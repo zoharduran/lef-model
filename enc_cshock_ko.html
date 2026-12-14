@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>탈출 속도와 충격 압력 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-1.3.10: 물질은 던져진 속도로 내려앉으므로, 분출구에서의 발사 속도가 충격 압력을 정한다 — 초속 2 km에서 이미 12.96 GPa. 에너지는 배 모양체를 통해 온 지구의 압력에서 왔고, 기체가 도왔다." name="description"/>
+<link href="https://lef-model.com/enc_cshock_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_cshock_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_cshock_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_cshock_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_cshock_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_cshock_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_cshock_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_cshock_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_cshock_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_cshock_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_cshock_en.html" hreflang="x-default" rel="alternate"/><meta content="84ccd67f6262743a" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-1.3.10</span> · <a href="LEF_enc_cshock_KO.pdf">PDF</a> · <a href="enc_cshock_he.html" hreflang="he">עברית</a> · <a href="enc_cshock_en.html" hreflang="en">English</a> · <a href="enc_cshock_es.html" hreflang="es">Español</a> · <a href="enc_cshock_ru.html" hreflang="ru">Русский</a> · <a href="enc_cshock_ja.html" hreflang="ja">日本語</a> · <a href="enc_cshock_zh.html" hreflang="zh">中文</a> · <a href="enc_cshock_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_cshock_fr.html" hreflang="fr">Français</a> · <a href="enc_cshock_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 달 · 충돌구</p>
+<h1>탈출 속도와 충격 압력: 초속 2 km로도 충격이 생긴다</h1>
+<p>수수께끼 항목 · C-1.3.10 · 논문 6과 11.18, 11.24의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_cshock_KO.pdf">PDF로 읽기</a><a href="LEF_enc_cshock_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 1. 달 → 1.3 충돌구와 극 → 탈출 속도와 충격 압력 · 이야기 속에서: <a href="enc_story_ko.html#c9">A-09</a>에서 <a href="enc_story_ko.html#c14">A-14</a>까지</p></div>
+</section>
+<section><span class="lab">01 · 수수께끼</span><h2>수수께끼</h2>
+<p>지구로 가져온 달 시료는 충격의 표시를 지닌다. 한순간만 지속된 엄청난 압력 아래 변한 광물. 받아들여진 연구에서 그런 표시는 초속 10 km 이상으로 도착하는 바깥 천체의 서명이다. 충돌구가 달의 바다 자체가 던져 훨씬 느리게 되떨어진 물질로 생겼다면 — 그것이 충격을 만들 수 있는가? 물질은 얼마나 빨리 던져졌고, 던질 에너지는 어디서 왔으며, 내려앉을 때 어떤 압력이 생겼는가?</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li>각 킬로그램이 속도 u로 떠나려고 분출구에서 받아야 하는 에너지는 u²/2다. 초속 2, 3, 5, 8 km에서 — 킬로그램당 2, 4.5, 12.5, 32 메가줄(논문 6).</li>
+<li>Sekine과 동료들이 측정한 위고니오(C₀ = 3.5 km/s, s = 1.3, 밀도 2,700 kg/m³)로 구한, 현무암 위 현무암의 정면 착지에서의 충격 압력: 초속 2 km에서 — 12.96 GPa. 3에서 — 22.07. 5에서 — 45.56. 8에서 — 93.96, 곡선이 측정된 범위의 끝에서(논문 6).</li>
+<li>실험 자체는 약 25 GPa에 이르렀다. 이 값 위에서 곡선은 맞춘 직선과 추가 자료와의 비교에 기댄다(논문 6).</li>
+<li>던져진 높이와 같은 높이로 돌아오는 물질은 던져진 속도로 내려앉는다(C-1.3.09; 논문 6).</li>
+<li>부착된 천체로부터의 탈출 속도 — 그 아래에서는 천체가 던진 물질이 그 위로 되떨어진다: 1,300 kg/m³의 밀도에서 초속 약 2.0 km, 방출 때 초속 약 2.3 km(논문 6).</li>
+<li>젊은 지구에서 초속 약 10.75 km 아래로 던져진 물질은 그것에 묶여 남아 그것으로 돌아왔다(논문 6).</li>
+</ul>
+</section>
+<section><span class="lab">03 · 비유</span><h2>비유: 천천히 연 수도꼭지</h2>
+<p>정원 수도꼭지를 천천히 연다. 처음에 물은 발치에 떨어질 뿐이다. 꼭지가 열리면 물줄기가 길어져 더 멀리 닿는다. 서서히 잠그면 물줄기가 다시 짧아진다. 물이 얼마나 멀리 닿을지 정하는 것은 그것을 미는 압력이다 — 그리고 떠난 속도 그대로 내려앉는다. 분출구도 그렇게 일했다. 오르내린 압력이 물질이 얼마나 빨리 던져지고 얼마나 세게 내려앉을지를 정했다.</p>
+</section>
+<section class="slbox"><span class="lab">04 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>충격의 물리 — 위고니오, 파면에서의 운동량 균형. 광물의 충격 표시는 빠른 착지를 가리킨다. "아무것도 기록되지 않는" 단일 문턱은 없으며, 더 느린 착지도 2차 충돌구를 만들 수 있다.</li>
+<li>받아들여진 연구에서 높은 충격 압력은 초속 10 km 이상의 바깥 천체가 일으켰다.</li>
+<li>현무암 위고니오(Sekine과 동료들)와 보존 법칙은 과학 문헌에서 가져온다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li>LEF 모델에서 물질은 계 자체 안에서 던져졌다. 배 모양체를 지나 분출구에 이른 지구의 압력이 그것을 던졌고, 기체가 도왔다.</li>
+<li>초속 2 km의 착지도 약 13 GPa의 압력을 만든다 — 땅이 견딜 수 있는 것보다 훨씬 높다.</li>
+<li>새로운 것: 지구와 부착된 천체의 계 안에서 세 속도 — 발사, 비행, 착지 — 를 잇는 것, 그리고 분출구가 공급해야 하는 에너지 계산.</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 세 속도, 세 물리</h3>
+<p>세 요인을 갈라야 한다. 물질을 분출구까지 올린 깊은 압력. 분출구에서의 발사 속도. 그리고 땅에서의 착지 속도. 각각은 다른 물리로 정해지며, 계산 없이 하나에서 다른 것을 추론해서는 안 된다.</p>
+<h3>2. 에너지는 어디서 왔는가</h3>
+<p>물질을 던지는 압력은 지구의 압력이다. 자전과 분화가 내부에서 그것을 만들고, 그것은 배 모양체를 지나 천체로 가서 그 출구인 분출구에 이른다. 원심력이 도왔다(2026.11.18; B-5.02). 깊은 물질에 녹아 있던 기체는 분출구 가까이에서 압력이 떨어지며 용액에서 나와 팽창하고 밀어냄을 보탠다 — 분출구는 힘차게 뿜어진 증기와 함께 힘차게 던져진 용암을 내보냈다(2026.11.24).</p>
+<h3>3. 두 배의 속도 — 네 배의 에너지</h3>
+<p>에너지가 속도의 제곱에 달려 있기 때문이다. 초속 5 km 던짐은 킬로그램당 12.5 메가줄이 든다 — 연료 1킬로그램의 화학 에너지의 상당한 몫. 완전한 계산 — 들어 올림과 흐름 뒤에 압력의 얼마가 분출구에 이르는지, 기체가 얼마를 보태는지 — 은 모델의 요구 조건이다.</p>
+<h3>4. 던져진 대로 내려앉는다</h3>
+<p>떠난 높이로 돌아오는 물질은 같은 속도로 내려앉는다. 이렇게 분출구에서의 발사 속도가 착지 압력을 바로 정한다.</p>
+<h3>5. 충격</h3>
+<p>물질이 땅의 음속보다 빨리 내려앉으면 땅은 움직일 시간이 없고, 압력이 뛰어오르는 날카로운 파면이 생긴다. 물질이 같은 물질 위에 내려앉으면 속도는 똑같이 나뉜다. 아래 땅은 착지 속도의 절반으로 움직이기 시작한다.</p>
+<h3>6. 액체도 충격을 만든다</h3>
+<p>액체 상태의 되돌아온 물질은 너무 무르다고 생각할 수 있다. 그러나 액체는 압축에 대해 고체만큼 거의 저항한다. 그것에 없는 것은 압축에 대한 뻣뻣함이 아니라 전단에 대한 강도다. 액체 덩이는 압력파를 전한다.</p>
+<h3>7. 천체 위에서 — 초속 약 2 km까지</h3>
+<p>천체 자신이 던지고 그 위로 되떨어진 물질은 천체의 탈출 속도 — 초속 약 2 km — 아래로 던져졌다. 이 속도도 접촉점에서 약 13 GPa의 압력을 만들기에 충분하다.</p>
+</section>
+<section><span class="lab">07 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>킬로그램당 발사 에너지:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>=</mo><mfrac><msup><mi>u</mi><mn>2</mn></msup><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">q=\frac{u^2}{2}</annotation></semantics></math></span></div></div>
+<p>물질이 같은 물질 위에 내려앉을 때, 충격 파면 뒤 물질의 속도:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>p</mi></msub><mo>=</mo><mfrac><mi>v</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">u_p=\frac{v}{2}</annotation></semantics></math></span></div></div>
+<p>위고니오:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>s</mi></msub><mo>=</mo><msub><mi>C</mi><mn>0</mn></msub><mo>+</mo><mi>s</mi><mtext> </mtext><msub><mi>u</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">U_s=C_0+s\,u_p</annotation></semantics></math></span></div></div>
+<p>충격 압력:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>−</mo><msub><mi>P</mi><mn>0</mn></msub><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mtext> </mtext><msub><mi>U</mi><mi>s</mi></msub><mtext> </mtext><msub><mi>u</mi><mi>p</mi></msub><mo>=</mo><msub><mi>ρ</mi><mn>0</mn></msub><mrow><mo fence="true">(</mo><msub><mi>C</mi><mn>0</mn></msub><mo>+</mo><mfrac><mrow><mi>s</mi><mtext> </mtext><mi>v</mi></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mfrac><mi>v</mi><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">P-P_0=\rho_0\,U_s\,u_p=\rho_0\left(C_0+\frac{s\,v}{2}\right)\frac{v}{2}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<ul>
+<li>시료에서 수십 GPa 수준의 충격 표시 — 초속 몇 킬로미터의 착지에서도 가능하다.</li>
+<li>착지 세기가 면에 따라 다른 충돌구 — 앞선 반구와 뒷면에서 더 세다(C-1.3.08, C-1.3.14).</li>
+</ul>
+</section>
+<section><span class="lab">09 · 무엇이 반증하는가</span><h2>무엇이 해석을 반증하며, 무엇이 아직 열려 있는가?</h2>
+<ul>
+<li><strong>반증하는 것:</strong> 지구의 압력이 기체와 함께 충돌구가 요구하는 속도에서 킬로그램당 u²/2를 공급할 수 없음을 보이는 에너지 계산. 또는 모든 충격 압력이 초속 2~5 km의 착지가 만들 수 있는 것보다 높은 시료.</li>
+<li><strong>열린 문제:</strong> 표의 압력은 정면의 평면 착지에 대한 국지적인 것이다. 비스듬한 착지, 다공성 물질, 마그마–시알 쌍은 따로 계산해야 한다. 같은 물질을 발사 때 가볍고 거품 진 것으로, 착지 때 조밀한 것으로, 두 상태 사이를 어떻게 지났는지 보이지 않고 받아들일 수는 없다. 그리고 어떤 착지가 시료의 가장 높은 충격 압력을 만들었는지 — 그 문제는 아직 열려 있다. 한 후보: 방출 뒤 지구에서 온 물질. 그것은 달에 이르려면 적어도 초속 8.8 km로 지구를 떠나야 했다(B-5.03; C-1.3.18).</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 검증</span><h2>예측, 검증, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>예측:</strong> 충격 광물은 주로 수십 GPa의 압력에서 나타나고 50 위에서는 나타나지 않을 것이다</li>
+<li><strong>검증:</strong> 큰 충돌구 시료의 충격 단계 측정</li>
+<li><strong>반증하는 것:</strong> 수백 GPa의 충격 표시가 흔함</li>
+</ul>
+</section>
+<section><span class="lab">10 · 실험 상자</span><h2>실험 상자: 직접 계산해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 초속 2 km에서의 충격 압력</span><p>초속 2 km 착지에서의 충격 압력을 계산하라. 파면 뒤 물질의 속도: 2 / 2 = 1 km/s = 1,000 m/s. 파면 속도: 3,500 + 1.3 × 1,000 = 4,800 m/s. 압력: 2,700 × 4,800 × 1,000 ≈ <bdi dir="ltr">1.3×10¹⁰</bdi> 파스칼 — 약 13 GPa, 해수면 기압의 대략 13만 배. 그리고 이제 에너지: 2,000² / 2 = 2,000,000 줄 — 분출구를 떠나는 킬로그램마다 2 메가줄.</p></div>
+</section>
+<section><span class="lab">11 · 요약 표</span><h2>요약 표</h2>
+<div class="tw"><table class="lab"><tr><th>척도</th><th>값</th><th>출처</th></tr><tr><td>2 / 3 / 5 / 8 km/s에서 kg당 에너지</td><td>2 / 4.5 / 12.5 / 32 메가줄</td><td>논문 6</td></tr><tr><td>2 / 3 / 5 / 8 km/s에서 충격 압력</td><td>12.96 / 22.07 / 45.56 / 93.96 GPa</td><td>논문 6</td></tr><tr><td>현무암 위고니오</td><td>C₀ = 3.5 km/s, s = 1.3</td><td>논문 6 (Sekine과 동료들)</td></tr><tr><td>실험 범위</td><td>약 25 GPa까지</td><td>논문 6</td></tr><tr><td>천체로부터의 탈출 속도</td><td>약 2.0 (1,300 kg/m³). 방출 때 약 2.3, km/s</td><td>논문 6</td></tr><tr><td>젊은 지구에 묶여 남는 물질</td><td>약 10.75 km/s 아래</td><td>논문 6</td></tr><tr><td>2 km/s에서 충격 압력, 기압에 대해</td><td>약 13만 배</td><td>계산, 2026.11.27</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 링크와 다음</span><h2>링크와 다음으로 가는 문</h2>
+<ul>
+<li><strong>이야기 속에서:</strong> <a href="enc_story_ko.html#c9">A-09</a> · 단계 3 · 배 모양체; <a href="enc_story_ko.html#c10">A-10</a> · 단계 4 · 둥글어짐; <a href="enc_story_ko.html#c14">A-14</a> · 단계 7 · 멀어짐.</li>
+<li><strong>관련 개념:</strong> <a href="enc_source150_ko.html">B-1.02 · 150 GPa의 근원 압력</a> · <a href="enc_foam_ko.html">B-1.03 · 거품 마그마</a> · <a href="enc_energy_ko.html">B-1.04 · 융기의 에너지원</a> · <a href="enc_returned_ko.html">B-5.02 · 되돌아오는 물질</a> · <a href="enc_craters_ko.html">B-5.03 · 소행성 없는 충돌구</a>.</li>
+<li><strong>가까운 수수께끼:</strong> <a href="enc_mengine_ko.html">C-1.2.06 · 분출구 엔진</a> · <a href="enc_clongitude_ko.html">C-1.3.09 · 경도</a> · <a href="enc_cmass_ko.html">C-1.3.04 · 충돌구 크기와 천체의 질량</a> · <a href="enc_cleadtrail_ko.html">C-1.3.08 · 앞선 쪽 대 뒤따르는 쪽</a>.</li>
+<li><strong>검증:</strong> <a href="enc_eosdeep_en.html">D-1.02 · 깊은 물질의 상태 방정식</a>.</li>
+<li><strong>다음으로 가는 문:</strong> 표는 진공 속 비행을 가정한다. 그러나 젊은 지구는 증기에 싸여 있었다 — 그리고 물질은 오르고 내리며 그것을 두 번 지났다: <a href="enc_cvapour_en.html">C-1.3.11 · 증기 대기</a>.</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper06_ko.html">논문 6 · 충돌구</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Sekine, T., Kobayashi, T., Nishio, M., &amp; Takahashi, E. (2008). Shock equation of state of basalt. Earth, Planets and Space, 60, 999–1003. (Hugoniot used in Paper 6: C₀ = 3.5 km/s, s = 1.3) <a href="https://doi.org/10.1186/BF03352857" rel="noopener">doi.org/10.1186/BF03352857</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="cshock" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
