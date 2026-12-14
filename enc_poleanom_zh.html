@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>未解释的极区异常 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.52：论文7记录下来、但没有用变圆机制解释的五项观测——后随半球的过量、背面冠部的高密度、极区环形坑的浅、中纬度的拉长方向，以及SPA的内部结构——以及什么能对每一项作出判定。" name="description"/>
+<link href="https://lef-model.com/enc_poleanom_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_poleanom_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_poleanom_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_poleanom_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_poleanom_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_poleanom_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_poleanom_en.html" hreflang="x-default" rel="alternate"/><meta content="f26ad730d1e03e7f" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.52</span> · <a href="LEF_enc_poleanom_ZH.pdf">PDF</a> · <a href="enc_poleanom_he.html" hreflang="he">עברית</a> · <a href="enc_poleanom_en.html" hreflang="en">English</a> · <a href="enc_poleanom_es.html" hreflang="es">Español</a> · <a href="enc_poleanom_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑 · 两极</p>
+<h1>未解释的极区异常：留在外面的五项观测</h1>
+<p>条目 · C-1.3.52 · 依据论文3、7和13</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑 → 未解释的极区异常 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a></p></div>
+</section>
+<section><span class="lab">01 · 这是什么</span><h2>这是什么</h2>
+<p>一个好的模型会公开说明它还没有解释什么。论文7发现两极布满环形坑，并用变圆过程中的面积收缩来解释这一点。在此过程中，它记录了五项观测，这一机制以其目前的形式无法解释——或只能部分解释。它们被单独记录下来，以免扭曲主要检验，也以免它们消失。本条目把它们汇集在一处，对每一项说明测到了什么、模型提出了什么，以及什么能作出判定。每一项都是模型的一个要求——仍需完成的工作。</p>
+<ul>
+<li><strong>术语——后随半球与前导半球：</strong>月球在轨道上朝后的那一半（以东经90°为中心），以及朝前的那一半（西经90°）。</li>
+<li><strong>术语——d/D：</strong>环形坑深度与直径之比。数值小——浅的环形坑。</li>
+<li><strong>术语——掩膜：</strong>从计数中去除某些区域（月海、SPA），使同类与同类相比较。</li>
+</ul>
+<p>本条目讨论的问题：哪些观测仍然悬而未决；每一项说明了什么；以及什么能作出判定。</p>
+<p>本条目不讨论主要计数（见条目<a href="enc_bipolar_zh.html">C-1.3.50</a>），不讨论收缩机制（见条目<a href="enc_diffcontract_zh.html">C-1.3.47</a>），也不讨论椭圆度（见条目<a href="enc_ellipt_zh.html">C-1.3.46</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<p>这里所有的数字都是论文7基于Robbins（2019）目录的结果，有待独立复现。</p>
+<ul>
+<li><strong>后随半球的过量：</strong>后随半球的环形坑密度在原始目录中是前导半球的1.96倍，掩膜之后为1.45倍（论文7，§E.2）。</li>
+<li><strong>背面冠部：</strong>在背面中心点周围，掩膜之后——每百万平方千米221个20千米及以上的环形坑，与两极相同。在地球下方的点周围——148个（论文7）。</li>
+<li><strong>两极的浅环形坑：</strong>对<bdi dir="ltr">20–30</bdi>千米的环形坑，两极的d/D约为0.062，赤道带约为0.074。对<bdi dir="ltr">100–300</bdi>千米的环形坑，差异减弱并消失（论文7）。</li>
+<li><strong>南北取向：</strong>在明显拉长的环形坑（长短轴比大于1.2）中，在纬度30°–60°，45%–51%沿经线取向，而20%–25%沿纬线取向。在赤道，趋势反转。但椭圆度本身的过量只有约0.01（论文7；见条目C-1.3.46）。</li>
+<li><strong>SPA：</strong>在盆地内部有它自己的环形坑分布，带有一个稀疏的核心（见C-1.4条目）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>在一颗锁定的卫星上，前导一侧预期受到更多来自外部的撞击——就像雨中的挡风玻璃。后随一侧的过量是不被预期的。有人提出月球可能曾以不同的取向自转（Wieczorek和Le Feuvre，2009），研究也表明不对称的符号可以随所选的群体而改变。</li>
+<li>两极的环形坑可能因为长阴影、填充其中的冰或地面的松弛而看起来很浅（Rubanenko等，2019）。</li>
+<li>环形坑的拉长方向是从图像上测量的，取决于太阳的角度。在低光照下——如在高纬度——朝向光的坑缘和处于阴影中的坑缘被描绘得不同。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>后随半球的过量：</strong>模型提出两个方向。第一——局部联系：同一面也有独立月海的过量，它们作为喷口抛出物质，物质落在它们周围。第二——从其他喷口抛出、由于自转而落在别处的物质（见条目<a href="enc_selfthrow_zh.html">C-1.3.42</a>）。在完成对抛射、轨迹和环形坑的完整计算之前，这是模型的一个要求，而不是它的一个结果（论文7）。</li>
+<li>这里的后随半球就是以前被错误地标为"前导"的同一面——在经度约定被更正之前。它是环形坑丰富的一面（见条目<a href="enc_cratercount_zh.html">C-1.3.39</a>）。</li>
+<li><strong>冠部：</strong>按照收缩方程，地月轴的两端被拉伸得最少，因此应当收缩得最少——应当是稀疏的。正面符合（148）。背面不符合——它和两极一样拥挤。模型尚未推导出这一点：穹顶的冠部也许并不像一个自由端那样表现，因为天体被锚定在基部上（见条目<a href="enc_broadbase_zh.html">C-1.3.49</a>）。</li>
+<li><strong>浅：</strong>两种可能的解释——变圆期间环形坑坑缘周围月壳的缩短，或者随年龄的普通退化。仅水平收缩并不要求变浅；只有当深度比直径缩小得更多时，它才会降低d/D。每种解释留下不同的印记。</li>
+<li><strong>取向：</strong>幅度很小——是柔性环形坑本应受到的变形的十分之一或更少。首要的嫌疑是太阳的角度。</li>
+<li><strong>焦点：</strong>讨论关注的是变平顶峰与分离之间的阶段，那时月球仍然炽热，在数百万年中变圆。核心问题：变平时期的均匀分布，在收缩之后，是否恰好给出今天的密度？计算应当正向进行——不偷看现在的密度——然后再进行比较。</li>
+<li><strong>两极的小环形坑：</strong>应当在每个极点分别检查。目前的问题是产生会聚的机制，而不是两极之间的差异。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 后随的过量</h3>
+<p>后随一侧环形坑丰富，与来自外部的撞击所预期的相反。与之并存的还有月海的过量——抛出物质的喷口。</p>
+<h3>2. 冠部</h3>
+<p>背面，即与地球相对的一面，和两极一样拥挤，尽管它本应收缩得最少。也许是因为天体被锚定着。</p>
+<h3>3. 浅</h3>
+<p>两极的中等大小环形坑更浅。也许是变圆期间坑缘周围的缩短；也许是随年龄的退化。大的没有显示出这一点。</p>
+<h3>4. 取向</h3>
+<p>在中纬度有一个南北的倾向——但很小，而且可能是太阳角度造成的假象。</p>
+<h3>5. SPA</h3>
+<p>一个内部有自己分布的盆地。它必须按单元单独计数。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表：五项观测</h2>
+<div class="tw"><table class="lab"><tr><th>观测</th><th>测到了什么（论文7）</th><th>模型中的方向</th><th>什么能作出判定</th></tr><tr><td>1. 后随半球的过量</td><td>原始1.96× · 掩膜后1.45×</td><td>独立的月海作为喷口；被抛出、落在别处的物质</td><td>对抛射、轨迹和环形坑的完整计算</td></tr><tr><td>2. 背面冠部</td><td>221对148（每百万平方千米）</td><td>一个被锚定的天体——冠部不是一个自由端</td><td>对锚定在基部上的天体的收缩计算</td></tr><tr><td>3. 两极的浅环形坑</td><td>d/D 0.062对0.074（<bdi dir="ltr">20–30</bdi>千米）</td><td>坑缘周围的缩短，或随年龄的退化</td><td>在坑缘周围寻找缩短构造；在没有阴影和冰的情况下测量</td></tr><tr><td>4. 南北取向</td><td>45%–51%对20%–25% · 过量0.01</td><td>最可能是太阳的角度</td><td>在来自相反方向的光照下测量</td></tr><tr><td>5. SPA</td><td>它自己的内部分布</td><td>—</td><td>在盆地内按单元单独计数</td></tr></table></div>
+<p>表格逐行阅读：每项观测、测到了什么、模型提出了什么，以及哪项测量能作出判定。它们都不是主要检验的一部分（论文7）。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"取向证明了收缩"——被排除：</strong>幅度很小，太阳的角度就能产生它（论文7）。</li>
+<li><strong>"把后随过量纳入主要计数"——被排除：</strong>它被单独检查，以免扭曲两极与赤道之间的比较（论文7）。</li>
+<li><strong>"仅收缩就使环形坑变浅"——不一定：</strong>只有当深度比直径缩小得更多时，水平收缩才会降低d/D。</li>
+<li><strong>"SPA是一个晚期盆地，抹去了其下的东西"——未采纳：</strong>SPA是一个古老的盆地，带有后来多样的改造（见C-1.4条目）。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>如果两极的浅源于变圆期间的缩短，就会在坑缘周围发现缩短构造——而不仅仅是随年龄的平滑化。</li>
+<li><strong>要求：</strong>一个从扁平天体到球体的正向计算，带有在数百万年中衰减的黏度和弹性——然后再与今天的密度进行比较。</li>
+<li><strong>要求：</strong>在每个极点分别计数小环形坑，使用相同的掩膜。</li>
+<li><strong>要求：</strong>检查潮汐——接近洛希极限——对两极的会聚增加了什么。</li>
+<li><strong>悬而未决：</strong>全部五项观测。每一项都是一个后续问题，而不是核心论断的一部分。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_poleanom_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>检验：</strong>一个正向变形模型，在与目录比较之前预测初始环形坑群体的分布和大小。</li>
+<li><strong>会推翻它的：</strong>如果对两个半球的独立核查使过量的符号反转，或者在高纬度古老环形坑与年轻环形坑之间没有差异。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>条目：</strong><a href="enc_bipolar_zh.html">C-1.3.50 · 双极密度比</a> · <a href="enc_cratercount_zh.html">C-1.3.39 · 有多少环形坑</a> · C-1.3.46 · 环形坑的椭圆度，以及两极对边缘带 · <a href="enc_diffcontract_zh.html">C-1.3.47 · 表面的差异收缩</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper07_zh.html">论文7 · 两极</a></li><li><a href="paper13_zh.html">论文13 · 要求</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Wieczorek, M. A., &amp; Le Feuvre, M. (2009). Did a large impact reorient the Moon? Icarus, 200, 358–366. <a href="https://doi.org/10.1016/j.icarus.2008.12.017" rel="noopener">doi.org/10.1016/j.icarus.2008.12.017</a></li><li>Rubanenko, L., Venkatraman, J., &amp; Paige, D. A. (2019). Thick ice deposits in shallow simple craters on the Moon and Mercury. Nature Geoscience, 12, 597–601. <a href="https://doi.org/10.1038/s41561-019-0405-8" rel="noopener">doi.org/10.1038/s41561-019-0405-8</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
