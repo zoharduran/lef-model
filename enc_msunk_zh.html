@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>下沉的底面 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.2.03：月海的底面是平坦的，处于单一的水平，低于边缘，而中心低于边缘地带——供给穹顶越强，这一点越明显。只有接触区的月海，雨海和澄海，向外隆起，因为它们是在地球仍在拉拽它们的时候冻结的。" name="description"/>
+<link href="https://lef-model.com/enc_msunk_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_msunk_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_msunk_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_msunk_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_msunk_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_msunk_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_msunk_en.html" hreflang="x-default" rel="alternate"/><meta content="a241046193fce3de" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.2.03</span> · <a href="LEF_enc_msunk_ZH.pdf">PDF</a> · <a href="enc_msunk_he.html" hreflang="he">עברית</a> · <a href="enc_msunk_en.html" hreflang="en">English</a> · <a href="enc_msunk_es.html" hreflang="es">Español</a> · <a href="enc_msunk_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 月海</p>
+<h1>下沉的底面：处于单一水平的底面</h1>
+<p>谜题条目 · C-1.2.03 · 依据论文5以及10月12日、11月18日和11月26日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.2 月海 → 下沉的底面 · 在故事中：<a href="enc_story_zh.html#c10">A-10</a>至<a href="enc_story_zh.html#c14">A-14</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>月海的底面看起来像一个冻结的湖：平坦而光滑。但它与周围的高度并不相同。它比边缘和周围的地面低几千米，而它的中心比它的边缘地带更低——其下方的致密天体越强，这一点越明显。只有两个月海是例外：雨海和澄海，它们的中心反而向外隆起。是什么使底面降低了，为什么恰恰这两个没有下沉？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>单一水平：</strong>全部16个大底面（5,000平方千米或更大）都显示出单一水平；189个较小的玄武岩单元中有188个也是如此（论文5）。</li>
+<li><strong>低于边缘：</strong>16个中16个，中位数低3.4千米（从哥白尼H的0.9千米到莫斯科海的6.2千米）。低于周围地面：16个中16个，中位数低1.6千米。全部16个底面随机地都如此分布的概率——65,000分之一（论文5）。</li>
+<li>底面的最低点位于供给穹顶半径的0.57处（中位数），从不在靠近坑壁的地方（论文5）。</li>
+<li><strong>中心低于边缘地带：</strong>12个敞开的月海中有10个如此，中位数低267米。下方的供给穹顶越强，中心越低（秩相关ρ = −0.59，p = 0.04）。在被掩埋的月海中——17个中15个，ρ = −0.70（论文5）。</li>
+<li><strong>例外：</strong>澄海——其中心比边缘地带高60米；雨海——高43米。两者都是接触区的月海（论文5）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：冰箱冷冻室里的一锅水</h2>
+<p>把一锅水放进冷冻室。水从外向内冻结，最后冻结的是中心。当一切都冻结后，表面恰好在中心下沉。月海的底面就是这样冻结的：供给停止，液体像湖一样平坦地冻结，中心在最深的地方之上下沉。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>底面低；中心在一个致密天体之上下沉；边缘地带被拉伸，内部被压缩。</li>
+<li>在公认的研究中，盆地是由撞击挖掘出来的，数亿年后被许多次流动的玄武岩充填；玄武岩压在抬升的月幔结构之上的重量使中心向下弯曲。</li>
+<li>高程、地图和致密天体取自科学文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，底面是喷口中同一液体体的表面，它就地冻结；致密天体就是供给穹顶本身，中心在冻结时在其上方下沉。</li>
+<li>新意在于：处于单一水平的底面，作为供给穹顶强度之函数的下沉，以及两个接触区月海的例外。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 底面曾在边缘的高度</h3>
+<p>只要喷口在起作用，熔体就停留在边缘的高度，高出它的部分溢向两侧，建成了周围的地面。</p>
+<h3>2. 它像湖一样冻结</h3>
+<p>当供给停止时，熔体作为一个整体就地冻结，因此处于单一水平——就像湖面一样。一个由许多次流动建成的底面会显示出几个水平，其间有台阶；但并没有。</p>
+<h3>3. 中心下沉</h3>
+<p>冻结之后，中心在供给穹顶之上下沉。三个可能的原因：致密供给穹顶的重量、向下的抽吸，以及最主要的——冷却时的收缩。熔体最深的地方，收缩最大。测量不能在这三者之间做出判定，但它们显示了关系：供给穹顶越强，下沉越深。</p>
+<h3>4. 靠近坑壁处——不同</h3>
+<p>靠近坑壁处，物质从下方接收的热量较少，那里的下沉方式不同。因此最低点不在坑壁附近，而在更靠内的地方——到中心的半途。</p>
+<h3>5. 月球也收缩了</h3>
+<p>整个月球在冷却时收缩，水平面下降。这在大月海中很明显，在小月海中则不那么明显。</p>
+<h3>6. 接触区的月海没有下沉</h3>
+<p>雨海和澄海位于接触区，朝向地球，并且炽热。地球的拉力把它们的底面向外拉。澄海最先剥离、最先冻结，当时仍靠近地球，因此它仍是两者中较高的一个。在释放的时刻，雨海隆起的程度远大于今天的43米；释放之后拉力减弱，底面沉降并被压缩，形成了与沉降相关的皱脊——但它没有完全回到原来的水平，仍然向外隆起。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>冷却收缩造成的下沉，对于厚度为h、冷却了ΔT的热层（α——热膨胀系数）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>≈</mo><mi>α</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>T</mi><mtext> </mtext><mi>h</mi></mrow><annotation encoding="application/x-tex">\Delta h\approx\alpha\,\Delta T\,h</annotation></semantics></math></span></div></div>
+<p>n个底面全部随机低于边缘的概率：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mrow><mo fence="true">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true">)</mo></mrow><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">P=\left(\tfrac12\right)^{n}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>每个底面都处于单一水平。</li>
+<li>在更强的供给穹顶之上中心更低。</li>
+<li>最低点比坑壁更靠内。</li>
+<li>两个接触区月海——唯一中心隆起的月海。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>具有几个水平、其间有台阶的大底面；或者与供给穹顶强度无关的下沉。</li>
+<li><strong>悬而未决：</strong>三个原因中哪一个是主要的——重量、抽吸还是收缩；检验：建立每个供给穹顶之上熔体冷却的热模型，与测得的下沉深度相对照。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>底面中心的下沉将随其下方玄武岩的厚度而增大</li>
+<li><strong>检验：</strong>把中央凹陷的深度与GRAIL模型给出的玄武岩厚度进行比较</li>
+<li><strong>会推翻它的：</strong>一个没有中央凹陷的厚底面，以及一个深度下沉的薄底面</li>
+</ul>
+</section>
+<section><span class="lab">10 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 偶然还是秩序</span><p>16个底面全部随机低于边缘的概率：(1/2)¹⁶ = 1/65,536——65,000分之一。热层有多厚？中心下沉的中位数为267米。如果该层冷却了1,000度，膨胀系数α ≈ 每度10⁻⁵：h ≈ 267 / (10⁻⁵ × 1,000) ≈ 27,000米——一个约27千米的热层。</p></div>
+</section>
+<section><span class="lab">11 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>处于单一水平的底面</td><td>16 / 16；188 / 189个单元</td><td>论文5</td></tr><tr><td>底面低于边缘，中位数</td><td>3.4千米（<bdi dir="ltr">0.9–6.2</bdi>）</td><td>论文5</td></tr><tr><td>底面低于周围地面，中位数</td><td>1.6千米</td><td>论文5</td></tr><tr><td>最低点</td><td>0.57倍半径（从不靠近坑壁）</td><td>论文5</td></tr><tr><td>中心较低，敞开的月海</td><td>10 / 12；中位数−267米；ρ = −0.59</td><td>论文5</td></tr><tr><td>中心较低，被掩埋的月海</td><td>15 / 17; ρ = −0.70</td><td>论文5</td></tr><tr><td>澄海 / 雨海</td><td>+60 / +43米</td><td>论文5</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c10">A-10</a> · 第4阶段 · 变圆；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段 · 释放；<a href="enc_story_zh.html#c14">A-14</a> · 第7阶段 · 远离。</li>
+<li><strong>相关概念：</strong><a href="enc_mare_zh.html">B-5.01 · 什么是月海</a> · <a href="enc_peel_zh.html">B-4.01 · 剥离</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_mmargins_en.html">C-1.2.04 · 被拉伸的边缘与受压缩的内部</a> · <a href="enc_mmascon_en.html">C-1.2.15 · 质量瘤</a> · <a href="enc_mcount_zh.html">C-1.2.01 · 月海的计数</a>。</li>
+<li><strong>检验：</strong><a href="enc_grail_en.html">D-2.03 · GRAIL：围绕接触中心排列的月壳</a> · <a href="enc_serentest_en.html">D-2.04 · 澄海对照检验：这种吻合有多罕见</a>。</li>
+<li><strong>通往下文之门：</strong>当中心下沉时，边缘和内部会发生什么？<a href="enc_mmargins_en.html">C-1.2.04 · 被拉伸的边缘与受压缩的内部</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_msunk_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper05_zh.html">论文5 · 月海</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339, 668–671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li><li>Melosh, H. J., et al. (2013). The origin of lunar mascon basins. Science, 340, 1552–1555. <a href="https://doi.org/10.1126/science.1235768" rel="noopener">doi.org/10.1126/science.1235768</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
