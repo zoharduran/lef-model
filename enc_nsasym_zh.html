@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>深部异常与南北不对称（即使去除SPA之后） — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.1.08：两个需要审慎对待的问题。在地球上——两个LLVP说明了什么：一个为月球供给的叶瓣，以及另一个未受扰动的叶瓣；以及为什么低波速并不是对缺失质量的测量。在月球上——即使去除了会扭曲每一个平均值的SPA之后，南北之间是否仍存在不对称。" name="description"/>
+<link href="https://lef-model.com/enc_nsasym_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_nsasym_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_nsasym_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_nsasym_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_nsasym_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_nsasym_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_nsasym_en.html" hreflang="x-default" rel="alternate"/><meta content="a6d8c27b19bc5e0e" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.1.08</span> · <a href="LEF_enc_nsasym_ZH.pdf">PDF</a> · <a href="enc_nsasym_he.html" hreflang="he">עברית</a> · <a href="enc_nsasym_en.html" hreflang="en">English</a> · <a href="enc_nsasym_es.html" hreflang="es">Español</a> · <a href="enc_nsasym_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 正面对背面</p>
+<h1>深部异常与南北不对称：去除SPA之后还剩下什么</h1>
+<p>条目 · C-1.1.08 · 依据论文7、13和14</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.1 正面对背面 → 深部异常与南北不对称 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>本条目讨论两种不对称，每个天体中各一种，以及解读它们所需的审慎。在地球上：在地幔的底部有两个巨大的区域，地震波在其中传播缓慢——即LLVP——一个在太平洋之下，一个在非洲之下。按照LEF模型，太平洋之下的区域是为月球供给的那个叶瓣的残余，而非洲的那个是对侧的叶瓣，未受扰动。在月球上：在正面与背面之间的巨大差异之外，北半球与南半球之间是否也有差异？这个问题很微妙，因为月球上最大的南极–艾特肯盆地（SPA）完全位于南方，会扭曲每一个平均值。模型要求：只有在去除它之后才进行检验。</p>
+<ul>
+<li><strong>术语——LLVP：</strong>地球地幔底部地震波速度低的大区域（见条目<a href="enc_llvp_en.html">C-2.1.03</a>）。</li>
+<li><strong>术语——SPA：</strong>南极–艾特肯盆地，月球上最大的凹陷，位于背面的南半部（见C-1.4各条目）。</li>
+</ul>
+<p>本条目讨论的问题是：LLVP在模型中说明了什么，不能证明什么；以及如何检验月球上的南北不对称，而不让SPA扭曲结果。</p>
+<p>本条目不讨论LLVP本身（见条目<a href="enc_llvp_en.html">C-2.1.03</a>）、两个叶瓣构成的花生（见条目<a href="enc_peanut_en.html">C-2.1.02</a>）、SPA（见C-1.4各条目）或两极之间的差异（见C-1.3各条目）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>两个LLVP：</strong>一个在太平洋之下，一个在非洲之下——几乎彼此相对，位于地球的两侧。</li>
+<li><strong>在月球上：</strong>正面和背面差异很大——在月壳厚度、高程、月海、钍方面（见C-1.1各条目）。</li>
+<li>SPA位于背面的南半部。它的形状是椭圆形，约2,400×2,050千米，其底部比周围低几千米。它大大拉低了南方的平均高程。</li>
+<li>非洲的LLVP比太平洋的高约1,000千米；按照一种解释，它的密度也更低、更不稳定。</li>
+<li>LOLA的高程测量覆盖了整个月球，由此可以计算每个半球的平均值。</li>
+<li>GRAIL的月壳模型使检查月球上每一处的月壳厚度成为可能。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>低波速可能来自热量，来自不同的化学成分（例如富铁），或者两者兼有。因此，它并不能直接显示质量在哪里缺失或在哪里过剩。</li>
+<li>LLVP被解释为长期位于地幔底部的炽热、至少部分致密的物质。波速减慢的范围与致密物质的范围并不相同：按照某些模型，只有它们的核心是致密的。它们的起源存在争议。</li>
+<li>地幔流动模型和洋壳再循环模型即使没有一个早期事件，也给出了两个LLVP不同的历史和成分。</li>
+<li>双极结构——北方和南方相同——不同于南北不对称。前者来自自转的形状和潮汐；后者需要两半之间存在真正的差异。</li>
+<li>在月球上，巨大的不对称存在于正面与背面之间。南北不对称不那么清楚，SPA使每一项分析都变得复杂。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>两个叶瓣：</strong>直接位于源区之下并为月球供给的叶瓣——它今天的深部残余就是太平洋LLVP。非洲LLVP是对侧的、对称的叶瓣，未受扰动（论文13）。</li>
+<li><strong>LLVP之上的梨形体基部：</strong>梨形体的基部和喷口朝向美洲，而不是朝向日本。日本位于坍塌的后部；在拉伸下坍塌的前部就是条带。整个梨形体向后倾斜，因为它的顶端与月球一起滞后。按照估计的位置，梨形体基部的中心正好位于LLVP之上（见条目B-3.14和B-3.07）。</li>
+<li><strong>这一主张的一个要求：</strong>今天的洋壳年轻于2亿年，日本的岛弧也很年轻。为了让表面的结构为梨形体作证，模型需要一个机制，使地幔中的深部格局引导后来的构造运动——还需要基部中心的坐标，以检查它与LLVP的重叠。</li>
+<li><strong>对待地图要谨慎：</strong>仅凭一张波速地图并不能确定质量在哪里缺失（论文13）。</li>
+<li><strong>月球上的南北：</strong>要检验，而不要假设。首先分离出正面–背面的不对称，去除大盆地，首先是SPA，在两半中以同样的方式掩蔽它们——然后才问是否还剩下不对称。仅凭SPA本身不能证实半球不对称（论文13；论文14，课题129）。</li>
+<li><strong>一个被记录、未被关闭的问题：</strong>南北之间的高程差异早在九月就已提出，并被记录为一个留待工作结束时处理的事项——被记录，未被关闭。在两极，也观察到北方和南方都有很高的环形坑密度。两极的高环形坑密度是一种对称的性质；它不是南北不对称，必须单独检验（见C-1.3各条目）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 在地球上——两个叶瓣</h3>
+<p>在年轻的地球内部有两个彼此相对的叶瓣（见条目<a href="enc_peanut_en.html">C-2.1.02</a>）。梨形体在其中一个之上生长。</p>
+<h3>2. 一个叶瓣供给</h3>
+<p>太平洋之下的叶瓣为梨形体和月球供给。它受到了扰动——热量和物质离开了它。它的残余——太平洋LLVP。</p>
+<h3>3. 一个叶瓣留存</h3>
+<p>非洲之下的对侧叶瓣没有参与这一事件。它像地幔的其余部分一样继续发展，没有受到梨形体的扰动。</p>
+<h3>4. 在月球上——先去除</h3>
+<p>SPA是如此之大，仅凭它就能"制造"出南北之间的差异。因此要去除它以及其他大盆地。"以同样的方式"必须精确定义：只在南方的掩蔽和成对的掩蔽（在北方也去除相等的面积）回答的是两个不同的问题。SPA散布的物质超出了它的边界，因此要检验几种掩蔽半径。</p>
+<h3>5. 然后再问</h3>
+<p>如果去除之后仍有差异——在称之为南北不对称之前，必须检查它是来自月海、来自其他盆地，还是来自月球的大尺度形状。如果在某一项指标上没有差异——那也不意味着在所有指标上都没有差异。</p>
+</section>
+<section><span class="lab">06 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"SPA证明了南北不对称"——被否定：</strong>它本身就会扭曲平均值（论文13）。</li>
+<li><strong>"低波速 = 缺失的质量"——被否定：</strong>它可能来自热量或成分（论文13）。</li>
+<li><strong>"两个LLVP起源相同"——不在模型之中：</strong>一个在梨形体的时代受到了扰动，另一个没有（论文13）。</li>
+<li><strong>"两个LLVP之间仅仅存在差异就证明了LEF"——被否定：</strong>其他模型也给出差异。</li>
+<li><strong>"两极的环形坑密集是南北不对称"——被否定：</strong>它是一种对称的性质。</li>
+</ul>
+</section>
+<section><span class="lab">07 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li><strong>两个LLVP将在与扰动相关的特征上有所不同：</strong>太平洋LLVP将显示出物质被移走的证据。</li>
+<li><strong>要求：</strong>一个能把LEF与其他解释区分开的定量预测——离开的物质量与太平洋LLVP的高度、密度或成分之间的关系。非洲LLVP更高、密度更低这一发现必须纳入这一预测。</li>
+<li><strong>要求：</strong>在LOLA和GRAIL数据上进行南北计算，使用成对掩蔽和仅南方掩蔽，采用几种半径，进行面积加权并使用中位数。必须检验并报告结果在多大程度上取决于掩蔽的形状。</li>
+<li><strong>悬而未决：</strong>对GRAIL月壳模型和环形坑目录进行南北分析，以同样的方式掩蔽SPA和大盆地（论文14，课题129）。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_nsasym_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>去除SPA之后，不会剩下强烈的南北不对称</li>
+<li><strong>检验：</strong>用不同的掩蔽进行LOLA/GRAIL计算，并报告结果的敏感性</li>
+<li><strong>会推翻它的：</strong>在每一种掩蔽下都保持存在的强烈不对称</li>
+</ul>
+</section>
+<section><span class="lab">09 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>条目：</strong><a href="enc_llvp_en.html">C-2.1.03 · LLVP：两个大省——梨形体倾泻其上的叶瓣</a> · <a href="enc_peanut_en.html">C-2.1.02 · 花生：地球内部的两个叶瓣</a> · <a href="enc_spaintro_en.html">C-1.4.13 · SPA：盆地、谜题与公认的解读</a></li>
+<li><strong>相关概念：</strong><a href="enc_sourcesites_zh.html">B-3.14 · 地球的源区与月球的附着点</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper07_zh.html">论文7 · 两极</a></li><li><a href="paper13_zh.html">论文13 · 要求</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Yuan, Q., &amp; Li, M. (2022). Instability of the African large low-shear-wave-velocity province due to its low intrinsic density. Nature Geoscience, 15, 334-339. <a href="https://doi.org/10.1038/s41561-022-00908-3" rel="noopener">doi.org/10.1038/s41561-022-00908-3</a></li><li>Richards, F. D., Hoggard, M. J., Ghelichkhan, S., Koelemeijer, P., &amp; Lau, H. C. P. (2023). Geodynamic, geodetic, and seismic constraints favour deflated and dense-cored LLVPs. Earth and Planetary Science Letters, 602, 117964. <a href="https://doi.org/10.1016/j.epsl.2022.117964" rel="noopener">doi.org/10.1016/j.epsl.2022.117964</a></li><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole-Aitken basin. Icarus, 204(2), 399-408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Smith, D. E., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://doi.org/10.1029/2010GL043751" rel="noopener">doi.org/10.1029/2010GL043751</a></li><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Garrick-Bethell, I., Perera, V., Nimmo, F., &amp; Zuber, M. T. (2014). The tidal-rotational shape of the Moon and evidence for polar wander. Nature, 512, 181-184. <a href="https://doi.org/10.1038/nature13639" rel="noopener">doi.org/10.1038/nature13639</a></li><li>Neumann, G. A., et al. (2015). Lunar impact basins revealed by Gravity Recovery and Interior Laboratory measurements. Science Advances, 1(9), e1500852. <a href="https://doi.org/10.1126/sciadv.1500852" rel="noopener">doi.org/10.1126/sciadv.1500852</a></li><li>Seton, M., et al. (2020). A global data set of present-day oceanic crustal age and seafloor spreading parameters. Geochemistry, Geophysics, Geosystems, 21, e2020GC009214. <a href="https://doi.org/10.1029/2020GC009214" rel="noopener">doi.org/10.1029/2020GC009214</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
