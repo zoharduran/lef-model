@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>断熱近似 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-4.08：ラプラス面、歳差、断熱近似。軌道が動く面に従うのはいつか、そしてなぜこれだけでは22.5°から5.145°への傾きの低下を説明しないのか。初めは直立した軸、LEFの減衰則、そして他の法則と比べる表。" name="description"/>
+<link href="https://lef-model.com/enc_adiabatic_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_adiabatic_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_adiabatic_en.html" hreflang="x-default" rel="alternate"/><meta content="aef9a43b11f033ae" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-4.08</span> · <a href="LEF_enc_adiabatic_JA.pdf">PDF</a> · <a href="enc_adiabatic_he.html" hreflang="he">עברית</a> · <a href="enc_adiabatic_en.html" hreflang="en">English</a> · <a href="enc_adiabatic_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 軌道</p>
+<h1>断熱近似：ゆっくり回る面と、それに従う軌道</h1>
+<p>基本概念の項目 · B-4.08 · 論文4に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 4. 軌道 → 断熱近似 · 物語の中では：<a href="enc_story_ja.html#c8">段階2（A-08）</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>月の軌道面はじっとしていない。力がそれをねじり、軌道の軸は中心の方向のまわりをゆっくり回る。傾いた回るコマの軸が鉛直のまわりを回るように。このゆっくりした運動は歳差と呼ばれる。地球の近くでは赤道の膨らみが支配し、軌道は赤道のまわりに歳差運動する。遠くでは太陽が支配し、軌道は太陽のまわりの地球の軌道の面のまわりに歳差運動する。赤道と黄道が同じ面にないとき、中心の面は距離と共にその間で曲がる。「断熱近似」は言う。この面が歳差に比べてゆっくり変わるなら、軌道はそれに従う。この項目は、この近似をいつ使ってよいか、それが何を言うか、そして何を言わないかを説明する。それだけでは傾きの低下を説明しない。</p>
+<ul>
+<li><strong>用語 — 歳差：</strong>中心の方向のまわりの軌道の軸のゆっくりした回転。</li>
+<li><strong>用語 — ラプラス面：</strong>各距離で軌道がそのまわりに歳差運動する面。近くでは赤道、遠くでは太陽の面。両者の間に角度があれば、その間で曲がる。</li>
+<li><strong>用語 — 黄道面：</strong>太陽のまわりの地球の軌道の面。</li>
+<li><strong>用語 — 地球の自転軸の傾き：</strong>自転軸と黄道への垂線の間の角度。これは赤道と黄道の間の角度でもある。</li>
+<li><strong>用語 — 減衰則：</strong>月が遠ざかるにつれて軌道の傾きが下がる法則。断熱的な追従とは別のものである。</li>
+</ul>
+<p>この項目は次の問いを扱う。ラプラス面とは何か。軌道はいつそれに「従う」のか。月は移行に対してどこから始まったのか。そして傾きは距離と共にどう下がるのか。</p>
+<p>この項目は、解放の状態（項目<a href="enc_releasestate_ja.html">B-4.07</a>を参照）、22.5°の緯度（項目<a href="enc_paleolat_en.html">B-4.11</a>を参照）、後退の速さ（項目<a href="enc_recessrate_en.html">B-4.09</a>を参照）、マグマオーシャンの切り替え（項目<a href="enc_mocap_ja.html">B-1.22</a>を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li>月の軌道面は今日、黄道面に対して5.145°傾いており、18.6年に1回そのまわりに歳差運動する（NASA）。</li>
+<li>地球の自転軸は今日、黄道への垂線から23.44°傾いており（つまり赤道は黄道に対して23.44°傾いている）、約26,000年に1回歳差運動する（USNO）。</li>
+<li>地球に近い人工衛星はその膨らみのために赤道のまわりに歳差運動する。巨大惑星の遠い衛星は太陽の面のまわりに歳差運動する。</li>
+<li><strong>地球の膨らみは係数J₂で測られる：</strong>今日約0.00108。それは自転速度の2乗と共に大きくなる。5.77時間の一日で約0.0186（NASA、計算）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>ラプラス面は、惑星の膨らみと太陽の合わさった影響のもとで、軌道がそのまわりに歳差運動する面を記述する。二つの影響が等しくなる距離、すなわち「ラプラス半径」は、惑星の膨らみ、その半径、太陽からのその距離に依存する（Tremaine et al., 2009）。</li>
+<li>この距離には二つの慣例があり、2の5分の1乗、約15%だけ異なる。そのため「半径の14.8倍」と「17倍」は同じ場所を記述しうる（Tremaine et al., 2009; Saillenfest &amp; Lari 2021）。</li>
+<li>面が歳差の時間に比べてゆっくり変わるとき、近似的に保存される量があり、軌道は面に従う（Goldreich 1965）。これはどの軌道でも角度が厳密に保存されることではない。約68.9°の不安定性のしきい値（Tremaine et al., 2009）は惑星の軸の傾きに関わるもので、月の軌道の傾きに関わるものではない。</li>
+<li>追従だけでは傾きは減らない。それを減らすのは潮汐であり、減少の速さは潮汐のモデルに依存する。地球だけの潮汐の単純な計算（一定の時間遅れ、固定した軸、円軌道）では、地球が軌道よりずっと速く回るとき、傾きはゆっくり下がる。傾きの相対的な変化は距離の相対的な変化の4分の1である（Correia et al., 2011）。</li>
+<li>衝突モデルでは、月は赤道面で始まる。地球が強く傾いているシナリオでは、ラプラス面の移行と共鳴が大きな傾きを生み出し、それを変えうる（Ćuk et al., 2016; 2021）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>初めの地球の軸：</strong>モデルは、初め地球の軸は黄道面に垂直であったと仮定する。単純で整った初期状態である。これは次を意味する。初め赤道と黄道は同じ面にあり、ラプラス面は曲がらない。22.5°は単一の面に対して測られる。そしてラプラス面は、地球の軸が傾いたときに初めて役割を果たし始める。</li>
+<li><strong>月は赤道の帯の深くで始まる：</strong>5.77時間の一日では、ラプラス半径は慣例に応じて地球半径の約15〜17倍、約95,000〜109,000 kmである。17,496 kmでの解放は道のりの約6分の1である（論文4、計算）。</li>
+<li><strong>移行は構造に依存する：</strong>移行がどこにあるかを知るには、地球がどれだけ膨らんでいるかを知らなければならない。どれだけ速く回るかだけでなく。どれだけ膨らむかは核、形、冷却に依存する（論文4。項目B-1.17を参照）。そして自転が遅くなるにつれて膨らみは縮み、移行は内へ動く。</li>
+<li><strong>近似は物事を定めない：</strong>縮約された計算は正確な移行の距離を定めず、赤道に対する角度を黄道に対する角度へ一対一で「移す」こともない。地球の軸と月の軌道の共同の進化は今後の課題である（論文4）。</li>
+<li><strong>LEFの減衰則：</strong>傾きは距離と共に、その正接が距離の平方根に反比例して減るように下がる。約18,200 kmでの22.5°から、384,400 kmでの5.145°へ（論文4）。これはモデルの縮約された計算の仮定であって、断熱近似の結果ではない。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 初め — 単一の面</h3>
+<p>月は約17,500 kmで、22.5°傾いて解放される。モデルの仮定によれば、地球の軸は直立しており、赤道と黄道は同じ面にあり、傾きはそれに対して測られる。</p>
+<h3>2. ゆっくりした後退</h3>
+<p>潮汐は月をゆっくり外へ押す。一周ごとに距離はわずかに大きくなり、傾きは減衰則に従ってわずかに下がる。</p>
+<h3>3. 地球の軸が傾く</h3>
+<p>今日の23.44°に達するには、地球の軸が傾かなければならない。赤道と黄道の間に角度が生じた瞬間から、ラプラス面はその間で曲がり始める。</p>
+<h3>4. 追従</h3>
+<p>面が歳差に比べてゆっくり回るなら（面がわずかに動く間に軌道が多くの歳差の周期を終えるなら）、軌道はそれに従う。ゆっくり傾けられる支えのまわりを回り続けるコマのように。</p>
+<h3>5. 遠くでは太陽が支配する</h3>
+<p>ラプラス半径の向こうでは、軌道は今日のように黄道面のまわりに歳差運動する。</p>
+<h3>6. 未解決のまま残るもの</h3>
+<p>近似は、すべてがゆっくり滑らかなときに何が起こるかを言う。実際に何が起こったか、すなわち地球の軸の傾き、交点の線、離心率、速さを知るには、完全な積分が必要である。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：距離の関数としての傾き — LEFの減衰則と他の法則の比較</h2>
+<div class="tw"><table class="lab"><tr><th>月の距離</th><th>地球半径で</th><th>LEF：正接、2分の1乗</th><th>正弦、2分の1乗</th><th>地球だけの潮汐：正弦、4分の1乗</th></tr><tr><td>18,163 km（初期軌道）</td><td>2.85</td><td>22.50°</td><td>22.50°</td><td>22.50°</td></tr><tr><td>30,000 km</td><td>4.71</td><td>17.86°</td><td>17.32°</td><td>19.73°</td></tr><tr><td>60,000 km</td><td>9.42</td><td>12.84°</td><td>12.15°</td><td>16.49°</td></tr><tr><td>約109,000 km（ラプラス半径、一つの慣例）</td><td>17.1</td><td>9.60°</td><td>8.99°</td><td>14.15°</td></tr><tr><td>200,000 km</td><td>31.4</td><td>7.12°</td><td>6.62°</td><td>12.13°</td></tr><tr><td>384,400 km（今日）</td><td>60.3</td><td>5.14°</td><td>4.77°</td><td>10.28°</td></tr></table></div>
+<p>表は上から下へ読む。月が遠いほど傾きは小さい。最初の列はLEFの法則で、今日の距離で観測値の5.14°に達する（論文4）。他の二つの列は、結果が法則にどれだけ依存するかを示す。同じべきの正弦の法則は4.77°を与え、地球だけの潮汐の単純な計算はずっと遅い低下、10.28°を与える。つまり5.145°に達するには、地球だけの潮汐が与えるより強い減衰が必要である（計算）。</p>
+</section>
+<section><span class="lab">07 · 検討して退けたもの</span><h2>検討して退けたもの — そしてその理由</h2>
+<ul>
+<li><strong>「断熱近似は角度を厳密に保存する」 — 正しくない：</strong>それは量を近似的に保存するのであって、どの軌道でも角度を保存するのではない。</li>
+<li><strong>「断熱近似が22.5°から5.145°への低下を説明する」 — 説明しない：</strong>追従は動く面に対する角度を保つ。低下は減衰則から来るものであり、それは別に導かなければならない。</li>
+<li><strong>「ラプラス面は初めから曲がっている」 — モデルの仮定のもとではそうではない：</strong>地球の軸が直立しているとき、赤道と黄道は同じ面である。</li>
+<li><strong>「移行はちょうど地球半径の14.8倍で起こる」 — 定まっていない：</strong>14.8と17は二つの慣例であり、距離は膨らみと時間に依存する。</li>
+<li>「正接の代わりに正弦の法則」 — モデルでは採用しない。しかし「正弦は小さな角度でだけ有効である」という議論は正しくない。正弦と正接の選択は運動方程式から来る。小さな角度ではどちらも角度そのものに等しい。</li>
+<li><strong>「地球の軸は黄道面に対して23.44°傾いている」 — 誤った言い方：</strong>23.44°は黄道への垂線から測られる。面そのものからの角度は約66.56°である。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>LEFの月は22.5°で、赤道と黄道と一つの面の中で、赤道が支配する帯の中で始まる。</li>
+<li><strong>要件 — 減衰則：</strong>2分の1乗の正接の法則を、地球と月の明示的な潮汐のモデルから導き、なぜそれが地球だけの潮汐の単純な計算（4分の1乗、今日約10.3°）より速く傾きを減らすのかを示すこと。反証の検証：あらゆる妥当な物質の範囲で傾きが約8°より上にとどまるなら、LEFの法則は成り立たない。</li>
+<li><strong>要件 — 地球の軸：</strong>初め直立していたなら、何がそれを23.44°へ傾けたのかを説明しなければならない。ちょうど0°からでは、それを傾けるトルクはほとんど消える。初期の摂動か共鳴が必要である。</li>
+<li><strong>未解決：</strong>地球の膨らみ、太陽、両方の天体の軸を含む完全な積分（論文14、テーマ24）。</li>
+<li><strong>未解決：</strong>月が正確にどこでラプラス半径を通過したのか、そしてそれが地球の軸に何をもたらしたのか。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_adiabatic_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">10 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_releasestate_ja.html">B-4.07 · 解放の状態：速さ、距離、離心率</a> · <a href="enc_mocap_ja.html">B-1.22 · マグマオーシャンのスイッチ</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper04_ja.html">論文4 · 軌道</a></li><li><a href="paper14_ja.html">論文14 · 研究テーマ</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>U.S. Naval Observatory（米国海軍天文台）. The Seasons and the Earth's Orbit. <a href="https://aa.usno.navy.mil/faq/seasons_orbit" rel="noopener">aa.usno.navy.mil/faq/seasons_orbit</a></li><li>Tremaine, S., Touma, J., &amp; Namouni, F. (2009). Satellite dynamics on the Laplace surface. The Astronomical Journal, 137, 3706–3717. <a href="https://arxiv.org/abs/0809.0237" rel="noopener">arxiv.org/abs/0809.0237</a></li><li>Goldreich, P. (1965). Inclination of satellite orbits about an oblate precessing planet. The Astronomical Journal, 70, 5–9. <a href="https://doi.org/10.1086/109673" rel="noopener">doi.org/10.1086/109673</a></li><li>Saillenfest, M., &amp; Lari, G. (2021). Future destabilisation of Titan as a result of Saturn's tilting. Astronomy &amp; Astrophysics, 654, A83. <a href="https://doi.org/10.1051/0004-6361/202141467" rel="noopener">doi.org/10.1051/0004-6361/202141467</a></li><li>Correia, A. C. M., Laskar, J., Farago, F., &amp; Boué, G. (2011). Tidal evolution of hierarchical and inclined systems. Celestial Mechanics and Dynamical Astronomy, 111, 105–130. <a href="https://doi.org/10.1007/s10569-011-9368-9" rel="noopener">doi.org/10.1007/s10569-011-9368-9</a></li><li>Touma, J., &amp; Wisdom, J. (1998). Resonances in the early evolution of the Earth–Moon system. The Astronomical Journal, 115, 1653–1663. <a href="https://doi.org/10.1086/300312" rel="noopener">doi.org/10.1086/300312</a></li><li>Ćuk, M., Hamilton, D. P., Lock, S. J., &amp; Stewart, S. T. (2016). Tidal evolution of the Moon from a high-obliquity, high-angular-momentum Earth. Nature, 539, 402–406. <a href="https://doi.org/10.1038/nature19846" rel="noopener">doi.org/10.1038/nature19846</a></li><li>Ćuk, M., Lock, S. J., Stewart, S. T., &amp; Hamilton, D. P. (2021). Tidal evolution of the Earth–Moon system with a high initial obliquity. The Planetary Science Journal, 2, 147. <a href="https://doi.org/10.3847/PSJ/ac12d1" rel="noopener">doi.org/10.3847/PSJ/ac12d1</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
