@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>极区环形坑之间的间距 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.34：一项对最近邻距离的新核查——在两极距离更短（34.6对36.6千米），环形坑比随机散布更有序，两个极点程度相同，而且没有偏好的方向——正如从各个方向闭合时那样。" name="description"/>
+<link href="https://lef-model.com/enc_cspacing_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_cspacing_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_cspacing_en.html" hreflang="x-default" rel="alternate"/><meta content="2ae4e2824a6c708b" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.34</span> · <a href="LEF_enc_cspacing_ZH.pdf">PDF</a> · <a href="enc_cspacing_he.html" hreflang="he">עברית</a> · <a href="enc_cspacing_en.html" hreflang="en">English</a> · <a href="enc_cspacing_es.html" hreflang="es">Español</a> · <a href="enc_cspacing_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑</p>
+<h1>极区环形坑之间的间距：距离、排列、方向</h1>
+<p>谜题条目 · C-1.3.34 · 依据11月27日的核查（Wang &amp; Wu目录）以及11月6日和11月17日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑与两极 → 极区环形坑之间的间距 · 在故事中：<a href="enc_story_zh.html#c10">A-10</a>至<a href="enc_story_zh.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>如果两极的环形坑是在那里的表面闭合时挤在一起的，那么不仅每平方千米的数量应当增加——每个环形坑到其最近邻的距离也应当缩短。而如果闭合是从所有方向发生的，就像在极点那样，最近邻就不应偏好某个方向。环形坑计数不能检验这一点；距离的测量可以。距离说明了什么？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<p>本条目中所有的数字都来自为本条目进行的一项新核查：Wang &amp; Wu（2021）目录，20千米及以上的环形坑，去除月海和SPA盆地之后；极冠——60°及以上；赤道带——±15°（核查，2026年11月27日）。论文7把这项核查定为一项待完成的任务。</p>
+<ul>
+<li><strong>环形坑数量：</strong>球冠中925个，分布在381.3万平方千米上——每百万平方千米242.6个；赤道带中1,441个，分布在762.2万平方千米上——189.1个。比值1.28。</li>
+<li><strong>到最近邻的中位距离：</strong>球冠中34.6千米，赤道带中36.6千米——比值0.946（<bdi dir="ltr">0.902–0.997</bdi>）。两极的距离更短。</li>
+<li>仅根据密度，预期的比值为0.883。在一个在完全相同的区域、相同掩膜空洞、相同密度下的随机散布模拟中：球冠30.5千米（± 0.8），赤道带35.2千米（± 0.7）——比值0.866。</li>
+<li><strong>测得距离与随机散布距离之比：</strong>球冠中1.14，赤道带中1.04；北部球冠1.14，南部球冠1.14。在两极，环形坑比随机散布分布得更均匀，并且比赤道带更均匀。</li>
+<li><strong>40千米及以上的环形坑：</strong>距离比1.006（<bdi dir="ltr">0.908–1.079</bdi>），而仅凭密度会给出0.86。60千米及以上的环形坑：0.991（<bdi dir="ltr">0.864–1.104</bdi>），预期为0.828。</li>
+<li><strong>到最近邻的方向：</strong>在球冠中——33%沿经线（与之相差30°以内），33%沿纬线，比值0.99（<bdi dir="ltr">0.85–1.17</bdi>）；在60°–75°带中——1.01；在纬度30°–60°——1.00；在赤道带中——1.06（<bdi dir="ltr">0.94–1.21</bdi>）。任何地方都没有偏好的方向。</li>
+<li><strong>重叠：</strong>在球冠中，56%的环形坑与其邻居的距离小于两者半径之和——也就是说，坑缘相接或重叠；在赤道带中为52%。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：在缩小的广场上打着伞的人群</h2>
+<p>人们分散地站在一个大广场上，每个人都撑着一把伞。在他们周围，围栏开始从各个方向慢慢合拢。人们彼此靠近——到最近邻的距离缩小了。但拿着大伞的人不能像其他人那样靠近：伞彼此碰撞。最后人群更密集了，但也更有序——几乎像一个网格。而因为围栏是从各个方向合拢的，所以没有哪个方向上的人比另一个方向更拥挤。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>到最近邻的距离是检验点是随机散布、聚集还是有序的一个著名工具（Clark和Evans，1954）；环形坑密集的表面会变得更有序，因为新的环形坑会抹去与它们重叠的旧环形坑。</li>
+<li>在公认的研究中，两极没有拥挤，因此那里的距离没有理由更短。</li>
+<li>目录、掩膜和最近邻方法取自科学文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，距离更短是因为表面向两极闭合——从所有方向，因为所有的经线都在那里相交（2026年11月17日）。</li>
+<li>而物质在此之前是以均匀散布着陆的（2026年11月6日）。</li>
+<li>新意在于：核查本身——距离、排列和方向——两极对赤道带，并用一个考虑了掩膜空洞的模拟。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 闭合使邻居靠近</h3>
+<p>当两极的表面在变平松弛期间闭合时，环形坑被承载在月壳的刚性瓦片上，它们之间的间隙缩小了（C-1.3.29）。预期的结果：到最近邻的距离更短。而测得的确实如此——34.6对36.6千米。</p>
+<h3>2. 但比仅凭密度所说的少</h3>
+<p>根据密度，两极的距离应当短12%–13%。实际只短了约5%。差距来自排列：在两极，环形坑比随机散布更有序——1.14对赤道带的1.04。</p>
+<h3>3. 为什么更有序——两种解读</h3>
+<p>一种解读：两极的大环形坑相对更多（C-1.3.30），而一个大环形坑"占据空间"——一个落得离它太近的环形坑会抹去它，或者自己被抹去。第二种解读：当一个表面非常密集时，它会达到饱和，重叠的环形坑被抹去——正是这使它有序。两种解读都同时符合公认的研究和模型；这项核查无法在它们之间作出判定。</p>
+<h3>4. 在大环形坑中——同样的距离</h3>
+<p>在40千米和60千米及以上的环形坑中，到邻居的距离在两极和赤道带几乎相同，尽管它们在两极更拥挤。在这里起决定作用的是大小：这种大小的环形坑几乎彼此相接，它们之间的距离主要由它们的大小决定。</p>
+<h3>5. 没有方向——正如从各个方向闭合时那样</h3>
+<p>两极的拥挤是一个方向的问题：两极从各个方向接收面积，因为所有的经线都在那里相交（2026年11月17日）。如果闭合只沿一个方向发生，邻居主要会在那个方向上靠近。核查显示没有偏好：33%沿经线，33%沿纬线。这符合从各个方向的同等闭合。</p>
+<h3>6. 两个极点——同样的排列</h3>
+<p>在北方和南方得到了完全相同的比值——1.14——正如模型对一个在北与南之间对称的过程所要求的（C-1.3.31）。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>随机散布中到最近邻的平均距离（Clark和Evans）；随机散布中的中位数更小——约0.47而不是0.5——但无论哪种方式，两极与赤道带之间的比值都相同，因此中位数的比较仍然有效：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≈</mo><mfrac><mn>0.5</mn><msqrt><mi>ρ</mi></msqrt></mfrac></mrow><annotation encoding="application/x-tex">r\approx\frac{0.5}{\sqrt{\rho}}</annotation></semantics></math></span></div></div>
+<p>由密度预期的距离比：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>r</mi><mtext>poles</mtext></msub><msub><mi>r</mi><mtext>belt</mtext></msub></mfrac><mo>=</mo><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>ρ</mi><mtext>poles</mtext></msub><msub><mi>ρ</mi><mtext>belt</mtext></msub></mfrac><mo fence="true">)</mo></mrow><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\frac{r_{\text{poles}}}{r_{\text{belt}}}=\left(\frac{\rho_{\text{poles}}}{\rho_{\text{belt}}}\right)^{-1/2}</annotation></semantics></math></span></div></div>
+<p>球面上两点之间的距离，其中Δσ是它们之间的角度：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>R</mi><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>σ</mi></mrow><annotation encoding="application/x-tex">s=R\,\Delta\sigma</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>两极到最近邻的距离更短。</li>
+<li>两极的排列更均匀，两个极点程度相同。</li>
+<li>没有偏好的方向——从各个方向闭合。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>两极的距离更长；或者在球冠中强烈偏好某一个方向。</li>
+<li><strong>悬而未决：</strong>精确计算模型对60°–75°带的预测，那里两个方向上的闭合可能不相等；在Robbins目录中重复这项核查；把来自大小的有序与来自饱和的有序分开——在一个真实大小的环形坑着陆并相互抹去的模拟中。这项核查是初步的，被标注为核查，而不是结论。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>检验：</strong>一个包含环形坑直径和抹除的零模型，用以把饱和规则性与压缩分开。</li>
+<li><strong>会推翻它的：</strong>如果一个只有饱和、没有压缩的模型同时重现了两极的密度和间距。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 密度对距离说明了什么</span><p>仅凭密度，对距离能说明什么？密度比为242.6 / 189.1 ≈ 1.28。如果散布相似，距离与密度的平方根成反比变化：1.28^(−½) ≈ 0.88——两极的距离应当短12%。测得的：34.6 / 36.6 ≈ 0.95——只短5%。而按随机散布的公式，在每百万平方千米242.6个的密度下：0.5 / √(242.6 × 10⁻⁶) ≈ 32千米——小于测得的34.6。</p></div>
+</section>
+<section><span class="lab">11 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>环形坑：球冠 / 赤道带</td><td>925 / 1,441</td><td>核查，2026年11月27日</td></tr><tr><td>密度：球冠 / 赤道带</td><td>每百万平方千米242.6 / 189.1个——1.28</td><td>核查，2026年11月27日</td></tr><tr><td>到邻居的中位距离：球冠 / 赤道带</td><td>34.6 / 36.6千米——0.946（<bdi dir="ltr">0.902–0.997</bdi>）</td><td>核查，2026年11月27日</td></tr><tr><td>由密度预期 / 由带掩膜的模拟预期</td><td>0.883 / 0.866</td><td>核查，2026年11月27日</td></tr><tr><td>测得与随机之比：球冠 / 赤道带 / 北 / 南</td><td>1.14 / 1.04 / 1.14 / 1.14</td><td>核查，2026年11月27日</td></tr><tr><td>40千米及以上：距离比 / 预期</td><td>1.006 (<bdi dir="ltr">0.908–1.079</bdi>) / 0.86</td><td>核查，2026年11月27日</td></tr><tr><td>60千米及以上：距离比 / 预期</td><td>0.991 (<bdi dir="ltr">0.864–1.104</bdi>) / 0.828</td><td>核查，2026年11月27日</td></tr><tr><td>邻居的方向，经线对纬线：球冠 / 赤道带</td><td>0.99 (<bdi dir="ltr">0.85–1.17</bdi>) / 1.06 (<bdi dir="ltr">0.94–1.21</bdi>)</td><td>核查，2026年11月27日</td></tr><tr><td>坑缘相接或重叠：球冠 / 赤道带</td><td>56% / 52%</td><td>核查，2026年11月27日</td></tr><tr><td>在242.6密度下随机散布的距离</td><td>约32千米</td><td>计算，2026年11月27日</td></tr></table></div>
+</section>
+<section><span class="lab">12 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c10">A-10</a> · 第4阶段 · 变圆；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段 · 释放；<a href="enc_story_zh.html#c15">A-15</a> · 第8阶段 · 今天。</li>
+<li><strong>相关概念：</strong><a href="enc_rounding_zh.html">B-3.10 · 向外变圆、扁平、向内</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_polescrowded_zh.html">C-1.3.23 · 拥挤的两极</a> · <a href="enc_ctwolayer_zh.html">C-1.3.29 · 双层月壳：柔软的内部，刚硬的瓦片</a> · <a href="enc_csizeclock_zh.html">C-1.3.30 · 直径顺序作为几何时钟：时钟倒着读</a> · <a href="enc_cnorthsouth_zh.html">C-1.3.31 · 北对南：两个极，同样的过剩</a>。</li>
+<li><strong>检验：</strong><a href="enc_pubdata_en.html">D-2.06 · 公开数据：今天就能做的55项检验</a>。</li>
+<li><strong>通往下文之门：</strong>两极的环形坑拥挤而有序。但它们也比赤道带的浅——为什么？<a href="enc_cshallow_en.html">C-1.3.35 · 两极的浅环形坑：底面记得原地面</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_cspacing_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper07_zh.html">论文7 · 两极</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wang, Y., Wu, B., Xue, H., Li, X., &amp; Ma, J. (2021). An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis. Journal of Geophysical Research: Planets, 126, e2020JE006728. <a href="https://doi.org/10.1029/2020JE006728" rel="noopener">doi.org/10.1029/2020JE006728</a></li><li>Clark, P. J., &amp; Evans, F. C. (1954). Distance to nearest neighbor as a measure of spatial relationships in populations. Ecology, 35, 445–453. <a href="https://doi.org/10.2307/1931034" rel="noopener">doi.org/10.2307/1931034</a></li><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1–2 km. Journal of Geophysical Research: Planets, 124, 871–892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
