@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>왜 자전 자체가 운반은 아닌가 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 B-2.10: 왜 도는 지구가 그냥 달을 던져 낼 수 없었는가. 표면은 초속 2,133 m로 움직이고, 궤도는 7,701을 요구한다. 자전은 내내 작용한다. 초과 질량과 함께 배 모양체를 만들고, 짐을 가볍게 하며, 부착을 통해 물질에 궤도 속도를 준다. 물질 자체는 안에서의 압력과 바깥에서의 시알이 가져온다." name="description"/>
+<link href="https://lef-model.com/enc_notransport_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_notransport_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_notransport_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_notransport_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_notransport_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_notransport_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_notransport_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_notransport_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_notransport_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_notransport_en.html" hreflang="x-default" rel="alternate"/><meta content="8da371c60e1cbba9" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">B-2.10</span> · <a href="LEF_enc_notransport_KO.pdf">PDF</a> · <a href="enc_notransport_he.html" hreflang="he">עברית</a> · <a href="enc_notransport_en.html" hreflang="en">English</a> · <a href="enc_notransport_es.html" hreflang="es">Español</a> · <a href="enc_notransport_ru.html" hreflang="ru">Русский</a> · <a href="enc_notransport_ja.html" hreflang="ja">日本語</a> · <a href="enc_notransport_zh.html" hreflang="zh">中文</a> · <a href="enc_notransport_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_notransport_fr.html" hreflang="fr">Français</a> · <a href="enc_notransport_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 도구 상자 · 공회전선</p>
+<h1>왜 자전 자체가 운반은 아닌가: 자전은 가볍게 하고, 압력은 나른다</h1>
+<p>개념 항목 · B-2.10 · 논문 2, 3에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_notransport_KO.pdf">PDF로 읽기</a><a href="LEF_enc_notransport_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 도구 상자 → 2. 공회전선 → 왜 자전이 운반이 아닌가 · 이야기 속에서: <a href="enc_story_ko.html#c6">단계 0 (A-06)</a></p></div>
+</section>
+<section><span class="lab">01 · 이것은 무엇인가</span><h2>이것은 무엇인가</h2>
+<p>젊은 지구는 빠르게 — 5.5시간마다 한 바퀴 — 돌았다. 자연스러운 물음: 아마 자전 자체가 달을 던져 냈을까? 이 항목은 왜 아닌지 설명한다. 표면에서 풀려난 물질은 궤도에 머물 만큼 빨리 움직이지 않으며, 다시 떨어진다. 그리고 표면 가까이에서조차 원심력은 중력보다 훨씬 작다. 그래서 자전만으로는 달을 나르지 못한다.</p>
+<p>그러나 자전은 끝에서만이 아니라 길 전체를 따라 작용한다. 한쪽의 초과 질량과 함께 그것은 배 모양체를 만든다. 배 모양체를 따라 그것은 짐을 줄인다. 밑동에서는 조금, 끝 가까이에서는 많이. 그리고 부착을 통해 그것은 도는 움직임을 물질에 넘겨주어, 물질이 선에 이를 때 이미 궤도 속도를 갖게 한다. 물질 자체를 자라는 천체로 가져오는 것은 운반이다. 안에서 먹여 살리는 내부 압력, 그리고 바깥에서 끝에 쌓이는 시알.</p>
+<ul>
+<li><strong>용어 — 운반:</strong> 자라는 천체로의 연속된 물질 공급 — 안에서는 압력으로, 바깥에서는 시알의 미끄러짐으로 — 이며, 한 번의 던짐이 아니다(논문 3).</li>
+<li><strong>용어 — 탄도 방출:</strong> 한 번 풀려나 스스로 움직이는 물질로, 그것을 밀거나 붙드는 것이 없다. 중력만이 그것에 작용한다.</li>
+<li><strong>용어 — 공회전:</strong> 지구와 같은 각속도의 움직임. 물질은 배 모양체를 따라 바깥으로 움직이면서도 공회전에 머물 수 있다.</li>
+</ul>
+<p>이 항목은 다음 물음을 다룬다. 왜 표면에서의 던짐은 실패하는가, 자전은 얼마나 가볍게 하는가, 그리고 대신 무엇이 물질을 들어 올리는가.</p>
+<p>이 항목은 원심력 자체(항목 <a href="enc_centrifugal_ko.html">B-1.12</a> 참조), 유효 중력(항목 <a href="enc_effgrav_ko.html">B-1.13</a> 참조), 부력(항목 <a href="enc_buoyancy_ko.html">B-1.14</a> 참조), 근원 압력(항목 <a href="enc_source150_ko.html">B-1.02</a> 참조), 또는 다윈의 속도 차이(항목 <a href="enc_darwingap_ko.html">B-2.01</a> 참조)를 다루지 않는다.</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<ul>
+<li>오늘 지구 둘레의 낮은 궤도에 들어가려면 초속 약 7.8 km의 속도가 필요하다. 적도의 표면은 오늘 초속 약 0.47 km로만 움직인다. 그래서 로켓은 적도 가까이에서 동쪽으로 발사된다. 자전이 조금 아껴 주지만, 조금일 뿐이다.</li>
+<li>화산이 빠르게 내던진 돌은 다시 떨어진다. 아주 강력한 분출조차 물질을 궤도에 올려놓지 않는다.</li>
+<li>중심에서 약 42,164 km의 정지 위성은 엔진 없이 지구가 자전하는 것과 같은 속도로 지구를 돈다. 그러나 그것은 알맞은 속도를 준 로켓을 타고 그곳에 갔다. 그 높이에서 자전의 속도와 궤도의 속도는 같다.</li>
+<li><strong>궤도 계산에 들어가는 지구의 질량 (GM):</strong> ‎3.986004418 × 10¹⁴ 세제곱미터 매 초 제곱(IERS 2010). 이 항목의 모든 수가 쓰는 값이다.</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>도는 행성의 표면에서 풀려난 천체는 표면의 속도로 옆으로 움직인다. 그 속도가 궤도 속도 아래라면 그 경로는 행성으로 돌아오는 타원이다.</li>
+<li>행성과 함께 도는 물질에서 중력은 거리의 제곱으로 약해지고, 원심력은 거리와 함께 커진다. 그래서 둘 사이의 비는 거리의 세제곱으로 커진다. 단순한 역학 법칙이다.</li>
+<li>물질이 축에서 멀어지면서 같은 속도로 계속 돌려면 그것에 각운동량을 주어야 한다. 이것은 다른 천체로부터의 힘 — 물질 안의 응력, 또는 비대칭 질량의 당김 — 을 통해서만 일어난다. 자유로운 물질은 그 각운동량을 지키므로, 멀어지면서 느려진다.</li>
+<li>다윈의 고전적 분열 모델에서 물질이 자전만으로 표면을 떠나려면 행성 전체가 거의 부서질 지경까지 돌아야 한다. 그리고 그것은 오늘보다 훨씬 많은 각운동량을 요구한다(항목 <a href="enc_darwingap_ko.html">B-2.01</a> 참조).</li>
+<li><strong>통용되는 모델에 따르면 달은 자전으로 던져지지 않았다:</strong> 그것은 거대 충돌이 궤도로 내던진 물질의 구름에서 지어졌다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li><strong>던짐은 실패한다:</strong> 5.5시간에 도는 모천체의 적도에서 표면은 초속 약 2,133 m로 움직이며, 표면 바로 위의 궤도는 약 7,701을 요구한다. 자전은 속도의 약 28%만 준다. 풀려난 물질은 옆으로 너무 느리게 움직이며, 다시 떨어진다(논문 2; 논문 3).</li>
+<li><strong>자전은 가볍게 하지, 나르지 않는다:</strong> 표면에서 그것은 중력의 약 7.7%를 상쇄한다. 지구에 닿은 달 질량의 천체(그 중심은 중심에서 약 8,991 km)에서는 약 18%. "자전은 짐을 가볍게 한다. 그것을 나르지는 않는다"(논문 3).</li>
+<li><strong>가볍게 함은 길을 따라 커진다:</strong> 선까지 절반 지점에서 자전은 중력의 8분의 1을 상쇄한다. 길의 90%에서 — 약 73%. 그리고 선 자체에서 — 전부.</li>
+<li><strong>부착은 자전을 넘겨준다:</strong> 표면에서 선까지 올라가며 지구와 함께 계속 도는 물질은 5.5배의 각운동량을 받아야 한다. 선에서 그것은 초속 5,020 m를 가진다. 정확히 궤도 속도다. 각운동량을 받지 않고 그곳까지 들어 올려진 물질은 초속 약 906 m로만 움직일 것이다. 그래서 "붙어 있다"는 그저 "닿아 있다"가 아니다. 부착은 자전이 물질로 들어가는 길이다(논문 3에 근거한 계산).</li>
+<li><strong>내부 압력은 원심에 더해 작용한다:</strong> 압력은 내내 강했으며, 달이 될 언덕으로 봉해져 있었다. 그것은 언덕을 들어 올렸고, 융기를 계속 들어 올렸다.</li>
+<li><strong>관이 아니라 압력:</strong> 이것은 내부 압력이다. 오렌지나 포멜로에서처럼. 봉해진 바깥 부분이 있어서 내부 압력이 쌓인다. 빠져나갈 곳이 없기 때문이다. 그러나 여기에는 관도 기둥도 없다.</li>
+<li><strong>안에서 눌리고, 바깥에서 당겨진다:</strong> 배 모양체는 안에서 눌리고 바깥에서 원심력으로 당겨진다. 그래서 물질은 배 모양체로 올라가기를 "좋아한다". 그곳에서는 중력이 더 약하고 원심이 더 강하며, 물질은 그곳으로 미끄러진다. 언덕을 흘러내리는 물질처럼.</li>
+<li><strong>무엇이 배 모양체를 만들었는가:</strong> 압력이 아니라 자전과 비대칭 질량. 자전이 배 모양체를 만들고, 압력이 그것을 먹여 살린다. 압력은 안에서의 운반이다. 그것은 이미 형성된 배 모양체로 물질을 민다. 이른 단계에서 그것은 여러 곳에서 끓어오름을 통해 표면에 나오고, 나중에는 달의 바다를 통해 나온다.</li>
+<li><strong>달은 바깥에서도 지어졌다:</strong> 내부 압력은 존재했지만, 달의 대부분은 그것으로 지어지지 않았다. 그 대부분은 바깥에서 내내 미끄러져 끝에 쌓인 시알로 지어졌다(B-3 항목 참조).</li>
+<li><strong>자전은 내내 돕는다:</strong> 원심력도 중력만이 아니라 나감을 도왔다. 그리고 발사는 달이 아직 붙어 있는 동안 이루어졌다.</li>
+<li><strong>선에서 — 줄과 투석기:</strong> 어떤 지점에서 부착점은 응력을 견디지 못했고, 달은 코르크처럼 공회전선 너머로 튀어 나갔다. 분리까지 각운동량은 부착 자체를 통해 넘어갔다. 분리 뒤에 중력은 계속 그것들을 이었지만, 중심 중력만으로는 궤도 에너지를 더하지 않는다. 궤도마다 달을 멀어지게 한 것은 달보다 빨리 돌며 그것을 앞으로 당긴 지구의 조석 불룩함이었다(항목 <a href="enc_linetoorbit_ko.html">B-2.09</a> 참조).</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 던질 수 없다</h3>
+<p>표면을 떠나는 물질은 표면의 속도로 옆으로 움직인다. 궤도 속도의 약 4분의 1. 중력은 그 경로를 너무 강하게 휜다. 그 타원은 지구 안으로 들어가고, 그것은 다시 떨어진다.</p>
+<h3>2. 자전만으로는 들어 올릴 수 없다</h3>
+<p>표면 가까이에서 중력은 원심의 13배다. 지구에 닿은 달 질량의 천체 중심에서도 그것은 여전히 5배 넘게 크다. 그런 천체는 오늘 지구 표면에서의 무게의 약 5분의 2를 여전히 "무겁다". 무언가가 그 무게를 날라야 한다.</p>
+<h3>3. 자전과 질량이 배 모양체를 만든다</h3>
+<p>한쪽 — 태평양 지역 — 의 초과 질량과 빠른 자전이 계속 자라는 불균형을 만들었다. 한쪽으로 구르는 눈덩이처럼. 이렇게 배 모양체가 형성되었다. 압력이 그것을 만들지 않았다. 압력은 그것을 먹여 살린다.</p>
+<h3>4. 압력은 안에서 먹여 살리고, 시알은 바깥에서 짓는다</h3>
+<p>내부 압력 — 모천체 중심에서 약 150 GPa — 은 모든 벽을, 그 가운데 배 모양체 쪽도 누르며, 넓은 밑동을 통해 깊은 안에서 융기로 물질을 민다(항목 <a href="enc_source150_ko.html">B-1.02</a> 참조). 이것은 오렌지에서처럼의 압력이지 관이나 기둥이 아니다. 바깥에서는 가벼운 시알 껍질이 배 모양체를 따라 끝까지 천천히 미끄러져 그곳에 쌓인다. 그리고 이것이 달 짓기의 주된 부분이다.</p>
+<h3>5. 자전은 길을 따라 가볍게 한다 — 기울어진 물탱크</h3>
+<p>융기가 높을수록 그것에 대한 중력은 약하고 원심은 강하다(항목 <a href="enc_effgrav_ko.html">B-1.13</a> 참조). 이것은 넓은 물탱크로 그려 볼 수 있다. 그 한쪽에 보통 중력이, 다른 쪽에 약한 중력이 있다면 수면은 평평하게 서지 않을 것이다. 그것은 비스듬히, 약한 중력 쪽에서 높게 자리 잡을 것이다. 물리학의 말로 하면 유체의 자유 표면은 중력과 자전이 함께 균형을 이루는 면에 자리 잡는다. 배 모양체를 따라 이 면은 끝 쪽으로 올라가므로, 물질은 언덕을 내려가듯 배 모양체로 "미끄러진다". 다만 여기서는 약한 중력 때문에 나간다.</p>
+<h3>6. 부착은 각운동량을 넘겨준다 — 그리고 이것은 일을 요구한다</h3>
+<p>물질이 멀어지면서 지구와 함께 계속 돌려면, 자전 방향으로 옆으로 밀어 줌을 받아야 한다. 붙은 물질에서 이 밀어 줌은 구조 자체에서 온다. 그래서 들어 올림은 두 종류의 일을 치른다. 중력을 거슬러 위로 하는 일, 그리고 물질을 빠르게 하는 옆으로의 일. 자전은 위로의 일의 약 30%를 아껴 주지만, 그 대신 옆으로의 일을 요구한다(표 참조).</p>
+<h3>7. 선에서 속도가 궤도와 맞는다</h3>
+<p>천체의 질량 중심이 선에 이르면, 그 자전 속도는 원궤도의 속도와 정확히 같다. 그곳에서 원심은 중력과 같으며, 천체는 지구 둘레의 궤도로 나갈 수 있다(항목 <a href="enc_linetoorbit_ko.html">B-2.09</a> 참조).</p>
+</section>
+<section><span class="lab">06 · 표</span><h2>표: 왜 던짐으로는 충분하지 않은가</h2>
+<div class="tw"><table class="lab"><tr><th>자리 (중심으로부터의 거리)</th><th>자전이 주는 속도</th><th>요구되는 궤도 속도</th><th>중력</th><th>원심</th><th>자전이 상쇄하는 중력의 비율</th></tr><tr><td>적도의 표면 (6,721 km)</td><td>2,133 m/s</td><td>7,701 m/s</td><td>8.82 m/s²</td><td>0.68 m/s²</td><td>7.7%</td></tr><tr><td>지구에 닿은 오늘 크기의 달의 중심 (8,458 km)</td><td>2,684 m/s</td><td>6,865 m/s</td><td>5.57 m/s²</td><td>0.85 m/s²</td><td>15.3%</td></tr><tr><td>지구에 닿은 달 질량 천체의 중심 (8,991 km)</td><td>2,853 m/s</td><td>6,658 m/s</td><td>4.93 m/s²</td><td>0.91 m/s²</td><td>18.4%</td></tr><tr><td>10,000 km</td><td>3,173 m/s</td><td>6,313 m/s</td><td>3.99 m/s²</td><td>1.01 m/s²</td><td>25.3%</td></tr><tr><td>12,000 km</td><td>3,808 m/s</td><td>5,763 m/s</td><td>2.77 m/s²</td><td>1.21 m/s²</td><td>43.7%</td></tr><tr><td>13,000 km</td><td>4,125 m/s</td><td>5,537 m/s</td><td>2.36 m/s²</td><td>1.31 m/s²</td><td>55.5%</td></tr><tr><td>15,000 km</td><td>4,760 m/s</td><td>5,155 m/s</td><td>1.77 m/s²</td><td>1.51 m/s²</td><td>85.3%</td></tr><tr><td>공회전선 (15,818 km)</td><td>5,020 m/s</td><td>5,020 m/s</td><td>1.59 m/s²</td><td>1.59 m/s²</td><td>100%</td></tr></table></div>
+<p>표는 5.5시간의 하루에서, 지구와 함께 도는 물질에 대해 위에서 아래로 읽는다. 중심에서 멀수록 자전이 주는 속도는 높고, 궤도가 요구하는 속도는 낮다. 그것들은 마지막 줄 — 선에서 — 에서만 만난다. 마지막 열은 선까지의 상대 거리의 세제곱과 같다. 두 "닿은 달" 줄은 천체의 크기에서 다르다. 오늘 크기의 달(반지름 1,737 km)은 그 중심이 중심에서 약 8,458 km일 때 닿는다. 거품 물질 밀도(1,500 kg/m³)에서 달 질량의 천체는 반지름이 약 2,270 km이며, 그 중심은 중심에서 약 8,991 km다. 논문 3이 쓰는 지점이다. 수는 지구의 질량만으로 계산했다.</p>
+</section>
+<section><span class="lab">07 · 표</span><h2>표: 부착은 자전을 넘겨준다</h2>
+<div class="tw"><table class="lab"><tr><th>선에 어떻게 이르는가</th><th>선에서의 옆 속도</th><th>표면에 대한 각운동량</th><th>무슨 일이 일어나는가</th></tr><tr><td>붙은 채로 들어 올려져 지구와 함께 계속 돈다</td><td>5,020 m/s</td><td>5.54배</td><td>원궤도와 정확히 맞는다</td></tr><tr><td>각운동량을 받지 않고 들어 올려진다 (비교용)</td><td>906 m/s</td><td>1×</td><td>궤도 속도보다 5.5배 느리다. 안으로 떨어진다</td></tr><tr><td>같은 거리의 원궤도</td><td>5,020 m/s</td><td>5.54배</td><td>기준값</td></tr></table></div>
+<p>둘째 줄은 사고 실험이다. 무언가가 각운동량을 주지 않고 물질을 들어 올렸다고 가정한다. 그것은 들어 올림만으로는 충분하지 않다는 것을 보여 준다. 물질은 계속 돌아야 하며, 그것을 제공하는 것이 부착이다.</p>
+</section>
+<section><span class="lab">08 · 표</span><h2>표: 표면에서 선까지의 일 수지</h2>
+<div class="tw"><table class="lab"><tr><th>성분 (킬로그램당, 느린 들어 올림, 일정한 5.5시간의 하루)</th><th>kg당 메가줄</th></tr><tr><td>중력 에너지의 상승</td><td>34.11</td></tr><tr><td>자전이 도와주는 위로의 일</td><td>23.78</td></tr><tr><td>자전이 위로의 일에서 아껴 주는 것</td><td>30.3%</td></tr><tr><td>물질을 도는 움직임까지 빠르게 하는 옆으로의 일</td><td>20.65</td></tr><tr><td>물질에 대한 전체 일</td><td>44.43</td></tr></table></div>
+<p>킬로그램당 수지는 고정된 장 속의 작은 질량에 대한 것이다. 큰 천체에서는 장 자체가 바뀐다. 옆으로의 일은 물질이 얻는 옆 운동 에너지(kg당 10.32메가줄)의 두 배다. 그 절반은 움직임으로 가고, 절반은 들어 올림을 치른다. 이렇게 자전은 "가볍게 한다". 그러나 공짜는 아니다.</p>
+</section>
+<section><span class="lab">09 · 검토하고 기각한 것</span><h2>무엇을 검토하고 배제했는가 — 그리고 왜</h2>
+<ul>
+<li><strong>"달은 자전으로 던져졌다" — 배제:</strong> 표면에서 풀려난 물질은 너무 느리게 움직이며 다시 떨어진다(논문 2; 논문 3).</li>
+<li><strong>"빠른 자전이 달을 들어 올렸다" — 배제:</strong> 지구 가까이에서 원심은 중력의 5분의 1 미만이다. 자전은 가볍게 하지만 나르지 않는다(논문 3).</li>
+<li><strong>"물질을 선의 높이까지 가져오면 충분하다" — 배제:</strong> 각운동량을 받지 않고 들어 올려진 물질은 5,020이 아니라 초속 약 906 m로 선에 이른다. 물질은 붙어서 계속 돌아야 한다.</li>
+<li><strong>"자전은 끝, 선에서만 제 몫을 한다" — 배제:</strong> 자전은 초과 질량과 함께 배 모양체를 만들고, 길 내내 짐을 가볍게 하며, 물질이 선에 이르기 전에 그것에 각운동량을 넘겨준다.</li>
+<li><strong>"부력이 천체를 선까지 들어 올렸다" — 배제:</strong> 이미 표면 위에 있는 천체에는 맞서 뜰 둘레 매질이 없다. 연속된 물질 안에서는 부력이 여전히 작용한다(항목 <a href="enc_buoyancy_ko.html">B-1.14</a> 참조).</li>
+<li><strong>"압력이 배 모양체를 만들었다" — 배제:</strong> 배 모양체는 회전 변형에서 형성되었다. 자전이 계속 자라는 불균형을 만들었고, 질량을 한쪽에 모았다. 압력은 먹여 살리지, 만들지 않는다.</li>
+<li><strong>물질의 "관"이나 "기둥" — 배제:</strong> 이것은 오렌지에서처럼의 내부 압력이며, 안에서 눌리고 바깥에서 당겨지는 넓은 배 모양체다.</li>
+</ul>
+</section>
+<section><span class="lab">10 · 예측 · 열린 문제</span><h2>모델이 예측하는 것과 열려 있는 것</h2>
+<ul>
+<li>지구와 달 사이의 연결은 넓고, 뜨겁고, 육중했다. 좁은 관이 아니었다(논문 3). 물질과 그 물질이 필요로 하는 각운동량을 둘 다 넘겨줄 만큼 넓었다.</li>
+<li>전체 구조의 계산에서 안에서 온 물질과 시알에서 온 물질을 따로 추적하고, 부착을 따라 각운동량이 넘어가는 비율을 점검할 수 있다.</li>
+<li><strong>열린 문제:</strong> 압력을 통해 안에서 온 물질과, 바깥에서 미끄러져 끝에 쌓인 시알 물질 사이의 비(B-3 항목 참조).</li>
+<li><strong>열린 문제:</strong> 한쪽의 질량과 자전 사이의 불균형이 어떻게 배 모양체로 자랐는가. 균일한 회전 유체의 고전적 계산(Eriguchi et al., 1982)에서 배 모양은 끝에서 물질이 흘러나가는 것으로 끝난다. LEF 모델은 다른 경로 — 한쪽에 초과 질량을 가진 균일하지 않은 지구 — 를 제안하며, 이것은 그 자체의 계산을 요구한다.</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 검증</span><h2>예측, 검증, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>공급 분할 검증:</strong> 바깥에서 온 시알과 안에서 먹여 살려진 물질 사이의 질량비를 정하고, 달의 조성 — 뒷면의 두꺼운 지각, 그리고 물과 휘발성 물질이 풍부한 내부 — 과 대조해야 한다.</li>
+<li><strong>구동력 검증:</strong> 절대 내부 압력은 크지만, 쓸 수 있는 초과 압력만이 물질을 몬다. 바뀌는 중력, 자전, 초과 압력의 결합 계산이 끝으로의 지속되는 흐름을 보여야 한다.</li>
+<li><strong>방출 속도 검증:</strong> 압력이 분리의 순간 달에게 의미 있는 반지름 방향 속도를 준다면, 첫 궤도는 0.037보다 이심률이 클 것이다. 이 속도는 B-2.10과 B-2.09 사이 연결의 검증이다.</li>
+</ul>
+</section>
+<section><span class="lab">12 · 링크</span><h2>링크</h2>
+<ul>
+<li><strong>관련 개념:</strong> <a href="enc_centrifugal_ko.html">B-1.12 · 원심력</a> · <a href="enc_effgrav_ko.html">B-1.13 · 유효 중력: 중력에서 자전을 뺀 것</a> · <a href="enc_buoyancy_ko.html">B-1.14 · 부력: 가벼운 물질은 올라간다</a> · <a href="enc_source150_ko.html">B-1.02 · 150 GPa의 근원 압력</a> · <a href="enc_darwingap_ko.html">B-2.01 · 다윈의 속도 차이</a> · <a href="enc_corotation_ko.html">B-2.02 · 공회전선</a> · B-2.09 · 선에서 궤도로</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper02_ko.html">논문 2 · LEF 메커니즘의 원리</a></li><li><a href="paper03_ko.html">논문 3 · LEF 메커니즘의 실제</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Darwin, G. H. (1879). On the precession of a viscous spheroid, and on the remote history of the Earth. Philosophical Transactions of the Royal Society of London, 170, 447–538. <a href="https://doi.org/10.1098/rstl.1879.0073" rel="noopener">doi.org/10.1098/rstl.1879.0073</a></li><li>Petit, G., &amp; Luzum, B. (Eds.) (2010). IERS Conventions (2010). IERS Technical Note No. 36. Frankfurt am Main: Verlag des Bundesamts für Kartographie und Geodäsie. <a href="https://iers-conventions.obspm.fr/content/tn36.pdf" rel="noopener">iers-conventions.obspm.fr/content/tn36.pdf</a></li><li>Fitzpatrick, R. (2016). Rotational hydrostatics. In Fluid Mechanics (lecture notes). University of Texas at Austin. <a href="https://farside.ph.utexas.edu/teaching/336L/Fluid/node33.html" rel="noopener">farside.ph.utexas.edu/teaching/336L/Fluid/node33.html</a></li><li>Eriguchi, Y., Hachisu, I., &amp; Sugimoto, D. (1982). Dumb-bell-shape equilibria and mass-shedding pear-shape of selfgravitating incompressible fluid. Progress of Theoretical Physics, 67(4), 1068–1075. <a href="https://doi.org/10.1143/PTP.67.1068" rel="noopener">doi.org/10.1143/PTP.67.1068</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="notransport" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
