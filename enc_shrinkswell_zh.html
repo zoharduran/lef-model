@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>内部收缩，外部膨胀：分异使共转线靠近 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-2.07：一颗正在分异的行星内部收缩、外部膨胀。致密的内部使自转加快并使共转线靠近；轻的外部使半径增大而几乎不减慢自转。两者结合，地表与共转线相遇——这就打开了卫星的诞生窗口。" name="description"/>
+<link href="https://lef-model.com/enc_shrinkswell_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_shrinkswell_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_shrinkswell_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_shrinkswell_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_shrinkswell_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_shrinkswell_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_shrinkswell_en.html" hreflang="x-default" rel="alternate"/><meta content="89ea36069b1c0c9b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-2.07</span> · <a href="LEF_enc_shrinkswell_ZH.pdf">PDF</a> · <a href="enc_shrinkswell_he.html" hreflang="he">עברית</a> · <a href="enc_shrinkswell_en.html" hreflang="en">English</a> · <a href="enc_shrinkswell_es.html" hreflang="es">Español</a> · <a href="enc_shrinkswell_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 共转线</p>
+<h1>内部收缩，外部膨胀：分异使共转线靠近</h1>
+<p>基本概念条目 · B-2.07 · 依据论文11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 2. 共转线 → 内部收缩，外部膨胀 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>一颗正在分异的年轻行星同时经历两种变化。在内部它收缩：致密的物质——铁和金属——沉向中心。在外部它膨胀：水和挥发物被向上推，使外层膨大。在LEF模型中，正是这种组合使共转线靠近地表。收缩的内部使自转加快，于是共转线靠近。膨胀的外部使半径增大，但它很轻，所以几乎不减慢自转。结果是：地表上升，共转线下降，两者相遇。这就是行星能够诞生一颗卫星的时刻。</p>
+<ul>
+<li><strong>术语——共转线：</strong>随行星一同旋转的东西已经处于轨道之中的那个距离（见条目<a href="enc_corotation_zh.html">B-2.02</a>）。</li>
+<li><strong>术语——诞生窗口：</strong>行星能够诞生一颗卫星的时期：在分异已经推进之后，在行星变干之前（见条目<a href="enc_moonlaw_en.html">B-6.01</a>）。</li>
+<li><strong>术语——"靠近"：</strong>三件不同的事。共转线可以以行星半径为单位靠近；地表以上剩余的间隙可以缩小；共转线本身也可以以千米为单位向内移动。本条目对它们加以区分。</li>
+</ul>
+<p>本条目讨论的问题是：为什么单靠膨胀不能使共转线靠近；内部的收缩如何使它靠近；以及这对行星何时诞生卫星说明了什么。</p>
+<p>本条目不讨论共转线本身（见条目<a href="enc_corotation_zh.html">B-2.02</a>）、作为过程的分异（见条目<a href="enc_sorting_zh.html">B-1.10</a>）、转动惯量（见条目<a href="enc_inertia_zh.html">B-1.15</a>）或卫星定律（见条目<a href="enc_moonlaw_en.html">B-6.01</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>转动惯量因子，显示质量向中心集中的程度：</strong>均匀球体0.4，火星约0.364，地球0.331，木星约0.26，土星约0.21（见条目<a href="enc_inertia_zh.html">B-1.15</a>）。在岩质行星中，即使铁核完全分离，也只能使因子达到约<bdi dir="ltr">0.33–0.36。</bdi>当天体有一个大而轻的外层包层时，才会出现低得多的数值，例如在气态巨行星中。</li>
+<li>地球的核约占其质量的三分之一——约32.5%（Wang et al., 2018）。也就是说，沉向中心的物质并不是质量的大部分，但它高度集中。</li>
+<li><strong>在木星和土星中，核没有清晰的边界：</strong>朱诺号和卡西尼号的数据符合一个"模糊"的核，它逐渐与包层混合（Helled和Stevenson，2024）。</li>
+<li><strong>木星的大卫星按密度排列：</strong>最近的木卫一密度最大（约3,530 kg/m³）；最远的木卫四最轻（约1,830）。</li>
+<li><strong>金星内部是干的：</strong>它的火山气体含水极少，这表明它的内部很早就已经变干了（Constantinou et al., 2024）。金星没有卫星。</li>
+<li>冥王星和卡戎合在一起，就其大小而言具有非常高的角动量；妊神星大约每4小时自转一周，接近解体的极限。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>没有外力时，角动量守恒。一个均匀膨胀的天体会减慢；一个质量向中心集中的天体会加快。</li>
+<li><strong>共转线只取决于质量和自转速率：</strong>自转越快，共转线越近。</li>
+<li>当天体均匀膨胀30%时，它的转动惯量增大69%，一天按同样的比例变长，共转线外移42%——比地表外移得多。因此，单靠均匀膨胀会使共转线远离地表。</li>
+<li>任何物质对自转的影响，取决于它的质量以及它到转轴距离的平方。把1%的质量从某个半径移到该半径的两倍处，会使均匀球体的转动惯量增加约5%；移动0.1%——约增加百分之零点五。</li>
+<li><strong>热结构改变自转：</strong>在一个炽热的天体中，内部紧密而外部炽热膨胀，同样的角动量给出更快的自转（Lock和Stewart，2017）。</li>
+<li>水决定了一颗岩质行星是迅速凝固并保留水，还是保持熔融长达约1亿年并失去水（Hamano、Abe和Genda，2013）。</li>
+<li>公认的卫星模型——环、碰撞、捕获——并不把卫星的诞生时间与行星的分异程度联系起来。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>单靠膨胀会使共转线远离：</strong>一个均匀膨胀的天体"张开双臂"并减慢，共转线向外跑得比地表快（论文11）。</li>
+<li><strong>不是均匀的膨胀：</strong>天体可以在外部膨胀、在内部收缩——而正是内部的收缩把使之膨大的物质驱向外面。</li>
+<li><strong>重的加快，轻的膨大：</strong>致密的成分下沉并使自转加快；水和挥发物上升，使一个体积大而质量轻的外层膨大——几乎不造成减慢（论文11）。</li>
+<li>一个轻的层增加了体积，却几乎不增加转动惯量。因此，相对于新的、更大的半径，天体显得更加集中——它的因子下降——即使没有任何质量移动。此后内部的任何进一步下沉都已经会使共转线向内移动（论文11）。</li>
+<li><strong>共转线随情况而移动：</strong>共转线可以随情况而移动——芭蕾舞者或分异。它改变了游戏规则：它是一个积极的角色，而不仅仅是一条被动的线。</li>
+<li><strong>而从梨形体顶端的视角看：</strong>随着梨形体远离，引力随半径的平方而下降——也就是说，共转线向它靠近。顶端远离，作用在它上面的引力减弱，离心力增大——它就接近了共转线。</li>
+<li><strong>假如共转线更远一些：</strong>假如共转线稍远一些，月球就会——由于干涸、分异和自转的减慢——带着它的全部质量回到地球，增添一些巨大的大陆。</li>
+<li><strong>诞生窗口：</strong>存在一个卫星能够诞生的时间窗口——从行星开始形成之后数亿年，一直到分异的后期阶段。没有卫星的行星，在有机会诞生卫星之前就已经变干了。</li>
+<li><strong>卫星诞生的条件：</strong>向外分异的硅铝质或硅酸盐物质，母体的部分分异，使黏度降低的水，低密度，地面上梨形体的迹象，物质的抛出，高自转速率，使共转线靠近的扁平化，低引力，越过共转线——以及一颗由母体物质构成的卫星。</li>
+<li><strong>核决定速度：</strong>决定自转速率的是整个质量分布，而正在集中的核是对它改变最大的部分——整个天体一同旋转（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 一颗年轻、均匀的行星</h3>
+<p>起初行星是混合的：因子接近0.4，共转线远离地表。</p>
+<h3>2. 假如它只是膨胀</h3>
+<p>假如行星均匀地膨胀——所有层都在扩张——它就会减慢，共转线就会向外跑。地表就到达不了它。</p>
+<h3>3. 实际上：内部下沉</h3>
+<p>铁和金属下沉。质量向转轴靠近，转动惯量减小，自转加快。共转线靠近。</p>
+<h3>4. 实际上：外部膨胀</h3>
+<p>与此同时，水和挥发物上升，使外层膨大。它的体积增大，但它的质量很小，所以它几乎不减慢自转。地表上升。</p>
+<h3>5. 相遇</h3>
+<p>共转线下降，地表——尤其是梨形体的顶端——上升，在分异的某个阶段它们相遇。从这里起，隆起就能到达共转线，行星就能诞生一颗卫星。因此，诞生窗口由分异的阶段决定，而不是由时钟决定。</p>
+<h3>6. 依次诞生的卫星</h3>
+<p>随着分异的推进，共转线持续下降。较晚诞生的卫星诞生在较近的共转线上。在木星：木卫四最先，在最远的共转线上，木卫一最后，在最近的共转线上（论文11）。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：按收缩程度，共转线在哪里</h2>
+<div class="tw"><table class="lab"><tr><th>转动惯量因子（相对于新的半径）</th><th>以行星半径计的共转线</th><th>以千米计的共转线（相对于开始时）</th><th>地表以上的间隙（相对于开始时）</th><th>它是什么</th></tr><tr><td>0.40</td><td>2.29</td><td>外移42%</td><td>增大53%</td><td>只有均匀膨胀——共转线逃开</td></tr><tr><td>0.35</td><td>2.10</td><td>外移30%</td><td>增大30%</td><td>共转线保持在恒定的半径数上</td></tr><tr><td>0.331</td><td>2.02</td><td>外移25%</td><td>增大21%</td><td>今天的地球：只有铁核——以半径计共转线几乎不动</td></tr><tr><td>0.30</td><td>1.89</td><td>外移17%</td><td>增大5%</td><td>内部轻微收缩</td></tr><tr><td>0.29</td><td>1.85</td><td>外移14%</td><td>不变</td><td>地表以上的间隙停止增大</td></tr><tr><td>0.25</td><td>1.68</td><td>外移4%</td><td>缩小20%</td><td>中等收缩</td></tr><tr><td>0.24</td><td>1.62</td><td>不变</td><td>缩小27%</td><td>只有轻的层：共转线留在原地，地表上升</td></tr><tr><td>0.20</td><td>1.44</td><td>内移11%</td><td>缩小48%</td><td>强烈收缩——共转线向内移动</td></tr><tr><td>0.15</td><td>1.19</td><td>内移26%</td><td>缩小77%</td><td>非常强烈的收缩——共转线几乎触及地表</td></tr></table></div>
+<p>本表从上往下读。在所有各行中，共转线都从2.1个半径开始，外半径增大到原来的1.3倍，质量和角动量守恒（论文11）。内部收缩越强，共转线越近。有三个阈值：低于0.35，共转线以半径数计靠近；低于0.29，地表以上的间隙缩小；低于0.24，共转线本身以千米计向内移动。0.24这一行（更精确地说是0.2367）是全部膨胀都是一个轻的层、根本没有质量移动的情形——它表明单靠轻的层就已经使地表靠近共转线。0.331这一行是地球今天的因子：仅有一个铁核，在1.3倍的膨胀下，只能使共转线从2.10个半径移到2.02个半径。要使共转线到达地表还需要更多——开始时的快速自转、一个轻的外层，以及顶端上升到共转线的梨形体。</p>
+</section>
+<section><span class="lab">07 · 地球 · 火星</span><h2>表格：快速自转时共转线在哪里——地球与火星</h2>
+<div class="tw"><table class="lab"><tr><th>一天</th><th>地球：共转线（千米）</th><th>地球：以半径计</th><th>火星：共转线（千米）</th><th>火星：以半径计</th></tr><tr><td>今天（23.9 / 24.6小时）</td><td>42,164</td><td>6.62</td><td>20,428</td><td>6.03</td></tr><tr><td>10小时</td><td>23,565</td><td>3.70</td><td>11,203</td><td>3.31</td></tr><tr><td>6小时</td><td>16,763</td><td>2.63</td><td>7,969</td><td>2.35</td></tr><tr><td>5小时</td><td>14,845</td><td>2.33</td><td>7,057</td><td>2.08</td></tr><tr><td>3小时</td><td>10,560</td><td>1.66</td><td>5,020</td><td>1.48</td></tr></table></div>
+<p>本表按离太阳的距离排列：先是地球，然后是火星。共转线是围绕今天的质量、如同围绕一个点来计算的。从6小时的一天到5小时的一天，在两颗行星中都使共转线靠近约11.5%。火卫一今天离火星中心9,376千米——位于约7.7小时一天的共转线上。</p>
+</section>
+<section><span class="lab">08 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"行星的膨胀使地表靠近了共转线"——被否定：</strong>均匀膨胀使自转减慢，共转线远离得比地表快（论文11）。</li>
+<li><strong>"诞生窗口由年龄决定"——被否定：</strong>它由分异的阶段决定（论文11）。</li>
+<li><strong>"整颗行星的收缩决定速度"——被否定：</strong>起决定作用的是核本身及其冷却。</li>
+<li><strong>"仅仅因子下降就证明自转加快"——不准确：</strong>因子是按半径归一化的。必须检验转动惯量本身——因子乘以半径的平方。在表中，在0.30和0.25两行中，共转线以半径数计靠近，但以千米计它仍然外移。</li>
+<li><strong>"铁是质量的大部分"——不正确：</strong>地球的核约占其质量的三分之一。它使自转加快是因为它集中，而不是因为它占质量的大部分。</li>
+<li>"一颗岩质行星单靠铁的下沉就能达到<bdi dir="ltr">0.15–0.25</bdi>的因子"——不能：铁的下沉使岩质行星达到约0.33。相对于外半径的更低数值，需要一个膨大的、轻的外层——而这恰恰是水和挥发物在模型中的作用。</li>
+<li><strong>"沿梨形体减小的引力使共转线本身移动"——不是：</strong>共转线由质量和自转决定。靠近的是梨形体的顶端——向共转线靠近。当质量升入梨形体时，自转甚至会略微减慢（见条目<a href="enc_offset_zh.html">B-1.19</a>）。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>较晚诞生的卫星离行星更近——距离的顺序就是诞生的顺序。要与今天的卫星比较，还必须计算它们此后的迁移（见条目<a href="enc_moonlaw_en.html">B-6.01</a>）。</li>
+<li>较早变干的行星——金星，也许还有火星——没有留下大卫星，因为在隆起到达共转线之前窗口就关闭了。</li>
+<li>在计算诞生时的自转速率时，必须使用当时的半径和转动惯量因子，而不是今天的（论文11）。</li>
+<li><strong>检验：</strong>一颗年轻行星的单一质量剖面——核、地幔和一个轻的外层——由它一并计算转动惯量、自转、共转线和梨形体的顶端。相遇应当发生在隆起仍在接收物质的时候。</li>
+<li><strong>悬而未决：</strong>需要多少水和多少挥发物来使外层膨大，以及多快。</li>
+<li><strong>悬而未决：</strong>与铁沉入核相比，一个已存在的核的冷却对自转改变多少，以及核如何把这一变化传递给它上方的各层。</li>
+<li><strong>分异必须抵消的部分：</strong>在质量不变时，从5.5小时到5.77小时会使共转线外移约514千米。分异抵消了一部分减慢，梨形体向外的生长弥补了其余部分。</li>
+<li><strong>大气不是被抬升的物质：</strong>大气的膨胀并不意味着月球的物质被抬升到同样的半径；必须把挥发物或蒸汽的层与被抬升的硅酸盐质量区分开，并估计各自的质量。</li>
+<li><strong>随时间变化的核：</strong>主要金属核的形成很早（根据铪–钨时钟，为几千万年）。持续数亿年的是一个已经存在的核的演化——冷却、混合以及与地幔的交换——而不是它的形成。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_shrinkswell_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">11 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_corotation_zh.html">B-2.02 · 共转线</a> · <a href="enc_inertia_zh.html">B-1.15 · 转动惯量</a> · <a href="enc_sorting_zh.html">B-1.10 · 分异</a> · <a href="enc_thermexp_zh.html">B-1.18 · 母体的热膨胀</a> · B-1.11 · 年轻地球的自转速率 · <a href="enc_moonlaw_en.html">B-6.01 · 卫星定律</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper11_zh.html">论文11 · 卫星的诞生</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Wang, H. S., Lineweaver, C. H., &amp; Ireland, T. R. (2018). The elemental abundances (with uncertainties) of the most Earth-like planet. Icarus, 299, 460–474. <a href="https://doi.org/10.1016/j.icarus.2017.08.024" rel="noopener">doi.org/10.1016/j.icarus.2017.08.024</a></li><li>Helled, R., &amp; Stevenson, D. J. (2024). The fuzzy cores of Jupiter and Saturn. AGU Advances, 5, e2024AV001171. <a href="https://doi.org/10.1029/2024AV001171" rel="noopener">doi.org/10.1029/2024AV001171</a></li><li>Constantinou, T., Shorttle, O., &amp; Rimmer, P. B. (2024). A dry Venusian interior constrained by atmospheric chemistry. Nature Astronomy. <a href="https://doi.org/10.1038/s41550-024-02414-5" rel="noopener">doi.org/10.1038/s41550-024-02414-5</a></li><li>Lock, S. J., &amp; Stewart, S. T. (2017). The structure of terrestrial bodies: Impact heating, corotation limits, and synestias. Journal of Geophysical Research: Planets, 122(5), 950–982. <a href="https://doi.org/10.1002/2016JE005239" rel="noopener">doi.org/10.1002/2016JE005239</a></li><li>Hamano, K., Abe, Y., &amp; Genda, H. (2013). Emergence of two types of terrestrial planet on solidification of magma ocean. Nature, 497, 607–610. <a href="https://doi.org/10.1038/nature12163" rel="noopener">doi.org/10.1038/nature12163</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
