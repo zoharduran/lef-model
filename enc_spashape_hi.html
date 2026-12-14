@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPA की आकृति और गहराई — LEF मॉडल विश्वकोश</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-hi.html"],.top .in>a[href="index-hi.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-hi.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-hi.html"]::before,.top .in>a[href="index-hi.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-hi.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-hi.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-hi.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-hi.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF मॉडल विश्वकोश की प्रविष्टि C-1.4.16: SPA चंद्रमा का सबसे नीचा क्षेत्र है। यह गणना करने के बाद भी कि पतली पर्पटी को कितना नीचे बैठना चाहिए, केंद्र पर 1.1–1.8 km अतिरिक्त गहराई बचती है, किनारे की ओर घटती हुई — जैसे एक ढहा गुंबद।" name="description"/>
+<link href="https://lef-model.com/enc_spashape_hi.html" rel="canonical"/><link href="https://lef-model.com/enc_spashape_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spashape_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spashape_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spashape_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spashape_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="x-default" rel="alternate"/><meta content="ce138591aec523d2" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="hi">body{font-family:"Noto Sans Devanagari",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif Devanagari","Noto Sans Devanagari","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-hi.html">LEF मॉडल</a><span><a href="encyclopedia-hi.html">विश्वकोश</a> · <a href="encyclopedia-toc-hi.html">विषय-सूची</a> · <span dir="ltr">C-1.4.16</span> · <a href="LEF_enc_spashape_HI.pdf">PDF</a> · <a href="enc_spashape_he.html" hreflang="he">עברית</a> · <a href="enc_spashape_en.html" hreflang="en">English</a> · <a href="enc_spashape_es.html" hreflang="es">Español</a> · <a href="enc_spashape_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF विश्वकोश · रहस्यों का वृक्ष · चंद्रमा · SPA द्रोणी</p>
+<h1>SPA की आकृति और गहराई: पर्पटी द्वारा समझाई गई से अधिक गहरी</h1>
+<p>प्रविष्टि · C-1.4.16 · शोधपत्र 8 पर आधारित</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">पदानुक्रम में स्थान</span><p style="margin:0">LEF मॉडल → रहस्यों का वृक्ष → 1. चंद्रमा → 1.4 SPA द्रोणी → SPA की आकृति और गहराई · कहानी में: <a href="enc_story_hi.html#c9">A-09</a></p></div>
+</section>
+<section><span class="lab">01 · यह क्या है</span><h2>यह क्या है</h2>
+<p>SPA द्रोणी चंद्रमा के दूरस्थ पक्ष पर एक विशाल अवनमन है, और इसके भीतर चंद्रमा की सबसे नीची सतहें हैं। इसकी गहराई समझने के लिए, दो बातें अलग करनी होंगी: जहाँ पर्पटी पतली है वहाँ अपेक्षित निम्न स्तर, और पर्पटी का योगदान गणित होने के बाद बची अतिरिक्त गहराई। शोधपत्र 8 कार्य-तालिका में, केंद्र पर <bdi dir="ltr">1.1–1.8</bdi> km का अवशिष्ट बचता है, और यह सामान्यतः किनारे की ओर घटता है, <bdi dir="ltr">0.2–0.3</bdi> km तक।</p>
+<p>LEF मॉडल इस संरचना की व्याख्या पार्थिव पिंड के साथ छिद्रों और संपर्क-बिंदु के सामने प्रतिध्रुवीय तापन के परिणाम के रूप में करता है। तापन नीचे से आया, मैंटल-पदार्थ उठाया, एक चौड़ा गुंबद बनाया और पर्पटी को बगल की ओर चलने दिया। तापन के क्षय ने संकुचन और अवतलन की ओर ले गया। बचा अवनमन, मॉडल के अनुसार, पदार्थ के वितरण और रिक्तियों के आयतन में स्थायी परिवर्तनों को भी दर्शाता है।</p>
+<p>प्रविष्टि का केंद्रीय प्रश्न यह है कि एक नीची सतह, एक पतली पर्पटी, केंद्र के नीचे अपेक्षाकृत ऊँचा पर्पटी-आधार, और अकेले पर्पटी-मॉडल द्वारा न समझाई अवशिष्ट गहराई साथ कैसे उत्पन्न होते हैं। इसमें आकृति का प्रश्न जुड़ता है: द्रोणी कुछ दिशाओं में चौड़ी क्यों है और दक्षिण की ओर संकरी होती है।</p>
+<p>पढ़ने के लिए आवश्यक पद</p>
+<p>समस्थैतिक संतुलन: एक सरल स्थानीय मॉडल में, हल्की पर्पटी अपने से सघन मैंटल के ऊपर टिकी रहती है। पर्पटी-मोटाई में परिवर्तन सतह-स्तर बदलता है। पतली पर्पटी, अन्य मान्यताओं के साथ, एक निचले स्तर की अनुमति देती है।</p>
+<p>अवशिष्ट गहराई: प्रेक्षित ऊँचाई और पर्पटी-मोटाई तथा पदार्थ-घनत्वों पर आधारित गणना में प्राप्त ऊँचाई के बीच अंतर। एक ऋणात्मक अवशिष्ट का अर्थ है कि सतह इस गणना में अपेक्षित से नीची है।</p>
+<p>सरंध्रता: पदार्थ के कुल आयतन के भीतर रिक्ति-आयतन का अंश। एक सरंध्रता-प्रतिशत आयतन का वर्णन करता है; यह अलग-अलग रिक्तियों की गिनती नहीं।</p>
+<p>गुंबद: मॉडल में, गर्म पदार्थ और उसके ऊपर की परतों का एक चौड़ा उठान। अतीत से पुनर्निर्मित गुंबद, सतह पर उच्चावच, और गहराई पर पर्पटी-आधार की संरचना के बीच भेद करना होगा।</p>
+<p>मापन-वलय: एक संदर्भ-बिंदु के चारों ओर क्षेत्र, औसत गणित करने के लिए प्रयुक्त। ये मानचित्र पर नमूना-क्षेत्र हैं; द्रोणी के पर्वत-वलय अलग भूभाग-विशेषताएँ हैं।</p>
+<p>गहराई शब्द के भी यहाँ तीन अर्थ हैं: एक संदर्भ-सतह के सापेक्ष तल की ऊँचाई; तल और द्रोणी-किनारे के बीच ऊँचाई-अंतर; और द्रोणी के भीतर एक विशेष क्रेटर की गहराई। हर एक का अपना मापन और प्रश्न है।</p>
+<p>क्रेटरों की चर्चा C-1.4.01 और C-1.4.14 में विस्तृत है; पर्वत-वलयों की C-1.4.03 में; गहरे द्रव्यमान की C-1.4.04 में; रिक्तियों की C-1.4.10 में; और लुप्त पर्पटी की C-1.4.11 में। यहाँ वे द्रोणी की आकृति और गहराई समझने का काम करते हैं।</p>
+</section>
+<section><span class="lab">02 · क्या मापा गया है</span><h2>क्या मापा गया है</h2>
+<p>द्रोणी की आकृति और मापन-क्षेत्र</p>
+<p>2009 के एक अध्ययन ने लगभग 2,400 × 2,050 km की एक दीर्घवृत्तीय आकृति का वर्णन किया, 53°S, 191°E पर केंद्रित। वर्णन एक व्यापक पैमाने पर स्थलाकृतिक और संरचना-प्रतिरूपों के समंजन पर आधारित है।</p>
+<p>प्रविष्टि में कार्य-वृत्त की त्रिज्या 39.6° है, लगभग अर्ध-दीर्घ अक्ष; अर्ध-लघु अक्ष लगभग 34° है। इसलिए एक दिया वृत्तीय वलय एक दिशा में किनारे के निकट और दूसरी में उससे दूर है। शृंखला की कुछ गणनाओं में मान 39.57° रखा गया। हर तालिका में संख्याएँ उसकी मूल गणना-परिभाषा के अनुसार दी गई हैं।</p>
+<p>एक त्रिज्यीय प्रोफ़ाइल के लिए, वृत्तीय वलय एक उपयोगी उपकरण हैं। दक्षिण की ओर संकरेपन के परीक्षण के लिए, मानचित्र से चुनी वास्तविक रूपरेखा चाहिए। स्थलाकृतिक सीमा, गुरुत्व-सीमा और पर्वत-वलयों के अवशेष अलग चिह्नन माँगते हैं।</p>
+<p>द्रोणी की गहराई कैसे मापी गई</p>
+<p>पहले चरण में, पूरे क्षेत्र पर ऊँचाइयाँ जाँची गईं। बाद में स्पष्ट हुआ कि द्रोणी को आकार मिलने के बाद बने बड़े, गहरे क्रेटर प्रोफ़ाइल में अपनी गहराइयाँ लाते हैं। इसलिए क्षेत्रीय अवनमन का मापन क्रेटरों के बीच मैदानों पर, बाद के क्रेटरों के तलों के बिना, परिभाषित हुआ। इस प्रकार वह स्तर जाँचा जाता है जिस पर वे बैठे हैं।</p>
+<p>यह चयन मापन के उद्देश्य से जुड़ा है। पूर्ण स्थलाकृतिक मानचित्र आज की सतह का वर्णन करता है; मास्क की गई प्रोफ़ाइल द्रोणी की व्यापक संरचना का वर्णन करने के लिए है। परिणाम पुनः उत्पन्न करने के लिए मास्क, व्यास-सीमाओं और बचे क्षेत्रफलों का विवरण चाहिए। ऊँचाई-मापन से क्रेटर हटाना उन्हें क्रेटर-गिनती से भी हटाने का निर्देश नहीं।</p>
+<p>एक अकेले क्रेटर में एक आगे का पृथक्करण चाहिए: तल-स्तर, क्रेटर के बाहर के क्षेत्र के ऊपर प्राचीर-शिखा की ऊँचाई, और शिखा तथा तल के बीच ऊँचाई-अंतर। क्रेटर के भीतर केंद्रीय शिखर भी अलग से मापा जाता है। यदि भराव तल उठाता है, उसके और प्राचीर के बीच ऊँचाई-अंतर घटता है भले ही स्वयं प्राचीर-शिखा उसी स्तर पर रहे। यदि प्राचीर अपरदित होती है, वही अंतर एक भिन्न परिवर्तन से घट सकता है। इसलिए एक अकेला गहराई-माप स्वयं यह नहीं पहचानता कि क्या बदला।</p>
+<p>ये कार्य-दस्तावेज़ में दी गहराई-परिभाषाएँ हैं:</p>
+<div class="tw"><table class="lab"><tr><th>राशि</th><th>दिया गया मान</th><th>किसकी तुलना होती है</th></tr><tr><td>तल बनाम माध्य किनारा</td><td>लगभग 6 km</td><td>0°–10° परास में तल बनाम माध्य किनारा-ऊँचाई; शोधपत्र 8 में LOLA प्रसंस्करण</td></tr><tr><td>तल बनाम ऊँची कटकें</td><td>लगभग 9 km</td><td>तल बनाम कटक-ऊँचाइयों का शीर्ष 5%; शोधपत्र 8 में LOLA प्रसंस्करण</td></tr><tr><td>द्रोणी के उत्तर में स्तर-अंतर</td><td>8.5 km</td><td>2018 क्षेत्रीय अध्ययन में तल और किनारे के सबसे सामान्य स्तरों के बीच अंतर</td></tr><tr><td>Clementine आँकड़ों से ऐतिहासिक अनुमान</td><td>लगभग 12 km और अधिक</td><td>प्राचीर-शिखा और तल के बीच ऊँचाई-अंतर की प्रारंभिक परिभाषाएँ</td></tr><tr><td>संदर्भ-ऊँचाई के सापेक्ष तल-स्तर</td><td>उससे लगभग 4.8 km नीचे</td><td>शोधपत्र 8 में दिया तल-स्तर; संदर्भ-सतह आँकड़े के साथ प्रकट होनी चाहिए</td></tr></table></div>
+<p>मान 8.5 km अध्ययन किए उत्तरी क्षेत्र में सबसे सामान्य स्तरों को संदर्भित करता है। लगभग 12 km का ऐतिहासिक वर्णन प्राचीर-शिखा और तल को संदर्भित करता है। ये भिन्न माप हैं, इसलिए इन्हें आपस में नहीं बदलना या एक अकेली संख्या में औसत नहीं करना चाहिए। इस प्रविष्टि में मुख्य कार्य-माप माध्य किनारे के विरुद्ध अंतर है, जो अलग-अलग शिखरों के प्रति कम संवेदनशील है।</p>
+<p>सतह के नीचे संरचना के बारे में क्या ज्ञात है</p>
+<p>LOLA ऊँचाई-मापन देता है। GRAIL गुरुत्व-मापन देता है। पर्पटी-मोटाई, उसका घनत्व और गहराई पर सरंध्रता संरचना, घनत्व और बनावट की मान्यताओं के साथ मापनों की गणनात्मक व्याख्या से प्राप्त होते हैं। अवशिष्ट गहराई एक आगे की गणना है, जो स्थलाकृति को पर्पटी-मॉडल से जोड़ती है।</p>
+<p>कार्य-दस्तावेज़ एक अनुप्रस्थ-काट देता है जिसमें पर्पटी का आधार केंद्र पर लगभग 18 km, मध्यवर्ती क्षेत्र में लगभग 28 km, और किनारे पर लगभग 43 km पर है। अनुप्रस्थ-काट किनारे के बाहर 45 km, और 2,550 तथा 3,220 kg/m³ के घनत्व मानकर बनी। ये 7.12.2026 दिनांकित गणना से पुनर्निर्माण-मान हैं। आधार-गहराइयों के लिए संदर्भ-तल पत्र में स्पष्ट नहीं, इसलिए मान अनुप्रस्थ-काट के वर्णन के रूप में रखे गए हैं और यहाँ पर्पटी-मोटाई के स्वतंत्र मापन के रूप में प्रस्तुत नहीं।</p>
+<p>एक महत्वपूर्ण ज्यामितीय भेद यह है कि एक नीची सतह और एक अपेक्षाकृत ऊँचा पर्पटी-आधार सह-अस्तित्व में हो सकते हैं: उनके बीच दूरी छोटी है, इसलिए पर्पटी पतली है। इस अवस्था तक ले जाने वाला इतिहास एक आगे का प्रश्न है।</p>
+<p>सतह पर और गहराई पर सरंध्रता</p>
+<p>शोधपत्र 8, §B6, में दिए प्रसंस्करण में, जाँचे क्षेत्रों में सतह पर सरंध्रता लगभग 19%–20% है। 10 km की गहराई पर निम्न परिणाम दिए गए:</p>
+<div class="tw"><table class="lab"><tr><th>क्षेत्र</th><th>रैखिक मॉडल</th><th>घातीय मॉडल</th></tr><tr><td>द्रोणी का केंद्र</td><td>4.4%</td><td>2.9%</td></tr><tr><td>10°–20°</td><td>3.2%</td><td>3.1%</td></tr><tr><td>20°–30°</td><td>5.1%</td><td>3.6%</td></tr><tr><td>30°–40°</td><td>6.2%</td><td>4.2%</td></tr><tr><td>किनारे के बाहर</td><td>8.8%</td><td>7.1%</td></tr><tr><td>दूरस्थ-पक्ष उच्चभूमियाँ</td><td>7.9%</td><td>दिया नहीं गया</td></tr></table></div>
+<p>रैखिक तालिका में न्यूनतम 10°–20° वलय में है, और केंद्र उससे ऊँचा है। घातीय तालिका में केंद्र इस वलय से थोड़ा नीचा है। और बाहर, दोनों पुनर्निर्माण एक वृद्धि दिखाते हैं। इसलिए क्षेत्रीय प्रवृत्ति और पुनर्निर्माणों के बीच अंतर दोनों रखने होंगे। एक गुरुत्व-मानचित्र स्वयं रिक्तियों की छवि नहीं; रिक्तियों के योगदान को पदार्थ-संरचना के योगदान से अलग करना गणना का भाग है।</p>
+<p>द्रव्यमान-आधिक्य और वाष्पशील-हानि का साक्ष्य</p>
+<p>2019 के एक अध्ययन ने SPA के नीचे मैंटल में कम से कम 2.18 × 10¹⁸ kg का द्रव्यमान-आधिक्य अनुमानित किया। गहराई पर सटीक वितरण अच्छी तरह ज्ञात नहीं; अध्ययन सैकड़ों किलोमीटर की गहराइयों तक, संभवतः 300 km से परे, विस्तार को पसंद करता है।</p>
+<p>Chang’e-6 नमूनों में, पोटैशियम के भारी समस्थानिकों में एक समृद्धि मापी गई। 2026 में प्रकाशित एक अध्ययन में इसकी व्याख्या एक मैंटल-स्रोत के साक्ष्य के रूप में हुई जो वाष्पन द्वारा पोटैशियम-हानि से गुज़रा। नमूनों में मापन स्वयं यह तय नहीं करता कि पूरी द्रोणी में या किस कुल आयतन से कितना पदार्थ खोया।</p>
+<p>आंतरिक आँकड़ों की स्थिति: शोधपत्र 8 तालिकाएँ, अनुप्रस्थ-काट अनुमान और अवशिष्ट मान यहाँ जैसे पत्र और 7.12.2026 की चर्चा में दिए गए वैसे दिए गए हैं। उन्हें संख्यात्मक परिवर्तन के बिना रखा गया। प्रविष्टि का पुनर्लेखन उनकी पुनर्गणना नहीं।</p>
+<p>अभिलेखागार में रखा एक विधि-परीक्षण: तल को केंद्रीय शिखर से अलग करना</p>
+<p>पूरक में 10.10.2026 की एक पहले की गणना-रिपोर्ट शामिल है जो 1,457 क्रेटरों के एक पुनः मापन पर है, दो तल-परिभाषाओं के साथ और नमूना या मास्क बदले बिना। रिपोर्ट 270°E/90°E क्षेत्रों की तुलना से संबंधित है, और SPA में अवशिष्ट गहराई का परीक्षण नहीं। इसे यहाँ मापन-विधि के सबक के कारण दिया गया है: केंद्रीय उच्चावच एक क्रेटर को आरोपित तल-स्तर बदल सकता है।</p>
+<p>रिपोर्ट के अनुसार, केंद्रीय उच्चावच हटाने ने <bdi dir="ltr">30–100</bdi> km के क्रेटरों में गहराई-अंतराल का एक भाग घटाया। सुधार के बाद, गहराई-अनुपात के सभी विश्वास-अंतरालों में 1 शामिल था, दोनों मास्कों और दोनों तल-परिभाषाओं में। दिया उदाहरण मास्क B है, 0.4R तक भीतरी तल के लिए, शिखर हटाने के बाद:</p>
+<div class="tw"><table class="lab"><tr><th>व्यास, km</th><th>पहले गहराई-अनुपात</th><th>बाद गहराई-अनुपात</th><th>बाद 95% विश्वास-अंतराल</th></tr><tr><td><bdi dir="ltr">20–30</bdi></td><td>0.974</td><td>0.933</td><td><bdi dir="ltr">0.790–1.133</bdi></td></tr><tr><td><bdi dir="ltr">30–50</bdi></td><td>0.795</td><td>0.906</td><td><bdi dir="ltr">0.740–1.036</bdi></td></tr><tr><td><bdi dir="ltr">50–100</bdi></td><td>0.789</td><td>0.839</td><td><bdi dir="ltr">0.646–1.070</bdi></td></tr></table></div>
+<p>उसी रिपोर्ट में, प्राचीर-ऊँचाई और तल-स्तर अलग किए गए, और प्राचीर-संरक्षण द्वारा एक विभाजन किया गया जो गहराई का उपयोग नहीं करता। बताया गया कि कोड, तालिकाएँ और मानचित्रों तथा अनुप्रस्थ-काटों के साथ आठ उदाहरण शामिल थे। 425 मामलों को शिखर-सीमाओं की अनिश्चित पहचान वाले के रूप में चिह्नित किया गया, और उनके बिना एक परिणाम भी जाँचा गया। रिपोर्ट ने स्वचालित पहचान को हस्त भूवैज्ञानिक सत्यापन के रूप में प्रस्तुत नहीं किया।</p>
+<p class="chk">अर्थ यह है कि इस परीक्षण में सुधार के बाद 1 के अनुपात से कोई अंतर स्थापित नहीं हुआ; यह समानता का प्रमाण नहीं। आँकड़े एक दी गई अभिलेखीय रिपोर्ट के रूप में दिए गए हैं, प्रविष्टि के संपादन में किए पुनरुत्पादन के रूप में नहीं। विधिगत सिद्धांत रखा जाता है: तल, प्राचीर और केंद्रीय शिखर अलग माप माँगते हैं।</p>
+</section>
+<section class="slbox"><span class="lab">03 · अन्य व्याख्याएँ</span><div class="sci"><h2>अन्य व्याख्याएँ</h2>
+<p>SPA की स्वीकृत व्याख्या एक बड़ी टक्कर द्वारा बनना है। इसकी अंतिम आकृति उत्खनन, पदार्थ की गति, आरंभिक संरचना के भागों का ढहना, पिघलना, ठंडा होना और बाद के यांत्रिक विकास को दर्शाती है। इसलिए वर्तमान गहराई आरंभिक उत्खनन-गुहा की गहराई का सीधा मापन नहीं।</p>
+<p>केंद्रीय अवनमन के लिए एक मात्रात्मक व्याख्या 2019 में प्रकाशित हुई: मैंटल में द्रव्यमान-आधिक्य का भार, और उससे उत्पन्न प्रतिबल, तल के नीचे होने को समझा सकते हैं। द्रव्यमान-आधिक्य के लिए दो स्रोत प्रस्तावित हुए: टक्करकर्ता से धात्विक पदार्थ, या मैग्मा-सागर क्रिस्टलन के देर के चरणों से बचे सघन ऑक्साइड। यह गणना गहरी संरचना और सतह के आलंब पर आधारित है।</p>
+<p>द्रोणी की आकृति के संबंध में भी भिन्न निष्कर्ष हैं। 2025 के एक अध्ययन ने गुरुत्व और स्थलाकृति में दक्षिण की ओर संकरापन पाया, और उसकी व्याख्या उत्तर से दक्षिण की ओर चलती एक तिरछी टक्कर के परिणाम के रूप में की।</p>
+<p>एक अन्य अध्ययन, द्रोणी के वलयों के 201 संभावित अवशेषों पर आधारित, ने लगभग वृत्तीय वलयों का पुनर्निर्माण किया, 1.06 से अधिक न होने वाले अक्ष-अनुपात के साथ, और एक अधिक तीखे कोण पर टक्कर अनुमानित की। परिणाम एक ऊर्ध्वाधर टक्कर नहीं माँगता। इस अध्ययन ने मुख्यतः कटकों के अवशेष जाँचे; संकरापन-अध्ययन ने गुरुत्व और स्थलाकृति में व्यापक रूपरेखाएँ जाँचीं। मापी विशेषताओं के बीच अंतर असहमति का भाग है।</p>
+<p>पोटैशियम-हानि के समस्थानिक साक्ष्य की व्याख्या भी, उसे प्रकाशित करने वाले अध्ययन में, टक्कर से उत्पन्न तापन के ढाँचे में होती है। मापे रासायनिक चिह्न और उसे समझाने के लिए चुनी क्रियाविधि के बीच भेद करना होगा।</p>
+<p>भराव, तल-उठान और प्राचीर-परिवर्तन</p>
+<p>आंशिक रूप से दबे क्रेटरों के अध्ययनों में, लावा-प्रवाह निचले क्षेत्रों को ढकते हैं जबकि प्राचीर-शिखा का एक भाग अनावृत रह सकता है। भराव के मापन में बाढ़ से पहले हुए अपरदन और प्राचीर-परिवर्तन का भी हिसाब रखना होगा।</p>
+<p>एक संरक्षित प्राचीर के साथ एक उथला तल उसके नीचे मैग्मा-अंतर्वेधन के बाद तल के उठान से भी बन सकता है। तल-विदीर्ण क्रेटरों के एक अध्ययन ने इस संभावना की, और तापन के बाद श्यान शिथिलन की भी, अलग से जाँच की। इसलिए अकेली तीखी प्राचीर लावा-भराव का एक अकेला परीक्षण नहीं, और तापीय परिवर्तन हर स्थिति में वही प्राचीर-प्रतिक्रिया नहीं माँगता।</p>
+<p>मिश्रण और टक्करकर्ता-पदार्थ का चिह्न</p>
+<p>एक बड़ी टक्कर पिघल के सभी भागों में और द्रोणी की सभी गहराइयों पर एकसमान संरचना नहीं माँगती। चंद्र टक्कर-पिघल के एक अध्ययन ने उसमें संरक्षित खनिजविज्ञानी संरचना में अंतर दर्ज किए।</p>
+<p>Chang’e-6 नमूनों से नोराइट खंडों के एक अध्ययन ने <bdi dir="ltr">8.5–22.9</bdi> के Ni/Co अनुपातों के साथ लौह–निकेल धातु बताई, जिसकी व्याख्या टक्करकर्ता-पदार्थ से एक योगदान के साक्ष्य के रूप में हुई। यह तत्व-संरचना और नमूना-बनावट में एक निष्कर्ष है; इसे विदेशी समस्थानिकों का मापन नहीं कहना चाहिए। किसी अन्य नमूने में किसी विशेष संकेत का अभाव परखे घटक, मापन की संवेदनशीलता और नमूनों की प्रतिनिधिकता की जाँच माँगता है।</p></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF व्याख्या</span><div class="lefm"><h2>LEF व्याख्या</h2>
+<p>गहराई से प्रतिध्रुवीय तापन</p>
+<p>SPA, मॉडल के अनुसार, छिद्रों और संपर्क-बिंदु के सामने प्रतिध्रुवीय तापन का उत्पाद है। उस चरण पर जब चंद्र-पिंड पार्थिव पिंड से जुड़ा था, तापन-पथ पार्थिव पिंड के भीतर से, जुड़ाव-क्षेत्र और चंद्र-पिंड के भीतरी भाग से होकर, दूरस्थ पक्ष पर सतह के नीचे तक चलता था। विकसित होते पिंड के शीर्ष ने लंबा तापन पाया। "भट्ठी" पद मॉडल में उस क्षेत्र के वर्णन के लिए प्रयुक्त है जिसमें तापन संकेंद्रित था।</p>
+<p>वर्तमान स्थिति यह है कि क्षेत्र प्रारंभिक चरणों में पहले से सक्रिय था, जब पिंड की आकृति आज के चंद्रमा की आकृति से भिन्न थी। प्रारंभिक प्रतिरूप पिंड के विकास और उसके चपटेपन में परिवर्तन के साथ बदला। इसलिए आज मापी स्थितियों और जुड़ाव-चरण के लिए पुनर्निर्मित स्थितियों के बीच भेद करने की आवश्यकता।</p>
+<p class="chk">तापन की दिशा ऊर्ध्वाधर प्रश्न भी तय करती है: नीचे से तापन कितना ऊँचा पहुँचा? गर्म क्षेत्र का तल, उसका शीर्ष और उसके ऊपर का पदार्थ वर्णित करना होगा। ऊष्मा-स्थानांतरण का पथ और पदार्थ का स्रोत C-1.4.18 में विस्तार से चर्चित है; यहाँ SPA क्षेत्र में ज्यामितीय परिणाम जाँचा जाता है।</p>
+<p>मैंटल उठता है और पर्पटी बगल की ओर चलती है</p>
+<p>तापन ने मैंटल-पदार्थ उठाया और एक चौड़ा गुंबद बनाया। क्रियाविधि के वर्णन में नीचे से उठते पदार्थ का दबाव और तापन के कारण प्रसार शामिल है। उसके ऊपर की पर्पटी अधिक गर्म और अधिक आसानी से विकृत हुई। यह उठे क्षेत्र से बगलों की ओर चली, और केंद्र पर पतली पर्पटी बची।</p>
+<p>यहाँ दो गतियाँ हैं: पिंड के भीतर से पदार्थ की ऊपर की ओर गति, और उसके ऊपर पर्पटी-पदार्थ की बगल की ओर गति। मॉडल स्वयं पतलेपन को बनाने में तापन को एक भूमिका देता है। परिणाम केवल सतह-ऊँचाई में परिवर्तन नहीं; यह क्षेत्र के केंद्र और उसके परिवेश के बीच पदार्थ के वितरण में भी परिवर्तन है।</p>
+<p>पर्पटी–मैंटल सीमा मॉडल में इस पुनर्निर्माण के परीक्षण का काम करती है। वर्णित अनुप्रस्थ-काट में, पर्पटी का आधार केंद्र पर सतह के निकटतर है। मॉडल संरचना की व्याख्या उठान और पर्पटी की गति के ढाँचे में करता है। यह स्थापित करने के लिए कि अतीत में उठान हुआ, तापन से पहले की अवस्था और उससे पदार्थ की गति का पुनर्निर्माण भी चाहिए।</p>
+<p>मोटी भूमि और पतली भूमि भिन्न प्रतिक्रिया देती हैं</p>
+<p>मॉडल की एक अंतर्दृष्टि यह है कि SPA का मोटा पक्ष वलय के बाहर भी मोटा बना रहता है, और पतला पक्ष उससे परे पतला बना रहता है। इसलिए द्रोणी का वर्णन उसके चारों ओर की क्षेत्रीय संरचना के भीतर करना होगा। दृश्य किनारा आवश्यक रूप से एक ऐसी सीमा नहीं जिस पर पदार्थ के गुण एक साथ बदलते हैं।</p>
+<p>वर्तमान व्याख्या के अनुसार, उत्तर-पूर्व में तापन ने मोटी पर्पटी का सामना किया, दूरस्थ पक्ष की संरचना से जुड़ी। यह भाग तापन से प्रभावित हुआ, पर मोटी परत ने बाहरी अभिलेख के बेहतर संरक्षण की अनुमति दी। दक्षिण-दक्षिण-पश्चिम में पतली पर्पटी एक चौड़े क्षेत्र पर प्रभावित हुई। प्रभावित क्षेत्र इस दिशा में फैला, इसलिए रूपरेखा का केंद्र तापन-केंद्र से अधिक दक्षिण में है।</p>
+<p>यही भीतरी और बाहरी वलयों की तीखापन में अंतरों के लिए दी गई व्याख्या भी है: दोनों एक अ-एकसमान आधार के भीतर बने। पतले और मोटे आधार पर तापन का प्रभाव भिन्न है, और इसलिए ऊष्मा-स्रोत को स्थानीय रूप से खिसकाए बिना भी एक असममित प्रतिक्रिया प्राप्त होती है।</p>
+<p>शोधपत्र 8, §B3, से उद्धृत प्रसंस्करण में, पतला क्षेत्र उत्तर-पूर्व की ओर विशेष रूप से छोटा, 24°, और दक्षिण की ओर सबसे लंबा, 37°, है; इसका केंद्र ज्यामितीय केंद्र से लगभग 105 km दक्षिण-दक्षिण-पश्चिम में है। ये दिए विशेष प्रसंस्करण के परिणाम हैं। पर्पटी-मॉडल पर उनकी निर्भरता की मात्रा मात्रात्मक परीक्षण में दिखानी होगी।</p>
+<p>इसलिए मॉडल दो घटक रखता है: पदार्थ-मोटाई में एक क्षेत्रीय अंतर, और तापन द्वारा बना अतिरिक्त पतलापन। आरंभिक मोटाई को जुड़े पतलेपन से अलग करना एक पूर्ण पुनर्निर्माण की आवश्यकता है।</p>
+<p>अभिलेखागार ने यह भी प्रस्तावित किया कि आकृति-परिवर्तन के दौरान खिंचे एक क्षेत्र ने अपनी कुछ मोटाई खोई, और कि लौटते पदार्थ की परतों ने बाद में मोटाई जोड़ी। इसलिए वर्तमान पर्पटी-मोटाई कई प्रक्रियाओं का एक संभावित परिणाम है। मॉडल से कालक्रम रखते हुए परिवर्तन को उनके बीच बाँटना अपेक्षित है।</p>
+<p>कौन-सा केंद्र अभिप्रेत है</p>
+<p>"केंद्र" शब्द की यहाँ कई परिभाषाएँ हैं, हर एक का भिन्न अर्थ:</p>
+<div class="tw"><table class="lab"><tr><th>बिंदु</th><th>स्थान या परिभाषा</th><th>चर्चा में इसकी भूमिका</th></tr><tr><td>A — ज्यामितीय केंद्र</td><td>53°S, 191°E</td><td>द्रोणी-वर्णन और ज्यामितीय वलयों का कार्य-केंद्र</td></tr><tr><td>B — क्रेटर-घनत्व का न्यूनतम</td><td>45.4°S, 197.9°E</td><td>मॉडल की नवीनतम चर्चा में अपनाया तापन-केंद्र</td></tr><tr><td>पहले की गणनाओं में गुंबद-केंद्र</td><td>51.4°S, 196.8°E</td><td>कुछ शोधपत्र 8 प्रसंस्करण में प्रयुक्त एक केंद्र</td></tr><tr><td>G — पतली-पर्पटी क्षेत्र का केंद्र</td><td>A से लगभग 105 km दक्षिण-दक्षिण-पश्चिम</td><td>उद्धृत प्रसंस्करण में पतली पर्पटी के वितरण का वर्णन करता है</td></tr></table></div>
+<p>B A से लगभग 270 km उत्तर-उत्तर-पूर्व में है। मॉडल में यह उस स्थान को दर्शाता है जहाँ तापन सबसे प्रबल था; G उस स्थान को दर्शाता है जहाँ पर्पटी ने सबसे बड़े पतलेपन के साथ प्रतिक्रिया दी। अंतर तापन-तीव्रता और पदार्थ की स्थानीय स्थितियों के संयोजन से समझाया जाता है।</p>
+<p>ज्यामितीय केंद्र मापन के लिए एक उपयोगी संदर्भ-बिंदु बना रहता है, पर मॉडल में इसे स्वतः ऊष्मा-स्रोत से नहीं पहचानना चाहिए। अवशिष्ट तालिका और सरंध्रता तालिका भी उनकी गणना में प्रयुक्त केंद्र के अनुसार पढ़नी होंगी। केंद्र B पर जाने के लिए उसके चारों ओर गणना चाहिए। B की पहचान और उस पर बाद के क्रेटरों के प्रभाव का विवरण C-1.4.01 और C-1.4.14 में है।</p>
+<p>क्या सिकुड़ा और क्या धँसा रहा</p>
+<p>मॉडल में बदलने वाला पिंड गहराई पर गर्म पदार्थ का एक स्तंभ है, उसके ऊपर की परतों के साथ। तापन-चरण में यह फैला और उठा। क्षय-चरण में यह ठंडा हुआ, इसका आयतन घटा और इसके ऊपर की सतह धँसी। संकुचन उस क्षेत्र में सबसे बड़ा था जिसने सबसे प्रबल और सबसे लंबा तापन पाया।</p>
+<p>प्रारंभिक अवस्था के सापेक्ष एक स्थायी अवनमन समझाने के लिए, मॉडल में तीन परिवर्तन शामिल हैं जो तापमान गिरने पर उलटते नहीं:</p>
+<p>बगल की ओर चली पर्पटी। केंद्र छोड़ने वाला पर्पटी-पदार्थ ठंडा होने के साथ उसमें नहीं लौटा। मोटाई का वितरण बदला।</p>
+<p>निकले वाष्पशील। तापन ने स्तंभ में पदार्थ की सूची बदली। इसे अवतलन में अनुवादित करने के लिए, निकले पदार्थ की मात्रा, उसका निकास-पथ और बचे पदार्थ की प्रतिक्रिया चाहिए।</p>
+<p>बंद हुई रिक्तियाँ। रिक्ति-आयतन घटने के साथ पदार्थ का स्थूल घनत्व बढ़ा। ठंडा होने के बाद बनी रही बंदी एक संरचनात्मक परिवर्तन छोड़ती है।</p>
+<p>हर घटक द्रव्यमान और आयतन संतुलन का एक भिन्न भाग बदलता है। पदार्थ की हानि रिक्तियाँ बंद होने से पहले उन्हें बना सकती है; उनकी बंदी आयतन और घनत्व बदलती है। इसलिए एक संयुक्त संतुलन चाहिए, जिसमें सतह-प्रतिक्रिया भी शामिल हो। यह नहीं मानना चाहिए कि वाष्पशीलों का हर निकास स्वयं घनत्व बढ़ाता है।</p>
+<p>तापीय संकुचन गर्म अवस्था से ठंडी अवस्था तक अवरोहण का वर्णन करता है। स्थायी परिवर्तन यह समझाने के लिए आवश्यक हैं कि अंतिम अवस्था उस अवस्था से नीची क्यों है जिस तक वही स्तंभ पदार्थ की गति और संरचनात्मक परिवर्तन के बिना उन्हीं स्थितियों में लौटने पर पहुँचता।</p>
+<p>विद्यमान अभिलेख का तापन: तल, प्राचीर और बाद के क्रेटर</p>
+<p>मॉडल प्रस्तावित करता है कि नीचे से तापन ने पहले से विद्यमान क्रेटर-अभिलेख को भी बदला। यह प्राचीर के भागों को नीचे कर सकता था, उसकी शिखाओं की तीक्ष्णता बदल सकता था और अभिलेख को तब तक दुर्बल कर सकता था जब तक वह क्रेटर के रूप में पहचाना न जाए। इस वर्णन में, गहराई में कमी केवल तल के उठने से नहीं समझाई जाती: क्रेटर की ऊपरी सीमा भी बदल सकती है।</p>
+<p>प्रस्तावित परीक्षण तीन मापनों को जोड़ता है: तल-स्तर, बाहरी आधार के सापेक्ष प्राचीर-शिखा की ऊँचाई, और शिखा की आकृति। तापन-पूर्वानुमान स्वयं प्राचीर का परिवर्तन है, लंबे तापन के सम्मुख कुछ क्षेत्रों में नीची और कम तीखी शिखाओं सहित। यह भी जाँचना होगा कि क्या क्रेटर के बाहर का मैदान बदला, ताकि उसके उठने या गिरने की गलती से प्राचीर के परिवर्तन के रूप में व्याख्या न हो।</p>
+<p>आबादियों की मॉडल की व्याख्या में, कुछ बड़े क्रेटर उस काल में बने जब सागर अभी सक्रिय थे। उनका अभिलेख प्रभावित हुआ, और कुछ गर्म पदार्थ में तब तक विलीन हुए जब तक मूल सीमा गायब न हुई। कुछ छोटे, तीखे सक्रियता दुर्बल होने और सतह कठोर होने के बाद जुड़े। छोटे पदार्थ के लिए एक चौड़ा वितरण प्रस्तावित हुआ, अतिरिक्त स्रोतों से भी। यह चरणों में एक प्रस्तावित विभाजन है; अकेला व्यास एक तिथि नहीं।</p>
+<p>मॉडल दो तापन-स्थितियों के बीच भी भेद करता है: उनके नीचे पार्थिव पिंड से संपर्क-मैदानों का तापन, और चंद्र-पिंड के भीतरी भाग से होकर एक क्रेटर या सागर के तल से तापन। पहली में, एक गर्म आधार पर प्राचीरों के परिवर्तन पर बल दिया गया; दूसरी में, सागर-पदार्थ के साथ व्यापक विलय की संभावना पर। SPA में भेद लागू करने के लिए, आधार, तापन-स्रोत और अभिलेख के निर्माण-चरण की पहचान करनी होगी।</p>
+<p>इसलिए सूची में चयन-समस्या: एक बहुत दुर्बल हुआ अभिलेख उसमें शामिल न हो, जबकि ठंडे और कठोर हुए पदार्थ पर देर के क्रेटर स्पष्ट बने रहेंगे। इसलिए आज पहचाने क्रेटरों में एक ऊँची या संरक्षित प्राचीर आवश्यक रूप से तापन पर प्रारंभिक क्रेटरों की प्रतिक्रिया का वर्णन नहीं करती। तुलना को अभिलेख के संरक्षण, आधार-गुणों, आयु और क्रेटर-निर्माण की स्थितियों का हिसाब रखना होगा।</p>
+<p>इस संदर्भ में अग्रगामी और अनुगामी के बीच भेद भी रखा जाता है: प्राचीर-संरक्षण में अंतर अपरदन के एक भिन्न इतिहास को दर्शा सकता है, और इसे स्वयं एक आयु-माप में नहीं बदलना चाहिए। क्रेटरों और सागरों का विस्तृत अध्ययन उपयुक्त प्रविष्टियों को सौंपा गया है; यहाँ यह परिभाषित करता है कि गहराई और आकृति के मापों की व्याख्या कैसे करें।</p>
+<p>पदार्थ जो उठाया गया, डूबा और गहराई पर रुका</p>
+<p>मॉडल के एक पूरक प्रस्ताव में, गहरे द्रव्यमान को आरोपित पदार्थ पहले एक चौड़े क्षेत्र पर ऊपर धकेला गया। उसके बाद यह विभेदन के भाग के रूप में पिंड के भीतरी भाग और कोर की ओर डूबने लगा। ठंडा होने के साथ, गति के प्रति परिवेश का प्रतिरोध बढ़ा, और डूबना तब तक धीमा हुआ जब तक पदार्थ उस गहराई पर संरक्षित न हुआ जिस तक वह पहुँचा था।</p>
+<p>गति के दौरान पदार्थ किस मात्रा में संकेंद्रित हुआ यह खुला रहता है: प्रस्ताव अभी स्थापित नहीं करता कि क्या एक सतत पिंड संरक्षित रहा, क्या पदार्थ भागों में चला, या क्या उसका क्षेत्रफल बदला। जिस पथ से वह अपने वर्तमान स्थान तक पहुँचा, वह भी गणना माँगता है।</p>
+<p>SPA की गहराई से संबंधित अंतर्दृष्टि यह है कि द्रव्यमान पदार्थ-गति, ठंडा होने और डूबने के एक इतिहास से संबंधित हो सकता है। उस इतिहास ने तल को कैसे प्रभावित किया, और गहराई पर बचे द्रव्यमान का भार आज की ऊँचाई में कैसे योगदान देता है, इसकी गणना अलग से करनी होगी। विवरण C-1.4.04 से संबंधित है। डूबने के रुकने को कोर-सक्रियता में गिरावट से जोड़ने वाली पुरानी अभिव्यक्ति तापीय और यांत्रिक स्थितियों का स्पष्टीकरण माँगती है।</p>
+<p>तरलता की अवधि और पदार्थ की संरचना</p>
+<p>मॉडल इसे भी महत्व देता है कि पदार्थ कितने समय गतिशील रहा। प्रस्तावित वर्णन में, संपर्क-क्षेत्र लंबे समय द्रव रहा, जबकि अन्य क्षेत्र पहले स्थिर हुए। गतिशीलता की अवधि घटकों के अलग होने और उनकी गहराई तक गति की संभावना को प्रभावित करती है।</p>
+<p>पार्थिव पिंड से आपूर्ति के वर्णन में, आपूर्ति-पथ में आगे के पदार्थ और संपर्क-क्षेत्र के पदार्थ के बीच एक अंतर प्रस्तावित हुआ: विभेदन-प्रक्रिया हर स्थान पर पहुँचने वाली संरचना बदलती है। प्रस्ताव के अनुसार, आपूर्ति-पथ के अंत तक पहुँचा देर का पदार्थ हल्का था, और संपर्क-क्षेत्र, जो पथ में ऊपर है, भारी पदार्थ में अधिक समृद्ध था। मॉडल इसे लोहे, टाइटेनियम और थोरियम में समृद्ध पदार्थों के अंतरों से जोड़ता है, और तल की संरचना और आसपास के मैदान की संरचना के बीच भेद करना चाहता है।</p>
+<p>पूरक ने तल और मैदान के बीच एक सापेक्ष 24% टाइटेनियम-आधिक्य की व्याख्या तुलना के लिए प्रयुक्त मैदान की रिक्तता के परिणाम के रूप में भी करने का प्रस्ताव किया। आगे प्रस्तावित हुआ कि संपर्क-क्षेत्र में कुछ टाइटेनियम डूबा, पर थोरियम अधिक मात्रा में भीतर स्थानांतरित हुआ; और एक अन्य तुलना में, टाइटेनियम-सांद्रता में विरोध के अभाव का श्रेय उसमें समृद्ध एक तुलना-मैदान को दिया गया। ये अनुपातों और घटकों की गति के बारे में दावे हैं, इसलिए मापन-क्षेत्रों, हर, सांद्रताओं और प्रक्रिया में चरण की परिभाषा माँगते हैं। निर्धन मैदान और समृद्ध मैदान को पहचान के बिना एक ही क्षेत्र में नहीं जोड़ना चाहिए। इस प्रविष्टि में उनका अर्थ यह है कि एक घनत्व-परिवर्तन स्वयं यह नहीं दिखाता कि रिक्तियाँ, संरचना या दोनों बदले। संरचना और स्रोत C-1.4.17 और C-1.4.18 में विस्तृत हैं।</p>
+<p>रैखिक मॉडल में केंद्र पर निकटवर्ती वलय से अधिक रिक्तियाँ क्यों बचीं</p>
+<p>नवीनतम चर्चा में अपनाई व्याख्या में संरचना में एक अंतर शामिल है: केंद्र का पदार्थ मैंटल-पदार्थ के रूप में वर्णित है; निकटवर्ती वलय का पदार्थ पर्पटी-पदार्थ के साथ एक मिश्रण के रूप में वर्णित है। मॉडल मैंटल-पदार्थ को प्रबल तापन के बाद भी अपनी रिक्तियों का एक भाग रखने की बेहतर क्षमता देता है।</p>
+<p>इसलिए इस व्याख्या में, सबसे प्रबल तापन हर तुलना में सबसे निम्न सरंध्रता-प्रतिशत नहीं माँगता। रैखिक मॉडल में, केंद्र पर 4.4% और 10°–20° वलय में 3.2% बचा। पदार्थों के बीच गुणों में अंतर इस क्रम को समझाने के लिए है। इस वलय से बाहर की ओर, सरंध्रता बढ़ती है, मॉडल में तापन-प्रभाव में कमी के अनुरूप।</p>
+<p>यह रैखिक पुनर्निर्माण के एक परिणाम की मॉडल-व्याख्या है। घातीय पुनर्निर्माण में केंद्रीय क्रम भिन्न है: केंद्र पर 2.9% और निकटवर्ती वलय में 3.1%। इसलिए व्याख्या के परीक्षण के लिए हर परत की संरचना और गुण परिभाषित करना, और पुनर्निर्माणों की तुलना करना आवश्यक है। केवल प्रतिशतों से यह नहीं निकालना चाहिए कि तापन से पहले रिक्ति-अंश क्या था।</p>
+<p>क्रियाविधि सबसे पहले गहराई पर रिक्तियों को संदर्भित करती है। प्रारंभिक वर्णनों में सतह के निकट पदार्थ-गति और वाष्पशील-निकास द्वारा रिक्तियों का निर्माण भी शामिल था। रिक्तियों का निर्माण, उनकी बंदी और आज बची रिक्तियाँ अलग से अनुसरित होनी चाहिए। विवरण C-1.4.10 में है।</p>
+<p>व्यापक तापन और एक संभावित स्थानीय विस्फुटन</p>
+<p>वर्तमान वर्णन में नीचे से गर्म हुआ एक व्यापक क्षेत्र शामिल है, और उसके भीतर केंद्र पर एक स्थानीय विस्फुटन की संभावना। क्षेत्र के अधिकांश भाग पर, एक चौड़ी पिघल-परत द्वारा सतह का ढकना आवश्यक नहीं; विद्यमान विशेषताएँ भिन्न मात्राओं में तापन से प्रभावित हुईं और अभिलेख का एक भाग संरक्षित रहा।</p>
+<p>नवीनतम चर्चा में जोड़ी संभावना के अनुसार, केंद्र पर गहरा पदार्थ निकला और पश्चिम तथा पश्चिम-उत्तर-पश्चिम की ओर बहा। सतह तक पहुँचा पदार्थ आगे जा सकता था, ताकि केंद्र पर कोई विशाल सागर न बचे। यह संभावना वर्तमान शब्दांकन का भाग है; विस्फुटन का क्षेत्रफल, उसकी अवधि और उससे निकले पदार्थ का आयतन परीक्षण की आवश्यकताएँ बने रहते हैं।</p>
+<p>शोधपत्र 8, §B8, में बताया लगभग 4% सागर-आवरण अनावृत सागर-निक्षेपों से ढके कुल SPA क्षेत्रफल का अंश है। यह केवल केंद्रीय क्षेत्र के लिए आवरण-प्रतिशत नहीं। आँकड़ा वर्तमान मानचित्र का वर्णन करता है; इससे एक प्रारंभिक प्रवाह अनुमानित करने के लिए आवरण का इतिहास, अन्यत्र स्थानांतरित पदार्थ और दबे बेसाल्ट भी चाहिए।</p>
+<p class="chk">विचार के विकास में 0°–15° परास में एक प्रारंभिक सागर का वर्णन भी शामिल था, जिसकी सीमाएँ तापन जारी रहने के साथ बदलीं। स्थानीय विस्फुटन की वर्तमान संभावना इस विचार के परीक्षण के लिए स्थान छोड़ती है। एक परिभाषित प्रारंभिक सागर, बनाम एक संभावित विस्फुटन, की स्थिति एक स्पष्ट निर्णय माँगती है।</p>
+<p>नवीनतम चर्चा अंतरिक्ष के सम्मुख पदार्थ और एक पतले आवरण के नीचे संरक्षित पदार्थ के बीच एक भेद जोड़ती है। मॉडल के अनुसार, वाष्पशीलों का एक भाग अनावृत पदार्थ से खोया, और एक भाग ढके पदार्थ में संरक्षित रहा। आवरण की मोटाई, पारगम्यता और तापमान को साथ में पदार्थ का संरक्षण और प्रवाह की संभावना समझानी होगी। थोरियम, पोटैशियम और पश्चिम-उत्तर-पश्चिमी पट्टी से संबंध C-1.4.17 में विस्तृत है।</p>
+<p>ऊपरी पदार्थ का प्रवाह और समग्र आकृति-परिवर्तन</p>
+<p>मॉडल जुड़ाव के दौरान ऊपरी पदार्थ के प्रवाह और मुक्ति के बाद पिंड की ज्यामिति में परिवर्तन के बीच भेद करता है। ऊपरी प्रवाह के लिए, भूमध्यरेखा की ओर एक दिशा प्रस्तावित हुई, घूर्णन के कारण पश्चिम की ओर एक विचलन के साथ। चर्चित दिशा-तंत्र में, उत्तर-पश्चिम की ओर एक गति परिणाम है। गणना को उस चरण पर पिंड की आकृति और घूर्णन-अक्ष का उपयोग करना होगा।</p>
+<p>यह प्रवाह मॉडल में पश्चिम-उत्तर-पश्चिमी पक्ष तक पदार्थ के परिवहन को समझाने का काम करता है। चपटेपन से मुक्ति के साथ पिंड के मानचित्र पर SPA की स्थिति में परिवर्तन एक भिन्न प्रक्रिया है। इस प्रकार पदार्थ की गति, मापन-केंद्रों की स्थिति और पूरी द्रोणी की आकृति की अलग से चर्चा हो सकती है। चुंबकत्व का वितरण C-1.4.08 और C-1.4.15 में चर्चित है।</p>
+<p>मॉडल के विकास के दौरान, मुक्ति के बाद एक पुनर्संरेखण भी स्वयं गोलाई से अलग किया गया। प्रस्तावित हुआ कि पिंड, जो जुड़ाव के दौरान घूर्णन की दिशा के सापेक्ष मुड़ा या पिछड़ा था, जुड़ाव-बाध्यता हटने के बाद अपना अभिविन्यास बदला, पृथ्वी की ओर अपना मुख रखते हुए। ऐसा अभिविन्यास-परिवर्तन और अक्ष-अनुपातों में परिवर्तन भिन्न राशियाँ हैं। प्रस्ताव प्रक्षेपपथ और अक्षों के परीक्षण के लिए रखा गया है; इसका ऐसे उपयोग नहीं करना चाहिए मानो पिंड पर SPA की गति पहले ही गणित हो चुकी हो।</p>
+<p>द्रोणी दक्षिण की ओर संकरी क्यों होती है</p>
+<p>मॉडल दक्षिणी संकरेपन को समझाई जाने वाली एक विशेषता के रूप में स्वीकार करता है। चर्चा में दर्ज GRAIL मानचित्र पर प्रेक्षण में, बिंदु की पहचान दक्षिणी ध्रुव की ओर उन्मुख के रूप में हुई। ध्रुव के साथ सटीक संरेखण का दावा दिशा और अनिश्चितता का मापन माँगता है; यहाँ यह मॉडल के प्रेक्षण के रूप में रखा गया है।</p>
+<p>नवीनतम चर्चा से पहले भी, दीर्घवृत्त के लंबे अक्ष की ध्रुव की ओर दिशा को आकृति-परिवर्तन से जुड़े एक चिह्न के रूप में देखने का प्रस्ताव हुआ। लंबे अक्ष की दिशा को दक्षिणी बिंदु की दिशा से अलग करना होगा: ये रूपरेखा की दो विशेषताएँ हैं, और उनके संयोग की मात्रा केवल दृश्य प्रभाव से नहीं निकालनी चाहिए।</p>
+<p>मॉडल एक त्रि-आयामी पिंड के चपटी अवस्था से एक अधिक गोल आकृति तक संक्रमण का वर्णन करता है। मानचित्र पर एक दीर्घवृत्त एक विशेष प्रक्षेप में एक विशेष विशेषता का वर्णन है। आकृति-परिवर्तन विशेषताओं के बीच दूरियाँ और कोण और मानचित्र पर समग्र रूप भी बदल सकता है। ठंडा होना और कठोरीकरण तय करते हैं कि विरूपण का कितना संरक्षित रहता है; वे स्वयं वह बल नहीं जो पिंड को गोल करता या उसका अक्ष-अनुपात बदलता है।</p>
+<p>प्रस्तावित व्याख्या संकरेपन को उसी आकृति-परिवर्तन से जोड़ती है जो ध्रुवों पर क्रेटर-अभिलेख को संकेंद्रित करता है: जैसे पिंड अपने चपटेपन से मुक्त होता है, ध्रुव के निकट क्षेत्र सिकुड़ते हैं। SPA का दक्षिणी भाग ध्रुव के निकटतर है, इसलिए मॉडल उसे अधिक संकरेपन का श्रेय देता है। "ध्रुव की ओर खिंचाव" यहाँ शिथिलन के दौरान पिंड की सतह के परिवर्तन का वर्णन करता है।</p>
+<p>मॉडल की वर्तमान स्थिति में, इस क्रियाविधि के बिना SPA गोल होता। जाँचना होगा कि यह आरंभिक मान्यता पर्पटी-मोटाई की अ-एकसमानता से कैसे मेल खाती है जो पहले से तप्त क्षेत्र की सीमाओं को प्रभावित करती है। C-1.4.15 ध्रुवीय परीक्षण को संकेंद्रित करती है; यहाँ द्रोणी की रूपरेखा से एक मात्रात्मक मेल आवश्यक है।</p>
+<p>समय-अनुक्रम</p>
+<p>SPA चिह्न बनाने वाला तापन मॉडल में जुड़ाव-चरण और पार्थिव ऊष्मा-स्रोत को सौंपा गया है। जुड़ाव के दौरान पिंड पहले ही एक अधिक गोल आकृति की ओर बढ़ चुका था, पर चपटा बना रहा। मुक्ति के बाद, चपटेपन से मुक्ति शुरू हुई, और SPA सक्रियता पिंड की अवस्था में परिवर्तन के साथ क्षीण हुई।</p>
+<p>चंद्रमा के भीतरी भाग का लंबा ठंडा होना इतिहास का एक आगे का भाग है। यह स्वयं स्थापित नहीं करता कि SPA का आकार देने वाला तापन पृथक्करण के बाद उसी तीव्रता पर जारी रहा। मॉडल ऊष्मा-आपूर्ति की अवधि, प्रवाह की अवधि, क्षेत्र के अवतलन की अवधि और पिंड की आकृति में समग्र परिवर्तन की अवधि को अलग करना माँगता है।</p>
+<p>छिद्र-सक्रियता का अंत भी एक क्षेत्रीय विभाजन माँगता है। संदर्भ-वर्णनों में, निकट छिद्रों की मुहरबंदी और पार्श्व या दूर के छिद्रों की अवशिष्ट सक्रियता के बीच भेद किया गया, जो छोटा पदार्थ बिखेरते रह सकते थे। इसलिए पार्थिव दबाव-स्रोत का क्षय हर छिद्र की एक साथ मुहरबंदी के रूप में प्रस्तुत नहीं होता।</p>
+<p>प्रक्रिया के एक बाद के वर्णन में, दीर्घीकरण के क्रमिक क्षय पर बल दिया गया, और उसके लिए वर्तमान तक जारी एक घातीय स्वरूप प्रस्तावित हुआ। इसे एक पूर्वानुमान में बदलने के लिए, परिभाषित करना होगा कि क्या क्षीण होता है — दीर्घीकरण, चपटापन, प्रतिबल या गति की दर — और शिथिलन-समय क्या है। "वर्तमान तक" अभिव्यक्ति यहाँ एक वर्तमान आकृति-परिवर्तन के मापन के रूप में प्रयुक्त नहीं; सक्रिय बनी प्रक्रिया को एक प्रारंभिक आकृति के अवशेष से अलग करना होगा।</p>
+<p>उसी वर्णन में, पार्थिव तापन सह-घूर्णन रेखा पर और उससे परे पदार्थ तक पहुँचा। यह मॉडल में तप्त पदार्थ की स्थिति का वर्णन है। सह-घूर्णन त्रिज्या स्वयं तप्त क्षेत्र की तापीय सीमा तय नहीं करती।</p></div>
+</section>
+<section><span class="lab">05 · क्रियाविधि</span><h2>शब्दों में क्रियाविधि</h2>
+<p>नीचे से तापन। जुड़ाव के दौरान छिद्रों और संपर्क-बिंदु के सामने प्रतिध्रुवीय तापन है। तापन-क्षेत्र पिंड के प्रारंभिक चरणों में ही विकसित होता है।</p>
+<p>उठान और पार्श्व गति। मैंटल-पदार्थ उठता है। गर्म पर्पटी बगल की ओर चलती है, और केंद्रीय क्षेत्र पतला होता है। आधार की मोटाई और संरचना हर दिशा में प्रतिक्रिया के विस्तार को प्रभावित करती है।</p>
+<p>पदार्थ का सतत परिवर्तन। तापन आयतन, रिक्तियाँ और वाष्पशील-सूची बदलता है। पदार्थ एक आवरण के नीचे रह सकता है; केंद्र पर एक स्थानीय विस्फुटन और पश्चिम तथा पश्चिम-उत्तर-पश्चिम की ओर पदार्थ के परिवहन की संभावना रखी जाती है।</p>
+<p>क्षय और अवतलन। गर्म क्षेत्र ठंडा होता और सिकुड़ता है। पर्पटी की गति और रिक्तियों की बंदी ऐसे परिवर्तन छोड़ती हैं जो ठंडा होने से उलटते नहीं। एक अवनमन बनता है जिसकी अधिकतम गहराई अकेली पर्पटी-गणना से नहीं समझाई जाती।</p>
+<p>पिंड की आकृति का परिवर्तन। चपटेपन से मुक्ति क्षेत्रफल और रूपरेखा बदलती है। मॉडल ध्रुवीय क्षेत्र में संकुचन को दक्षिणी संकरेपन का एक भाग आरोपित करता है। यह चरण स्थानीय तापीय परिवर्तन से अलग गणना माँगता है।</p>
+</section>
+<section><span class="lab">06 · तालिका</span><h2>तालिका: प्रेक्षित ऊँचाई बनाम अकेली पर्पटी क्या देती है</h2>
+<p>पर्पटी-गणना हर क्षेत्र और संदर्भ-क्षेत्र के बीच मोटाई-अंतर, और पर्पटी तथा मैंटल के बीच घनत्व-विरोध का उपयोग करती है। एक सरल स्थानीय समस्थैतिक मॉडल में:</p>
+<p>$h_{\mathrm{crust}}=(t-t_{\mathrm{ref}})\frac{\rho_m-\rho_c}{\rho_m}$</p>
+<p>जहाँ $t$ परखे क्षेत्र में पर्पटी-मोटाई है, $t_{\mathrm{ref}}$ संदर्भ-क्षेत्र में उसकी मोटाई, और $\rho_c$ , $\rho_m$ पर्पटी और मैंटल के घनत्व हैं। अवशिष्ट है:</p>
+<p>$h_{\mathrm{residual}}=h_{\mathrm{observed}}-h_{\mathrm{crust}}$</p>
+<p>निम्न तालिका शोधपत्र 8, §B2, से जैसी दी गई वैसी ली गई है। इसमें सभी ऊँचाइयाँ द्रोणी के कार्य-वृत्त के बाहर, 39.6°–50° क्षेत्र में भूमि के सापेक्ष मापी गई हैं। सभी मान किलोमीटर में हैं।</p>
+<div class="tw"><table class="lab"><tr><th>SPA के केंद्र से वलय</th><th>प्रेक्षित ऊँचाई</th><th>अकेली पर्पटी क्या देती है</th><th>अवशिष्ट</th></tr><tr><td>0°–5°</td><td>−7.0</td><td>−5.3 से −5.9</td><td>−1.1 से −1.8</td></tr><tr><td>5°–10°</td><td>−6.9</td><td>−5.3 से −5.9</td><td>−1.0 से −1.6</td></tr><tr><td>10°–15°</td><td>−6.4</td><td>−5.2 से −5.9</td><td>−0.6 से −1.2</td></tr><tr><td>15°–20°</td><td>−6.5</td><td>−5.3 से −6.0</td><td>−0.5 से −1.2</td></tr><tr><td>20°–25°</td><td>−5.1</td><td>−4.2 से −4.8</td><td>−0.3 से −0.9</td></tr><tr><td>25°–30°</td><td>−4.0</td><td>−3.3 से −3.8</td><td>−0.2 से −0.7</td></tr><tr><td>30°–35°</td><td>−2.7</td><td>−1.9 से −2.2</td><td>−0.5 से −0.8</td></tr><tr><td>35°–39.6° — किनारा</td><td>−0.8</td><td>−0.5</td><td>−0.2 से −0.3</td></tr></table></div>
+<p>परास चार GRAIL पर्पटी-मॉडलों को दर्शाती हैं। वे मॉडल के चयन से प्राप्त परिवर्तन का वर्णन करती हैं; वे सांख्यिकीय विश्वास-अंतराल नहीं। चारों को उन्हीं ऊँचाइयों के चार स्वतंत्र मापनों के रूप में नहीं मानना चाहिए।</p>
+<p>तीन भीतरी पंक्तियाँ केंद्रीय अवशिष्ट से एक छोटे अवशिष्ट तक संक्रमण दिखाती हैं: निरपेक्ष मान में <bdi dir="ltr">1.1–1.8</bdi>, फिर <bdi dir="ltr">1.0–1.6</bdi>, और फिर <bdi dir="ltr">0.6–1.2</bdi> km। आगे सामान्य घटती प्रवृत्ति जारी रहती है, पर यह हर वलय में एकसमान नहीं। विशेष रूप से, 30°–35° वलय में अवशिष्ट में एक स्थानीय वृद्धि है।</p>
+<p>पहली पंक्ति में ऊँचाई −7.0 km द्रोणी के बाहर परिवेश को संदर्भित करती है। लगभग −4.8 km का तल-स्तर एक भिन्न संदर्भ-ऊँचाई के सापेक्ष दिया गया। माध्य किनारे के विरुद्ध 6 km और ऊँची कटकों के विरुद्ध 9 km भी अन्य तुलनाएँ उपयोग करते हैं। हर आँकड़े को उसकी परिभाषा और उसके मापन-मास्क से जोड़ना होगा।</p>
+<p>मॉडल में, अवशिष्ट में क्रमिक कमी तापन और अवतलन के प्रतिरूप का भाग है। यह एक ढलान के रूप में व्यक्त है — एक स्थानिक संक्रमण जो भाग में तीखा और भाग में मंद हो सकता है। चौड़े वलय तालिका में प्रोफ़ाइल को सोपानों के रूप में प्रस्तुत करते हैं, पर वे यह स्थापित नहीं करते कि भूभाग में एक तीखी सीमा विद्यमान है। घनत्व और पर्पटी-मोटाई में एक समानांतर ढलान का पूर्वानुमान एक आगे का परीक्षण है, जो उन्हीं केंद्रों पर और दूरी की उसी परिभाषा के साथ किया जाना है।</p>
+</section>
+<section><span class="lab">07 · विचार किया और खारिज किया</span><h2>हमने क्या विचार किया और क्या खारिज किया — और क्यों</h2>
+<p>सभी ऊँचाइयों को साथ मापना</p>
+<p>आरंभिक मापन में गहरे क्रेटरों के तल भी शामिल थे। द्रोणी-प्रोफ़ाइल के लिए, उनके बीच के मैदान चुने गए, ताकि एक बाद के क्रेटर की स्थानीय गहराई क्षेत्रीय अवनमन की गहराई तय न करे। पूर्ण मानचित्र और मास्क की गई प्रोफ़ाइल भिन्न उद्देश्यों वाले दो वर्णनों के रूप में रखे गए हैं।</p>
+<p>"उथला" शब्द का परिभाषा के बिना उपयोग</p>
+<p>तलों और प्राचीरों की चर्चा में, स्पष्ट हुआ कि "उथला" शब्द तल-स्तर, प्राचीर-ऊँचाई और क्रेटर-गहराई को मिला सकता है। सुधार यह है कि हर बार बताया जाए कि कौन-सा अंतर मापा गया। एक अकेले क्रेटर के बारे में निष्कर्ष पूरी द्रोणी के मापन का स्थान नहीं लेते।</p>
+<p>एक उथले तल से एक सक्रिय छिद्र की पहचान की संभावना भी जाँची गई। बाद में स्पष्ट रूप से यह समस्या उठी कि एक छिद्र के निकट उत्सर्जित और उतरा पदार्थ एक उथली सतह बना सकता है बिना उस स्थान के जिस तक वह पहुँचा स्वयं उत्सर्जन का स्रोत रहा हो। इसलिए अकेला उथलापन सागर या छिद्र के रूप में वर्गीकरण के लिए पर्याप्त नहीं।</p>
+<p>पूरक में उल्लिखित सागरों की सूची में, प्रेक्षण से चुने 34 स्थल दिए गए, पहले से एक सतह-नीचे गुंबद के अस्तित्व को चयन-शर्त के रूप में उपयोग किए बिना। यह भेद आवश्यक है यदि बाद में सागरों और गुंबदों के बीच संबंध परखना हो। यह दृश्य वर्गीकरण को पदार्थ के स्रोत के परीक्षण में नहीं बदलता।</p>
+<p>स्थायी अवनमन की एकमात्र व्याख्या के रूप में ठंडा होना</p>
+<p>तापीय अनुमान दिखाता है कि एक गर्म स्तंभ ठंडा होने पर कितना छोटा हो सकता है। यदि तापमान और दबाव अपने आरंभिक मानों पर लौटते हैं और पदार्थ के अन्य गुण नहीं बदले, तो केवल उत्क्रमणीय प्रसार और संकुचन कोई स्थायी अवनमन नहीं छोड़ते। इस मामले में एक बना रहा परिवर्तन चाहिए: पदार्थ की गति, संरचना या बनावट में परिवर्तन, रिक्तियों की बंदी या एक निरंतर यांत्रिक प्रतिक्रिया। आरंभिक अवस्था से ठंडी अंतिम अवस्था तक ठंडा होना तापीय अवतलन का अलग परीक्षण माँगता है। वर्तमान मॉडल में पर्पटी की पार्श्व गति और रिक्तियों तथा वाष्पशीलों का संतुलन भी शामिल है।</p>
+<p>विस्फुटन न होने का एक व्यापक कथन</p>
+<p>सागरों के विस्तार की चर्चा में, पहले प्रस्तावित हुआ कि सारा तापन आवरण के नीचे रहा। बाद में यह संभावना स्वीकार हुई कि गहरा पदार्थ केंद्र पर विस्फुटित हुआ और बाहर बहा। वर्तमान शब्दांकन व्यापक सतह-नीचे तापन को एक स्थानीय विस्फुटन की संभावना से जोड़ता है। आज का अनावृत आवरण-अंश स्वयं भिन्न प्रवाह-इतिहासों के बीच निर्णय नहीं करता।</p>
+<p>सभी परिघटनाओं के लिए एक केंद्र</p>
+<p>रूपरेखा का केंद्र, क्रेटर-न्यूनतम, गुंबद-केंद्र और पतला क्षेत्र भिन्न राशियों को दर्शाते हैं। उनके बीच भेद रखा जाता है। क्रेटर-न्यूनतम की पहचान पर सागरों के प्रभाव की भी नवीनतम चर्चा में जाँच हुई और वहाँ चुनी व्याख्या से हटाया गया; यह हर अन्य माप में उनकी भूमिका पर कोई निर्णय नहीं। गिनती-परीक्षण और उनकी सीमाएँ C-1.4.01 और C-1.4.14 में विस्तृत हैं।</p>
+<p>अवशिष्ट गहराई को गहरे द्रव्यमान के प्रभाव के बराबर मानना</p>
+<p>शोधपत्र 8 अवशिष्ट स्थलाकृति और एक पर्पटी-आधारित गणना के अंतर से प्राप्त होता है। गहरे-द्रव्यमान अध्ययन में नीचे होना गहरी संरचना और प्रतिबलों के एक मॉडल से प्राप्त होता है। परिमाण-क्रमों के बीच एक संभावित समानता तुलना को उचित ठहराती है; यह दोनों राशियों को एक ही परिणाम नहीं बनाती।</p>
+<p>एक बचा गुंबद और एक भीतरी पहाड़ी</p>
+<p>एक प्रारंभिक वर्णन में, प्रस्तावित हुआ कि बाहरी भाग पहले ठंडा हुआ, केंद्र बाद में ठंडा हुआ और अवतलन के बाद एक पहाड़ी बची। एक दाँतेदार भीतरी उच्चावच का भी वर्णन हुआ, जिसकी गुंबद-चरण में आकृति ऊपर की ओर खिंची और चिकनी थी। ये ठंडा होने के क्रम और उच्चावच के संरक्षण के बारे में अंतर्दृष्टियाँ हैं, और केंद्रीय अवनमन के वर्तमान वर्णन के सापेक्ष उनका स्थान तय करना होगा। यहाँ उन्हें विशेषता की पहचान के बिना एक विशेष पहाड़ी या उसकी गहराई के कथन में नहीं बदला गया।</p>
+<p>एक अन्य वर्णन में, प्रस्तावित हुआ कि तापन ने SPA के भीतर कुछ स्थानीय सागरों के नीचे सतह-नीचे गुंबद मिटाए। अंतर्दृष्टि तापन को क्षेत्र के भीतर छोटी संरचनाओं के परिवर्तन का भी श्रेय देती है। इन स्थानीय गुंबदों को मॉडल द्वारा द्रोणी को आरोपित व्यापक उठान से अलग करना होगा, और हर एक के लिए गहराई और पैमाना पहचानना होगा।</p>
+<p>अभिलेखागार में उल्लिखित एक मानचित्र-प्रेक्षण और उसमें अनुपस्थित संदर्भ</p>
+<p>13.9.2026 के दो समान अभिलेखों ने एक मानचित्र का वर्णन किया जिसमें प्रदर्शन-चौड़ाई, किनारे से किनारे तक, चंद्रमा की परिधि को दर्शाती थी। एक हल्की-नीली रेखा एक दीर्घवृत्तीय प्रतिरूप के लंबे अक्ष और चरण 2 में अर्धगोले के आधार के रूप में चिह्नित थी; एक काली रेखा 24% के रूप में वर्णित एक क्षेत्र को चिह्नित करती थी। दीर्घवृत्त के किनारों पर लाल और पीले रंगों, और हल्की-नीली रेखा के साथ हरे और पीले रंगों का वर्णन हुआ।</p>
+<p>प्रस्तावित अंतर्दृष्टि पिंड के निर्माण-चरणों की ज्यामिति की मानचित्र पर एक स्थानिक प्रतिरूप से तुलना थी। मानचित्र और संकेत-सूची पूरक के साथ संलग्न नहीं, इसलिए यह अभिलेखागार से एक प्रेक्षण का वर्णन है, SPA का नया मापन नहीं। पहचानना होगा कि रंग में कौन-सी राशि दिखाई गई, 24% का क्या अर्थ है और प्रतिरूप तथा द्रोणी के बीच क्या संबंध है। दोनों अभिलेख एक अंतर्दृष्टि वाले दो संदेशों के रूप में रखे गए हैं।</p>
+<p>ऑक्सीजन, वाष्पशील-निकास और पदार्थ का डूबना</p>
+<p>एक प्रारंभिक चर्चा ने लंबे तापन, गैस-निकास, ऑक्सीजन-स्थानांतरण और द्रव्यमान के डूबने के बीच एक संबंध प्रस्तावित किया। इस वर्णन में, केंद्रीय क्षेत्र में ऊँचे पदार्थ ने ऑक्सीजन ग्रहण की और डूबते समय उसे साथ ले गया; साथ ही प्रस्तावित हुआ कि ठंडा होने के बाद केंद्र ऑक्सीजन में निर्धन रहा।</p>
+<p>यह परीक्षण के लिए एक रासायनिक दिशा है, द्रोणी में एक मापे ऑक्सीजन-न्यूनतम का निष्कर्ष नहीं। परिभाषित करना होगा कि क्या यह गैसीय ऑक्सीजन, खनिज-बद्ध ऑक्सीजन, लोहे की ऑक्सीकरण-अवस्था या कोई अन्य राशि है। समझाना होगा कि ग्रहण, स्थानांतरण और अंतिम रिक्तता एक संतुलन में कैसे बैठते हैं। विचार C-1.4.04 और C-1.4.17 में पदार्थ की संरचना और घनत्व पर उसके प्रभाव के प्रश्न के रूप में रखा गया है।</p>
+<p>एकसमान मिश्रण की अपेक्षा और एक गहराती खाँच</p>
+<p class="chk">चर्चा के दौरान, यह अपेक्षा प्रस्तावित हुई कि एक टक्कर पदार्थ को एकसमान रूप से मिलाएगी। इसे एक परीक्षण-योग्य प्रश्न के रूप में पुनः व्यक्त किया गया: एक विशेष परिदृश्य कौन-सा मिश्रण, किन पदार्थों में, किन गहराइयों पर और किस पैमाने पर पूर्वानुमान करता है? संरचना-अंतरों का संरक्षण समझाया जाने वाला एक आँकड़ा है, पर यह स्वयं द्रोणी का मूल तय करने वाला परीक्षण नहीं।</p>
+<p>पूरक में न पहचानी दो परिकल्पनाओं पर एक अलग टिप्पणी में, अधिक पदार्थ-गति और लगातार गहराती एक खाँच की अपेक्षा प्रस्तावित हुई। विचार द्रव्यमान-संतुलन और एक प्रक्षेपपथ-विशेषता के परीक्षण के रूप में रखा गया है। जब तक दोनों परिकल्पनाएँ परिभाषित नहीं होतीं, खाँच को किसी विशेष क्रियाविधि को आरोपित नहीं करना चाहिए या उसकी दिशा नहीं खींचनी चाहिए।</p>
+<p>यह परखने का प्रस्ताव भी रखा गया कि क्या भीतरी किनारे सतह के साथ धँसे, उठान में बनी विशेषताओं के विपरीत। इसके परीक्षण के लिए परतों की गति और पहले की ऊँचाइयों का पुनर्निर्माण चाहिए। एक वर्तमान किनारा-आकृति स्वयं उसकी पिछली गति की दिशा तय नहीं करती।</p>
+</section>
+<section><span class="lab">08 · पूर्वानुमान · खुला</span><h2>मॉडल क्या पूर्वानुमान करता है और क्या खुला है</h2>
+<p>एक बंद द्रव्यमान और आयतन संतुलन</p>
+<p>पहली आवश्यकता ऊँचाई में परिवर्तन में हर प्रक्रिया के योगदान की गणना है: कितनी पर्पटी केंद्र छोड़ गई और कहाँ गई, कितना पदार्थ स्तंभ छोड़ गया, रिक्ति-आयतन का कितना बंद हुआ, और गहराई पर प्रतिक्रिया क्या थी। पर्पटी-मोटाई और घनत्व मॉडल में पहले से शामिल योगदानों को अवशिष्ट में बचे योगदानों से अलग करना होगा। गहरे द्रव्यमान-आधिक्य को उसी संतुलन में बैठना होगा।</p>
+<p>मॉडल केंद्र के पतलेपन और बगल की ओर विस्थापित पदार्थ के बीच एक स्थानिक संबंध का पूर्वानुमान करता है। परखना होगा कि क्या द्रोणी के चारों ओर मोटाई-परिवर्तन मात्रा, संरचना और दिशा में उससे निकले पदार्थ से मेल खाते हैं। लुप्त पर्पटी और उसके चारों ओर मोटेपन का परीक्षण C-1.4.11 में विस्तृत है।</p>
+<p>गर्म क्षेत्र की ऊँचाई</p>
+<p>7.12.2026 की चर्चा ने एक अनुमान दिया जिसके अनुसार लगभग 1,000 अंश के तापमान-पतन के साथ लगभग 1% का संकुचन लगभग 150 km ऊँचे एक स्तंभ में 1.5 km का छोटा होना दे सकता है। यह तप्त स्तंभ की ऊँचाई का एक सशर्त अनुमान है।</p>
+<p>इसके उपयोग के लिए, स्थापित करना होगा कि क्या 1% एक ऊर्ध्वाधर लंबाई-परिवर्तन है या एक आयतन-परिवर्तन, पार्श्व गति पर सीमाएँ क्या हैं, और स्तंभ की सीमाएँ क्या हैं। प्रश्न यह है कि नीचे से तापन कितना ऊँचा पहुँचा और उसके ऊपर क्या बचा। अनुमान स्वयं यह स्थापित नहीं करता कि पिघल सतह तक पहुँचा।</p>
+<p>रिक्तियों की बंदी</p>
+<p>शोधपत्र 8, §B2, ने अवशिष्ट समझाने के लिए <bdi dir="ltr">9–15</bdi> km मोटे एक स्तंभ और रिक्तियों में 12% परिवर्तन का अनुमान दिया। संतुलन में उपयोग से पहले, हर परिभाषित करना होगा: क्या यह कुल आयतन का एक अंश है, सरंध्रता के प्रतिशत-बिंदुओं में परिवर्तन है, या विद्यमान रिक्तियों का एक अंश। आरंभिक और अंतिम सरंध्रता भी परिभाषित करनी होगी।</p>
+<p>पूर्वानुमान किनारों की तुलना में प्रबल रूप से तप्त क्षेत्र में अधिक उल्लेखनीय बंदी है, पदार्थ की संरचना और गुणों पर निर्भर। इसे दोनों सरंध्रता-पुनर्निर्माणों और कई नियंत्रण-क्षेत्रों के विरुद्ध परखना होगा। गहराई के फलन के रूप में एक वर्तमान सरंध्रता-प्रोफ़ाइल स्वयं समय के साथ रिक्ति-बंदी का इतिहास नहीं।</p>
+<p>ढलान का स्थान और परिघटनाओं के केंद्र</p>
+<p>अवशिष्ट गहराई, पर्पटी-मोटाई, घनत्व, पदार्थ-संरचना और क्रेटर-कमी के बीच तुलना चाहिए। मॉडल में, कोर और निकटवर्ती वलय के बीच संक्रमण के नीचे एक सतह-नीचे संक्रमण अपेक्षित है। परीक्षण B के चारों ओर और पहले के कार्य-केंद्रों के चारों ओर भी किया जाना चाहिए, यह स्थापित करने के लिए कि मापन-केंद्र बदलने पर कौन-सा प्रतिरूप बना रहता है।</p>
+<p>अवशिष्ट-शिखर के स्थान की तुलना गहरे द्रव्यमान-आधिक्य के केंद्र से भी करनी होगी। संयोग या विस्थापन पुनर्निर्माणों के बीच भेद केवल तब कर सकता है जब हर एक का पूर्वानुमान गणित हो चुका हो। तापन की ओर एक विस्थापन मॉडल की एक परीक्षण-दिशा है, और स्वयं क्रियाविधि का प्रमाण नहीं।</p>
+<p>दक्षिण की ओर संकरापन</p>
+<p>संकरापन-परीक्षण प्रारंभिक आकृति से वर्तमान आकृति तक रूपरेखा के विरूपण का पुनर्निर्माण माँगता है। चर्चा ने एक ज्यामितीय कदम के रूप में एक अक्ष-सममित चपटे पिंड के गोले पर एक आयतन-संरक्षी सजातीय मानचित्रण का उपयोग प्रस्तावित किया: हर मुख्य अक्ष के साथ पैमाने का एकसमान परिवर्तन। इस विशेष मानचित्रण में, ध्रुव पर क्षेत्रफल-गुणक है:</p>
+<p>$\left(\frac{c}{a}\right)^{2/3}$</p>
+<p>और भूमध्यरेखा पर:</p>
+<p>$\left(\frac{a}{c}\right)^{1/3}$</p>
+<p>यहाँ $a$ भूमध्यरेखीय अर्ध-अक्ष है और $c$ ध्रुवीय अर्ध-अक्ष। ये एक परिभाषित मानचित्रण के क्षेत्रफल-गुणक हैं; वे पदार्थ के प्रवाह या पूरी रूपरेखा की गणना नहीं।</p>
+<p>चर्चा के लिए दिए मान चपटेपन के शिखर पर 1.8:1.4:1 और मुक्ति पर 1.04 हैं। पहला तीन भिन्न अक्षों का वर्णन करता है। स्थापित करना होगा कि किस चरण ने SPA को और किस मात्रा में विकृत किया, और उस चरण की आरंभिक आकृति उपयोग करनी होगी। मुक्ति के बाद परिवर्तन की गणना मुक्ति-अवस्था से शुरू होनी चाहिए। परिणाम की तुलना गुरुत्व और स्थलाकृतिक रूपरेखाओं से और पुनर्निर्मित वलयों से अलग से करनी होगी।</p>
+<p>पूरक ने एक टिप्पणी भी रखी जिसके अनुसार मापे मान चपटेपन से जुड़े पूर्वानुमान-स्तंभ से लगातार कम थे। यह विरूपण की शक्ति परखने की आवश्यकता है, आँकड़ों के बिना एक नया अक्ष-अनुपात चुनने का औचित्य नहीं। मूल तालिका, पूर्वानुमानित राशि और अनिश्चितता तुलना का भाग होनी चाहिए।</p>
+<p>दिशात्मक परीक्षण के रूप में तलों और दीवारों का झुकाव</p>
+<p>पिंड के प्रारंभिक विन्यास का एक आगे का परीक्षण प्रस्तावित हुआ: पृथ्वी के सापेक्ष भीतरी और बाहरी वलयों के रूप में परिभाषित क्षेत्रों के भीतर तल और दीवारों की दिशा में अंतर खोजना। दिया गया पूर्वानुमान है:</p>
+<div class="tw"><table class="lab"><tr><th>प्रारंभिक वर्णन में क्षेत्र</th><th>क्रेटर के भीतर तल-स्तर</th><th>दीवार-झुकाव की प्रस्तावित दिशा</th></tr><tr><td>बाहर-उन्मुख वलय, भूमध्यरेखा से अंतरिक्ष की ओर</td><td>पृथ्वी से दूर वाले पक्ष पर ऊँचा और निकट वाले पक्ष पर नीचा</td><td>चर्चित दोनों दीवारें बाहर की ओर, दूर वाले पक्ष की ओर, झुकी हैं</td></tr><tr><td>भीतर-उन्मुख वलय, पृथ्वी की ओर</td><td>निकट वाले पक्ष पर ऊँचा और दूर वाले पक्ष पर नीचा</td><td>पृथ्वी की ओर झुकाव</td></tr></table></div>
+<p>ये दिशात्मक पूर्वानुमान हैं, मापन-परिणाम नहीं। वलय-सीमाएँ, निकट और दूर की परिभाषा, घूर्णन-अक्ष और प्रासंगिक चरण पर पिंड की आकृति आवश्यक हैं। दोनों पिंडों के गुरुत्व और घूर्णन के प्रभाव की साथ गणना करनी होगी, और स्थानीय आधार के सापेक्ष एक क्रेटर के झुकाव को आधार की एक चौड़ी ढलान से अलग करना होगा। SPA से संबंध पुनर्निर्माण के भीतर उसकी स्थिति पर निर्भर करेगा।</p>
+<p>विस्फुटन, आवरण और सक्रियता की अवधि</p>
+<p>यदि केंद्र पर एक विस्फुटन था, तो मॉडल से निकले पदार्थ का आयतन, पश्चिम और पश्चिम-उत्तर-पश्चिम की ओर उसकी गति का पथ, और वह स्थान जहाँ वह संरक्षित रहा, दिखाना अपेक्षित है। यदि पदार्थ का एक भाग ढका था, तो आवरण के गुणों को ऊष्मा-निष्कासन और पदार्थ-प्रवाह के साथ वाष्पशीलों का संरक्षण समझाना होगा।</p>
+<p>तापन, पर्पटी के परिवर्तन, रिक्तियों की बंदी, अवतलन और चपटेपन से मुक्ति के बीच समय में एक पृथक्करण भी चाहिए। एक गणना जो घटनाओं के उसी अनुक्रम में अवशिष्ट, संरचना और आकृति को साथ समझाने में विफल रहे, प्रस्तावित क्रियाविधि में परिवर्तन माँगेगी।</p>
+<p>प्रविष्टि के स्रोत</p>
+<p>आंतरिक स्रोत: प्रविष्टि C-1.4.16 का पत्र, प्रविष्टि का विद्यमान संस्करण, 7.12.2026 की पूर्ण चर्चा और संलग्न अभिलेखागार, साथ ही भाग A में 31 संदेशों और भाग B में 116 संदर्भ-संदेशों वाला पूरक। पूरक के अनुसार, प्रविष्टि-संख्याओं पर केंद्रित अभिलेखागार-संग्रह में 64 संदेश थे, अब जोड़े 31 संदेशों सहित। ये संदेशों की गिनतियाँ हैं, स्वतंत्र मापनों या निष्कर्षों की नहीं। उनसे, शोधपत्र 8 के परिणाम लिए गए, विशेष रूप से §B2, §B3, §B6 और §B8, मॉडल की अंतर्दृष्टियों के साथ। 1,457 क्रेटरों पर रिपोर्ट अभिलेखागार में रखा एक अलग विधिगत स्रोत है।</p>
+<div class="tw"><table class="lab"><tr><th>चिह्नक</th><th>वैज्ञानिक स्रोत</th><th>DOI</th></tr><tr><td>L1</td><td>Elliptical structure of the lunar South Pole-Aitken basin — 2009</td><td>10.1016/j.icarus.2009.05.032</td></tr><tr><td>L2</td><td>Geologic History of the Northern Portion of the South Pole-Aitken Basin on the Moon — 2018</td><td>10.1029/2018JE005590</td></tr><tr><td>L3</td><td>Distribution and modes of occurrence of lunar anorthosite — 2003</td><td>10.1029/2002JE001890</td></tr><tr><td>L4</td><td>Deep Structure of the Lunar South Pole-Aitken Basin — 2019</td><td>10.1029/2019GL082252</td></tr><tr><td>L5</td><td>Southward impact excavated magma ocean at the lunar South Pole–Aitken basin — 2025</td><td>10.1038/s41586-025-09582-y</td></tr><tr><td>L6</td><td>Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event — 2025</td><td>10.1016/j.epsl.2024.119123</td></tr><tr><td>L7</td><td>Isotopic evidence for volatile loss driven by South Pole-Aitken basin–forming impact — 2026</td><td>10.1073/pnas.2515408123</td></tr><tr><td>L8</td><td>Thickness of Lunar Mare Basalts: New Results Based on Modeling the Degradation of Partially Buried Craters — 2018</td><td>10.1029/2018JE005872</td></tr><tr><td>L9</td><td>Lunar floor-fractured craters: Classification, distribution, origin and implications for magmatism and shallow crustal structure — 2012</td><td>10.1029/2012JE004134</td></tr><tr><td>L10</td><td>South Pole–Aitken massive impact 4.25 billion years ago revealed by Chang’e-6 samples — 2025</td><td>10.1093/nsr/nwaf103</td></tr><tr><td>L11</td><td>Large mineralogically distinct impact melt feature at Copernicus crater — Evidence for retention of compositional heterogeneity — 2013</td><td>10.1002/grl.50255</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">कच्ची सामग्री · लेखक के शब्द</span><h2>लेखक के कच्चे नोट</h2><p>इस प्रविष्टि के पीछे लेखक के मूल नोट हिब्रू में, बिना संपादन के, रखे गए हैं। <a href="enc_spashape_he.html#raw">उन्हें हिब्रू पृष्ठ पर पढ़ें</a>।</p></section>
+<section><span class="lab">10 · लिंक</span><h2>लिंक</h2>
+<ul>
+<li><strong>प्रविष्टियाँ:</strong> <a href="enc_spaintro_hi.html">C-1.4.13 · SPA: द्रोणी, पहेली और स्वीकृत पठन</a> · <a href="enc_spacrust_hi.html">C-1.4.11 · SPA की लुप्त पर्पटी</a>: समतल की गई, धकेली गई, पिघलाई गई · <a href="enc_spapores_hi.html">C-1.4.10 · SPA की सरंध्रता</a>: नीचे से तापन और गहराई में छूटे रिक्त स्थान · <a href="enc_spamass_hi.html">C-1.4.04 · सघन द्रव्यमान</a>: स्थान पर संकेंद्रित लोहा</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">स्रोत</span><h2>स्रोत</h2>
+<h3>LEF मॉडल के शोधपत्र</h3>
+<ul><li><a href="paper08_hi.html">शोधपत्र 8 · दक्षिणी ध्रुव–एटकेन</a></li></ul>
+<h3>बाहरी साहित्य और आँकड़े</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Ivanov, M. A., Hiesinger, H., van der Bogert, C. H., Orgel, C., Pasckert, J. H., &amp; Head, J. W. (2018). Geologic history of the northern portion of the South Pole–Aitken basin on the Moon. Journal of Geophysical Research: Planets, 123, 2585–2612. <a href="https://doi.org/10.1029/2018JE005590" rel="noopener">doi.org/10.1029/2018JE005590</a></li><li>James, P. B., Smith, D. E., Byrne, P. K., Kendall, J. D., Melosh, H. J., &amp; Zuber, M. T. (2019). Deep structure of the lunar South Pole–Aitken basin. Geophysical Research Letters, 46, 5100–5106. <a href="https://doi.org/10.1029/2019GL082252" rel="noopener">doi.org/10.1029/2019GL082252</a></li><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Andrews-Hanna, J. C., et al. (2025). Southward impact excavated magma ocean at the lunar South Pole–Aitken basin. Nature. <a href="https://doi.org/10.1038/s41586-025-09582-y" rel="noopener">doi.org/10.1038/s41586-025-09582-y</a></li><li>Bernhardt, H., Walsh, J. M., Schröder, L. M., Clark, J. D., Henriksen, M. R., &amp; Edwards, C. S. (2025). Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event. Earth and Planetary Science Letters, 650, 119123. <a href="https://doi.org/10.1016/j.epsl.2024.119123" rel="noopener">doi.org/10.1016/j.epsl.2024.119123</a></li></ol>
+<p style="font-size:14px;color:#5b6676">तिथि के साथ "गणना" से चिह्नित गणनाएँ इस प्रविष्टि के लिए, ऊपर के आँकड़ों और स्रोतों के आधार पर, की गईं।</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
