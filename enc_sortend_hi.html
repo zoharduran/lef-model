@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>अंतिम अवस्था पर विभेदन का प्रभाव — LEF मॉडल विश्वकोश</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-hi.html"],.top .in>a[href="index-hi.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-hi.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-hi.html"]::before,.top .in>a[href="index-hi.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-hi.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-hi.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-hi.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-hi.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF मॉडल विश्वकोश की प्रविष्टि B-1.20: मुक्ति के क्षण पृथ्वी जितनी अधिक विभेदित, दिन उतना छोटा और रेखा उतनी पास — बिना विभेदन के 6.44 घंटे और 17,569 km से, तीन गुना सघन क्रोड के साथ 5.27 घंटे और 15,382 km तक। मॉडल मध्य को अपनाता है: 5.77 घंटे, 16,331 km।" name="description"/>
+<link href="https://lef-model.com/enc_sortend_hi.html" rel="canonical"/><link href="https://lef-model.com/enc_sortend_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sortend_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sortend_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sortend_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_sortend_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_sortend_en.html" hreflang="x-default" rel="alternate"/><meta content="5146736d323889b5" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="hi">body{font-family:"Noto Sans Devanagari",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif Devanagari","Noto Sans Devanagari","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-hi.html">LEF मॉडल</a><span><a href="encyclopedia-hi.html">विश्वकोश</a> · <a href="encyclopedia-toc-hi.html">विषय-सूची</a> · <span dir="ltr">B-1.20</span> · <a href="LEF_enc_sortend_HI.pdf">PDF</a> · <a href="enc_sortend_he.html" hreflang="he">עברית</a> · <a href="enc_sortend_en.html" hreflang="en">English</a> · <a href="enc_sortend_es.html" hreflang="es">Español</a> · <a href="enc_sortend_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF विश्वकोश · औज़ार-पेटी · मूल अवधारणा</p>
+<h1>अंतिम अवस्था पर विभेदन का प्रभाव: मुक्ति के क्षण पृथ्वी कितनी विभेदित थी</h1>
+<p>अवधारणा-प्रविष्टि · B-1.20 · शोधपत्र 2 पर आधारित</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">पदानुक्रम में स्थान</span><p style="margin:0">LEF मॉडल → औज़ार-पेटी → 1. उठाने वाला बल → अंतिम अवस्था पर विभेदन का प्रभाव · कहानी में: <a href="enc_story_hi.html#c6">चरण 0 (A-06)</a></p></div>
+</section>
+<section><span class="lab">01 · यह क्या है</span><h2>यह क्या है</h2>
+<p>दो पिंडों का द्रव्यमान, त्रिज्या और कोणीय संवेग समान हो सकते हैं — और फिर भी वे भिन्न दरों से घूम सकते हैं। अंतर भीतर है: जिस पिंड में अधिक द्रव्यमान अक्ष के पास है, उसका जड़त्व-आघूर्ण छोटा है, और वह तेज़ घूमता है। यह प्रविष्टि पूछती है कि जिस क्षण चंद्रमा मुक्त हुआ, पृथ्वी कितनी विभेदित थी, और इससे क्या अंतर पड़ता है। लोहा केंद्र में जितना अधिक डूब चुका था, दिन उतना छोटा — और सह-घूर्णन रेखा, जिसकी स्थिति दिन से तय होती है, उतनी पास। इसे जाँचने के लिए शोधपत्र 2 ने पाँच अवस्थाओं की गणना की, एक अविभेदित पिंड से एक ऐसे पिंड तक जिसकी भीतरी परत बाहरी से तीन गुना सघन है। मॉडल जिस अवस्था को अपनाता है वह मध्य में है: दोगुनी सघन भीतरी परत।</p>
+<ul>
+<li><strong>शब्द — घनत्व-अनुपात:</strong> भीतरी परत बाहरी से कितने गुना सघन है। 1 — एक एकसमान पिंड; 2 — दोगुना सघन भीतरी भाग; 3 — उन्नत विभेदन। यह संरचना का वर्णन करने वाली संख्या है, पूर्ण हुए विभेदन का प्रतिशत नहीं।</li>
+<li><strong>शब्द — अंतिम अवस्था:</strong> मुक्ति के क्षण पृथ्वी की अवस्था — द्रव्यमान कैसे वितरित है, दिन क्या है, और सह-घूर्णन रेखा कहाँ है। "अंतिम" नाशपाती-चरण का अंत है; पृथ्वी उसके बाद भी ठंडी और विभेदित होती रहती है।</li>
+</ul>
+<p>यह प्रविष्टि इन प्रश्नों से संबंधित है: विभेदन की मात्रा दिन और रेखा को कैसे बदलती है; संभव परास क्या है; और मॉडल ने मध्य मान क्यों चुना।</p>
+<p>यह प्रविष्टि स्वयं संतुलन (देखें प्रविष्टि <a href="enc_offset_hi.html">B-1.19</a>), प्रक्रिया के रूप में विभेदन (देखें प्रविष्टि <a href="enc_sorting_hi.html">B-1.10</a>), जड़त्व-आघूर्ण (देखें प्रविष्टि <a href="enc_inertia_hi.html">B-1.15</a>), या सह-घूर्णन रेखा (देखें प्रविष्टि <a href="enc_corotation_en.html">B-2.02</a>) से संबंधित नहीं है।</p>
+</section>
+<section><span class="lab">02 · क्या मापा गया है</span><h2>क्या मापा गया है</h2>
+<ul>
+<li><strong>आज की पृथ्वी:</strong> PREM भूकंपीय संदर्भ मॉडल के अनुसार क्रोड–मैंटल सीमा केंद्र से लगभग 3,480 km पर है — त्रिज्या (6,371 km) का लगभग 55%। क्रोड का घनत्व (लगभग 9,900 से 13,100 kg/m³) मैंटल (लगभग 3,300 से 5,500) का दो से तीन गुना है। जड़त्व-आघूर्ण गुणांक 0.3307 है (Dziewonski and Anderson, 1981; Williams, 1994)।</li>
+<li>एक सरल दो-परत गणना में त्रिज्या के 55% तक पहुँचने वाली भीतरी परत आयतन का केवल लगभग छठा भाग (16.6%) घेरती है। जब वह दोगुनी सघन होती है, तो उसमें पहले से द्रव्यमान का लगभग 28.5% होता है।</li>
+<li><strong>अन्य पिंड पैमाने को भरते हैं। चंद्रमा:</strong> 0.3931 — लगभग एकसमान, केवल लगभग <bdi dir="ltr">300–400</bdi> km का क्रोड (Williams et al., 2014; Sossi et al., 2024)। मंगल: लगभग 0.364 — एक चौड़ा क्रोड, लगभग 1,835 km (त्रिज्या का लगभग 54%, पृथ्वी की तरह), पर कम सघन (Le Maistre et al., 2023)। कैलिस्टो, बृहस्पति का एक चंद्रमा: लगभग 0.355 — एक पिंड जिसे केवल आंशिक रूप से विभेदित माना जाता है (Anderson et al., 2001)।</li>
+<li>हैफ़्नियम–टंगस्टन घड़ी दिखाती है कि धातु सिलिकेट से जल्दी — पहले दसियों करोड़ वर्षों में — अलग हुई (Kleine et al., 2009; देखें प्रविष्टि C-1.5.07)।</li>
+<li>चंद्रमा के बनने के समय पृथ्वी के विभेदन की मात्रा का कोई प्रत्यक्ष मापन नहीं।</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · अन्य व्याख्याएँ</span><div class="sci"><h2>अन्य व्याख्याएँ</h2>
+<ul>
+<li>प्रचलित मॉडल के अनुसार पृथ्वी का क्रोड अधिकांशतः जल्दी बना, और वह चंद्रमा बनाने वाली विशाल टक्कर के समय विद्यमान था। टंगस्टन और लौह-प्रेमी धातुओं में चंद्रमा और पृथ्वी के मैंटल के बीच समानता को प्रायः इसका चिह्न माना जाता है (Sossi et al., 2024)।</li>
+<li><strong>दो-परत पिंड का जड़त्व-आघूर्ण दो संख्याओं से तय होता है:</strong> भीतरी परत किस त्रिज्या तक पहुँचती है, और वह कितने गुना सघन है। भीतरी परत जितनी सघन, गुणांक उतना छोटा — किसी भी भीतरी त्रिज्या पर, केवल 55% पर नहीं।</li>
+<li><strong>वही कोणीय संवेग और वही द्रव्यमान:</strong> दिन गुणांक के सीधे अनुपात में बदलता है। सह-घूर्णन रेखा दिन की दो-तिहाई घात के साथ बदलती है, इसलिए वह दिन से कम खिसकती है: 10% छोटा दिन रेखा को लगभग 6.8% पास लाता है।</li>
+<li>विभेदन से गुज़रता पिंड अपना चपटापन भी बदलता है, और चपटापन जड़त्व-आघूर्ण बदलता है। इसलिए एक सटीक गणना परतें, घनत्व, आकृति और घूर्णन साथ हल करती है (Kong, Zhang and Schubert, 2010; Reuver et al., 2016)।</li>
+<li><strong>इतिहास:</strong> 1963 में ही Wise ने प्रस्ताव रखा कि क्रोड के बनने ने जड़त्व-आघूर्ण घटाया और पृथ्वी को विखंडन तक तेज़ किया (देखें प्रविष्टि <a href="enc_centrifugal_hi.html">B-1.12</a>)।</li>
+<li>घूर्णन स्वयं धातु के डूबने को प्रभावित करता है। अनुकरणों और प्रयोगशाला-प्रयोगों में तेज़ घूर्णन मैग्मा महासागर में धातु की बूँदों के गिरने को — अक्षांश और बूँद के आकार के अनुसार — बदलता है, और कभी-कभी उन्हें निलंबित छोड़ देता है (Moeller and Hansen, 2013; Kriaa, Landeau and Le Bars, 2024)।</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF व्याख्या</span><div class="lefm"><h2>LEF व्याख्या</h2>
+<ul>
+<li><strong>क्रोड नाशपाती के दौरान, और ऊँची गति पर, स्वयं को व्यवस्थित करता है:</strong> कोई कारण नहीं कि इतने तेज़ घूर्णन पर क्रोड स्वयं को व्यवस्थित न करे। क्रोड के व्यवस्थित होने की गणना अपने आप में एक शोधपत्र है।</li>
+<li><strong>यह व्यवस्थित होना नाशपाती के धीमेपन को संतुलित करता है:</strong> क्रोड उसी समय स्वयं को व्यवस्थित करता है, इसलिए दिन लगभग 5.7 घंटे का होना चाहिए — क्योंकि यहाँ लंबा होना और सिकुड़ना दोनों थे (देखें प्रविष्टि <a href="enc_offset_hi.html">B-1.19</a>)।</li>
+<li><strong>पर नाशपाती के समय की पृथ्वी पूरी तरह विभेदित नहीं थी:</strong> संभव है कि मैंटल के एक भाग और क्रोड के एक भाग दोनों ने भाग लिया। पृथ्वी का क्रोड, और पूरी पृथ्वी, आज की तरह विभेदित नहीं थे — इसलिए चंद्रमा की परतों को आज की पृथ्वी की परतों से परिभाषित नहीं किया जा सकता। चंद्रमा भी पूरी तरह विभेदित होने से पहले जम गया (देखें प्रविष्टि <a href="enc_sorting_hi.html">B-1.10</a>)।</li>
+<li>इसलिए आज की पृथ्वी की परतों को मुक्ति के क्षण पर नकल नहीं करना चाहिए — न पृथ्वी में और न चंद्रमा में। "क्रोड" और "मैंटल" नाम उस समय परत की भूमिका का वर्णन करते हैं।</li>
+<li><strong>रेखा विभेदन के साथ खिसकती है, और खेल के नियम बदलती है:</strong> सह-घूर्णन रेखा एक विभाजक रेखा है, पर वह परिस्थितियों — बैलेरीना या विभेदन — के साथ खिसक सकती है। वह एक सक्रिय खिलाड़ी है, निष्क्रिय रेखा नहीं: वह चंद्रमा को अलग कराती है, और उस द्रव्यमान को अलग करती है जिसने नाशपाती को खींचा। यदि रेखा थोड़ी और दूर होती, तो चंद्रमा अपने पूरे द्रव्यमान के साथ पृथ्वी में लौट जाता, विशाल महाद्वीप जोड़ते हुए।</li>
+<li><strong>अपनाई गई अवस्था:</strong> त्रिज्या के 55% तक एक भीतरी परत, बाहरी से दोगुनी सघन। यह 0.360 का जड़त्व-आघूर्ण गुणांक देता है, उस 0.355 के निकट जिसकी मुक्ति के क्षण कोणीय संवेग माँग करता है (शोधपत्र 2)। अर्थात: एक एकसमान पिंड और आज की पृथ्वी के बीच आधे रास्ते, और मंगल और कैलिस्टो के निकट।</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · क्रियाविधि</span><h2>शब्दों में क्रियाविधि</h2>
+<h3>1. वही आरंभ</h3>
+<p>सभी अवस्थाएँ उसी जनक पिंड से आरंभ होती हैं — एकसमान, हर 5.5 घंटे में एक बार घूमता, उसी कोणीय संवेग के साथ।</p>
+<h3>2. वही हिसाब</h3>
+<p>सभी अवस्थाओं में वही नाशपाती बनती है, और वही कोणीय संवेग उसमें जाता है। विभेदन के बिना वह पृथ्वी को 5.5 से 6.44 घंटे तक धीमा करती है (देखें प्रविष्टि <a href="enc_offset_hi.html">B-1.19</a>)।</p>
+<h3>3. भिन्न विभेदन</h3>
+<p>अवस्थाओं के बीच जो बदलता है वह यह है कि मुक्ति के क्षण तक लोहा कितना डूब चुका था। जब द्रव्यमान भीतर जाता है, जड़त्व-आघूर्ण घटता है और पृथ्वी तेज़ होती है — अपनी बाँहें समेटती बैलेरीना की तरह। दोगुने सघन क्रोड के साथ तेज़ी दिन को 5.77 घंटे पर लौटाती है; 2.5 गुना सघन क्रोड के साथ वह पूरे धीमेपन को लगभग निरस्त कर देती है: दिन लगभग 5.5 घंटे पर लौटता है।</p>
+<h3>4. रेखा</h3>
+<p>रेखा दिन के साथ खिसकती है: बिना विभेदन के लगभग 17,600 km से, सबसे उन्नत विभेदन के साथ लगभग 15,400 km तक — लगभग 2,200 km की परास, पृथ्वी की त्रिज्या के एक-तिहाई से अधिक। अपनाई गई अवस्था में रेखा बिना विभेदन की तुलना में लगभग 1,240 km पास है।</p>
+<h3>5. नाशपाती और रेखा दोनों दिशाओं से मिलते हैं</h3>
+<p>नाशपाती बाहर की ओर लंबी होती है, और रेखा भीतर की ओर आती है। लगभग लंबी होना बंद कर चुकी नाशपाती भी रेखा से मिल सकती है, यदि विभेदन दिन को पर्याप्त छोटा कर दे (देखें नीचे)।</p>
+<h3>6. समय में क्रम नहीं</h3>
+<p>तालिका की पंक्तियाँ मुक्ति के क्षण संभव अवस्थाएँ हैं, समय में चरण नहीं। वे "यदि ऐसा हो तो" प्रश्न का उत्तर देती हैं: यदि पृथ्वी अधिक या कम विभेदित होती तो क्या होता। उन्हें समय की कहानी में बदलने के लिए विभेदन की गति की भी गणना करनी होगी।</p>
+</section>
+<section><span class="lab">06 · तालिका</span><h2>तालिका: विभेदन की मात्रा के अनुसार दिन और रेखा</h2>
+<div class="tw"><table class="lab"><tr><th>भीतरी परत इतने गुना सघन</th><th>जड़त्व-आघूर्ण गुणांक</th><th>मुक्ति के क्षण दिन</th><th>सह-घूर्णन रेखा</th><th>अविभेदित पिंड के सापेक्ष रेखा</th><th>यह क्या है</th></tr><tr><td>1</td><td>0.400</td><td>6.44 घंटे</td><td>17,569 km</td><td>—</td><td>अविभेदित — अकेली नाशपाती</td></tr><tr><td>1.5</td><td>0.379</td><td>6.08 घंटे</td><td>16,907 km</td><td>−662 km</td><td>आंशिक विभेदन</td></tr><tr><td>2</td><td>0.360</td><td>5.77 घंटे</td><td>16,331 km</td><td>−1,238 km</td><td>अपनाई गई अवस्था</td></tr><tr><td>2.5</td><td>0.344</td><td>5.51 घंटे</td><td>15,827 km</td><td>−1,742 km</td><td>क्रोड लगभग पूरे धीमेपन को निरस्त करता है</td></tr><tr><td>3</td><td>0.330</td><td>5.27 घंटे</td><td>15,382 km</td><td>−2,187 km</td><td>उन्नत विभेदन, आज की पृथ्वी के निकट</td></tr></table></div>
+<p>तालिका ऊपर से नीचे पढ़ी जाती है: भीतरी परत जितनी सघन, जड़त्व-आघूर्ण उतना छोटा, मुक्ति के क्षण दिन उतना छोटा, और रेखा उतनी पास। सभी पंक्तियों में भीतरी परत त्रिज्या के 55% तक पहुँचती है (शोधपत्र 2)।</p>
+<p>गुणांक का स्तंभ दो-परत सूत्र से दोबारा जाँचा गया, और वह सटीक है। दिन और रेखा शोधपत्र 2 में एक ऐसे समाधान में गणना किए गए हैं जिसमें परतें, चपटी आकृति और घूर्णन साथ हल होते हैं। एक सरल गोलीय गणना, जिसमें दिन बस गुणांक के समानुपाती है, थोड़े लंबे दिन देती है: अपनाई गई अवस्था में 5.77 के बजाय 5.80 घंटे (लगभग 2 मिनट), और सघन छोर पर 5.27 के बजाय 5.32। यह छोटा अंतर आकृति का योगदान है।</p>
+<p>रेखा यहाँ पृथ्वी के अंतिम द्रव्यमान के चारों ओर, मानो एक बिंदु के चारों ओर, गणना की गई है। यदि तंत्र की गणना दो पिंडों (पृथ्वी और चंद्रमा साथ) के रूप में की जाए, तो अपनाई गई अवस्था में रेखा 16,399 km पर जाती है (शोधपत्र 2)। तेज़ पृथ्वी का चपटापन लगभग 30 km और बाहर जोड़ता है। दोनों सुधार पंक्तियों के बीच के अंतर से छोटे हैं।</p>
+</section>
+<section><span class="lab">07 · संरचना</span><h2>विभेदन, आकृति और क्रोड का आकार</h2>
+<ul>
+<li><strong>दो संख्याएँ, एक नहीं:</strong> वही घनत्व-अनुपात भीतरी परत का आकार बदलने पर भिन्न परिणाम देता है। एक सरल गोलीय गणना में, दोगुने घनत्व पर: त्रिज्या के 50% तक एक परत — लगभग 5.90 घंटे का दिन और लगभग 16,580 km पर रेखा; 55% तक — लगभग 5.80 घंटे और लगभग 16,380 km; 60% तक — लगभग 5.71 घंटे और लगभग 16,210 km। अर्थात इस परास में क्रोड के आकार का परिवर्तन रेखा को लगभग 370 km खिसकाता है।</li>
+<li><strong>वही गुणांक, भिन्न संरचनाएँ:</strong> गुणांक 0.360 दोगुनी सघन एक चौड़ी परत (त्रिज्या का 55%) से भी आता है, और एक संकरे, अधिक सघन क्रोड से भी — त्रिज्या के लगभग 41% तक तीन गुना सघन, या लगभग 35% तक चार गुना। घूर्णन केवल गुणांक "देखता" है; वह नहीं जानता कि इनमें से कौन-सी संरचना वहाँ थी। इसलिए 55% एक सुविधाजनक प्रतिनिधित्व है, यह कथन नहीं कि क्रोड तब आज की सीमा तक पहुँच चुका था।</li>
+<li><strong>कई दिशाओं से विभेदन:</strong> भीतरी परत का घनत्व बढ़ सकता है, परत त्रिज्या में बढ़ सकती है, और चपटी आकृति उनके साथ बदलती है। इनमें से हर एक जड़त्व-आघूर्ण को भिन्न तरीके से घटाता है, और दिन और रेखा में परिणाम समान है।</li>
+</ul>
+</section>
+<section><span class="lab">08 · पैमाना</span><h2>तालिका: सौर मंडल के पैमाने पर LEF अंतिम अवस्था</h2>
+<div class="tw"><table class="lab"><tr><th>पिंड</th><th>जड़त्व-आघूर्ण गुणांक</th><th>पिंड के सापेक्ष क्रोड-त्रिज्या</th><th>इसका अर्थ क्या है</th></tr><tr><td>एकसमान गोला (संदर्भ)</td><td>0.400</td><td>—</td><td>बिल्कुल विभेदित नहीं</td></tr><tr><td>आज की पृथ्वी</td><td>0.3307</td><td>लगभग 0.55</td><td>अत्यधिक विभेदित</td></tr><tr><td>मुक्ति के क्षण LEF में पृथ्वी</td><td>0.360</td><td>0.55 (जैसा प्रदर्शित)</td><td>मध्यवर्ती विभेदन — दोगुना घनत्व</td></tr><tr><td>चंद्रमा</td><td>0.3931</td><td>लगभग <bdi dir="ltr">0.17–0.23</bdi></td><td>लगभग एकसमान, छोटा क्रोड</td></tr><tr><td>मंगल</td><td>लगभग 0.364</td><td>लगभग 0.54</td><td>मध्यम घनत्व का चौड़ा क्रोड</td></tr><tr><td>कैलिस्टो (बृहस्पति)</td><td>लगभग 0.355</td><td>अज्ञात</td><td>आंशिक रूप से विभेदित</td></tr></table></div>
+<p>तालिका संदर्भ-पंक्ति के बाद सूर्य से दूरी के अनुसार क्रमित है। भिन्न पिंडों की संख्याएँ ठीक एक ही तरह परिभाषित नहीं, और तुलना परिमाण-क्रम और अवधारणा की है। मॉडल जिस अवस्था को अपनाता है वह सौर मंडल के वास्तविक पिंडों की परास के भीतर है, उसके किनारे पर नहीं (देखें प्रविष्टि <a href="enc_inertia_hi.html">B-1.15</a>)।</p>
+</section>
+<section><span class="lab">09 · शीर्ष · रेखा</span><h2>नाशपाती का शीर्ष और रेखा: दोनों दिशाओं से मिलन</h2>
+<ul>
+<li><strong>एक सरल अनुपात:</strong> केंद्र से नाशपाती के शीर्ष की दूरी, रेखा की दूरी से भाग। जब तक अनुपात 1 से कम है, शीर्ष भीतर है; जब वह 1 तक पहुँचता है, वे मिलते हैं।</li>
+<li><strong>अनुपात दो तरीकों से बढ़ता है:</strong> नाशपाती लंबी होती है (अंश बढ़ता है), या विभेदन दिन को छोटा करता है और रेखा पास आती है (हर घटता है)। दोनों साथ हो सकते हैं — यहाँ "रेखा बैलेरीना या विभेदन के साथ खिसकती है" का यही अर्थ है।</li>
+<li><strong>एक संख्यात्मक उदाहरण, केवल उदाहरण के लिए:</strong> 17,000 km की दूरी पर एक शीर्ष। एक अविभेदित पिंड में रेखा 17,569 km पर है — और शीर्ष भीतर है। अपनाई गई अवस्था में रेखा 16,331 km पर है — और वही शीर्ष पहले से बाहर है। विभेदन ने नाशपाती के खिसके बिना शीर्ष को रेखा के दूसरी ओर पहुँचा दिया।</li>
+<li><strong>उसी सिक्के का दूसरा पहलू:</strong> यदि पृथ्वी कम विभेदित होती, तो रेखा अधिक दूर होती। मॉडल के अनुसार जो नाशपाती रेखा तक पहुँचने से पहले लंबी होना बंद कर देती है वह चंद्रमा मुक्त नहीं करती — पदार्थ पृथ्वी में लौटता है, और उसके साथ वह जो विशाल महाद्वीप हो सकते थे।</li>
+</ul>
+</section>
+<section><span class="lab">10 · विचारित और अस्वीकृत</span><h2>हमने क्या विचार किया और क्या अस्वीकार किया — और क्यों</h2>
+<ul>
+<li><strong>"नाशपाती के समय ही पृथ्वी आज जितनी विभेदित थी" — अपनाया नहीं गया:</strong> वह इतनी विभेदित नहीं थी। अपनाई गई अवस्था मध्य में है।</li>
+<li><strong>"पृथ्वी बिल्कुल विभेदित नहीं थी" — अपनाया नहीं गया:</strong> क्रोड नाशपाती के दौरान, ऊँची गति पर, स्वयं को व्यवस्थित करता है। अविभेदित पंक्ति तालिका में एक नियंत्रण-पंक्ति के रूप में बनी रहती है।</li>
+<li><strong>"पंक्तियाँ समय में चरण हैं" — सही नहीं:</strong> वे संवेदनशीलता-जाँच के लिए संभव अवस्थाएँ हैं (शोधपत्र 2)।</li>
+<li><strong>"दोगुने घनत्व का अर्थ है विभेदन आधा पूरा था" — सही नहीं:</strong> घनत्व-अनुपात संरचना का वर्णन करता है, पहले से डूबे लोहे का प्रतिशत नहीं। कितना लोहा अलग हुआ था, यह एक अलग प्रश्न है, जिसकी अलग गणना करनी है।</li>
+<li><strong>"मध्य मान सबसे संभावित है" — ऐसे नहीं चुना गया:</strong> मध्य एक कार्य-बिंदु है जो दोनों दिशाओं को जाँचने देता है। चयन कोणीय संवेग की आवश्यकता (0.355) और इस तथ्य पर टिका है कि विभेदन आंशिक था — संभाव्यता पर नहीं।</li>
+<li><strong>"उस समय की क्रोड-त्रिज्या तालिका से निकाली जा सकती है" — नहीं:</strong> वही गुणांक कई संरचनाओं से आता है (देखें "विभेदन, आकृति और क्रोड का आकार")।</li>
+<li>"रेखा के पास आने के साथ नाशपाती छोटी होती है, इसलिए सघन छोर पर दिन सरल अनुपात से छोटा है" — जाँचा गया और व्याख्या के रूप में अपनाया नहीं गया: तालिका और सरल गोलीय गणना के बीच का अंतर शोधपत्र 2 में आकृति और परतों के युग्मित समाधान से समझाया जाता है।</li>
+<li><strong>"चपटापन रेखा को सैकड़ों किलोमीटर खिसकाता है" — जाँचा गया और अस्वीकृत:</strong> गणना में 5.77 घंटे की पृथ्वी का चपटापन रेखा को केवल लगभग 30 km खिसकाता है।</li>
+</ul>
+</section>
+<section><span class="lab">11 · पूर्वानुमान · खुला</span><h2>मॉडल क्या पूर्वानुमान करता है और क्या खुला है</h2>
+<ul>
+<li>मुक्ति के क्षण दिन 5.27 और 6.44 घंटे के बीच था, और संभवतः लगभग 5.77।</li>
+<li>चंद्रमा केंद्र से लगभग 15,400 और लगभग 17,600 km के बीच मुक्त हुआ, और संभवतः लगभग 16,300 पर।</li>
+<li><strong>जाँच:</strong> एक स्वतंत्र दो-परत गणना को गुणांक का स्तंभ और दिन तथा रेखा की दिशा दोहरानी चाहिए। यह इस प्रविष्टि में जाँचा गया, और तालिका जाँच में सफल रही।</li>
+<li><strong>जाँच:</strong> यदि सभी संभव संरचनाएँ (घनत्व 1.5 से 2.5 गुना, त्रिज्या के 50%–60% तक क्रोड) नाशपाती और रेखा के बीच वही मिलन देती हैं — तो मॉडल का निष्कर्ष सटीक चयन पर निर्भर नहीं। यदि मिलन केवल एक संकरे बिंदु पर होता है — तो परिदृश्य उसी अनुपात में संकरा है।</li>
+<li><strong>आवश्यकता:</strong> हर 5.5 घंटे में एक बार घूमते पिंड में क्रोड के व्यवस्थित होने की गणना — क्या लोहा नाशपाती के दौरान दोगुने घनत्व तक पहुँचने के लिए पर्याप्त तेज़ी से डूबता है, भले ही घूर्णन डूबने को रोक सकता है (शोधपत्र 14, विषय 2; यह अपने आप में एक शोधपत्र है)।</li>
+<li><strong>आवश्यकता:</strong> एक बार विभेदन आरंभ होने पर डूबते लोहे की ऊर्जा भीतरी भाग को गर्म करती है और डूबने को तेज़ करती है। मॉडल को दिखाना होगा कि मुक्ति तब हुई जब पृथ्वी आधे रास्ते पर थी, न कि विभेदन के अंत तक चल चुकने के बाद।</li>
+<li><strong>खुला:</strong> नाशपाती के दौरान आंशिक विभेदन हैफ़्नियम–टंगस्टन घड़ी से, जो प्रारंभिक धातु-पृथक्करण दिखाती है, कैसे मेल खाता है (देखें प्रविष्टि <a href="enc_hfw_en.html">C-1.5.07</a>)।</li>
+<li><strong>अभी क्या गणना करना है:</strong> एक सरल तुलना, जो दिन को केवल गुणांकों के अनुपात (0.400 के विरुद्ध 0.360) से छोटा करती है, लगभग 5.80 घंटे देती है। शोधपत्र 2 की युग्मित गणना 5.77 देती है, क्योंकि जब पृथ्वी तेज़ घूमती है रेखा पास आती है, उस तक ले जाया गया पदार्थ कम कोणीय संवेग लेता है, और घूर्णन थोड़ा और तेज़ होता है। युग्मित गणना का पुनरुत्पादन (7.12) लगभग 5.76 घंटे देता है — अच्छी सहमति में। किसी के द्वारा इसे सटीक दोहराने के लिए समीकरण और बिना पूर्णांकित आँकड़े प्रकाशित करने होंगे। यह भी संभव नहीं कि नाशपाती की आकृति और उसका कोणीय संवेग दोनों स्थिर रखे जाएँ और साथ ही साझा घूर्णन-दर बदली जाए।</li>
+<li><strong>घनत्व-अनुपात क्या कहता है:</strong> 2 का घनत्व-अनुपात और लगभग 0.360 का गुणांक अपने आप यह सिद्ध नहीं करते कि रासायनिक विभेदन आंशिक था: रासायनिक रूप से पहले से अलग हुए क्रोड और मैंटल भी ऐसा गुणांक दे सकते हैं। मॉडल को बताना होगा कि कौन-सा पदार्थ अभी अलग नहीं हुआ था, और इसे संरचना के बाद के व्यवस्थित होने से अलग करना होगा।</li>
+<li><strong>क्या इसे खंडित करेगा:</strong> एक गणना या अनुकरण जो दिखाए कि प्रारंभिक पृथ्वी की परिस्थितियों में नाशपाती के दौरान लगभग 0.360 गुणांक देने वाला कोई घनत्व-वितरण नहीं बन सकता था, या कि ऐसा विभेदन सह-घूर्णन रेखा को इस तरह खिसकाता है कि मुक्ति संभव न हो।</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">कच्ची सामग्री · लेखक के शब्द</span><h2>लेखक के कच्चे नोट</h2><p>इस प्रविष्टि के पीछे लेखक के मूल नोट हिब्रू में, बिना संपादन के, रखे गए हैं। <a href="enc_sortend_he.html#raw">उन्हें हिब्रू पृष्ठ पर पढ़ें</a>।</p></section>
+<section><span class="lab">13 · लिंक</span><h2>लिंक</h2>
+<ul>
+<li><strong>संबंधित अवधारणाएँ:</strong> <a href="enc_offset_hi.html">B-1.19 · संतुलन: उन्नयन और विभेदन साथ-साथ काम करते हैं</a> · <a href="enc_inertia_hi.html">B-1.15 · जड़त्व-आघूर्ण</a> · <a href="enc_sorting_hi.html">B-1.10 · विभेदन</a> · <a href="enc_corotation_en.html">B-2.02 · सह-घूर्णन रेखा</a> · C-1.5.07 · हैफ़्नियम–टंगस्टन: एक घड़ी जो जल्दी रुक गई · <a href="enc_centrifugal_hi.html">B-1.12 · अपकेंद्री बल</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">स्रोत</span><h2>स्रोत</h2>
+<h3>LEF मॉडल के शोधपत्र</h3>
+<ul><li><a href="paper02_hi.html">शोधपत्र 2 · सिद्धांत में LEF क्रियाविधि</a></li><li><a href="paper14_hi.html">शोधपत्र 14 · शोध-विषय</a></li></ul>
+<h3>बाहरी साहित्य और आँकड़े</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Dziewonski, A. M., &amp; Anderson, D. L. (1981). Preliminary reference Earth model (PREM). Physics of the Earth and Planetary Interiors, 25, 297–356. <a href="https://doi.org/10.1016/0031-9201(81)90046-7" rel="noopener">doi.org/10.1016/0031-9201(81)90046-7</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Sossi, P. A., Nakajima, M., &amp; Khan, A. (2024). Composition, structure and origin of the Moon. Treatise on Geochemistry, 3rd ed. (arXiv:2408.16840). <a href="https://arxiv.org/abs/2408.16840" rel="noopener">arxiv.org/abs/2408.16840</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Anderson, J. D., Jacobson, R. A., McElrath, T. P., et al. (2001). Shape, mean radius, gravity field, and interior structure of Callisto. Icarus, 153, 157–161. <a href="https://doi.org/10.1006/icar.2001.6664" rel="noopener">doi.org/10.1006/icar.2001.6664</a></li><li>Kleine, T., et al. (2009). Hf–W chronology of the accretion and early evolution of asteroids and terrestrial planets. Geochimica et Cosmochimica Acta, 73, 5150–5188. <a href="https://doi.org/10.1016/j.gca.2008.11.047" rel="noopener">doi.org/10.1016/j.gca.2008.11.047</a></li><li>Kong, D., Zhang, K., &amp; Schubert, G. (2010). Shapes of two-layer models of rotating planets. Journal of Geophysical Research: Planets, 115, E12003. <a href="https://doi.org/10.1029/2010JE003720" rel="noopener">doi.org/10.1029/2010JE003720</a></li><li>Reuver, M., de Meijer, R. J., ten Kate, I. L., &amp; van Westrenen, W. (2016). Boundary conditions for the formation of the Moon. Netherlands Journal of Geosciences, 95(2), 131–139. <a href="https://doi.org/10.1017/njg.2015.24" rel="noopener">doi.org/10.1017/njg.2015.24</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Moeller, A., &amp; Hansen, U. (2013). Influence of rotation on the metal rain in a Hadean magma ocean. Geochemistry, Geophysics, Geosystems, 14(4), 1226–1244. <a href="https://doi.org/10.1002/ggge.20087" rel="noopener">doi.org/10.1002/ggge.20087</a></li><li>Kriaa, Q., Landeau, M., &amp; Le Bars, M. (2024). Influence of planetary rotation on metal-silicate mixing and equilibration in a magma ocean. Physics of the Earth and Planetary Interiors, 352, 107168. <a href="https://doi.org/10.1016/j.pepi.2024.107168" rel="noopener">doi.org/10.1016/j.pepi.2024.107168</a></li></ol>
+<p style="font-size:14px;color:#5b6676">तिथि के साथ "गणना" से चिह्नित गणनाएँ इस प्रविष्टि के लिए, ऊपर के आँकड़ों और स्रोतों के आधार पर, की गईं।</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
