@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>单侧盖层的岩浆洋开关 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.22：一颗背面盖层厚、正面盖层薄的卫星，其冷却方式不同于具有均匀外壳的卫星。它何时固化——以及为什么这决定了22.5°的轨道倾角能否保持到20个地球半径之外。" name="description"/>
+<link href="https://lef-model.com/enc_mocap_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_mocap_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_mocap_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_mocap_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_mocap_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_mocap_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_mocap_en.html" hreflang="x-default" rel="alternate"/><meta content="d7e4bbb9786cd375" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.22</span> · <a href="LEF_enc_mocap_ZH.pdf">PDF</a> · <a href="enc_mocap_he.html" hreflang="he">עברית</a> · <a href="enc_mocap_en.html" hreflang="en">English</a> · <a href="enc_mocap_es.html" hreflang="es">Español</a> · <a href="enc_mocap_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>岩浆洋开关：一颗单侧盖层的卫星何时固化</h1>
+<p>基本概念条目 · B-1.22 · 依据论文3、4和14</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 岩浆洋开关 · 在故事中：<a href="enc_story_zh.html#c7">第1阶段（A-07）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>年轻的月球是炽热的，其内部有一个熔融层——一个岩浆洋。只要这一层是液态且连通的，月球就是"柔软"的：地球的潮汐使它变形，在其中耗散大量能量。当它固化时，月球变得更刚硬，潮汐对它的作用也不同了。这一转变在这里被称为"开关"。在LEF模型中，这个问题很特别：LEF的月球并不是被一层均匀的外壳覆盖的。它的背面被一个厚盖层覆盖，正面被一个薄盖层覆盖——而且在脱离时，正面的月海仍然是炽热的。这样的盖层冷却方式不同，因此开关在不同的时间起作用。</p>
+<ul>
+<li><strong>术语——岩浆洋：</strong>年轻天体表面之下的一个大的熔融层。</li>
+<li><strong>术语——轨道倾角：</strong>月球轨道平面与一个参考平面之间的夹角。在LEF模型中，它起初相对于地球赤道为22.5°（见条目<a href="enc_paleolat_en.html">B-4.11</a>）；今天的5.1°是相对于地球绕太阳运行的轨道平面测量的——这是一个不同的平面。</li>
+<li><strong>术语——单侧盖层：</strong>天体一侧厚、另一侧薄的外壳。</li>
+<li><strong>术语——"晶粥"：</strong>大部分是晶体、部分是液体的岩浆。它既不是液体也不是固体，而潮汐恰恰在其中耗散大量能量。</li>
+</ul>
+<p>本条目讨论的问题是：开关是什么；为什么它对轨道倾角很重要；以及背面盖层厚、正面盖层薄的LEF月球有什么特别之处。</p>
+<p>本条目不讨论倾角定律本身及轨道计算（见条目B-4）、潮汐（见条目<a href="enc_tide_zh.html">B-1.16</a>）、月壳厚度（见条目<a href="enc_crust_en.html">C-1.1.03</a>），也不讨论月海（见条目C-1.2）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>月球的月壳在背面厚，在正面薄。根据GRAIL，整个月壳的平均厚度为<bdi dir="ltr">34–43</bdi>千米，背面约为正面的两倍（Wieczorek et al., 2013；见条目C-1.1.03）。</li>
+<li>月海，即深色熔岩的泛流，几乎全部集中在正面，产热元素（钍、钾）也是如此。</li>
+<li><strong>正面在深处也更热：</strong>对每月潮汐响应的分析发现，两侧之间月幔的刚度（剪切模量）相差<bdi dir="ltr">2–3</bdi>%，这可以用正面之下与背面之下月幔之间<bdi dir="ltr">100–200</bdi>度的温差来解释（Park et al., 2025）。嫦娥六号从背面带回的玄武岩形成于约28亿年前，来自一个比正面冷约100度的月幔（He S. et al., 2025），而且更干（He H. et al., 2025；见条目B-1.21）。</li>
+<li>根据用镥–铪方法从锆石计算出的KREEP源区模式年龄，月球的岩浆洋在44.29 ± 0.76亿年前达到了超过99%的结晶（Dauphas et al., 2025）。月球高地的古老岩石（斜长岩）的年龄约为44到45亿年。</li>
+<li>今天月球的轨道相对于地球绕太阳运行的轨道平面倾斜约5.145°。模型显示，过去相对于地球赤道的倾角更大。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>根据公认的模型，月球起初有一个覆盖其全部的岩浆洋。重的晶体下沉，轻的晶体（斜长石）上浮并建成高地月壳。岩浆洋的大部分很快就结晶了；在约80%结晶之后，形成了一个隔热的盖层，冷却大大放慢——在盖层隔热良好的计算中，可长达<bdi dir="ltr">1.5–2</bdi>亿年（Maurice et al., 2020）。</li>
+<li><strong>"固态"不是一种状态：</strong>当约<bdi dir="ltr">50–60</bdi>%的岩浆已经是晶体时，它的表现就完全不同了，这远在最后一滴冻结之前（Michaut and Neufeld, 2022）。在这一晶粥阶段，潮汐耗散的能量可以比在低黏度液体或冰冷固体中更多；究竟多少取决于黏度和潮汐频率，50–60%的晶体并不是对所有情况都适用的单一阈值。</li>
+<li><strong>潮汐也能使岩浆洋保持炽热：</strong>Zhao et al.（2025）发现，在一个正在冷却的岩浆洋中，潮汐加热会上升，直到它等于热量损失，岩浆洋便"停滞"在一个恒定的温度——然后一下子固化。在同一计算中，背面比正面冷<bdi dir="ltr">20–60</bdi>度，持续1,000万到1亿年。</li>
+<li>只要岩浆洋是液态的，潮汐就在其中耗散大量能量，月球的轨道倾角就会减小。这种阻尼在20个地球半径附近增强。要使古老的倾角得以保留，月球必须早早固化，或者地球中的耗散必须很弱——在所检验的情景中，品质因子Q要高于约300（Chen and Nimmo, 2016）。</li>
+<li><strong>固体也会耗散能量：</strong>更新的模型，带有月壳之下的岩浆洋和"化石形状"，表明即使是固态的月球也能抹去古老的倾角（Downey et al., 2023）。</li>
+<li><strong>开关可以重新打开：</strong>在一个地球起初有很大自转轴倾角的情景中，当月球经过"拉普拉斯平面过渡"（约19个地球半径）时，轨道变为椭圆，潮汐加热它并使其部分重新熔融——而不需要一个新的全球岩浆洋——这也许就是月球岩石中约43.5亿年年龄的来源（Nimmo, Kleine and Morbidelli, 2024）。</li>
+<li><strong>层的形状直接改变潮汐：</strong>在对一个位于50千米深处的岩浆层的计算中，极与赤道之间仅3千米的厚度差，就使倾角的阻尼时间从约一百万年延长到约一亿年（Rovira-Navarro, Matsuyama and Hay, 2023）。</li>
+<li>耦合的轨道模型（潮汐 + 热 + 轨道）通常假设一个均匀的外壳。但也有关于不对称性的热模型：发光地球的光加热了正面（Roy et al., 2014）；当月球靠近时，月壳中的潮汐加热在正面高出<bdi dir="ltr">10–20</bdi>%（Quillen et al., 2019）；以及在月球被锁定之后，岩浆洋中的水平流动把斜长岩带到了背面（Gu et al., 2026）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>LEF的月球出世时带着一个单侧盖层：</strong>背面是上穹顶，有一层从梨形体上滑到它上面的厚厚的硅铝外壳；正面是接触区，薄而炽热，其中的月海在脱离时仍然活跃（论文3）。</li>
+<li><strong>在脱离的那一刻，盖层已经有了一段历史：</strong>它是在月球仍附着时建成并开始冷却的。脱离之后的冷却，是从一张厚度和温度分布图开始的，而不是从一个均匀的熔融球体开始的。</li>
+<li>倾角起初为22.5°，并按照一个闭合的定律随距离减小（论文4）。但如果月球在远离时仍是熔融的，倾角的阻尼就更强。问题在于，开关是否在月球到达20个地球半径之前起作用（论文4；论文14，课题27）。</li>
+<li><strong>厚度不均的盖层与均匀外壳的冷却方式不同：</strong>薄而炽热的一侧失热更快，厚的一侧则隔热。因此，LEF月球的固化时间不同于对称模型中的固化时间（论文4）。</li>
+<li><strong>盖层之下的气泡：</strong>盖层之下的气泡层起着作用——它可能造成剪切，即盖层与内部之间的分离。外部是冰冷的，蒸汽从上方而来。</li>
+<li><strong>一部分月壳深入到内部：</strong>不是全部月壳，而是其中一部分深入到月球的内部。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 在脱离的那一刻</h3>
+<p>月球开始变圆，它的外壳已经是刚性的。在背面——一层厚厚的硅铝物质盖层。在正面——接触区之上的一层薄盖层，那里的月海仍然炽热。</p>
+<h3>2. 冷却</h3>
+<p>在正面，热量通过薄盖层和敞开的月海迅速离开。在背面，厚盖层把热量困住。如果下方的岩浆在两侧之间流动，厚侧之下的热量就会传到薄侧，并从那里离开。</p>
+<h3>3. 三个里程碑</h3>
+<p>开关不是一个瞬间。首先形成一个连续的盖层；然后下方的岩浆变成晶粥，不再是一个连通的层，潮汐对它的作用也不同了；最后，最后的熔体才冻结。对潮汐来说，最重要的是第二个里程碑。</p>
+<h3>4. 气泡与深入的月壳</h3>
+<p>在冰冷的盖层之下，气泡和蒸汽积聚起来。它们可以形成一个弱层，盖层与内部在其中相对移动——剪切与分离。与此同时，一部分月壳深入到内部，在某些地方打开盖层，并把冰冷的物质带入炽热的内部。</p>
+<h3>5. 开关</h3>
+<p>只要盖层之下有一个大的、连通的熔融层，月球就是柔软的，潮汐就在其中耗散能量。当这一层变成晶粥、然后变成固体时，月球变得刚硬，耗散减小——但并不消失。</p>
+<h3>6. 倾角</h3>
+<p>月球远离，它的倾角随距离减小。如果开关起作用得早——在20个地球半径之前——倾角就如定律所预测的那样在途中得以保留，一直到今天的5.1°。如果起作用得晚——它可能被阻尼得更多。</p>
+<h3>7. 需要计算的</h3>
+<p>一个具有不对称盖层——背面厚、正面薄——的卫星的热模型，它将说明开关究竟何时起作用，以及一个针对同样形状的潮汐模型。</p>
+</section>
+<section><span class="lab">06 · 热量</span><h2>薄盖层与厚盖层：热收支</h2>
+<ul>
+<li><strong>有多少热量穿过盖层：</strong>大致为热导率，乘以盖层底部与其表面之间的温差，再除以厚度。厚度减半的盖层传递两倍的热量。</li>
+<li><strong>因此起决定作用的不是平均值，而是分布：</strong>让我们把月球分成相等的两半，平均厚度为40千米，物质相同，温差相同（1,000度，热导率每米每度2瓦），岩浆在两侧之间输送热量。</li>
+</ul>
+<h3>表：相同的平均厚度——不同的热输出</h3>
+<div class="tw"><table class="lab"><tr><th>正面的厚度（千米）</th><th>背面的厚度（千米）</th><th>"有效"厚度（千米）</th><th>离开的热量，相对于均匀盖层</th><th>通过薄侧离开的份额</th></tr><tr><td>40</td><td>40</td><td>40</td><td>1.00</td><td>50%</td></tr><tr><td>30</td><td>50</td><td>37.5</td><td>1.07</td><td>62.5%</td></tr><tr><td>20</td><td>60</td><td>30</td><td>1.33</td><td>75%</td></tr><tr><td>5</td><td>75</td><td>9.4</td><td>4.27</td><td>约94%</td></tr></table></div>
+<p>表格从上往下读：两侧之间的差异越大，离开的热量越多——大部分通过薄侧。有效厚度是两个厚度的调和平均值。这是一个示例：厚度是选定的，既不是测量值，也不是模型的参数。</p>
+<ul>
+<li><strong>盖层也在增厚：</strong>薄盖层冷却得更快，因此从下方增厚得也更快。这样，冷却本身会缩小厚度差——除非有新的热量持续通过月海以及残余的供给到达薄侧。</li>
+<li>高温、快速的热输出和快速的固化是三件不同的事。一个区域可以输出大量热量而仍保持炽热，只要热量不断地到达那里。</li>
+</ul>
+</section>
+<section><span class="lab">07 · 方法</span><h2>表：关于月球盖层的三种方法</h2>
+<div class="tw"><table class="lab"><tr><th>特征</th><th>对称的轨道模型</th><th>不对称的热模型</th><th>LEF的解释</th></tr><tr><td>不对称性从何而来</td><td>无——均匀的外壳</td><td>地球的光、不均匀的潮汐加热、岩浆洋中的水平流动</td><td>来自建造本身：背面厚厚的硅铝穹顶，正面薄的接触区</td></tr><tr><td>热量如何离开</td><td>通过均匀的月壳</td><td>两侧结晶速率不同</td><td>背面隔热，正面一个炽热的"窗口"</td></tr><tr><td>盖层之下</td><td>一个平滑的固化边界</td><td>一个两侧之间存在温差的边界</td><td>气泡和蒸汽——一个剪切层；一部分月壳深入到内部</td></tr><tr><td>与倾角的联系</td><td>已完整计算</td><td>尚未与倾角计算联系起来</td><td>条件：开关在20个地球半径之前起作用</td></tr></table></div>
+<p>该表比较的是方法，而不是数字。最后一列——模型的要求，仍需计算。</p>
+</section>
+<section><span class="lab">08 · 气泡</span><h2>盖层之下的气泡</h2>
+<ul>
+<li><strong>从哪里来：</strong>当岩浆冷却和结晶时，其中的挥发物富集在剩余的液体中，在足够低的压力下它们以气泡形式析出。气泡上升并停在盖层之下。一个小尺度上的类似机制——气泡积聚在熔岩流的外壳之下并把它抬起——在月海中是已知的（Zhang et al., 2020）。</li>
+<li><strong>剪切层：</strong>含气泡的液体对运动的响应不同于不含气泡的液体。小而圆的气泡可以增加其黏度，变形的气泡可以降低其黏度；这取决于气泡的大小和运动的速率（Llewellin et al., 2002）。问题这样表述：盖层之下一个富含气泡的层是否传递较少的应力，并使盖层与内部能够相对移动。</li>
+<li><strong>对热量的两种效应：</strong>只要气泡被困住，它们就起隔热作用——气体的导热比岩石差。当它们穿过一个薄的或有裂缝的地方时，就迅速释放热量和挥发物。因此在背面，厚盖层之下的气泡增加了隔热，而在薄的正面，它们很可能突破出去，加快冷却。</li>
+<li><strong>对潮汐的影响：</strong>一个被弱层与内部分离的盖层，在潮汐下变形更大。这可能增加盖层本身中的能量耗散——因此计算必须检验两个方向。</li>
+<li><strong>深入到内部的月壳：</strong>月球岩浆洋的结晶实验表明，最初月壳的致密部分可以下沉并重新熔融（Schmidt and Kraettli, 2022）。在模型中，这样的深入在某些地方打开盖层并增加那里的热输出，同时把冰冷的物质带入内部——这两种效应都使开关提前。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"使用对称模型的固化时间"——未采纳：</strong>LEF月球的盖层是单侧的，它的冷却方式不同（论文4）。对称模型用于比较和检验方法。</li>
+<li><strong>"固化使潮汐关闭"——不正确：</strong>固态天体也会耗散能量；开关改变的是强度，而不是取消它（论文4；Downey et al., 2023）。</li>
+<li><strong>"所有月壳都留在顶部"——未采纳：</strong>一部分月壳深入到了内部。</li>
+<li><strong>"开关只在最后一滴冻结时才起作用"——不正确：</strong>当岩浆变成晶粥、不再是一个连通的层时，潮汐就已经变化了。对潮汐来说，这个阶段才是关键。</li>
+<li><strong>"液态——强耗散，固态——弱耗散，仅此而已"——过于简化：</strong>峰值在晶粥中，耗散还取决于层的形状和潮汐频率。</li>
+<li><strong>"气泡层加快冷却"——当它被困住时并非如此：</strong>气体是隔热的。气泡只有在突破出去时才加快冷却。</li>
+<li>"在20个地球半径之前冻结就保证22.5°会到达5.1°"——单靠这一点不行：固体也会耗散，而且两个角是相对于不同的平面测量的。需要与B-4各条目进行联合计算。</li>
+<li>"背面的厚月壳意味着背面保持得更热"——不一定：在模型中，热源——供给和月海——位于正面。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 预测 · 悬而未决</span><h2>模型预测什么，什么仍悬而未决</h2>
+<ul>
+<li>一个单侧盖层的热模型将给出一个不同于对称模型的固化时间。</li>
+<li>如果开关在20个地球半径之前起作用，22.5°的初始倾角就会按照论文4的定律到达今天的倾角——这有待联合计算的验证。</li>
+<li><strong>检验：</strong>正面更热。在模型中，炽热的供给和月海位于正面；测量显示正面之下的月幔更热，高出<bdi dir="ltr">100–200</bdi>度（Park et al., 2025；He S. et al., 2025）。一个LEF的热计算必须重现这一差异的方向和大小。</li>
+<li><strong>检验：</strong>三个并列的计算——一个均匀的盖层（对照）；一个不均匀的盖层，下方的岩浆在两侧之间输送热量；以及一个不均匀的盖层，下方是分开的储库。比较将显示结果中有多少来自厚度，有多少来自流动。</li>
+<li><strong>检验：</strong>一个分离盖层的潮汐——盖层之下的气泡层是增加还是减少能量耗散。</li>
+<li><strong>要求：</strong>检验论文4的轨道在拉普拉斯平面过渡区（约19个地球半径）会发生什么——开关是否在那里重新打开。这取决于当时地球的自转轴倾角。</li>
+<li><strong>悬而未决：</strong>热计算本身（论文14，课题27）。</li>
+<li><strong>四个转变，而不是一个：</strong>必须区分表面上外壳的形成、晶体骨架的形成、液体大尺度流动的终止，以及最终的结晶。而且即使在固化之后，潮汐仍继续耗散能量。</li>
+<li><strong>什么会推翻它：</strong>一个计算和测量表明，在模型的条件下（一天5.5–5.77小时、单侧盖层、挥发物和月壳深入），开关只在远远超过20个地球半径之后才起作用，而22.5°的倾角仍未受到显著阻尼；或者发现早期背面之下的月幔比正面更热或更富含挥发物。</li>
+<li><strong>比较角度：</strong>相对于地球赤道的轨道倾角和相对于绕太阳运行轨道平面的倾角是两个不同的角；比较它们需要一个明确的换算。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_mocap_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">12 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_tide_zh.html">B-1.16 · 潮汐</a> · <a href="enc_volatiles_zh.html">B-1.21 · 挥发物循环、冷却与时间线</a> · B-4.11 · 古纬度 · <a href="enc_crust_en.html">C-1.1.03 · 月壳厚度</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li><li><a href="paper04_zh.html">论文4 · 轨道</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Park, R. S., Berne, A., Konopliv, A. S., Keane, J. T., et al. (2025). Thermal asymmetry in the Moon's mantle inferred from monthly tidal response. Nature, 641, 1188–1192. <a href="https://doi.org/10.1038/s41586-025-08949-5" rel="noopener">doi.org/10.1038/s41586-025-08949-5</a></li><li>He, S., Li, Y., Zhu, X., Chen, J., Li, Z., et al. (2025). A relatively cool lunar farside mantle inferred from Chang’e-6 basalts and remote sensing. Nature Geoscience. <a href="https://doi.org/10.1038/s41561-025-01815-z" rel="noopener">doi.org/10.1038/s41561-025-01815-z</a></li><li>He, H., Li, L., Hu, S., et al. (2025). Water abundance in the lunar farside mantle. Nature, 643, 366–370. <a href="https://doi.org/10.1038/s41586-025-08870-x" rel="noopener">doi.org/10.1038/s41586-025-08870-x</a></li><li>Dauphas, N., Zhang, Z. J., Chen, X., Barboni, M., Szymanowski, D., Schoene, B., Leya, I., &amp; McKeegan, K. D. (2025). Completion of lunar magma ocean solidification at 4.43 Ga. PNAS, 122(2), e2413802121. <a href="https://doi.org/10.1073/pnas.2413802121" rel="noopener">doi.org/10.1073/pnas.2413802121</a></li><li>Maurice, M., Tosi, N., Schwinger, S., Breuer, D., &amp; Kleine, T. (2020). A long-lived magma ocean on a young Moon. Science Advances, 6, eaba8949. <a href="https://doi.org/10.1126/sciadv.aba8949" rel="noopener">doi.org/10.1126/sciadv.aba8949</a></li><li>Michaut, C., &amp; Neufeld, J. A. (2022). Formation of the lunar primary crust from a long-lived slushy magma ocean. Geophysical Research Letters, 49, e2021GL095408. <a href="https://doi.org/10.1029/2021GL095408" rel="noopener">doi.org/10.1029/2021GL095408</a></li><li>Zhao, W., Lau, H., Parman, S., &amp; Head, J. W. (2025). Tidal heating of the lunar magma ocean. arXiv:2511.19946. <a href="https://arxiv.org/abs/2511.19946" rel="noopener">arxiv.org/abs/2511.19946</a></li><li>Chen, E. M. A., &amp; Nimmo, F. (2016). Tidal dissipation in the lunar magma ocean and its effect on the early evolution of the Earth–Moon system. Icarus, 275, 132–142. <a href="https://ui.adsabs.harvard.edu/abs/2016Icar..275..132C" rel="noopener">ui.adsabs.harvard.edu/abs/2016Icar..275..132C</a></li><li>Downey, B. G., Nimmo, F., &amp; Matsuyama, I. (2023). The thermal–orbital evolution of the Earth–Moon system with a subsurface magma ocean and fossil figure. Icarus, 389, 115257. <a href="https://ui.adsabs.harvard.edu/abs/2023Icar..38915257D/abstract" rel="noopener">ui.adsabs.harvard.edu/abs/2023Icar..38915257D/abstract</a></li><li>Nimmo, F., Kleine, T., &amp; Morbidelli, A. (2024). Tidally driven remelting around 4.35 billion years ago indicates the Moon is old. Nature, 636, 598–602. <a href="https://doi.org/10.1038/s41586-024-08231-0" rel="noopener">doi.org/10.1038/s41586-024-08231-0</a></li><li>Rovira-Navarro, M., Matsuyama, I., &amp; Hay, H. C. F. C. (2023). Thin-shell tidal dynamics of ocean worlds. The Planetary Science Journal, 4, 23. <a href="https://doi.org/10.3847/PSJ/acae9a" rel="noopener">doi.org/10.3847/PSJ/acae9a</a></li><li>Roy, A., Wright, J. T., &amp; Sigurðsson, S. (2014). Earthshine on a young Moon: explaining the lunar farside highlands. The Astrophysical Journal Letters, 788, L42. <a href="https://doi.org/10.1088/2041-8205/788/2/L42" rel="noopener">doi.org/10.1088/2041-8205/788/2/L42</a></li><li>Quillen, A. C., Martini, L., &amp; Nakajima, M. (2019). Near/far side asymmetry in the tidally heated Moon. Icarus, 329, 182–196. <a href="https://doi.org/10.1016/j.icarus.2019.04.010" rel="noopener">doi.org/10.1016/j.icarus.2019.04.010</a></li><li>Gu, Y., Zhang, Y., Ouyang, W., Hui, H., et al. (2026). Lunar farside–nearside asymmetry formation during magma ocean solidification. National Science Review. <a href="https://www.sciencedaily.com/releases/2026/10/261012185019.htm" rel="noopener">www.sciencedaily.com/releases/2026/10/261012185019.htm</a></li><li>Zhang, F., Head, J. W., Wöhler, C., et al. (2020). Ring-moat dome structures (RMDSs) in the lunar maria: Statistical, compositional, and morphological characterization and assessment of theories of origin. Journal of Geophysical Research: Planets, 125, e2019JE005967. <a href="https://doi.org/10.1029/2019JE005967" rel="noopener">doi.org/10.1029/2019JE005967</a></li><li>Llewellin, E. W., Mader, H. M., &amp; Wilson, S. D. R. (2002). The constitutive equation and flow dynamics of bubbly magmas. Geophysical Research Letters, 29(24), 2170. <a href="https://doi.org/10.1029/2002GL015697" rel="noopener">doi.org/10.1029/2002GL015697</a></li><li>Schmidt, M. W., &amp; Kraettli, G. (2022). Experimental crystallization of the lunar magma ocean, initial selenotherm and density stratification, and implications for crust formation, overturn and the bulk silicate Moon composition. Journal of Geophysical Research: Planets, 127, e2022JE007187. <a href="https://doi.org/10.1029/2022JE007187" rel="noopener">doi.org/10.1029/2022JE007187</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
