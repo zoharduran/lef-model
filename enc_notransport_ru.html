@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Почему вращение не является самим переносом — Энциклопедия модели LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href^="index"],.top .in>a[href^="index"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href^="index"]{background:rgba(255,255,255,.12)}
+a.brand[href^="index"]::before,.top .in>a[href^="index"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href^="index"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href^="index"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href^="index"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href^="index"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Статья B-2.10 Энциклопедии модели LEF: почему вращающаяся Земля не могла просто выбросить Луну. Поверхность движется со скоростью 2 133 метра в секунду, а орбита требует 7 701. Вращение действует на всём пути — создаёт грушу вместе с избыточной массой, облегчает нагрузку и через прикрепление даёт веществу орбитальную скорость. Само вещество приносят давление изнутри и сиаль снаружи." name="description"/>
+<link href="https://lef-model.com/enc_notransport_ru.html" rel="canonical"/><link href="https://lef-model.com/enc_notransport_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_notransport_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_notransport_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_notransport_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_notransport_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_notransport_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_notransport_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_notransport_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_notransport_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_notransport_en.html" hreflang="x-default" rel="alternate"/><meta content="c29beaa91f05a556" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{text-align:end;margin:40px 0 0;font-size:12px}.rawedit a{color:#9aa6b6;opacity:.35;text-decoration:none}.rawedit a:hover{opacity:1}@media print{.rawedit,.rawopen{display:none!important}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ru.html">МОДЕЛЬ LEF</a><span><a href="encyclopedia-ru.html">Энциклопедия</a> · <a href="encyclopedia-toc-ru.html">Содержание</a> · <span dir="ltr">B-2.10</span> · <a href="LEF_enc_notransport_RU.pdf">PDF</a> · <a href="enc_notransport_he.html" hreflang="he">עברית</a> · <a href="enc_notransport_en.html" hreflang="en">English</a> · <a href="enc_notransport_es.html" hreflang="es">Español</a> · <a href="enc_notransport_zh.html" hreflang="zh">中文</a> · <a href="enc_notransport_ja.html" hreflang="ja">日本語</a> · <a href="enc_notransport_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_notransport_fr.html" hreflang="fr">Français</a> · <a href="enc_notransport_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ЭНЦИКЛОПЕДИЯ LEF · ИНСТРУМЕНТЫ · ЛИНИЯ КОРОТАЦИИ</p>
+<h1>Почему вращение не является самим переносом: вращение облегчает, давление несёт</h1>
+<p>Статья-понятие · B-2.10 · По статьям 2 и 3</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_notransport_RU.pdf">Читать в PDF</a><a href="LEF_enc_notransport_RU.pdf" download>Скачать PDF</a><a href="encyclopedia-toc-ru.html">Содержание</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Место в иерархии</span>
+<p style="margin:0">Модель LEF → Инструменты → 2. Линия коротации → Почему вращение не является переносом · В истории: <a href="enc_story_ru.html#c6">этап 0 (A-06)</a></p></div>
+</section>
+<section>
+<span class="lab">01 · ЧТО ЭТО</span>
+<h2>Что это</h2>
+<p>Молодая Земля вращалась быстро — раз в 5,5 часа. Естественный вопрос: может быть, само вращение выбросило Луну? Эта статья объясняет, почему нет. Вещество, освобождённое с поверхности, движется недостаточно быстро, чтобы остаться на орбите, и падает обратно. И даже у поверхности центробежная сила гораздо меньше гравитации. Поэтому одно вращение Луну не несёт.</p>
+<p>Но вращение действует на всём пути, а не только в конце. Вместе с избытком массы на одной стороне оно создаёт грушу. Вдоль груши оно уменьшает нагрузку — немного у основания и сильно у вершины. А через прикрепление оно передаёт веществу вращательное движение, так что, когда вещество достигает линии, у него уже есть орбитальная скорость. Само вещество к растущему телу приносит перенос: внутреннее давление, питающее изнутри, и сиаль, накапливающийся снаружи на вершине.</p>
+<ul>
+<li><strong>Термин — перенос:</strong> непрерывная подача вещества к растущему телу — изнутри, давлением, и снаружи, скольжением сиаля, — а не единичный бросок (статья 3).</li>
+<li><strong>Термин — баллистический выброс:</strong> вещество, освобождённое один раз и движущееся само, когда ничто его не толкает и не удерживает; на него действует лишь гравитация.</li>
+<li><strong>Термин — коротация:</strong> движение с той же угловой скоростью, что и у Земли. Вещество может двигаться наружу вдоль груши и при этом оставаться в коротации.</li>
+</ul>
+<p>Эта статья рассматривает вопросы: почему бросок с поверхности не удаётся; насколько вращение облегчает; и что поднимает вещество вместо него.</p>
+<p>Эта статья не рассматривает саму центробежную силу (см. статью <a href="enc_centrifugal_ru.html">B-1.12</a>), эффективную гравитацию (см. статью <a href="enc_effgrav_ru.html">B-1.13</a>), плавучесть (см. статью <a href="enc_buoyancy_ru.html">B-1.14</a>), давление источника (см. статью <a href="enc_source150_ru.html">B-1.02</a>) и разрыв скоростей Дарвина (см. статью <a href="enc_darwingap_ru.html">B-2.01</a>).</p>
+</section>
+<section>
+<span class="lab">02 · ЧТО ИЗМЕРЕНО</span>
+<h2>Что измерено</h2>
+<ul>
+<li>Чтобы выйти на низкую орбиту вокруг нынешней Земли, нужна скорость около 7,8 км в секунду. Поверхность на экваторе сегодня движется всего примерно со скоростью 0,47 км в секунду; поэтому ракеты запускают на восток, вблизи экватора, — вращение немного экономит, но лишь немного.</li>
+<li>Камни, быстро выброшенные вулканами, падают обратно. Даже очень мощные извержения не выводят вещество на орбиту.</li>
+<li>Геостационарный спутник, примерно в 42 164 км от центра, обходит Землю с той же скоростью, с какой вращается Земля, без двигателя. Но туда его доставила ракета, давшая ему нужную скорость; на этой высоте скорость вращения и скорость орбиты равны.</li>
+<li><strong>Масса Земли в том виде, как она входит в орбитальные расчёты (GM):</strong> ‎3,986004418 × 10¹⁴ кубических метров на секунду в квадрате (IERS 2010). Это значение используют все числа этой статьи.</li>
+</ul>
+</section>
+<section class="slbox">
+<span class="lab">03 · ДРУГИЕ ОБЪЯСНЕНИЯ</span>
+<div class="sci"><h2>Другие объяснения</h2>
+<ul>
+<li>Тело, освобождённое с поверхности вращающейся планеты, движется вбок со скоростью поверхности. Если эта скорость ниже орбитальной, его путь — эллипс, возвращающийся к планете.</li>
+<li>Для вещества, вращающегося вместе с планетой, гравитация ослабевает с квадратом расстояния, а центробежная сила растёт с расстоянием. Поэтому отношение между ними растёт с кубом расстояния — простой механический закон.</li>
+<li>Чтобы вещество удалялось от оси и продолжало вращаться с той же скоростью, ему нужно передать угловой момент. Это происходит лишь через силу от другого тела — напряжения внутри вещества или притяжение асимметричной массы. Свободное вещество сохраняет свой угловой момент, поэтому, удаляясь, замедляется.</li>
+<li>В классической модели деления Дарвина, чтобы вещество покинуло поверхность одним вращением, вся планета должна вращаться почти до разрушения — а это требует гораздо больше углового момента, чем нынешний (см. статью <a href="enc_darwingap_ru.html">B-2.01</a>).</li>
+<li><strong>Согласно принятой модели, Луна не была сброшена вращением:</strong> она построена из облака вещества, которое гигантский удар выбросил на орбиту.</li>
+</ul></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · ОБЪЯСНЕНИЕ LEF</span>
+<div class="lefm"><h2>Объяснение LEF</h2>
+<ul>
+<li><strong>Бросок не удаётся:</strong> на экваторе родительского тела, вращающегося за 5,5 часа, поверхность движется со скоростью около 2 133 метров в секунду, а орбита сразу над поверхностью требует около 7 701 — вращение даёт лишь около 28% скорости. Освобождённое вещество движется вбок слишком медленно и падает обратно (статья 2; статья 3).</li>
+<li><strong>Вращение облегчает, а не несёт:</strong> у поверхности оно компенсирует около 7,7% гравитации; для тела массой Луны, касающегося Земли (его центр примерно в 8 991 км от центра), — около 18%. «Вращение облегчает нагрузку; оно её не несёт» (статья 3).</li>
+<li><strong>Облегчение растёт по пути:</strong> на полпути к линии вращение компенсирует восьмую часть гравитации; на 90% пути — около 73%; а на самой линии — всю её.</li>
+<li><strong>Прикрепление передаёт вращение:</strong> вещество, поднимающееся от поверхности к линии и продолжающее вращаться с Землёй, должно получить в 5,5 раза больший угловой момент. На линии у него 5 020 метров в секунду — точно орбитальная скорость. Вещество, поднятое туда без получения углового момента, двигалось бы со скоростью лишь около 906 метров в секунду. Поэтому «прикреплённое» — не просто «касающееся»: прикрепление — путь, которым вращение входит в вещество (расчёт на основе статьи 3).</li>
+<li><strong>Внутреннее давление действует в дополнение к центрифуге:</strong> давление всё время было сильным и было запечатано холмом, который станет Луной. Оно подняло холм и продолжало поднимать выпуклость.</li>
+<li><strong>Давление, а не труба:</strong> это внутреннее давление — как в апельсине или помело. Есть запечатанная внешняя часть, поэтому внутреннее давление нарастает, потому что ему некуда уйти. Но здесь нет ни труб, ни столбов.</li>
+<li><strong>Сжата изнутри, тянута снаружи:</strong> груша сжата изнутри и тянута снаружи центробежной силой. Поэтому вещество «любит» подниматься в грушу: там гравитация слабее, а центрифуга сильнее, и вещество туда соскальзывает — как вещество, стекающее с холма.</li>
+<li><strong>Что создало грушу:</strong> не давление, а вращение и асимметричная масса. Вращение создаёт грушу, а давление её питает. Давление — перенос изнутри: оно вталкивает вещество в уже образовавшуюся грушу. На ранней стадии оно выходит на поверхность бурлением во многих местах, а позже — через моря.</li>
+<li><strong>Луна строилась и снаружи:</strong> внутреннее давление существовало, но большая часть Луны построена не из него. Большую часть построил сиаль, который всё время скользил снаружи и накапливался на вершине (см. статьи B-3).</li>
+<li><strong>Вращение помогает на всём пути:</strong> уходу помогала и центробежная сила, а не только гравитация. А выстрел был произведён, пока Луна ещё была прикреплена.</li>
+<li><strong>На линии — верёвка и праща:</strong> в определённой точке место прикрепления не выдержало напряжения, и Луна выскочила, как пробка, за линию коротации. До отрыва угловой момент проходил через само прикрепление. После отрыва их продолжала связывать гравитация, но одна центральная гравитация не добавляет орбитальной энергии; Луну на каждом обороте удаляла приливная выпуклость Земли, вращавшаяся быстрее Луны и тянувшая её вперёд (см. статью <a href="enc_linetoorbit_ru.html">B-2.09</a>).</li>
+</ul></div>
+</section>
+<section>
+<span class="lab">05 · МЕХАНИЗМ</span>
+<h2>Механизм словами</h2>
+<h3>1. Её нельзя бросить</h3>
+<p>Вещество, покидающее поверхность, движется вбок со скоростью поверхности — около четверти орбитальной скорости. Гравитация слишком сильно искривляет его путь: его эллипс уходит в Землю, и оно падает обратно.</p>
+<h3>2. Её нельзя поднять одним вращением</h3>
+<p>У поверхности гравитация в 13 раз больше центрифуги. Даже в центре тела массой Луны, касающегося Земли, она всё ещё больше чем в 5 раз. Такое тело всё ещё «весит» около двух пятых своего веса на поверхности нынешней Земли. Что-то должно нести этот вес.</p>
+<h3>3. Вращение и масса создают грушу</h3>
+<p>Избыток массы на одной стороне — в области Тихого океана — и быстрое вращение создали дисбаланс, который продолжал расти, как снежный ком, катящийся в одну сторону. Так образовалась груша. Её создало не давление; давление её питает.</p>
+<h3>4. Давление питает изнутри, сиаль строит снаружи</h3>
+<p>Внутреннее давление — около 150 ГПа в центре родительского тела — давит на все стенки, в том числе к груше, и вталкивает вещество из глубины в выпуклость через широкое основание (см. статью <a href="enc_source150_ru.html">B-1.02</a>). Это давление как в апельсине, не труба и не столб. Снаружи лёгкая сиалическая оболочка медленно скользит вдоль груши к вершине и накапливается там — и это основная часть построения Луны.</p>
+<h3>5. Вращение облегчает по пути — наклонённый бак</h3>
+<p>Чем выше выпуклость, тем слабее гравитация на ней и тем сильнее центрифуга (см. статью <a href="enc_effgrav_ru.html">B-1.13</a>). Это можно представить широким баком с водой: если на одной его стороне обычная гравитация, а на другой слабая, поверхность воды не будет ровной — она установится наклонно, высоко на стороне слабой гравитации. На языке физики свободная поверхность жидкости устанавливается на поверхности, где гравитация и вращение вместе уравновешены. Вдоль груши эта поверхность поднимается к вершине, поэтому вещество «соскальзывает» в грушу, как с холма, — только здесь оно уходит наружу из-за слабой гравитации.</p>
+<h3>6. Прикрепление передаёт угловой момент — и это требует работы</h3>
+<p>Чтобы вещество продолжало вращаться с Землёй по мере удаления, ему нужно получить толчок вбок, в направлении вращения. В прикреплённом веществе этот толчок приходит от самого сооружения. Поэтому подъём стоит двух видов работы: работы вверх, против гравитации, и работы вбок, разгоняющей вещество. Вращение экономит около 30% работы вверх — но взамен требует работы вбок (см. таблицу).</p>
+<h3>7. На линии скорость соответствует орбите</h3>
+<p>Когда центр масс тела достигает линии, его скорость вращения в точности равна скорости круговой орбиты. Там центрифуга равна гравитации, и тело может выйти на орбиту вокруг Земли (см. статью <a href="enc_linetoorbit_ru.html">B-2.09</a>).</p>
+</section>
+<section>
+<span class="lab">06 · ТАБЛИЦА</span>
+<h2>Таблица: почему броска недостаточно</h2>
+<div class="tw"><table class="lab"><tr><th>Место (расстояние от центра)</th><th>Скорость, которую даёт вращение</th><th>Требуемая орбитальная скорость</th><th>Гравитация</th><th>Центрифуга</th><th>Доля гравитации, компенсируемая вращением</th></tr><tr><td>Поверхность на экваторе (6 721 км)</td><td>2 133 м/с</td><td>7 701 м/с</td><td>8,82 м/с²</td><td>0,68 м/с²</td><td>7.7%</td></tr><tr><td>Центр Луны нынешнего размера, касающейся Земли (8 458 км)</td><td>2 684 м/с</td><td>6 865 м/с</td><td>5,57 м/с²</td><td>0,85 м/с²</td><td>15.3%</td></tr><tr><td>Центр тела массой Луны, касающегося Земли (8 991 км)</td><td>2 853 м/с</td><td>6 658 м/с</td><td>4,93 м/с²</td><td>0,91 м/с²</td><td>18.4%</td></tr><tr><td>10 000 км</td><td>3 173 м/с</td><td>6 313 м/с</td><td>3,99 м/с²</td><td>1,01 м/с²</td><td>25.3%</td></tr><tr><td>12 000 км</td><td>3 808 м/с</td><td>5 763 м/с</td><td>2,77 м/с²</td><td>1,21 м/с²</td><td>43.7%</td></tr><tr><td>13 000 км</td><td>4 125 м/с</td><td>5 537 м/с</td><td>2,36 м/с²</td><td>1,31 м/с²</td><td>55.5%</td></tr><tr><td>15 000 км</td><td>4 760 м/с</td><td>5 155 м/с</td><td>1,77 м/с²</td><td>1,51 м/с²</td><td>85.3%</td></tr><tr><td>Линия коротации (15 818 км)</td><td>5 020 м/с</td><td>5 020 м/с</td><td>1,59 м/с²</td><td>1,59 м/с²</td><td>100%</td></tr></table></div>
+<p>Таблица читается сверху вниз при сутках в 5,5 часа для вещества, вращающегося с Землёй. Чем дальше от центра, тем выше скорость, которую даёт вращение, и тем ниже скорость, требуемая орбитой. Они встречаются лишь в последней строке — на линии. Последний столбец равен кубу относительного расстояния до линии. Две строки «касающейся Луны» различаются размером тела: Луна нынешнего размера (радиус 1 737 км) касается, когда её центр примерно в 8 458 км от центра; тело массой Луны при плотности вспененного вещества (1 500 кг/м³) имеет радиус около 2 270 км, и его центр примерно в 8 991 км от центра — точка, используемая статьёй 3. Числа рассчитаны с одной массой Земли.</p>
+</section>
+<section>
+<span class="lab">07 · ТАБЛИЦА</span>
+<h2>Таблица: прикрепление передаёт вращение</h2>
+<div class="tw"><table class="lab"><tr><th>Как оно достигает линии</th><th>Скорость вбок на линии</th><th>Угловой момент относительно поверхности</th><th>Что происходит</th></tr><tr><td>Поднято в прикреплённом состоянии и продолжает вращаться с Землёй</td><td>5 020 м/с</td><td>5,54 раза</td><td>Точно соответствует круговой орбите</td></tr><tr><td>Поднято без получения углового момента (только для сравнения)</td><td>906 м/с</td><td>1×</td><td>В 5,5 раза медленнее орбитальной скорости; падает внутрь</td></tr><tr><td>Круговая орбита на том же расстоянии</td><td>5 020 м/с</td><td>5,54 раза</td><td>Эталонное значение</td></tr></table></div>
+<p>Вторая строка — мысленный эксперимент: она предполагает, что нечто подняло вещество, не дав ему углового момента. Она показывает, что одного подъёма недостаточно — вещество должно ещё продолжать вращаться, и это обеспечивает прикрепление.</p>
+</section>
+<section>
+<span class="lab">08 · ТАБЛИЦА</span>
+<h2>Таблица: баланс работы от поверхности до линии</h2>
+<div class="tw"><table class="lab"><tr><th>Составляющая (на килограмм, медленный подъём, постоянные сутки 5,5 часа)</th><th>Мегаджоулей на кг</th></tr><tr><td>Рост гравитационной энергии</td><td>34.11</td></tr><tr><td>Работа вверх при помощи вращения</td><td>23.78</td></tr><tr><td>Экономия, которую вращение даёт в работе вверх</td><td>30.3%</td></tr><tr><td>Работа вбок, разгоняющая вещество до вращательного движения</td><td>20.65</td></tr><tr><td>Полная работа над веществом</td><td>44.43</td></tr></table></div>
+<p>Баланс на килограмм — для малой массы в неизменном поле; в большом теле само поле меняется. Работа вбок вдвое больше энергии бокового движения, которую получает вещество (10,32 мегаджоуля на кг): половина уходит в движение, а половина оплачивает подъём. Так вращение «облегчает» — но не бесплатно.</p>
+</section>
+<section>
+<span class="lab">09 · РАССМОТРЕНО И ОТВЕРГНУТО</span>
+<h2>Что мы рассмотрели и исключили — и почему</h2>
+<ul>
+<li><strong>«Луну сбросило вращение» — исключено:</strong> вещество, освобождённое с поверхности, движется слишком медленно и падает обратно (статья 2; статья 3).</li>
+<li><strong>«Быстрое вращение подняло Луну» — исключено:</strong> вблизи Земли центрифуга меньше пятой части гравитации; вращение облегчает, но не несёт (статья 3).</li>
+<li><strong>«Достаточно доставить вещество на высоту линии» — исключено:</strong> вещество, поднятое без получения углового момента, достигает линии со скоростью около 906 метров в секунду, а не 5 020. Вещество должно оставаться прикреплённым и продолжать вращаться.</li>
+<li><strong>«Вращение выполняет свою часть только в конце, на линии» — исключено:</strong> вращение создаёт грушу вместе с избыточной массой, облегчает нагрузку на всём пути и передаёт веществу угловой момент до того, как оно достигнет линии.</li>
+<li><strong>«Плавучесть подняла тело до линии» — исключено:</strong> у тела, уже находящегося над поверхностью, нет окружающей среды, в которой можно всплыть. Внутри сплошного вещества плавучесть ещё действует (см. статью <a href="enc_buoyancy_ru.html">B-1.14</a>).</li>
+<li><strong>«Давление создало грушу» — исключено:</strong> груша образовалась из вращательной деформации. Вращение создало дисбаланс, который продолжал расти, и сосредоточило массу на одной стороне. Давление питает; оно не создаёт.</li>
+<li><strong>«Труба» или «столб» вещества — исключено:</strong> это внутреннее давление, как в апельсине, и широкая груша, сжатая изнутри и тянутая снаружи.</li>
+</ul>
+</section>
+<section>
+<span class="lab">10 · ПРЕДСКАЗАНИЯ · ОТКРЫТО</span>
+<h2>Что предсказывает модель и что открыто</h2>
+<ul>
+<li>Связь между Землёй и Луной была широкой, горячей и массивной — а не узкой трубой (статья 3). Достаточно широкой, чтобы передавать и вещество, и угловой момент, нужный веществу.</li>
+<li>В расчёте всего сооружения можно отдельно проследить вещество, пришедшее изнутри, и вещество, пришедшее от сиаля, и проверить скорость передачи углового момента вдоль прикрепления.</li>
+<li><strong>Открыто:</strong> соотношение между веществом, пришедшим изнутри через давление, и сиалическим веществом, скользившим снаружи и накапливавшимся на вершине (см. статьи B-3).</li>
+<li><strong>Открыто:</strong> как дисбаланс между массой на одной стороне и вращением вырос в грушу. В классических расчётах однородной вращающейся жидкости (Eriguchi et al., 1982) грушевидные формы заканчиваются сбросом вещества с вершины. Модель LEF предлагает иной путь — неоднородную Землю с избытком массы на одной стороне, — и это требует собственного расчёта.</li>
+</ul>
+</section>
+
+<section>
+<span class="lab">ПРЕДСКАЗАНИЯ · ПРОВЕРКИ</span>
+<h2>Предсказания, проверки и что бы это опровергло</h2>
+<ul>
+<li><strong>Проверка разделения питания:</strong> массовое соотношение между сиалем, пришедшим снаружи, и веществом, питаемым изнутри, нужно определить и проверить по составу Луны: толстая кора на дальней стороне и недра, богатые водой и летучими.</li>
+<li><strong>Проверка движущей силы:</strong> абсолютное внутреннее давление велико, но вещество движет лишь доступное избыточное давление. Совмещённый расчёт меняющейся гравитации, вращения и избыточного давления должен показать устойчивый поток к вершине.</li>
+<li><strong>Проверка скорости освобождения:</strong> если давление даёт Луне значительную радиальную скорость в момент отрыва, первая орбита будет более эксцентричной, чем 0,037; эта скорость — проверка связи между B-2.10 и B-2.09.</li>
+</ul>
+</section>
+<section>
+<span class="lab">12 · ССЫЛКИ</span>
+<h2>Ссылки</h2>
+<ul>
+<li><strong>Связанные понятия:</strong> <a href="enc_centrifugal_ru.html">B-1.12 · Центробежная сила</a> · <a href="enc_effgrav_ru.html">B-1.13 · Эффективная гравитация: гравитация минус вращение</a> · <a href="enc_buoyancy_ru.html">B-1.14 · Плавучесть: лёгкое вещество поднимается</a> · <a href="enc_source150_ru.html">B-1.02 · Давление источника 150 ГПа</a> · <a href="enc_darwingap_ru.html">B-2.01 · Разрыв скоростей Дарвина</a> · <a href="enc_corotation_ru.html">B-2.02 · Линия коротации</a> · B-2.09 · От линии к орбите</li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">ИСТОЧНИКИ</span>
+<h2>Источники</h2>
+<h3>Статьи модели LEF</h3>
+<ul><li><a href="paper02_ru.html">Статья 2 · Механизм LEF в принципе</a></li><li><a href="paper03_ru.html">Статья 3 · Механизм LEF на практике</a></li></ul>
+<h3>Внешняя литература и данные</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Darwin, G. H. (1879). On the precession of a viscous spheroid, and on the remote history of the Earth. Philosophical Transactions of the Royal Society of London, 170, 447–538. <a href="https://doi.org/10.1098/rstl.1879.0073" rel="noopener">doi.org/10.1098/rstl.1879.0073</a></li><li>Petit, G., &amp; Luzum, B. (Eds.) (2010). IERS Conventions (2010). IERS Technical Note No. 36. Frankfurt am Main: Verlag des Bundesamts für Kartographie und Geodäsie. <a href="https://iers-conventions.obspm.fr/content/tn36.pdf" rel="noopener">iers-conventions.obspm.fr/content/tn36.pdf</a></li><li>Fitzpatrick, R. (2016). Rotational hydrostatics. In Fluid Mechanics (lecture notes). University of Texas at Austin. <a href="https://farside.ph.utexas.edu/teaching/336L/Fluid/node33.html" rel="noopener">farside.ph.utexas.edu/teaching/336L/Fluid/node33.html</a></li><li>Eriguchi, Y., Hachisu, I., &amp; Sugimoto, D. (1982). Dumb-bell-shape equilibria and mass-shedding pear-shape of selfgravitating incompressible fluid. Progress of Theoretical Physics, 67(4), 1068–1075. <a href="https://doi.org/10.1143/PTP.67.1068" rel="noopener">doi.org/10.1143/PTP.67.1068</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Расчёты с пометкой «расчёт» и датой выполнены для этой статьи на основе приведённых выше данных и источников.</p>
+</section>
+<p class="rawedit"><a href="#" data-raw="notransport" title="✎" rel="nofollow">✎</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script><script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script></body>
+</html>

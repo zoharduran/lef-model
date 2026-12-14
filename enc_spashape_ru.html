@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Форма и глубина SPA — Энциклопедия модели LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href^="index"],.top .in>a[href^="index"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href^="index"]{background:rgba(255,255,255,.12)}
+a.brand[href^="index"]::before,.top .in>a[href^="index"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href^="index"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href^="index"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href^="index"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href^="index"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Статья C-1.4.16 Энциклопедии модели LEF: SPA — самая низкая область на Луне. Даже после расчёта того, как низко должна сидеть тонкая кора, в центре остаётся 1,1–1,8 км лишней глубины, убывающей к краю, — как у обрушившегося купола." name="description"/>
+<link href="https://lef-model.com/enc_spashape_ru.html" rel="canonical"/><link href="https://lef-model.com/enc_spashape_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spashape_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spashape_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_spashape_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spashape_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spashape_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_spashape_en.html" hreflang="x-default" rel="alternate"/><meta content="d8f5220fe56ca81c" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{text-align:end;margin:40px 0 0;font-size:12px}.rawedit a{color:#9aa6b6;opacity:.35;text-decoration:none}.rawedit a:hover{opacity:1}@media print{.rawedit,.rawopen{display:none!important}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ru.html">МОДЕЛЬ LEF</a><span><a href="encyclopedia-ru.html">Энциклопедия</a> · <a href="encyclopedia-toc-ru.html">Содержание</a> · <span dir="ltr">C-1.4.16</span> · <a href="LEF_enc_spashape_RU.pdf">PDF</a> · <a href="enc_spashape_he.html" hreflang="he">עברית</a> · <a href="enc_spashape_en.html" hreflang="en">English</a> · <a href="enc_spashape_es.html" hreflang="es">Español</a> · <a href="enc_spashape_zh.html" hreflang="zh">中文</a> · <a href="enc_spashape_ja.html" hreflang="ja">日本語</a> · <a href="enc_spashape_hi.html" hreflang="hi">हिन्दी</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ЭНЦИКЛОПЕДИЯ LEF · ДЕРЕВО ЗАГАДОК · ЛУНА · БАССЕЙН SPA</p>
+<h1>Форма и глубина SPA: глубже, чем объясняет кора</h1>
+<p>Статья · C-1.4.16 · По статье 8</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_spashape_RU.pdf">Читать в PDF</a><a href="LEF_enc_spashape_RU.pdf" download>Скачать PDF</a><a href="encyclopedia-toc-ru.html">Содержание</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Место в иерархии</span>
+<p style="margin:0">Модель LEF ← Дерево загадок ← 1. Луна ← 1.4 Бассейн SPA ← Форма и глубина SPA · В истории: <a href="enc_story_ru.html#c9">A-09</a></p></div>
+</section>
+<section>
+<span class="lab">01 · ЧТО ЭТО</span>
+<h2>Что это</h2>
+<p>Бассейн SPA — огромная впадина на дальней стороне Луны, и в ней лежат самые низкие поверхности Луны. Чтобы понять его глубину, нужно разделить две вещи: низкий уровень, ожидаемый там, где кора тонкая, и дополнительную глубину, остающуюся после расчёта вклада коры. В рабочей таблице статьи 8 в центре остаётся остаток <bdi dir="ltr">1,1–1,8</bdi> км, и он в целом убывает к краю, до <bdi dir="ltr">0,2–0,3</bdi> км.</p>
+<p>Модель LEF толкует это строение как результат антиподального нагрева напротив жерл и точки контакта с земным телом. Нагрев шёл снизу, поднял мантийное вещество, создал широкий купол и позволил коре сдвинуться в стороны. Угасание нагрева привело к сжатию и опусканию. Оставшаяся впадина отражает, по модели, и постоянные изменения в распределении вещества и в объёме пустот.</p>
+<p>Центральный вопрос статьи — как вместе возникают низкая поверхность, тонкая кора, относительно высокое основание коры под центром и остаточная глубина, не объяснённая одной моделью коры. К нему добавляется вопрос формы: почему бассейн широк в определённых направлениях и сужается к югу.</p>
+<p>Термины, нужные для чтения</p>
+<p>Изостатическое равновесие: в простой местной модели лёгкая кора поддерживается над более плотной мантией. Изменение толщины коры меняет уровень поверхности. Более тонкая кора допускает более низкий уровень при прочих допущениях.</p>
+<p>Остаточная глубина: разница между наблюдаемой высотой и высотой, получаемой в расчёте на основе толщины коры и плотностей вещества. Отрицательный остаток значит, что поверхность ниже ожидаемой в этом расчёте.</p>
+<p>Пористость: доля объёма пустот в полном объёме вещества. Процент пористости описывает объём; это не подсчёт отдельных пустот.</p>
+<p>Купол: в модели широкий подъём горячего вещества и слоёв над ним. Нужно различать восстановленный из прошлого купол, рельеф на поверхности и строение основания коры на глубине.</p>
+<p>Кольца измерения: области вокруг опорной точки, используемые для расчёта средних. Это области отбора на карте; горные кольца бассейна — отдельные признаки рельефа.</p>
+<p>Слово глубина тоже имеет здесь три смысла: высоту днища относительно опорной поверхности; разность высот между днищем и краем бассейна; и глубину конкретного кратера внутри бассейна. У каждого своё измерение и свой вопрос.</p>
+<p>Обсуждение кратеров подробно изложено в C-1.4.01 и C-1.4.14; горных колец — в C-1.4.03; глубинной массы — в C-1.4.04; пустот — в C-1.4.10; недостающей коры — в C-1.4.11. Здесь они служат для понимания формы и глубины бассейна.</p>
+</section>
+<section>
+<span class="lab">02 · ЧТО ИЗМЕРЕНО</span>
+<h2>Что измерено</h2>
+<p>Форма бассейна и области измерения</p>
+<p>Исследование 2009 года описало эллиптическую форму около 2 400 × 2 050 км с центром на 53° ю. ш., 191° в. д. Описание основано на подгонке топографических и составных картин в широком масштабе.</p>
+<p>Рабочий круг в статье имеет радиус 39,6°, примерно большую полуось; малая полуось — около 34°. Поэтому заданное круговое кольцо лежит близко к краю в одном направлении и далеко от него в другом. В части расчётов серии сохранено значение 39,57°. Числа в каждой таблице даны по её исходному определению расчёта.</p>
+<p>Для радиального профиля круговые кольца — полезный инструмент. Для проверки сужения к югу нужен действительный контур, выбранный по карте. Топографическая граница, гравитационная граница и остатки горных колец требуют отдельной разметки.</p>
+<p>Как измерялась глубина бассейна</p>
+<p>На первом этапе рассматривались высоты по всей площади. Позже выяснилось, что крупные глубокие кратеры, образовавшиеся после формирования бассейна, вносят в профиль свои глубины. Поэтому измерение региональной впадины определено на равнинах между кратерами, без днищ поздних кратеров. Так рассматривается уровень, на котором они сидят.</p>
+<p>Этот выбор связан с целью измерения. Полная топографическая карта описывает поверхность сегодня; маскированный профиль призван описать широкое строение бассейна. Для воспроизведения результата нужны детали маски, пороги диаметра и оставшиеся площади. Удаление кратеров из измерения высоты — не указание удалять их и из подсчёта кратеров.</p>
+<p>В отдельном кратере нужно дальнейшее разделение: уровень днища, высота гребня края над площадью вне кратера и разность высот между гребнем и днищем. Центральная горка внутри кратера тоже измеряется отдельно. Если заполнение поднимает днище, разность высот между ним и краем уменьшается, даже когда сам гребень края остаётся на том же уровне. Если край разрушается, та же разность может уменьшиться через другое изменение. Поэтому одна мера глубины сама по себе не опознаёт, что изменилось.</p>
+<p>Определения глубины, данные в рабочем документе:</p>
+<div class="tw"><table class="lab"><tr><th>Величина</th><th>Приведённое значение</th><th>Что сравнивается</th></tr><tr><td>Днище против среднего края</td><td>Около 6 км</td><td>Днище в диапазоне 0°–10° против средней высоты края; обработка LOLA в статье 8</td></tr><tr><td>Днище против высоких гребней</td><td>Около 9 км</td><td>Днище против верхних 5% высот гребней; обработка LOLA в статье 8</td></tr><tr><td>Разность уровней на севере бассейна</td><td>8,5 км</td><td>Разность между наиболее частыми уровнями днища и края в региональном исследовании 2018 года</td></tr><tr><td>Исторические оценки по данным «Клементины»</td><td>Около 12 км и больше</td><td>Ранние определения разности высот между гребнем края и днищем</td></tr><tr><td>Уровень днища относительно опорной высоты</td><td>Около 4,8 км ниже её</td><td>Уровень днища, данный в статье 8; опорная поверхность должна появляться рядом с цифрой</td></tr></table></div>
+<p>Значение 8,5 км относится к наиболее частым уровням в изученной северной области. Историческое описание около 12 км относится к гребню края и днищу. Это разные меры, поэтому их нельзя подменять или усреднять в одно число. В этой статье главная рабочая мера — разность против среднего края, менее чувствительная к отдельным пикам.</p>
+<p>Что известно о строении под поверхностью</p>
+<p>LOLA даёт измерения высоты. GRAIL даёт гравитационные измерения. Толщина коры, её плотность и пористость на глубине получаются из расчётного толкования измерений с допущениями о составе, плотности и строении. Остаточная глубина — дальнейший расчёт, сочетающий топографию с моделью коры.</p>
+<p>Рабочий документ даёт разрез, в котором основание коры лежит на глубине около 18 км в центре, около 28 км в промежуточной области и около 43 км у края. Разрез построен при допущении 45 км за краем и плотностях 2 550 и 3 220 кг/м³. Это значения реконструкции из расчёта от 7.12.2026. Опорная плоскость для глубин основания в письме явно не указана, поэтому значения сохраняются как описание разреза и не представлены здесь как независимое измерение толщины коры.</p>
+<p>Важное геометрическое различие: низкая поверхность и относительно высокое основание коры могут сосуществовать — расстояние между ними мало, поэтому кора тонкая. История, приведшая к этому состоянию, — дальнейший вопрос.</p>
+<p>Пористость на поверхности и на глубине</p>
+<p>В обработке, данной в статье 8, §B6, пористость у поверхности — около 19%–20% в рассмотренных областях. На глубине 10 км даны следующие результаты:</p>
+<div class="tw"><table class="lab"><tr><th>Область</th><th>Линейная модель</th><th>Экспоненциальная модель</th></tr><tr><td>Центр бассейна</td><td>4.4%</td><td>2.9%</td></tr><tr><td>10°–20°</td><td>3.2%</td><td>3.1%</td></tr><tr><td>20°–30°</td><td>5.1%</td><td>3.6%</td></tr><tr><td>30°–40°</td><td>6.2%</td><td>4.2%</td></tr><tr><td>За краем</td><td>8.8%</td><td>7.1%</td></tr><tr><td>Материки дальней стороны</td><td>7.9%</td><td>Не предоставлено</td></tr></table></div>
+<p>В линейной таблице минимум лежит в кольце 10°–20°, и центр выше его. В экспоненциальной таблице центр немного ниже этого кольца. Дальше наружу обе реконструкции показывают подъём. Поэтому нужно сохранять и региональную тенденцию, и разницу между реконструкциями. Гравитационная карта — не изображение самих пустот; разделение вклада пустот и вклада состава вещества — часть расчёта.</p>
+<p>Избыток массы и свидетельства потери летучих</p>
+<p>Исследование 2019 года вывело избыток массы не менее 2,18 × 10¹⁸ кг в мантии под SPA. Точное распределение на глубине известно плохо; исследование предпочитает протяжённость до глубин в сотни километров, вероятно больше 300 км.</p>
+<p>В образцах «Чанъэ-6» измерено обогащение тяжёлыми изотопами калия. В исследовании, опубликованном в 2026 году, оно истолковано как свидетельство мантийного источника, прошедшего потерю калия испарением. Измерение в образцах само по себе не определяет, сколько вещества потеряно во всём бассейне или из какого полного объёма.</p>
+<p>Статус внутренних данных: таблицы статьи 8, оценки разреза и значения остатка даны здесь, как предоставлены в письме и в обсуждении от 7.12.2026. Они сохранены без численных изменений. Переработка статьи — не их перерасчёт.</p>
+<p>Проверка метода, сохранённая в архиве: отделение днища от центральной горки</p>
+<p>Дополнение включает более ранний отчёт о расчёте от 10.10.2026 о повторном измерении 1 457 кратеров с двумя определениями днища и без изменения выборки или масок. Отчёт касается сравнения областей 270° в. д. / 90° в. д. и не является проверкой остаточной глубины в SPA. Он дан здесь из-за урока для метода измерения: центральный рельеф может менять уровень днища, приписываемый кратеру.</p>
+<p>По отчёту удаление центрального рельефа уменьшило часть разрыва глубин у кратеров <bdi dir="ltr">30–100</bdi> км. После поправки все доверительные интервалы отношения глубин включали 1 в обеих масках и при обоих определениях днища. Приведённый пример — маска B для внутреннего днища до 0,4R после удаления горки:</p>
+<div class="tw"><table class="lab"><tr><th>Диаметр, км</th><th>Отношение глубин до</th><th>Отношение глубин после</th><th>95%-ный доверительный интервал после</th></tr><tr><td><bdi dir="ltr">20–30</bdi></td><td>0.974</td><td>0.933</td><td><bdi dir="ltr">0.790–1.133</bdi></td></tr><tr><td><bdi dir="ltr">30–50</bdi></td><td>0.795</td><td>0.906</td><td><bdi dir="ltr">0.740–1.036</bdi></td></tr><tr><td><bdi dir="ltr">50–100</bdi></td><td>0.789</td><td>0.839</td><td><bdi dir="ltr">0.646–1.070</bdi></td></tr></table></div>
+<p>В том же отчёте разделены высота края и уровень днища и проведено деление по сохранности края, не использующее глубину. Сообщалось, что включены код, таблицы и восемь примеров с картами и разрезами. 425 случаев помечены как имеющие неуверенное опознание границ горки, и проверен также результат без них. Отчёт не представлял автоматическое опознание как ручную геологическую проверку.</p>
+<p class="chk">Смысл в том, что в этой проверке после поправки не установлено отличия от отношения 1; это не доказательство равенства. Данные даны как предоставленный архивный отчёт, а не как воспроизведение, выполненное при редактировании статьи. Методический принцип сохраняется: днище, край и центральная горка требуют отдельных мер.</p>
+</section>
+<section class="slbox">
+<span class="lab">03 · ДРУГИЕ ОБЪЯСНЕНИЯ</span>
+<div class="sci"><h2>Другие объяснения</h2>
+<p>Принятое объяснение SPA — образование крупным ударом. Его окончательная форма отражает выкапывание, движение вещества, обрушение частей исходной структуры, плавление, остывание и позднейшую механическую эволюцию. Поэтому нынешняя глубина — не прямое измерение глубины исходной полости выкапывания.</p>
+<p>Количественное объяснение центральной впадины опубликовано в 2019 году: вес избытка массы в мантии и создаваемые им напряжения могут объяснить понижение днища. Для избытка массы предложены два источника: металлическое вещество ударника или плотные оксиды, оставшиеся от поздних этапов кристаллизации магматического океана. Этот расчёт основан на глубинном строении и поддержке поверхности.</p>
+<p>Есть и разные выводы относительно формы бассейна. Исследование 2025 года нашло сужение к югу в гравитации и топографии и истолковало его как результат косого удара, шедшего с севера на юг.</p>
+<p>Другое исследование, основанное на 201 возможном остатке колец бассейна, восстановило почти круговые кольца с отношением осей не более 1,06 и вывело удар под более крутым углом. Результат не требует вертикального удара. Это исследование рассматривало в основном остатки гребней; исследование сужения — широкие контуры в гравитации и топографии. Разница между измеряемыми признаками — часть разногласия.</p>
+<p>Изотопные свидетельства потери калия тоже толкуются в опубликовавшем их исследовании в рамках нагрева, вызванного ударом. Нужно различать измеренную химическую подпись и механизм, выбранный для её объяснения.</p>
+<p>Заполнение, подъём днища и изменение края</p>
+<p>В исследованиях частично погребённых кратеров лавовые потоки покрывают низкие площади, тогда как часть гребня края может оставаться открытой. Измерение заполнения должно учитывать также эрозию и изменение края, предшествовавшие затоплению.</p>
+<p>Мелкое днище с сохранившимся краем может образоваться и подъёмом днища вследствие внедрения магмы под него. Исследование кратеров с трещиноватым днищем рассмотрело эту возможность отдельно, а также вязкую релаксацию вследствие нагрева. Поэтому острый край сам по себе — не единственная проверка лавового заполнения, а тепловое изменение не требует одинакового отклика края при всех условиях.</p>
+<p>Перемешивание и подпись вещества ударника</p>
+<p>Крупный удар не требует однородного состава во всех частях расплава и на всех глубинах бассейна. Исследование лунного ударного расплава задокументировало сохранившиеся в нём различия минерального состава.</p>
+<p>Исследование фрагментов норита из образцов «Чанъэ-6» сообщило о металле железо — никель с отношениями Ni/Co <bdi dir="ltr">8,5–22,9,</bdi> истолкованном как свидетельство вклада вещества ударника. Это находка в составе элементов и текстуре образца; её нельзя называть измерением чужеродных изотопов. Отсутствие определённого сигнала в другом образце требует рассмотрения проверенной составляющей, чувствительности измерения и представительности образцов.</p></div>
+</section>
+<section class="slbox">
+<span class="lab">04 · ОБЪЯСНЕНИЕ LEF</span>
+<div class="lefm"><h2>Объяснение LEF</h2>
+<p>Антиподальный нагрев с глубины</p>
+<p>SPA, по модели, — продукт антиподального нагрева напротив жерл и точки контакта. На этапе, когда лунное тело было соединено с земным, путь нагрева шёл изнутри земного тела, через зону соединения и недра лунного тела, под поверхность на дальней стороне. Кончик развивающегося тела получал длительный нагрев. Термин «горелка» используется в модели для описания области, в которой нагрев был сосредоточен.</p>
+<p>Нынешняя позиция: область была активна уже на ранних этапах, когда форма тела отличалась от формы Луны сегодня. Ранняя картина менялась по мере развития тела и изменения его уплощения. Отсюда требование различать положения, измеряемые сегодня, и положения, восстанавливаемые для этапа соединения.</p>
+<p class="chk">Направление нагрева определяет и вертикальный вопрос: как высоко дошёл нагрев снизу? Нужно описать низ горячей области, её верх и вещество над ней. Путь теплопереноса и источник вещества подробно обсуждаются в C-1.4.18; здесь рассматривается геометрический результат в области SPA.</p>
+<p>Мантия поднимается, а кора сдвигается в стороны</p>
+<p>Нагрев поднял мантийное вещество и создал широкий купол. Описание механизма включает давление вещества, поднимающегося снизу, и расширение от нагрева. Кора над ним стала горячее и легче деформировалась. Она сдвинулась с поднятой области в стороны, и в центре осталась более тонкая кора.</p>
+<p>Здесь два движения: движение вещества вверх изнутри тела и боковое движение корового вещества над ним. Модель приписывает нагреву роль в создании самой тонкости. Результат — не только изменение высоты поверхности; это и изменение распределения вещества между центром области и её окружением.</p>
+<p>Граница кора — мантия служит в модели для проверки этой реконструкции. В описанном разрезе основание коры лежит ближе к поверхности в центре. Модель толкует строение в рамках подъёма и движения коры. Чтобы установить, что подъём произошёл в прошлом, нужна также реконструкция состояния до нагрева и движения вещества из него.</p>
+<p>Толстый и тонкий грунт откликаются по-разному</p>
+<p>Одно из пониманий модели: толстая сторона SPA продолжает быть толстой и за кольцом, а тонкая сторона — тонкой за ним. Поэтому бассейн нужно описывать в региональном строении вокруг него. Видимый край — не обязательно граница, на которой свойства вещества меняются сразу.</p>
+<p>По нынешнему объяснению на северо-востоке нагрев встретил более толстую кору, связанную со строением дальней стороны. Эта часть была затронута нагревом, но толстый слой позволил лучшее сохранение внешней записи. На юго-юго-западе тонкая кора была затронута на более широкой площади. Затронутая область расширилась в этом направлении, поэтому центр контура лежит южнее центра нагрева.</p>
+<p>Это же объяснение дано для различий крутизны внутреннего и внешнего колец: оба образовались в неоднородной подложке. Действие нагрева на тонкую и толстую подложку различается, и поэтому получается асимметричный отклик даже без местного сдвига источника тепла.</p>
+<p>В обработке, приведённой из статьи 8, §B3, тонкая область особенно коротка к северо-востоку, 24°, и длиннее всего к югу, 37°; её центр лежит примерно в 105 км к юго-юго-западу от геометрического центра. Это результаты конкретной предоставленной обработки. Степень их зависимости от модели коры нужно показать в количественной проверке.</p>
+<p>Поэтому модель держит две составляющие: региональную разницу толщины вещества и дополнительное истончение, созданное нагревом. Отделение начальной толщины от добавленного истончения — требование полной реконструкции.</p>
+<p>Архив предложил также, что область, растянутая при изменении формы, потеряла часть толщины и что слои возвращающегося вещества позже добавили толщину. Поэтому нынешняя толщина коры — возможный результат нескольких процессов. Модель обязана разделить изменение между ними, сохраняя шкалу времени.</p>
+<p>Какой центр имеется в виду</p>
+<p>Слово «центр» имеет здесь несколько определений, у каждого свой смысл:</p>
+<div class="tw"><table class="lab"><tr><th>Точка</th><th>Положение или определение</th><th>Её роль в обсуждении</th></tr><tr><td>A — геометрический центр</td><td>53°S, 191°E</td><td>Рабочий центр описания бассейна и геометрических колец</td></tr><tr><td>B — минимум плотности кратеров</td><td>45.4°S, 197.9°E</td><td>Центр нагрева, принятый в последнем обсуждении модели</td></tr><tr><td>Центр купола в более ранних расчётах</td><td>51.4°S, 196.8°E</td><td>Центр, использованный в части обработки статьи 8</td></tr><tr><td>G — центр области тонкой коры</td><td>Около 105 км к юго-юго-западу от A</td><td>Описывает распределение тонкой коры в приведённой обработке</td></tr></table></div>
+<p>B лежит примерно в 270 км к северо-северо-востоку от A. В модели он представляет место, где нагрев был сильнейшим; G — место, где кора откликнулась наибольшим истончением. Разница объясняется сочетанием силы нагрева и местных условий вещества.</p>
+<p>Геометрический центр остаётся полезной опорной точкой для измерения, но в модели его нельзя автоматически отождествлять с источником тепла. Таблицу остатка и таблицу пористости тоже нужно читать по центру, использованному в их расчёте. Переход к центру B требует расчёта вокруг него. Детали опознания B и влияние поздних кратеров на него — в C-1.4.01 и C-1.4.14.</p>
+<p>Что сжалось и что осталось опущенным</p>
+<p>Тело, изменившееся в модели, — колонна нагретого вещества на глубине вместе со слоями над ней. На этапе нагрева она расширилась и поднялась. На этапе угасания она остыла, её объём уменьшился, и поверхность над ней опустилась. Сжатие было наибольшим в области, получившей сильнейший и самый длительный нагрев.</p>
+<p>Чтобы объяснить постоянную впадину относительно начального состояния, модель включает три изменения, которые не отменяются при падении температуры:</p>
+<p>Кора, сдвинувшаяся в стороны. Коровое вещество, покинувшее центр, не вернулось в него при остывании. Распределение толщины изменилось.</p>
+<p>Ушедшие летучие. Нагрев изменил запас вещества в колонне. Чтобы перевести это в опускание, нужны количество ушедшего вещества, его путь выхода и отклик оставшегося вещества.</p>
+<p>Закрывшиеся пустоты. Валовая плотность вещества выросла по мере уменьшения объёма пустот. Закрытие, сохранившееся после остывания, оставляет структурное изменение.</p>
+<p>Каждая составляющая меняет разную часть баланса массы и объёма. Потеря вещества может создавать пустоты прежде их закрытия; их закрытие меняет объём и плотность. Поэтому нужен совместный баланс, включающий и отклик поверхности. Нельзя предполагать, что всякий выход летучих сам по себе увеличивает плотность.</p>
+<p>Тепловое сжатие описывает спуск от горячего состояния к холодному. Постоянные изменения нужны, чтобы объяснить, почему итоговое состояние ниже состояния, которого достигла бы та же колонна, вернись она к тем же условиям без движения вещества и структурного изменения.</p>
+<p>Нагрев существующей записи: днище, край и поздние кратеры</p>
+<p>Модель предлагает, что нагрев снизу изменил и уже существовавшую запись кратеров. Он мог понизить части края, изменить остроту его гребней и ослабить запись так, что она больше не опознаётся как кратер. В этом описании уменьшение глубины объясняется не только подъёмом днища: верхняя граница кратера тоже может меняться.</p>
+<p>Предлагаемая проверка сочетает три измерения: уровень днища, высоту гребня края относительно внешней подложки и форму гребня. Предсказание нагрева — изменение самого края, включая более низкие и менее острые гребни в части областей, подвергшихся длительному нагреву. Нужно проверить также, изменилась ли равнина вне кратера, чтобы её подъём или опускание не было ошибочно истолковано как изменение края.</p>
+<p>В объяснении популяций моделью часть крупных кратеров образовалась в период, когда моря ещё были активны. Их запись была затронута, а часть слилась с горячим веществом, пока исходная граница не исчезла. Часть малых острых добавилась после ослабления активности и затвердевания поверхности. Для малого вещества предложено более широкое распределение, в том числе из дополнительных источников. Это предлагаемое деление на этапы; один диаметр — не дата.</p>
+<p>Модель различает также два условия нагрева: нагрев равнин контакта от земного тела под ними и нагрев снизу кратера или моря через недра лунного тела. В первом подчёркнуто изменение краёв на горячей подложке; во втором — возможность более широкого слияния с морским веществом. Чтобы применить различие в SPA, нужно опознать подложку, источник нагрева и этап образования записи.</p>
+<p>Отсюда проблема отбора в каталоге: сильно ослабленная запись может не войти в него, тогда как поздние кратеры на остывшем и затвердевшем веществе останутся ясными. Поэтому высокий или сохранившийся край у опознанных сегодня кратеров не обязательно описывает отклик ранних кратеров на нагрев. Сравнение должно учитывать сохранность записи, свойства подложки, возраст и условия образования кратера.</p>
+<p>В этом контексте сохраняется и различие ведущей и ведомой сторон: разница сохранности края может отражать иную историю эрозии, и её нельзя саму по себе превращать в меру возраста. Подробное исследование кратеров и морей передано соответствующим статьям; здесь оно определяет, как толковать меры глубины и формы.</p>
+<p>Вещество, которое поднялось, утонуло и остановилось на глубине</p>
+<p>В дополняющем предложении модели вещество, приписываемое глубинной массе, сначала было вытолкнуто вверх на широкой области. Затем оно начало тонуть к недрам тела и ядру как часть дифференциации. С остыванием сопротивление окружения движению росло, и погружение замедлялось, пока вещество не сохранилось на достигнутой глубине.</p>
+<p>Степень, в которой вещество сконцентрировалось при движении, остаётся открытой: предложение ещё не устанавливает, сохранилось ли непрерывное тело, двигалось ли вещество частями или менялась ли его площадь. Путь, которым оно достигло нынешнего места, тоже требует расчёта.</p>
+<p>Понимание, относящееся к глубине SPA: масса может принадлежать истории движения вещества, остывания и погружения. Как эта история повлияла на днище и как вес массы, оставшейся на глубине, вносит вклад в высоту сегодня, нужно рассчитать отдельно. Детали относятся к C-1.4.04. Старое выражение, связывавшее остановку погружения со спадом активности ядра, требует уточнения тепловых и механических условий.</p>
+<p>Длительность текучести и состав вещества</p>
+<p>Модель придаёт значение и тому, как долго вещество оставалось подвижным. В предложенном описании зона контакта дольше оставалась жидкой, тогда как другие области закрепились раньше. Длительность подвижности влияет на возможность разделения составляющих и их движения на глубину.</p>
+<p>В описании подачи от земного тела предложено различие между веществом дальше по пути подачи и веществом в зоне контакта: процесс дифференциации меняет состав, приходящий в каждое место. По предложению, позднее вещество, дошедшее до конца пути подачи, было легче, а зона контакта, лежащая выше по пути, была богаче тяжёлым веществом. Модель связывает это с различиями веществ, богатых железом, титаном и торием, и стремится различить состав днища и окружающей равнины.</p>
+<p>Дополнение предложило толковать относительный избыток титана 24% между днищем и равниной также как результат обеднённости равнины, использованной для сравнения. Предложено далее, что в зоне контакта часть титана утонула, но торий был перенесён внутрь в большей мере; а в другом сравнении отсутствие контраста концентрации титана приписано богатой им равнине сравнения. Это утверждения об отношениях и о движении составляющих, поэтому они требуют определения областей измерения, знаменателя, концентраций и этапа процесса. Бедную равнину и богатую равнину нельзя соединять в одну область без опознания. В этой статье их смысл в том, что изменение плотности само по себе не показывает, изменились ли пустоты, состав или оба. Состав и источник подробно изложены в C-1.4.17 и C-1.4.18.</p>
+<p>Почему в линейной модели в центре осталось больше пустот, чем в соседнем кольце</p>
+<p>Объяснение, принятое в последнем обсуждении, включает различие состава: вещество в центре описано как мантийное; вещество в соседнем кольце — как смесь с коровым веществом. Модель приписывает мантийному веществу лучшую способность удерживать часть своих пустот даже после сильного нагрева.</p>
+<p>Поэтому в этом объяснении сильнейший нагрев не требует наименьшего процента пористости в каждом сравнении. В линейной модели в центре осталось 4,4%, а в кольце 10°–20° — 3,2%. Различие свойств веществ призвано объяснить этот порядок. От этого кольца наружу пористость растёт в соответствии с уменьшением действия нагрева в модели.</p>
+<p>Это модельное объяснение результата линейной реконструкции. В экспоненциальной реконструкции центральный порядок иной: 2,9% в центре и 3,1% в соседнем кольце. Поэтому проверка объяснения требует определения состава и свойств каждого слоя и сравнения реконструкций. Какой была доля пустот до нагрева, нельзя выводить из одних процентов.</p>
+<p>Механизм относится прежде всего к пустотам на глубине. Ранние описания включали также создание пустот движением вещества и выходом летучих у поверхности. Создание пустот, их закрытие и пустоты, оставшиеся сегодня, нужно прослеживать отдельно. Детали — в C-1.4.10.</p>
+<p>Широкий нагрев и возможный местный прорыв</p>
+<p>Нынешнее описание включает широкую область, нагретую снизу, а в ней возможность местного прорыва в центре. На большей части области не требуется покрытия поверхности широким слоем расплава; существующие признаки затрагивались нагревом в разной степени, и часть записи сохранилась.</p>
+<p>По возможности, добавленной в последнем обсуждении, в центре вышло глубинное вещество и стекло на запад и запад-северо-запад. Вещество, дошедшее до поверхности, могло уйти дальше, так что в центре не осталось гигантского моря. Эта возможность — часть нынешней формулировки; площадь прорыва, его длительность и объём вышедшего вещества остаются требованиями для проверки.</p>
+<p>Покров морями около 4%, приведённый в статье 8, §B8, — доля всей площади SPA, покрытая обнажёнными морскими отложениями. Это не процент покрова для одной центральной области. Цифра описывает нынешнюю карту; чтобы вывести из неё раннее течение, нужны также история покрова, вещество, перенесённое в другие места, и погребённые базальты.</p>
+<p class="chk">Развитие идеи включало также описание раннего моря в диапазоне 0°–15°, границы которого менялись по мере продолжения нагрева. Нынешняя возможность местного прорыва оставляет место для проверки этой идеи. Статус заданного раннего моря против возможного прорыва требует явного решения.</p>
+<p>Последнее обсуждение добавляет различие между веществом, открытым космосу, и веществом, сохранённым под тонким покровом. По модели часть летучих была потеряна из открытого вещества, а часть сохранилась в покрытом веществе. Толщина, проницаемость и температура покрова должны объяснить вместе сохранение вещества и возможность течения. Связь с торием, калием и западно-северо-западной полосой подробно изложена в C-1.4.17.</p>
+<p>Течение верхнего вещества и общее изменение формы</p>
+<p>Модель различает течение верхнего вещества во время соединения и изменение геометрии тела после освобождения. Для верхнего течения предложено направление к экватору с отклонением на запад из-за вращения. В обсуждаемой системе направлений получается движение на северо-запад. Расчёт должен использовать форму тела и ось вращения на том этапе.</p>
+<p>Это течение служит в модели для объяснения переноса вещества на западно-северо-западную сторону. Изменение положения SPA на карте тела с освобождением от уплощения — другой процесс. Так можно обсуждать отдельно движение вещества, положение центров измерения и форму всего бассейна. Распределение магнетизма обсуждается в C-1.4.08 и C-1.4.15.</p>
+<p>В ходе развития модели переориентация после освобождения тоже была отличена от самого округления. Предложено, что тело, бывшее изогнутым или отстающим относительно направления вращения во время соединения, изменило ориентацию после снятия ограничения соединения, сохраняя лицо, обращённое к Земле. Такое изменение ориентации и изменение отношений осей — разные величины. Предложение сохранено для проверки траектории и осей; его нельзя использовать так, будто движение SPA по телу уже рассчитано.</p>
+<p>Почему бассейн сужается к югу</p>
+<p>Модель принимает южное сужение как признак для объяснения. В наблюдении на карте GRAIL, записанном в обсуждении, точка опознана как обращённая к южному полюсу. Утверждение о точном совпадении с полюсом требует измерения направления и неопределённости; здесь оно сохранено как наблюдение модели.</p>
+<p>Ещё до последнего обсуждения предлагалось видеть в направлении длинной оси эллипса к полюсу признак, связанный с изменением формы. Направление длинной оси нужно отделять от направления южной точки: это два признака контура, и степень их совпадения нельзя выводить из одного зрительного впечатления.</p>
+<p>Модель описывает переход трёхмерного тела от уплощённого состояния к более круглой форме. Эллипс на карте — описание конкретного признака в конкретной проекции. Изменение формы может менять расстояния и углы между признаками, а также общий вид на карте. Остывание и затвердевание определяют, сколько деформации сохраняется; сами по себе они не сила, которая округляет тело или меняет его отношение осей.</p>
+<p>Предлагаемое объяснение связывает сужение с тем же изменением формы, которое сосредоточивает запись кратеров у полюсов: по мере освобождения тела от уплощения площади близ полюса сжимаются. Южная часть SPA ближе к полюсу, поэтому модель приписывает ей большее сужение. «Тяга к полюсу» описывает здесь изменение поверхности тела при релаксации.</p>
+<p>В нынешней позиции модели без этого механизма SPA был бы круглым. Нужно проверить, как это исходное допущение согласуется с неоднородностью толщины коры, которая уже влияет на границы нагретой области. C-1.4.15 сосредоточивает полярную проверку; здесь требуется количественное согласие с контуром бассейна.</p>
+<p>Временная последовательность</p>
+<p>Нагрев, создавший подпись SPA, отнесён в модели к этапу соединения и к земному источнику тепла. Во время соединения тело уже продвинулось к более круглой форме, но оставалось уплощённым. После освобождения началось освобождение от уплощения, и активность SPA угасла вместе с изменением состояния тела.</p>
+<p>Длительное остывание недр Луны — дальнейшая часть истории. Оно само по себе не устанавливает, что формирующий нагрев SPA продолжался с той же силой после отделения. Модель требует разделять длительность подачи тепла, длительность течения, длительность опускания области и длительность общего изменения формы тела.</p>
+<p>Конец активности жерл тоже требует регионального деления. В контекстных описаниях различались запечатывание ближних жерл и остаточная активность боковых или дальних жерл, которые могли продолжать рассеивать малое вещество. Поэтому угасание земного источника давления не представлено как одновременное запечатывание каждого жерла.</p>
+<p>В позднейшем описании процесса подчёркнуто постепенное затухание удлинения и предложен для него экспоненциальный характер, продолжающийся до сегодняшнего дня. Чтобы превратить это в предсказание, нужно определить, что затухает — удлинение, уплощение, напряжение или скорость движения — и каково время релаксации. Выражение «до сегодняшнего дня» не используется здесь как измерение нынешнего изменения формы; процесс, остающийся активным, нужно отличать от остатка ранней формы.</p>
+<p>В том же описании земной нагрев доходил до вещества на линии коротации и за неё. Это описание положения вещества, нагретого в модели. Радиус коротации сам по себе не определяет тепловой границы нагретой области.</p></div>
+</section>
+<section>
+<span class="lab">05 · МЕХАНИЗМ</span>
+<h2>Механизм словами</h2>
+<p>Нагрев снизу. Во время соединения идёт антиподальный нагрев напротив жерл и точки контакта. Область нагрева развивается уже на ранних этапах тела.</p>
+<p>Подъём и боковое движение. Мантийное вещество поднимается. Горячая кора сдвигается в стороны, и центральная область становится тонкой. Толщина и состав подложки влияют на размах отклика в каждом направлении.</p>
+<p>Непрерывное изменение вещества. Нагрев меняет объём, пустоты и запас летучих. Вещество может оставаться под покровом; в центре сохраняется возможность местного прорыва и переноса вещества на запад и запад-северо-запад.</p>
+<p>Угасание и опускание. Горячая область остывает и сжимается. Движение коры и закрытие пустот оставляют изменения, не отменяемые остыванием. Образуется впадина, наибольшая глубина которой не объясняется одним расчётом коры.</p>
+<p>Изменение формы тела. Освобождение от уплощения меняет площади и контур. Модель приписывает сжатию в полярной области часть южного сужения. Этот этап требует расчёта, отдельного от местного теплового изменения.</p>
+</section>
+<section>
+<span class="lab">06 · ТАБЛИЦА</span>
+<h2>Таблица: наблюдаемая высота против того, что даёт одна кора</h2>
+<p>Расчёт коры использует разницу толщины между каждой областью и опорной областью и контраст плотности между корой и мантией. В простой местной изостатической модели:</p>
+<p>$h_{\mathrm{crust}}=(t-t_{\mathrm{ref}})\frac{\rho_m-\rho_c}{\rho_m}$</p>
+<p>где $t$ — толщина коры в проверяемой области, $t_{\mathrm{ref}}$ — её толщина в опорной области, а $\rho_c$ , $\rho_m$ — плотности коры и мантии. Остаток:</p>
+<p>$h_{\mathrm{residual}}=h_{\mathrm{observed}}-h_{\mathrm{crust}}$</p>
+<p>Следующая таблица взята из статьи 8, §B2, как предоставлена. Все высоты в ней измерены относительно грунта в области 39,6°–50°, вне рабочего круга бассейна. Все значения — в километрах.</p>
+<div class="tw"><table class="lab"><tr><th>Кольцо от центра SPA</th><th>Наблюдаемая высота</th><th>Что даёт одна кора</th><th>Остаток</th></tr><tr><td>0°–5°</td><td>−7.0</td><td>от −5,3 до −5,9</td><td>от −1,1 до −1,8</td></tr><tr><td>5°–10°</td><td>−6.9</td><td>от −5,3 до −5,9</td><td>от −1,0 до −1,6</td></tr><tr><td>10°–15°</td><td>−6.4</td><td>от −5,2 до −5,9</td><td>от −0,6 до −1,2</td></tr><tr><td>15°–20°</td><td>−6.5</td><td>от −5,3 до −6,0</td><td>от −0,5 до −1,2</td></tr><tr><td>20°–25°</td><td>−5.1</td><td>от −4,2 до −4,8</td><td>от −0,3 до −0,9</td></tr><tr><td>25°–30°</td><td>−4.0</td><td>от −3,3 до −3,8</td><td>от −0,2 до −0,7</td></tr><tr><td>30°–35°</td><td>−2.7</td><td>от −1,9 до −2,2</td><td>от −0,5 до −0,8</td></tr><tr><td>35°–39,6° — край</td><td>−0.8</td><td>−0.5</td><td>от −0,2 до −0,3</td></tr></table></div>
+<p>Диапазоны представляют четыре модели коры GRAIL. Они описывают изменение, получаемое выбором модели; это не статистические доверительные интервалы. Четыре не следует считать четырьмя независимыми измерениями одних высот.</p>
+<p>Три внутренние строки показывают переход от центрального остатка к меньшему: <bdi dir="ltr">1,1–1,8,</bdi> затем <bdi dir="ltr">1,0–1,6,</bdi> а затем <bdi dir="ltr">0,6–1,2</bdi> км по абсолютной величине. Дальше наружу общая убывающая тенденция продолжается, но не однородна в каждом кольце. В частности, в кольце 30°–35° есть местный рост остатка.</p>
+<p>Высота −7,0 км в первой строке относится к окружению вне бассейна. Уровень днища около −4,8 км дан относительно другой опорной высоты. 6 км против среднего края и 9 км против высоких гребней тоже используют другие сравнения. Каждую цифру нужно привязывать к её определению и маске измерения.</p>
+<p>В модели постепенное уменьшение остатка — часть картины нагрева и опускания. Оно сформулировано как пандус — пространственный переход, который может быть частью крутым, а частью пологим. Широкие кольца представляют профиль в таблице ступенями, но не устанавливают, что в рельефе есть резкая граница. Предсказание параллельного пандуса в плотности и толщине коры — дальнейшая проверка, проводимая в тех же центрах и с тем же определением расстояния.</p>
+</section>
+<section>
+<span class="lab">07 · РАССМОТРЕНО И ОТВЕРГНУТО</span>
+<h2>Что мы рассмотрели и отвергли — и почему</h2>
+<p>Измерение всех высот вместе</p>
+<p>Начальное измерение включало и днища глубоких кратеров. Для профиля бассейна выбраны равнины между ними, чтобы местная глубина позднего кратера не определяла глубины региональной впадины. Полная карта и маскированный профиль сохраняются как два описания с разными целями.</p>
+<p>Использование слова «мелкий» без определения</p>
+<p>В обсуждении днищ и краёв выяснилось, что слово «мелкий» может смешивать уровень днища, высоту края и глубину кратера. Исправление — каждый раз указывать, какая разность измеряется. Выводы об отдельном кратере не заменяют измерения всего бассейна.</p>
+<p>Рассматривалась и возможность опознать активное жерло по мелкому днищу. Позже явно поднята проблема: вещество, выброшенное и приземлившееся близ жерла, может создать мелкую поверхность, хотя место, куда оно пришло, само не было источником выброса. Поэтому одной мелкости недостаточно для классификации как моря или жерла.</p>
+<p>В списке морей, упомянутом в дополнении, дано 34 места, выбранных наблюдением, без заранее использованного условия отбора — существования подповерхностного купола. Это различие нужно, если позже хотят проверить связь между морями и куполами. Оно не превращает зрительную классификацию в проверку источника вещества.</p>
+<p>Остывание как единственное объяснение постоянной впадины</p>
+<p>Тепловая оценка показывает, насколько может укоротиться горячая колонна при остывании. Если температура и давление возвращаются к начальным значениям, а прочие свойства вещества не изменились, обратимые расширение и сжатие сами по себе постоянной впадины не оставляют. В этом случае нужно изменение, которое сохранилось: движение вещества, изменение состава или строения, закрытие пустот или устойчивый механический отклик. Остывание до итогового состояния, холоднее начального, требует отдельной проверки теплового опускания. Нынешняя модель включает также боковое движение коры и баланс пустот и летучих.</p>
+<p>Огульное утверждение, что прорыва не было</p>
+<p>В обсуждении размаха морей сначала предлагалось, что весь нагрев остался под покровом. Позже принята возможность, что глубинное вещество прорвалось в центре и вытекло наружу. Нынешняя формулировка сочетает широкий подповерхностный нагрев с возможностью местного прорыва. Нынешняя доля обнажённого покрова сама по себе не решает между разными историями течения.</p>
+<p>Один центр для всех явлений</p>
+<p>Центр контура, минимум кратеров, центр купола и тонкая область представляют разные величины. Различие между ними сохраняется. Влияние морей на опознание минимума кратеров тоже рассмотрено в последнем обсуждении и убрано из выбранного там объяснения; это не решение об их роли в каждой другой мере. Проверки подсчёта и их ограничения подробно изложены в C-1.4.01 и C-1.4.14.</p>
+<p>Приравнивание остаточной глубины к действию глубинной массы</p>
+<p>Остаток статьи 8 получен из разницы между топографией и расчётом на основе коры. Понижение в исследовании глубинной массы получено из модели глубинного строения и напряжений. Возможное сходство порядков величины оправдывает сравнение; оно не делает две величины одним результатом.</p>
+<p>Оставшийся купол и внутренний холм</p>
+<p>В раннем описании предлагалось, что внешняя часть остыла первой, центр остыл позже, и после опускания остался холм. Описан был и зазубренный внутренний рельеф, форма которого на этапе купола была растянута и глаже вверху. Это понимания порядка остывания и сохранения рельефа, и их место относительно нынешнего описания центральной впадины нужно определить. Они не превращаются здесь в утверждение о конкретном холме или его глубине без опознания признака.</p>
+<p>В другом описании предлагалось, что нагрев стёр подповерхностные купола под частью местных морей внутри SPA. Это понимание приписывает нагреву также изменение более мелких структур в области. Эти местные купола нужно отличать от широкого подъёма, который модель приписывает бассейну, и опознать глубину и масштаб каждого.</p>
+<p>Наблюдение карты, упомянутое в архиве, и недостающий ему контекст</p>
+<p>Две одинаковые записи от 13.9.2026 описывали карту, на которой ширина изображения от края до края представляла окружность Луны. Голубая линия была отмечена как длинная ось эллиптической картины и основание полусферы на этапе 2; чёрная линия отмечала область, описанную как 24%. По бокам эллипса описаны оттенки красного и жёлтого, а вдоль голубой линии — оттенки зелёного и жёлтого.</p>
+<p>Предложенное понимание — сравнить геометрию этапов образования тела с пространственной картиной на карте. Карта и легенда к дополнению не приложены, поэтому это описание наблюдения из архива, а не новое измерение SPA. Нужно опознать, какая величина показана цветом, что значат 24% и какова связь между картиной и бассейном. Две записи сохраняются как два сообщения, содержащие одно понимание.</p>
+<p>Кислород, выход летучих и погружение вещества</p>
+<p>Раннее обсуждение предложило связь между длительным нагревом, выходом газов, переносом кислорода и погружением массы. В этом описании вещество, бывшее высоко в центральной области, поглотило кислород и унесло его с собой при погружении; одновременно предлагалось, что центр после остывания остался бедным кислородом.</p>
+<p>Это химическое направление для проверки, а не находка измеренного минимума кислорода в бассейне. Нужно определить, идёт ли речь о газообразном кислороде, кислороде, связанном в минералах, степени окисления железа или иной величине. Нужно объяснить, как поглощение, перенос и итоговое обеднение вписываются в один баланс. Идея сохранена в C-1.4.04 и C-1.4.17 как вопрос о составе вещества и его влиянии на плотность.</p>
+<p>Ожидание однородного перемешивания и углубляющаяся борозда</p>
+<p class="chk">В ходе обсуждения предлагалось ожидание, что удар однородно перемешает вещество. Оно переформулировано как проверяемый вопрос: какое перемешивание предсказывает конкретный сценарий, в каких веществах, на каких глубинах и в каком масштабе? Сохранение различий состава — данные, которые нужно объяснить, но само по себе это не проверка, решающая происхождение бассейна.</p>
+<p>В отдельной заметке о двух гипотезах, не опознанных в дополнении, предлагалось ожидать большего движения вещества и борозды, которая продолжает углубляться. Идея сохранена как проверка баланса массы и признака траектории. Пока две гипотезы не определены, борозду нельзя приписывать конкретному механизму или рисовать её направление.</p>
+<p>Сохранено и предложение проверить, опустились ли внутренние края вместе с поверхностью, в противоположность признакам, образовавшимся при подъёме. Проверка этого требует реконструкции движения слоёв и прежних высот. Нынешняя форма края сама по себе не определяет направления её прошлого движения.</p>
+</section>
+<section>
+<span class="lab">08 · ПРЕДСКАЗАНИЯ · ОТКРЫТО</span>
+<h2>Что предсказывает модель и что открыто</h2>
+<p>Замкнутый баланс массы и объёма</p>
+<p>Первое требование — рассчитать вклад каждого процесса в изменение высоты: сколько коры ушло из центра и куда, сколько вещества покинуло колонну, какая часть объёма пустот закрылась и каков был отклик на глубине. Вклады, уже включённые в модель толщины и плотности коры, нужно отделить от оставшихся в остатке. Глубинный избыток массы должен вписаться в тот же баланс.</p>
+<p>Модель предсказывает пространственную связь между истончением центра и веществом, сдвинутым в стороны. Нужно проверить, согласуются ли изменения толщины вокруг бассейна по количеству, составу и направлению с покинувшим его веществом. Проверка недостающей коры и утолщения вокруг неё подробно изложена в C-1.4.11.</p>
+<p>Высота горячей области</p>
+<p>Обсуждение от 7.12.2026 дало оценку, по которой сжатие около 1% при падении температуры примерно на 1 000 градусов может дать укорочение 1,5 км в колонне высотой около 150 км. Это условная оценка высоты нагретой колонны.</p>
+<p>Чтобы её использовать, нужно установить, является ли 1% изменением длины по вертикали или изменением объёма, каковы ограничения бокового движения и каковы границы колонны. Вопрос — как высоко дошёл нагрев снизу и что осталось над ним. Оценка сама по себе не устанавливает, что расплав дошёл до поверхности.</p>
+<p>Закрытие пустот</p>
+<p>Статья 8, §B2, дала оценку колонны толщиной <bdi dir="ltr">9–15</bdi> км и изменения пустот на 12% для объяснения остатка. Прежде использования в балансе нужно определить знаменатель: доля ли это полного объёма, изменение в процентных пунктах пористости или доля существовавших пустот. Нужно также определить начальную и итоговую пористость.</p>
+<p>Предсказание — более значительное закрытие в сильно нагретой области по сравнению с краями в зависимости от состава и свойств вещества. Его нужно проверить против обеих реконструкций пористости и против нескольких контрольных областей. Нынешний профиль пористости как функция глубины сам по себе — не история закрытия пустот во времени.</p>
+<p>Положение пандуса и центры явлений</p>
+<p>Нужно сравнение между остаточной глубиной, толщиной коры, плотностью, составом вещества и дефицитом кратеров. В модели подповерхностный переход ожидается под переходом между ядром и соседним кольцом. Проверку нужно провести вокруг B и также вокруг более ранних рабочих центров, чтобы установить, какая картина сохраняется при смене центра измерения.</p>
+<p>Положение пика остатка нужно сравнить и с центром глубинного избытка массы. Совпадение или смещение может различить реконструкции лишь после расчёта предсказания каждой. Смещение к нагреву — направление проверки модели и само по себе не доказательство механизма.</p>
+<p>Сужение к югу</p>
+<p>Проверка сужения требует реконструкции деформации контура от ранней формы до нынешней. Обсуждение предложило использовать как геометрический шаг сохраняющее объём аффинное отображение осесимметричного уплощённого тела на сферу: однородное изменение масштаба вдоль каждой главной оси. В этом конкретном отображении множитель площади у полюса:</p>
+<p>$\left(\frac{c}{a}\right)^{2/3}$</p>
+<p>А на экваторе:</p>
+<p>$\left(\frac{a}{c}\right)^{1/3}$</p>
+<p>Здесь $a$ — экваториальная полуось, а $c$ — полярная полуось. Это множители площади заданного отображения; это не расчёт течения вещества или всего контура.</p>
+<p>Значения, данные для обсуждения, — 1,8:1,4:1 на пике уплощения и 1,04 при освобождении. Первое описывает три разные оси. Нужно установить, какой этап деформировал SPA и в какой степени, и использовать исходную форму этого этапа. Расчёт изменения после освобождения должен начинаться от состояния освобождения. Результат нужно отдельно сравнить с гравитационным и топографическим контурами и с восстановленными кольцами.</p>
+<p>В дополнении сохранено и замечание, по которому измеренные значения последовательно ниже столбца предсказания, связанного с уплощением. Это требование проверить силу деформации, а не оправдание выбрать новое отношение осей без данных. Исходная таблица, предсказанная величина и неопределённость должны быть частью сравнения.</p>
+<p>Наклон днищ и стенок как направленная проверка</p>
+<p>Предложена дальнейшая проверка ранней конфигурации тела: искать различия в направлении днища и стенок в областях, определённых как внутренние и внешние кольца относительно Земли. Данное предсказание:</p>
+<div class="tw"><table class="lab"><tr><th>Область в раннем описании</th><th>Уровень днища внутри кратера</th><th>Предлагаемое направление наклона стенок</th></tr><tr><td>Обращённое наружу кольцо, от экватора к космосу</td><td>Выше на стороне, далёкой от Земли, и ниже на ближней</td><td>Обе обсуждаемые стенки наклонены наружу, к дальней стороне</td></tr><tr><td>Обращённое внутрь кольцо, к Земле</td><td>Выше на ближней стороне и ниже на дальней</td><td>Наклон к Земле</td></tr></table></div>
+<p>Это направленные предсказания, а не результаты измерения. Требуются границы колец, определение ближнего и дальнего, ось вращения и форма тела на соответствующем этапе. Действие гравитации обоих тел и вращения нужно рассчитать вместе и отделить наклон кратера относительно местной подложки от широкого склона подложки. Связь с SPA будет зависеть от его положения в реконструкции.</p>
+<p>Прорыв, покров и длительность активности</p>
+<p>Если в центре был прорыв, модель обязана показать объём вышедшего вещества, путь его движения на запад и запад-северо-запад и место, где оно сохранилось. Если часть вещества была покрыта, свойства покрова должны объяснить сохранение летучих наряду с отводом тепла и течением вещества.</p>
+<p>Нужно также разделение во времени между нагревом, изменением коры, закрытием пустот, опусканием и освобождением от уплощения. Расчёт, не сумевший объяснить вместе остаток, состав и форму при одной последовательности событий, потребует изменения предлагаемого механизма.</p>
+<p>Источники статьи</p>
+<p>Внутренний источник: письмо для статьи C-1.4.16, существующая версия статьи, полное обсуждение от 7.12.2026 и приложенный архив, а также дополнение из 31 сообщения в части A и 116 контекстных сообщений в части B. По дополнению, архивный пул, сосредоточенный на номерах статьи, — 64 сообщения, включая добавленные сейчас 31. Это подсчёты сообщений, а не независимых измерений или находок. Из них взяты результаты статьи 8, в частности §B2, §B3, §B6 и §B8, вместе с пониманиями модели. Отчёт о 1 457 кратерах — отдельный методический источник, хранящийся в архиве.</p>
+<div class="tw"><table class="lab"><tr><th>Метка</th><th>Научный источник</th><th>DOI</th></tr><tr><td>L1</td><td>Elliptical structure of the lunar South Pole-Aitken basin — 2009</td><td>10.1016/j.icarus.2009.05.032</td></tr><tr><td>L2</td><td>Geologic History of the Northern Portion of the South Pole-Aitken Basin on the Moon — 2018</td><td>10.1029/2018JE005590</td></tr><tr><td>L3</td><td>Distribution and modes of occurrence of lunar anorthosite — 2003</td><td>10.1029/2002JE001890</td></tr><tr><td>L4</td><td>Deep Structure of the Lunar South Pole-Aitken Basin — 2019</td><td>10.1029/2019GL082252</td></tr><tr><td>L5</td><td>Southward impact excavated magma ocean at the lunar South Pole–Aitken basin — 2025</td><td>10.1038/s41586-025-09582-y</td></tr><tr><td>L6</td><td>Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event — 2025</td><td>10.1016/j.epsl.2024.119123</td></tr><tr><td>L7</td><td>Isotopic evidence for volatile loss driven by South Pole-Aitken basin–forming impact — 2026</td><td>10.1073/pnas.2515408123</td></tr><tr><td>L8</td><td>Thickness of Lunar Mare Basalts: New Results Based on Modeling the Degradation of Partially Buried Craters</td><td>10.1029/2018JE005872</td></tr><tr><td>L9</td><td>Lunar floor-fractured craters: Classification, distribution, origin and implications for magmatism and shallow crustal structure</td><td>10.1029/2012JE004134</td></tr><tr><td>L10</td><td>South Pole–Aitken massive impact 4.25 billion years ago revealed by Chang’e-6 samples — 2025</td><td>10.1093/nsr/nwaf103</td></tr><tr><td>L11</td><td>Large mineralogically distinct impact melt feature at Copernicus crater — Evidence for retention of compositional heterogeneity</td><td>10.1002/grl.50255</td></tr></table></div>
+</section>
+
+<section>
+<span class="lab">10 · ССЫЛКИ</span>
+<h2>Ссылки</h2>
+<ul>
+<li><strong>Статьи:</strong> <a href="enc_spaintro_ru.html">C-1.4.13 · SPA: бассейн, загадка и принятое прочтение</a> · <a href="enc_spacrust_ru.html">C-1.4.11 · Недостающая кора SPA</a>: сглажена, вытеснена, расплавлена · <a href="enc_spapores_ru.html">C-1.4.10 · Пористость SPA</a>: нагрев снизу и пустоты, оставшиеся на глубине · <a href="enc_spamass_ru.html">C-1.4.04 · Плотная масса</a>: железо, сконцентрировавшееся на месте</li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">ИСТОЧНИКИ</span>
+<h2>Источники</h2>
+<h3>Статьи модели LEF</h3>
+<ul><li><a href="paper08_ru.html">Статья 8 · Южный полюс — Эйткен</a></li></ul>
+<h3>Внешняя литература и данные</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Ivanov, M. A., Hiesinger, H., van der Bogert, C. H., Orgel, C., Pasckert, J. H., &amp; Head, J. W. (2018). Geologic history of the northern portion of the South Pole–Aitken basin on the Moon. Journal of Geophysical Research: Planets, 123, 2585–2612. <a href="https://doi.org/10.1029/2018JE005590" rel="noopener">doi.org/10.1029/2018JE005590</a></li><li>James, P. B., Smith, D. E., Byrne, P. K., Kendall, J. D., Melosh, H. J., &amp; Zuber, M. T. (2019). Deep structure of the lunar South Pole–Aitken basin. Geophysical Research Letters, 46, 5100–5106. <a href="https://doi.org/10.1029/2019GL082252" rel="noopener">doi.org/10.1029/2019GL082252</a></li><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Andrews-Hanna, J. C., et al. (2025). Southward impact excavated magma ocean at the lunar South Pole–Aitken basin. Nature. <a href="https://doi.org/10.1038/s41586-025-09582-y" rel="noopener">doi.org/10.1038/s41586-025-09582-y</a></li><li>Bernhardt, H., Walsh, J. M., Schröder, L. M., Clark, J. D., Henriksen, M. R., &amp; Edwards, C. S. (2025). Numeric ring-reconstructions based on massifs favor a non-oblique south pole-Aitken-forming impact event. Earth and Planetary Science Letters, 650, 119123. <a href="https://doi.org/10.1016/j.epsl.2024.119123" rel="noopener">doi.org/10.1016/j.epsl.2024.119123</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Расчёты с пометкой «расчёт» и датой выполнены для этой статьи на основе приведённых выше данных и источников.</p>
+</section>
+<p class="rawedit"><a href="#" data-raw="spashape" title="✎" rel="nofollow">✎</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script><script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script></body>
+</html>
