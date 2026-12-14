@@ -15,3 +15,4 @@
 ## PDF page flow (Zohar, 14.12.2026)
 - In every PDF a heading is never left alone at the bottom of a page, and a paragraph is not split across pages: each page starts with a new paragraph or heading. The print rules live in `<style id="printflow">` (source: `_tools/printflow.css.html`), injected into every entry page by `_tools/langlinks_fix.py`.
 - Make entry PDFs with `_tools/make_entry_pdf.py` (Chrome, print media, A4; also keeps short sections whole), or at least by printing the entry page in Chrome with print media and A4 so the printflow rules apply.
+- `_tools/make_entry_pdf.py PAGE.html LEF_enc_x_XX.pdf` measures every page before printing and moves any heading, paragraph, list item or box that would be cut to the next page, together with the heading above it (`_tools/paginate.js`). Use it for every new entry PDF.
