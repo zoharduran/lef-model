@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>土星の平衡の流れ — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目C-4.3.02：土星の環は環の雨として流れ出るが、それでも残る。モデルではそれらは平衡にある流れである — 土星の漏れから満たされ、そこへ流れ戻る。それらは若く見え、過程は古い。" name="description"/>
+<link href="https://lef-model.com/enc_saturnflow_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_saturnflow_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_saturnflow_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_saturnflow_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_saturnflow_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_saturnflow_en.html" hreflang="x-default" rel="alternate"/><meta content="7928e02c2964bb1e" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">C-4.3.02</span> · <a href="LEF_enc_saturnflow_JA.pdf">PDF</a> · <a href="enc_saturnflow_he.html" hreflang="he">עברית</a> · <a href="enc_saturnflow_en.html" hreflang="en">English</a> · <a href="enc_saturnflow_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 謎の樹 · 太陽系 · 環</p>
+<h1>土星の平衡の流れ：古い過程から生まれた若い環</h1>
+<p>謎の項目 · C-4.3.02 · 論文12と11月6日の決定に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 謎の樹 → 4. 太陽系 → 4.3 環 → 土星の平衡の流れ · 物語の中では（地球の対応）：<a href="enc_story_ja.html#c12">A-12</a>から<a href="enc_story_ja.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · 謎</span><h2>謎</h2>
+<p>土星の環はまるで最近形成されたかのようにきれいで明るく見える。しかしそれらはまた流れ出ている。カッシーニはそこから惑星の上に落ちる物質を測った — 毎秒数百から数万キログラム。そのような速さではそれらは数千万年から数億年のうちに消えるだろう。環は若いのか — それとも何かがいつもそれらを満たしているのか。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測られてきたこと</h2>
+<ul>
+<li><strong>環の質量：</strong>1.54 × 10¹⁹ kg（Iess et al. 2019）。</li>
+<li><strong>土星の赤道への中性の「環の雨」：</strong>毎秒<bdi dir="ltr">4,800–45,000</bdi> kg — 水、メタン、アンモニア、一酸化炭素、窒素、炭化水素（Waite et al. 2018）、ナノメートルの大きさのケイ酸塩の粒と共に（Hsu et al. 2018）。</li>
+<li><strong>磁力線に沿った荷電した「環の雨」：</strong>毎秒<bdi dir="ltr">432–2,870</bdi> kg（O'Donoghue et al. 2019）。それは赤道の両側の緯度25°〜55°に赤外線で暗い帯をつくる（O'Donoghue et al. 2013）。</li>
+<li>「スポーク」 — B環の暗い筋 — は102,000と112,000 kmの間に現れ、共回転線は111,600 kmにある（Callos et al. 2025）。</li>
+<li>宇宙からの塵が環に落ちる速さは、それらが数億年より古くないという見積もりへ導いた（Kempf et al. 2023）。別の研究は宇宙からの塵が環にほとんど付着しない — 衝突で蒸発する — ことを見出したので、それらは若く見えて古くありうる（Hyodo et al. 2025）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · たとえ</span><h2>たとえ：開いた蛇口と漏れる栓のある浴槽</h2>
+<p>浴槽の栓は完全には閉じておらず、水がそこからいつも漏れ出ている。栓だけを見る者は言うだろう。15分で空になる — それはたった今満たされたに違いない。しかし蛇口は開いていて、漏れ出るのとちょうど同じだけ入れる。水位は変わらず、浴槽の水はいつも新しい — 浴槽が何時間も満ちていたのに。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>環の質量、環の雨の速さ、そして供給なしでは環は速く消えるという結論。</li>
+<li>受け入れられた研究では、結論は環が若い — 数億年 — こと、そして単一の出来事、例えば砕けた衛星で形成されたことである（Iess et al. 2019; Kempf et al. 2023; Wisdom et al. 2022）。</li>
+<li>測定 — 文献から取られている。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li>LEFモデルでは、環は平衡にある流れである。それは下から、惑星の漏れから満ち、上から環の雨として流れ出る。</li>
+<li>若い外見は物質の絶え間ない入れ替わりから来て、過程そのものは古い（論文12、D.3）。</li>
+<li>新しいもの：蛇口としての内部からの漏れ、そして蛇口と栓の間の平衡。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. それでも逃げた水</h3>
+<p>それでも逃げることに成功した水は環の中に捕らえられて戻る。土星の厚いガスの外層は水の上を閉じるが、完全にではない。そこを通り抜けるものは線の地域に届き、環の中に捕らえられ、惑星へ戻る（C-4.1.02）。</p>
+<h3>2. 物質のほとんどは内へ戻る</h3>
+<p>円盤の中では、内側の軌道の粒子は外側の軌道のものより速く動く。その間の衝突はエネルギーを熱に変え、角運動量は保存される。両方の法則を共に満たすために、円盤は広がる。質量のほとんどはエネルギーを失い惑星へ内へ流れ、少数は外へ押されて過剰な角運動量を持ち去る（論文12、D.1; Lynden-Bell &amp; Pringle 1974）。</p>
+<h3>3. 線が分ける</h3>
+<p>線の下では物質はブレーキをかけられて落ちる。その上ではそれは外へ押される。荷電した塵は惑星と共に回転する磁場の影響を受ける — だからスポークはちょうど線まで届く（論文12、D.2; B-6.03）。</p>
+<h3>4. 二つの道 — 惑星の上の二つの印</h3>
+<p>中性の物質は赤道に着地する。荷電した物質は中緯度の二つの対称な帯に着地する。太陽は第二の道を速める。紫外線が水分子をイオンに変え、それらは磁力線に捕らえられる（論文12、H.1; I部）。</p>
+<h3>5. それが土星にかかる費用</h3>
+<p>環が45億年全体にわたって測られた高い速さで流れ出たなら、それは環の質量の415倍の供給を必要としただろう。それは土星の質量のわずか10万分の1（1.1 × 10⁻⁵）である — 惑星はそれを賄える（論文12、D.3）。</p>
+<h3>6. 要件</h3>
+<p>定常状態では、惑星から環への漏れの速さは環の雨の速さにちょうど等しい。これはモデルの要件であり、測定できる検証である（論文12、L部）。</p>
+<h3>7. では塊はどうか</h3>
+<p>A環では、線の先に、数十の「プロペラ」が見出された — まわりの環の物質を通して道を開ける約100メートルの天体（Tiscareno et al. 2006）。それらは線の先にあるので惑星に落ちない。モデルによれば、最も大きく最も無傷の塊は環が養われる場所の近くに見出されると期待される（論文12、E.2–E.3; B-6.05）。</p>
+</section>
+<section><span class="lab">07 · 主要な式</span><h2>主要な式</h2>
+<div class="eqs">
+<p>流れ出る時間：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mfrac><msub><mi>M</mi><mtext>ring</mtext></msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover></mfrac></mrow><annotation encoding="application/x-tex">t=\frac{M_{\text{ring}}}{\dot m}</annotation></semantics></math></span></div></div>
+<p>全体の供給：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mtext>feed</mtext></msub><mo>=</mo><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mo>×</mo><mn>4.5</mn><mtext> Gyr</mtext></mrow><annotation encoding="application/x-tex">M_{\text{feed}}=\dot m\times4.5\ \text{Gyr}</annotation></semantics></math></span></div></div>
+<p>平衡：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>leak</mtext></msub><mo>=</mo><msub><mover accent="true"><mi>m</mi><mo>˙</mo></mover><mtext>rain</mtext></msub></mrow><annotation encoding="application/x-tex">\dot m_{\text{leak}}=\dot m_{\text{rain}}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 現実における痕跡</span><h2>現実における痕跡</h2>
+<ul>
+<li><strong>二つの道に沿った環の雨：</strong>赤道へ、そして緯度25°〜55°の帯へ。</li>
+<li>若くきれいに見える環。</li>
+<li>スポークは共回転線まで届く。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 何が反証となるか</span><h2>何が読みを反証し、何がまだ未解決か</h2>
+<ul>
+<li><strong>反証となるもの：</strong>土星の内部から環への漏れがまったくない — すなわち、何も満たさずに環が流れ出ている — ことを示す測定（論文12、L部）。あるいは土星の外側の部分のものと異なる環の水の同位体組成。</li>
+<li><strong>未解決：</strong>環の雨と比べるための、漏れの速さの直接の測定（論文12、問い5）。</li>
+</ul>
+</section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、反証となるもの</h2>
+<ul>
+<li><strong>完全な収支：</strong>惑星から環への流れは質量、角運動量、エネルギーの収支を満たさなければならない。物質を惑星から軌道へ動かす道がない計算は直接の供給を反証するだろう。</li>
+<li><strong>二つの印：</strong>磁場に沿って、そして赤道に沿って落ちる物質は、予測された緯度で、土星の大気に二つの異なる印を残すはずである。</li>
+<li><strong>環の年代：</strong>いつも養われている環はいつでも若く見える。異なる環の地域の異なる露出年代の測定は局所的な供給の速さに合うはずである。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 実験ボックス</span><h2>実験ボックス：自分で計算してみよう</h2>
+<div class="callout"><span class="tag">実験ボックス · 環が流れ出るまでどれだけか</span><p>供給なしで環が流れ出るのにどれだけかかるか。t = 1.54 × 10¹⁹ / ṁ。毎秒4,800 kgの速さで：3.2 × 10¹⁵秒 — 約1億年。45,000で：3.4 × 10¹⁴秒 — 約1100万年。そして432で：約11億年。そして毎秒45,000の速さでの45億年の供給の費用は何か。45,000 × 1.42 × 10¹⁷秒 ≈ 6.4 × 10²¹ kg — 環の質量の415倍、そして土星の質量（5.68 × 10²⁶ kg）の1.1 × 10⁻⁵（論文12、D.3）。</p></div>
+</section>
+<section><span class="lab">11 · まとめの表</span><h2>まとめの表</h2>
+<div class="tw"><table class="lab"><tr><th>落下の速さ（毎秒kg）</th><th>供給なしで流れ出る時間</th><th>45億年にわたる供給</th><th>土星の質量に対する割合</th></tr><tr><td>432</td><td>11億年</td><td>環の質量の4倍</td><td>1 × 10⁻⁷</td></tr><tr><td>2,870</td><td>1億7000万年</td><td>環の質量の26倍</td><td>7 × 10⁻⁷</td></tr><tr><td>4,800</td><td>1億年</td><td>環の質量の44倍</td><td>1.2 × 10⁻⁶</td></tr><tr><td>45,000</td><td>1100万年</td><td>環の質量の415倍</td><td>1.1 × 10⁻⁵</td></tr></table></div>
+</section>
+<section><span class="lab">12 · リンクと次へ</span><h2>リンクと次への扉</h2>
+<ul>
+<li><strong>物語の中では：</strong><a href="enc_story_ja.html#c12">A-12</a> · 段階5 · 解放、<a href="enc_story_ja.html#c15">A-15</a> · 段階8 · 今日（地球で）。</li>
+<li><strong>関連する概念：</strong><a href="enc_twolines_ja.html">B-6.03 · すべての惑星を囲む二本の線</a> · <a href="enc_threshold_ja.html">B-6.04 · 13.4時間のしきい値の一日</a> · <a href="enc_conveyor_ja.html">B-6.05 · 砕け、すりつぶす環：ベルトコンベア</a>。</li>
+<li><strong>近くの謎：</strong><a href="enc_ringsrc_ja.html">C-4.3.01 · 環の物質の源</a> · <a href="enc_giantsinner_ja.html">C-4.1.02 · 巨大惑星と内部の天体</a> · <a href="enc_ringlife_en.html">C-4.3.03 · 環の一生</a>。</li>
+<li><strong>検証：</strong><a href="enc_pubdata_en.html">D-2.06 · 公開データ</a>。</li>
+<li><strong>次への扉：</strong>では蛇口が閉じられると何が起きるのか。<a href="enc_ringlife_en.html">C-4.3.03 · 環の一生</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_saturnflow_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper12_ja.html">論文12 · 環</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Iess, L., et al. (2019). Measurement and implications of Saturn’s gravity field and ring mass. Science, 364, eaat2965. <a href="https://doi.org/10.1126/science.aat2965" rel="noopener">doi.org/10.1126/science.aat2965</a></li><li>Waite, J. H., et al. (2018). Chemical interactions between Saturn’s atmosphere and its rings. Science, 362, eaat2382. <a href="https://doi.org/10.1126/science.aat2382" rel="noopener">doi.org/10.1126/science.aat2382</a></li><li>Hsu, H.-W., Schmidt, J., Kempf, S., et al. (2018). In situ collection of dust grains falling from Saturn’s rings into its atmosphere. Science, 362, eaat3185. <a href="https://doi.org/10.1126/science.aat3185" rel="noopener">doi.org/10.1126/science.aat3185</a></li><li>O’Donoghue, J., et al. (2019). Observations of the chemical and thermal response of ‘ring rain’ on Saturn’s ionosphere. Icarus, 322, 251. <a href="https://ui.adsabs.harvard.edu/abs/2019Icar..322..251O/abstract" rel="noopener">ui.adsabs.harvard.edu/abs/2019Icar..322..251O/abstract</a></li><li>O’Donoghue, J., Stallard, T. S., Melin, H., et al. (2013). The domination of Saturn’s low-latitude ionosphere by ring ‘rain’. Nature, 496, 193–195. <a href="https://doi.org/10.1038/nature12049" rel="noopener">doi.org/10.1038/nature12049</a></li><li>Callos, S., et al. (2025). A survey of Cassini images of spokes in Saturn’s rings: unusual spoke types and seasonal trends. The Planetary Science Journal (arXiv:2411.10313). <a href="https://arxiv.org/abs/2411.10313" rel="noopener">arxiv.org/abs/2411.10313</a></li><li>Kempf, S., Altobelli, N., Schmidt, J., et al. (2023). Micrometeoroid infall onto Saturn’s rings constrains their age to no more than a few hundred million years. Science Advances, 9, eadf8537. <a href="https://doi.org/10.1126/sciadv.adf8537" rel="noopener">doi.org/10.1126/sciadv.adf8537</a></li><li>Hyodo, R., Genda, H., &amp; Madeira, G. (2025). Pollution resistance of Saturn’s ring particles during micrometeoroid impact. Nature Geoscience, 18, 31–37. <a href="https://doi.org/10.1038/s41561-024-01598-9" rel="noopener">doi.org/10.1038/s41561-024-01598-9</a></li><li>Wisdom, J., Dbouk, R., Militzer, B., et al. (2022). Loss of a satellite could explain Saturn’s obliquity and young rings. Science, 377, 1285–1289. <a href="https://doi.org/10.1126/science.abn1234" rel="noopener">doi.org/10.1126/science.abn1234</a></li><li>Lynden-Bell, D., &amp; Pringle, J. E. (1974). The evolution of viscous discs and the origin of the nebular variables. Monthly Notices of the Royal Astronomical Society, 168, 603–637. <a href="https://doi.org/10.1093/mnras/168.3.603" rel="noopener">doi.org/10.1093/mnras/168.3.603</a></li><li>Tiscareno, M. S., et al. (2006). 100-metre-diameter moonlets in Saturn’s A ring from observations of ‘propeller’ structures. Nature, 440, 648–650. <a href="https://doi.org/10.1038/nature04581" rel="noopener">doi.org/10.1038/nature04581</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
