@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>振動：静止していなかった接触 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-4.12：太陽の場の中での地球の自転は、毎回の自転ごとに月と洋梨体の間の接触帯を伸ばし、圧縮し、滑らせた。6億年で約1兆8000億周期である。釣り合っていない洋梨体はその力を天体全体の揺れへと増幅した。これは共回転線と並ぶ、分離の力学的な仕組みである。" name="description"/>
+<link href="https://lef-model.com/enc_vibration_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_vibration_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_vibration_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_vibration_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_vibration_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_vibration_en.html" hreflang="x-default" rel="alternate"/><meta content="a4d1cf44c3219131" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-4.12</span> · <a href="LEF_enc_vibration_JA.pdf">PDF</a> · <a href="enc_vibration_he.html" hreflang="he">עברית</a> · <a href="enc_vibration_en.html" hreflang="en">English</a> · <a href="enc_vibration_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 解放とその後</p>
+<h1>振動：静止していなかった接触</h1>
+<p>基本概念の項目 · B-4.12 · 論文3、5、11に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 4. 解放とその後 → 振動 · <a href="enc_stefan_ja.html">B-4.02 · 粘性のある接触</a>と<a href="enc_thorium_en.html">トリウム</a>に関連</p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>月と洋梨体の先端の間の接触帯は一瞬たりとも静止していなかった。地球は太陽の場の中で自転し、毎回の自転（約5.8時間）ごとに、接触は伸び、圧縮、横の滑りを経た。接触の高さでの太陽の力は非常に小さいが、それは付着の6億年の間に約1兆8000億回繰り返された。釣り合っていない洋梨体はこの力を地球全体の揺れへと増幅した。私たちは、振動が分離の力学的な仕組みであり、共回転線の仕組みと並んで働くと提案する。線は荷重を打ち消し、振動は接触を開く。それらはまた、深部の物質を噴出口を通して上へ運び、そのまわりに広げたポンプでもある。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li><strong>今日の太陽潮汐：</strong>太陽は1日に2回地球を変形させる。太陽潮汐は月の潮汐の約46%であり、海と陸のすべての潮汐観測所で見える。</li>
+<li><strong>接触の海のまわりのトリウム（論文5）：</strong>四つの接触の海のそれぞれは、150 kmまでのそのまわりの輪よりトリウムに乏しい。雨の海で1.39 ppm、コペルニクスHで1.11、Sinus Aestuumで1.05、晴れの海で0.58。かぐやも雨の海と晴れの海についてこれを示している。接触の外の海はまわりと等しいか、まわりを上回る。</li>
+<li><strong>トリウムの過剰の中心（論文5）：</strong>接触の中心の近くに落ちる。検証した16,200点のうち3位で、距離は47 kmである。表側のトリウム領域（PKT）は点ではなく、月の表面の約10%の広い斑点である。Jolliffら（2000）によれば、それは月の地殻のトリウムの約40%を保持している。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>遠い天体の潮汐力は自転する天体に沿って変わる。その天体への線に沿っては伸ばし、それに垂直には圧縮し、その間では横へ引く。</li>
+<li>とてつもない回数繰り返される小さな周期的な荷重は、物質を弱め、そこに亀裂を開く。物質の疲労である。熱く粘性のある層では、それはクリープと熱も生む。</li>
+<li>自転軸のまわりで質量が釣り合っていない自転する天体は揺れる。曲がったコマのように。</li>
+<li>一般に受け入れられた研究では、地球と月の間に付着した接触はなかったので、そのような作用は検討されていない。</li>
+<li>一般に受け入れられた研究では、雨の海のような盆地は衝突で形成され、雨の海の衝突で掘り出された物質が盆地のまわりのトリウムの分布の一部を説明する（Haskin 1998）。地域的な濃縮は月のマグマオーシャンのKREEPに富む残液に帰せられる。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li>振動は地球の自転と太陽の存在によってつくられた。毎回の自転ごとに接触は太陽の場を通り、そうして伸ばされ、圧縮され、滑らされた。</li>
+<li>釣り合っていない洋梨体が増幅器である。月は緯度22.5°、赤道面の外に座り、地球の釣り合いの軸を自転軸から12°〜16°ずらした。こうして小さな力が天体全体の揺れになった（すでに論文11で「秤動の力学」として記述されたように）。</li>
+<li>接触はたえず動いていた。伸びと緩み、東西の滑り、南北の滑り。</li>
+<li>LEFモデルが加えるもの：共回転線と並ぶ分離の力学的な仕組みとしての振動、そして深部の物質を接触へ運び上げ、噴出口のまわりに広げたポンプとしての振動。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 何が振動をつくるか</h3>
+<p>太陽は、接触がそれに面しているとき地球の中心よりわずかに強く、反対側にあるときわずかに弱く接触を引く。地球は自転するので、毎回の自転ごとに接触はすべての状態を通る。力だけなら小さく、約100万分の1メートル毎秒毎秒であるが、決して休まない。</p>
+<h3>2. 1回の自転：伸び、圧縮、滑り</h3>
+<p>太陽に対する1回の自転で、接触は次を経る。伸びが2回、太陽に面するときと反対側にあるとき。圧縮が2回、自転の4分の1と4分の3で。そして横の滑りが4回、交互の方向に、伸びと圧縮の間で。</p>
+<figure class="fig"><svg aria-label="1回の自転にわたる接触の伸び、圧縮、滑り" role="img" viewbox="0 0 640 420" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#1f3a5f"></path></marker>
+<marker id="ar" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#b23a2e"></path></marker>
+<marker id="ag" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#2f7d57"></path></marker></defs>
+<circle cx="300" cy="210" fill="#dfe7f0" r="70" stroke="#1f3a5f" stroke-width="1.5"></circle>
+<text direction="ltr" fill="#1f3a5f" font-family="Heebo" font-size="14" text-anchor="middle" x="300" y="215">地球</text>
+<circle cx="300" cy="210" fill="none" r="140" stroke="#9aa6b5" stroke-dasharray="4 4"></circle>
+<circle cx="600" cy="210" fill="#f2c14e" r="22"></circle><text direction="ltr" fill="#7a5b10" font-family="Heebo" font-size="13" text-anchor="middle" x="600" y="250">太陽の方へ</text>
+<line marker-end="url(#ar)" stroke="#b23a2e" stroke-width="3" x1="440" x2="490" y1="210" y2="210"></line><text direction="ltr" fill="#b23a2e" font-family="Heebo" font-size="13" text-anchor="middle" x="465" y="198">伸び</text>
+<line marker-end="url(#ar)" stroke="#b23a2e" stroke-width="3" x1="160" x2="110" y1="210" y2="210"></line><text direction="ltr" fill="#b23a2e" font-family="Heebo" font-size="13" text-anchor="middle" x="135" y="198">伸び</text>
+<line marker-end="url(#ah)" stroke="#1f3a5f" stroke-width="3" x1="300" x2="300" y1="45" y2="62"></line><text direction="ltr" fill="#1f3a5f" font-family="Heebo" font-size="13" text-anchor="middle" x="300" y="38">圧縮</text>
+<line marker-end="url(#ah)" stroke="#1f3a5f" stroke-width="3" x1="300" x2="300" y1="375" y2="358"></line><text direction="ltr" fill="#1f3a5f" font-family="Heebo" font-size="13" text-anchor="middle" x="300" y="395">圧縮</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="385" x2="425" y1="95" y2="135"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="end" x="440" y="100">滑り</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="215" x2="175" y1="95" y2="135"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="start" x="160" y="100">滑り</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="385" x2="425" y1="325" y2="285"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="end" x="440" y="330">滑り</text>
+<line marker-end="url(#ag)" stroke="#2f7d57" stroke-width="3" x1="215" x2="175" y1="325" y2="285"></line><text direction="ltr" fill="#2f7d57" font-family="Heebo" font-size="13" text-anchor="start" x="160" y="330">滑り</text>
+<path d="M 300 90 A 120 120 0 0 1 420 210" fill="none" marker-end="url(#ah)" stroke="#5b6676" stroke-width="1.5"></path>
+<text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" x="300" y="300">自転の方向 · 1周期 ≈ 5.8時間</text>
+</svg><figcaption>太陽に対する地球の1回の自転。接触が太陽に面するか反対側にあるとき伸び（赤）。4分の1と4分の3で圧縮（青）。その間で交互の方向の横の滑り（緑）。約5.8時間ごとに1周期。</figcaption></figure>
+<h3>3. 滑りはどの高さでも働く</h3>
+<p>共回転線は中心からの線に沿った力、すなわち上下の力だけを打ち消す。そのため伸びと圧縮は線の近くでだけ決定的である。その両側約5メートルの帯で、太陽の伸びが定常の荷重を上回る。横の力では何も相殺されない。滑りは伸びとほぼ同じ強さで、6億年を通じて、洋梨体のどの高さでも働いた。</p>
+<h3>4. 釣り合っていない洋梨体が増幅する</h3>
+<p>月は洋梨体の先端に緯度22.5°で座っていた。赤道面の外にあるそのような質量は地球の釣り合いの軸をずらす。天体が12,000 kmの距離で洋梨体の先端にあるとき12°、解放の瞬間に16°。釣り合いの軸以外の軸のまわりに自転する天体は揺れる。若い地球の揺れの速さは約2.5日に1周期となる。揺れは接触を南北にも動かす。太陽はこの釣り合っていない天体にたえず働くので、揺れは減衰しない。</p>
+<h3>5. ポンプ</h3>
+<p>伸びのたびに接触とその下の噴出口の圧力は下がり、圧縮のたびに上がる。深く熱く流体に富む物質が何度も引き上げられ、押し出される。物質は噴出口のまわりと月と地球の間に広げられる。噴出口が最後に塞がれると、その底は比較的乏しく残り、そのまわりの輪は豊かになる。これが接触の海のまわりで測られる描像である（項目<a href="enc_thorium_en.html">トリウム</a>を参照）。繰り返される圧縮が物質を往復させるだけでなく一方向に動かすには、開く局面と閉じる局面の違いが必要である。縁では融解物が冷えて閉じ込められるので、その一部が毎周期そこに残る。湿った砂の縁で紙に染み込む水のように。</p>
+<h3>6. 接触での層の反転</h3>
+<p>最初の段階で、小さな海、すなわち洋梨体以前の大きな噴出口が重い物質を放出し、それはシアルの上に広げられた。反転した状態が形成された。重いものが上に、シアルがその下に。熱、低い粘性、接触のたえまない揺れが、別れの瞬間だけでなく付着の期間を通じてそれらを入れ替えた。重いものはシマの中へ沈んでそれに混ざり、シアルは上がって月に貼りつき、その一部になった。現在有力な説明では、軽い層の上の重い層は不安定な状態であり、物質が十分柔らかいとき反転する（レイリー・テイラー不安定性）。そして連続した揺れは濃い物質をより流動的にする。シマは脇役である。沈む重い物質を受け入れる。</p>
+<h3>7. トリウムと鏡像</h3>
+<p>トリウムは最も不適合な元素の一つである。物質が融け始めると、トリウムはほぼすべて液体の部分へ移り、低い粘性で最初に流れるのは液体の部分である。揺れのたびにトリウムに富む液体が接触面へ絞り出され、シアルと重い物質とシマの間の中間層に広げられた。そのためトリウムは月の表側、接触のまわりに広がって見える。そして表側の接触の領域では、その濃度（3.99〜5.62 ppm）は地球のシアルの平均（5.6 ppm）に近いが、地球の始原マントル（地殻の分離前のケイ酸塩地球）は約0.08 ppmしか含まない（Rudnick &amp; Gao 2003）。私たちは、豊かな層の一部が地球の側に残ったと提案する。月を見るように地球を見ることができたなら、洋梨体の切り株と、月が座っていた刻印の下にトリウムの鏡像を見るであろう。</p>
+<h3>8. 分離の力学的な仕組み</h3>
+<p>共回転線は接触を、何も保持せず何も引かない状態に至らせる。実際にそれを開き始めるのは振動である。疲労亀裂のように。ここから共回転線と粘性のある接触が、線の約210 km先までの解放を完成させる（<a href="enc_stefan_ja.html">B-4.02</a>）。分離は反転でつくられた境界に沿って進む。月に貼りついたシアルはそれと共に上がる。シマとそれに混ざった重い物質は<strong>洋梨体の切り株</strong>、すなわち月の質量がそこから分かれた後の洋梨体の先端に残る。これが剥離の仕組みを強める（<a href="enc_peel_ja.html">B-4.01</a>）。</p>
+<div class="box"><span class="tag">用語</span><p style="margin:0"><strong>洋梨体の切り株：</strong>別れの後の洋梨体の先端。月の質量が去ったときに地球の上に残ったもの。別れの前の「洋梨体の先端」は月の質量を運ぶ。「洋梨体の切り株」はその後に残った先端である。シマと重い物質はその上に残り、それは地球の中へ戻った（<a href="enc_pearfate_ja.html">B-4.04 · 洋梨体の行方</a>を参照）。</p></div>
+<h3>9. 二つの別々の過程：外側と接触で</h3>
+<p>月の建設では二つの別々の過程が働いた。<strong>外側の過程：</strong>シアルは側面から上がり、過剰な質量の上に登り、月を築いた。<strong>内側の過程、すなわち接触帯：</strong>接触のシアルは、すでに隆起の始まりの段階、すなわち過剰な質量が形成された段階で、主な海から放出された重い物質の下に閉じ込められた。シアル、シマ、融解物が場所を入れ替えることのできるはっきりした接触は、洋梨体の根元が9,000 kmから6,000 kmへ移った段階から存在した。それ以降、振動がその中で働き、層を入れ替えた。</p>
+<h3>10. トリウムはどこから来て、どこへ行ったのか</h3>
+<p>トリウムは、地球の内部から海、すなわち主なものと小さなものを通してその縁へ放出された重い物質と共に来た。そしてこれらがそこに過剰な質量をつくった。そこから水に富む溶岩が、すべての重い物質と共に鏡像の領域、太平洋の中心へ流れた。月では記録が保存された。月は分離の際にほとんどすぐに凍った。特にその外側の部分が。そのため重い物質、その中にトリウムが、外側の層に残った。それに対して地球では地質学的な生命が続く。分化は45億年続き、続いており、物質の一部はその後内へ、核の方へ入り込んだのかもしれない。</p>
+<p><strong>噴出口の中への潜り込み：</strong>噴出口そのものの空洞では、トリウムは液体と共に内へ流れた。これは、まわりの輪よりトリウムに乏しい接触の海の底についての補完的な説明である。縁ではトリウムは広げられて閉じ込められ、噴出口の中では液体と共に深部へ潜った。</p>
+<h3>11. 一般的な規則</h3>
+<p>付着した洋梨体はどれもその惑星を揺らし、太陽の近くで自転する惑星はどれも接触を揺らす。一日が短いほど、周期の数は多い。</p>
+</section>
+<section><span class="lab">06 · 主な式</span><h2>主要な式</h2>
+<div class="eqs">
+<p>接触が太陽の方向から角度θにあるとき、地球の中心に対する接触での太陽の潮汐加速度（k = GM<sub>☉</sub>/d³、rは接触の距離）：</p>
+<div class="eq nolab"><div class="f" dir="ltr">a<sub>r</sub> = ½ k r (1 + 3 cos 2θ)   ·   a<sub>t</sub> = −(3/2) k r sin 2θ</div></div>
+<p>半径16,399 kmで：最大の伸び1.3×10⁻⁶ m/s²、圧縮0.65×10⁻⁶、滑り0.98×10⁻⁶。月の質量に対して約10<sup>17</sup>ニュートン。直径3,000 kmの接触に対して13.5と10.1キロパスカル。</p>
+<p>共回転線のまわりで太陽の伸びが定常の荷重を上回る帯（ΔF/Δr = 3Ω²）：</p>
+<div class="eq nolab"><div class="f" dir="ltr">Δr = 2 k r / (3 Ω²) ≈ 4.7 m</div></div>
+<p>距離rにある緯度φの質量mによる釣り合いの軸のずれ：</p>
+<div class="eq nolab"><div class="f" dir="ltr">tan 2α = 2 m r² sinφ cosφ / [(C − A) + m r² (cos²φ − sin²φ)]</div></div>
+</div>
+</section>
+<section><span class="lab">予測 · トリウムの鏡像</span><h2>地球の上のトリウムの鏡像</h2>
+<div class="box" style="border-top-color:#b23a2e"><span class="tag">予測：トリウムの鉱床としての洋梨体の切り株</span><p>私たちは、洋梨体の切り株が海の下で最も集中した重い物質とトリウムの鉱床であると提案する。その上には、噴出口が放出してシマの中へ沈んだ重い物質と、接触の両側に広げられたトリウムに富む中間層の一部が残った。規則は単純である。<strong>月の上でトリウムが多い所では、地球の上でも鏡像として多くのトリウムが見つかる</strong>。</p>
+<p>表側のトリウムの地図を雨の海（北緯13.19°、東経179.04°。×1.37 — 論文9、C.3）を軸とする鏡像として地球へ移すと、過剰の領域は太平洋の中心に落ちる。7 ppmを超える領域の重心は北緯約7.1°、西経179.0°、9 ppmを超える領域の重心は北緯約3.4°、西経179.0°、そして頂点は北緯約0.9°、西経179.7°で、接触の中心（北緯8.2°、西経179.3°）の近くである。私たちの移し替えの再構成は、論文9の晴れの海と神酒の海の位置を約2°以内で再現する。</p>
+<p><strong>どう検証するか：</strong>トリウムとウランからの地球ニュートリノはすでに今日、大陸で測定されている（KamLAND、Borexino、SNO+、そして2026年からはJUNOも）。しかし大陸地殻は海の下にあるものを隠す。適した検出器は、東北大学が2019年に提案した海底検出器（Ocean Bottom Detector）であり、ハワイの近くの提案地点（Station ALOHA）を含む。7 ppmを超える領域の中心から約2,850 kmである。方向に敏感な検出器は切り株の方を見て、そこからより多くのトリウムが来るかどうかを確かめることができる。<strong>何がそれを弱めるか：</strong>写像と矛盾する、他の場所で見つかるトリウムの過剰。<strong>予測が言わないこと：</strong>鏡像は地殻の中に期待され、その一部は続く分化と共に内へ、核の方へ入り込んだかもしれない。そのためこの方向から過剰を見いだす検出器はモデルを強めるが、過剰がないことだけではそれは反証されない。一度に凍った月では記録が保存され、生きている地球ではそれは消されたかもしれない。</p>
+<figure class="fig"><img alt="太平洋へ鏡像として移された月のトリウムの地図" src="imgs/thorium_mirror_pacific.png" style="width:100%;height:auto"/><figcaption>予測：月の表側のトリウムの地図（ルナ・プロスペクター、2°画素）を、雨の海を軸とする鏡像として地球へ移し、×1.37に拡大したもの（論文9、C.3）。月の上でトリウムが多い所では、洋梨体の切り株により多くのトリウムが期待される。円は接触の中心、三角形はStation ALOHA、海底検出器の提案地点（計算、2026年12月9日）。</figcaption></figure></div>
+</section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、そして何が反証となるか</h2>
+<ul>
+<li><strong>予測：</strong>それぞれの接触の海のまわりに、深部の物質（トリウム、KREEP）に富む輪と、それに乏しい底。26 kmの地図（Wilson et al. 2018）では輪はより鮮明に見えるであろう。</li>
+<li><strong>予測：</strong>表側の底の層には、伸びだけでなく、二つの方向、すなわち東西と南北の剪断の兆候が見られるであろう。</li>
+<li><strong>予測 — 鏡像：</strong>地球ニュートリノ検出器（日本やイタリアのように、地球の内部のトリウムとウランからのニュートリノを測るもの）は、洋梨体の切り株と、月が座っていた刻印の下の地殻にトリウムの過剰を示すかもしれない。そのような過剰はモデルを強めるであろう。それがないことだけでは反証にならない。生きている地球では分化が続き、物質の一部は内へ入り込んだかもしれないからである。</li>
+<li><strong>予測：</strong>洋梨体の切り株のシマの中に混ざった重い物質が見つかるであろう。反転の中で沈んだ、噴出口が放出した物質の痕跡である。</li>
+<li><strong>検証：</strong>周期的なポンプが動かした物質の量の完全な計算。洋梨体の首の応力、粘性、層の厚さ。</li>
+<li><strong>検証：</strong>緯度22.5°に洋梨体をもつ若い地球の力学的なシミュレーションで、太陽の力のもとでの揺れの振幅と速さを確かめること。</li>
+<li><strong>何が反証となるか：</strong>接触の海がまわりと同じくらいかそれ以上トリウムに富むことが見いだされた場合。あるいは、揺れが太陽が供給するよりはるかに速く、回復なしに減衰することを力学的な計算が示した場合。</li>
+<li><strong>対照の海の検証：</strong>四つの接触の海と対照の海の境界をあらかじめ定め、玄武岩の単位、雨の海の放出物、機器の足跡の幅を制御しながら、いくつかの距離の帯を比べる。制御の後に差が消えるか、対照の海にも同じ程度に現れるなら、接触の海のトリウムの検証は失敗する。</li>
+<li><strong>太陽ありとなしのシミュレーション：</strong>太陽潮汐ありとなしの同一のシミュレーション（内部の圧力、密度構造、加熱と固化）を比べ、揺れの振幅、正味の質量移動、開きが始まる点を測る。</li>
+</ul>
+</section>
+<section><span class="lab">実験ボックス</span><h2>実験まとめ表</h2>
+<table class="lab"><tr><th>パラメータ</th><th>値</th><th>出典</th></tr>
+<tr><td>伸びの周期（太陽日の半分）</td><td>2.89 h</td><td>計算、12月9日</td></tr>
+<tr><td>滑りの方向の反転</td><td>1.44時間ごと</td><td>計算、12月9日</td></tr>
+<tr><td>年あたりの伸びの回数 / 年あたりの滑りの回数</td><td>3,036 / 6,073</td><td>計算、12月9日</td></tr>
+<tr><td>6億年での伸びの回数</td><td>1.8×10¹²</td><td>計算、12月9日</td></tr>
+<tr><td>6億年での滑りの回数</td><td>3.6×10¹²</td><td>計算、12月9日</td></tr>
+<tr><td>釣り合いの軸のずれ</td><td>12°（12,000 km）から16°（解放）</td><td>計算、12月9日</td></tr>
+<tr><td>揺れの周期</td><td>約2.5日。6億年で約8×10¹⁰周期</td><td>計算、12月9日</td></tr>
+<tr><td>線のまわりの伸びの帯</td><td>±4.7 m</td><td>計算、12月9日</td></tr>
+<tr><td>太陽の力に対する解放時の引きの比</td><td>約44,000</td><td>計算、12月9日</td></tr>
+</table>
+</section>
+<section><span class="lab">リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_corotation_ja.html">B-2.02 · 共回転線</a> · <a href="enc_stefan_ja.html">B-4.02 · 粘性のある接触</a> · <a href="enc_peel_ja.html">B-4.01 · 剥離</a> · <a href="enc_thorium_en.html">トリウム</a> · <a href="enc_broadbase_en.html">広い基部</a> · <a href="enc_mengine_en.html">噴出口の原動力</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_vibration_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper03_ja.html">論文3 · LEF機構：実際</a></li><li><a href="paper05_ja.html">論文5 · 海</a></li><li>論文11（ヘブライ語のシリーズ） · 原初の秤動と分裂の力学</li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55">
+<li>Jolliff, B. L., Gillis, J. J., Haskin, L. A., Korotev, R. L., &amp; Wieczorek, M. A. (2000). Major lunar crustal terranes. JGR Planets, 105(E2), 4197–4216. <a href="https://doi.org/10.1029/1999JE001103" rel="noopener">doi.org/10.1029/1999JE001103</a></li>
+<li>Rudnick, R. L., &amp; Gao, S. (2003). Composition of the continental crust. Treatise on Geochemistry, 3, 1–64.</li>
+<li>Wilson, J. T., Lawrence, D. J., Peplowski, P. N., Cahill, J. T. S., Eke, V. R., Massey, R. J., &amp; Teodoro, L. F. A. (2018). Image reconstruction techniques in neutron and gamma ray spectroscopy: Improving Lunar Prospector data. Journal of Geophysical Research: Planets. <a href="https://doi.org/10.1029/2018JE005589" rel="noopener">doi.org/10.1029/2018JE005589</a>（トリウムの地図の空間分解能が45 kmから26 kmに向上した）。</li>
+</ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
