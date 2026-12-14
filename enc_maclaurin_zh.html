@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>自转天体的平衡形状（麦克劳林） — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.17：一个自转的流体天体会呈现什么形状——麦克劳林椭球体，随后是雅可比椭球体和经典的梨形。5.5小时的年轻地球：扁率约9%，赤道半径6,721千米。为什么经典路径需要2.7小时的一天，以及为什么LEF不需要它。" name="description"/>
+<link href="https://lef-model.com/enc_maclaurin_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_maclaurin_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_maclaurin_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_maclaurin_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_maclaurin_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_maclaurin_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_maclaurin_en.html" hreflang="x-default" rel="alternate"/><meta content="0033ef09d0d1b926" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.17</span> · <a href="LEF_enc_maclaurin_ZH.pdf">PDF</a> · <a href="enc_maclaurin_he.html" hreflang="he">עברית</a> · <a href="enc_maclaurin_en.html" hreflang="en">English</a> · <a href="enc_maclaurin_es.html" hreflang="es">Español</a> · <a href="enc_maclaurin_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>自转天体的平衡形状：麦克劳林椭球体</h1>
+<p>基本概念条目 · B-1.17 · 依据论文2和14</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 平衡形状 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>一个自转的流体天体不会保持为球体。引力把它拉成球体，自转把物质移离轴，天体内部的压力完成平衡——于是它变扁：在赤道宽，在两极低。在最终状态中，表面自行排列，使有效重力在每一点都垂直于它，不再有流动。这就是"平衡形状"。对于一个从慢到快自转的均匀天体，这一形状就是麦克劳林椭球体——就像一个从上下被压扁的球。起初，自转越快，椭球体越扁。在某个扁率上，出现了另一族形状，即雅可比椭球体，从它们又分支出类梨形和类哑铃形的形状。在LEF模型中，麦克劳林椭球体是起点：梨形体出现之前年轻地球的形状就是这样描述的。</p>
+<ul>
+<li><strong>术语——旋转椭球体：</strong>一个看起来像被压扁的球的天体：赤道是一个圆，穿过两极的截面是一个椭圆。</li>
+<li><strong>术语——扁率：</strong>极半径比赤道半径短多少，以百分比表示（见条目<a href="enc_flatshape_zh.html">B-1.09</a>）。这与形状的偏心率不同：在雅可比点上偏心率为0.813，而扁率为41.7%。</li>
+<li><strong>术语——分岔：</strong>在已有解的旁边出现一族新解的点。它说明另一种形状是可能的——而不是说天体必然会转变为它或发生分裂。</li>
+</ul>
+<p>本条目讨论的问题是：自转天体的平衡形状是什么；经典的形状序列是什么——麦克劳林、雅可比、梨形；这对年轻地球意味着什么；以及为什么经典的分裂路径不适用，而LEF路径不需要它。</p>
+<p>本条目不讨论扁率本身及其随时间的变化（见条目<a href="enc_flatshape_zh.html">B-1.09</a>）、离心力（见条目<a href="enc_centrifugal_zh.html">B-1.12</a>）、转动惯量（见条目<a href="enc_inertia_zh.html">B-1.15</a>）、达尔文的速度差（见条目<a href="enc_darwingap_en.html">B-2.01</a>），也不讨论角动量收支（见条目<a href="enc_ambudget_en.html">B-2.04</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天的地球扁率约为0.34%：</strong>赤道半径6,378千米，极半径6,357千米——相差约21千米。木星的扁率约为6.5%，土星约为10%——它们大约每10小时自转一周。</li>
+<li>地球的扁率略大于一个具有相同密度结构、处于完全平衡的天体在今天的自转下应有的扁率：两个半径之差比静水压值大约113米（Chambat et al., 2010）。</li>
+<li><strong>自转特别快的恒星高度扁平：</strong>根据织女星的一个模型，它的赤道比两极宽约13%，自转速度约为它会解体的速度的四分之三（Monnier et al., 2012）。</li>
+<li>矮天体妊神星约每4小时自转一周，是一个三个轴各不相同的拉长天体。在一次恒星掩星中测得的形状与均匀流体天体不符（Ortiz et al., 2017）；分异天体的模型——一个岩石核和一个冰幔——更为吻合（Dunham et al., 2019）。也就是说，它类似于雅可比形状，但内部结构改变了它。2026年的一项计算，采用逐层求解形状的方法，发现最接近观测的分异模型的自转，几乎达到长轴顶端有效重力消失的速度——在那里形状不再是光滑的椭球体，而是在顶端"收缩"，偏差可达110千米（Staelen et al., 2026）。这是在质量抛射极限附近会发生什么的一个例子。</li>
+<li><strong>地球本身：</strong>随着年轻的地球减慢、月球远离，它的扁率减小，形状的变化在地壳中造成了应力，这些应力可能驱动了早期的构造运动（Lock 2026）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li><strong>平衡包括压力：</strong>引力和自转并不在每一点上相互抵消。在天体内部，压力梯度平衡净力；在表面上，有效势（引力减去自转）处处相同。科林·麦克劳林（1742年）就已经这样表述这个问题——作为流体柱之间的平衡。</li>
+<li><strong>四个假设：</strong>麦克劳林椭球体是一个密度均匀、不可压缩、以同一速率整体自转且不受外界影响的天体的精确解。一个在深处被压缩或具有致密核的天体，在同样的速度下扁率较小，其表面也不再是一个精确的旋转椭球体——形状和密度要一同求解（克莱罗–达尔文–拉多；而在快速自转的天体中——哈伯德的同心麦克劳林椭球体方法，2013年）。</li>
+<li><strong>密度起决定作用：</strong>决定形状的是自转与引力之比——而不仅仅是一天的长度。同样的一天，在一个密度较低的天体中会得到更扁的形状。在慢速自转时，扁率约为赤道上离心力与那里引力之比的四分之五。</li>
+<li><strong>历史：</strong>卡尔·雅可比（1834年）证明，在足够快的自转下，也存在一种三个轴各不相同的椭球形状。亨利·庞加莱（1885年）找到了从雅可比序列分支出来的形状，其中包括类梨形，并区分了形状的存在与其稳定性。后来的计算（Eriguchi、Hachisu和Sugimoto，1982年）表明，类梨形分支导致物质从赤道抛射——而不是形成两个天体；与一对天体相连的是类哑铃形分支。</li>
+<li><strong>麦克劳林序列上三个不同的站点：</strong>雅可比分岔（偏心率0.813）——从这里开始，如果存在耗散能量的黏性，椭球体可以缓慢地过渡到另一种形状；自转速率峰值（0.930）——在它之外仍有更扁的、但自转更慢的椭球体；以及动力学不稳定性的阈值（0.953）——在那里即使没有黏性，椭球体也会解体。"越快——越扁"只在达到峰值之前成立。</li>
+<li>达尔文（1879年）提出，地球自转得很快，直到它的一部分脱离，并且与太阳潮汐的共振起了帮助作用。对于一个大小和质量等于地球与月球之和的天体，要达到雅可比点，需要系统今天所拥有角动量的2.74倍——因此这条路径被放弃了。</li>
+<li><strong>相对于轴的位置：</strong>在角动量不变的情况下，移向赤道的质量会增大转动惯量——从而使一天变长。只有当总角动量也更大时，才能得到更短的一天（见条目<a href="enc_inertia_zh.html">B-1.15</a>）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>母体是一个麦克劳林椭球体：</strong>在梨形体出现之前，地球和月球是一个天体，半流体、未分异，每5.5小时自转一周。等体积半径为6,517千米时，赤道半径约为6,721千米（论文2）。</li>
+<li><strong>扁率是力之间平衡的结果：</strong>相互吸引的力——引力对潮汐——造就一个扁平的天体；当它们被释放时，就形成一个球体。</li>
+<li><strong>月球也经历同样的事：</strong>扁率减小，因为月球减慢，向外的离心推力减弱，不再有力维持它。造成扁率的，是背面与附着的近侧之间的张力——来自引力和附着点。一旦月球离开共转线并远离，拉伸就消失了，扁率也开始消失。扁率在释放的那一刻达到峰值（见条目<a href="enc_flatshape_zh.html">B-1.09</a>）。</li>
+<li><strong>环形坑没有被扭曲：</strong>绝大多数环形坑在脱离之前形成；也许在脱离之后形成了更多的小环形坑，由月球自身或地球的物质形成。环形坑随着天体变圆而挤在一起，但每个环形坑都保持了自己的形状。脱离之后，月海喷口中的压力只造成了小环形坑，直到月海冻结；而年轻环形坑的形成在月球最终冻结之前很久就停止了。正确的形状是一个蛋，而不是一张皮塔饼——皮塔饼是完全扁平的。</li>
+<li><strong>最初的变圆先于扁平化：</strong>在扁平化之前的最初变圆中，没有膨胀；收缩在扁平化之后到来，那是另一个问题。每一部分都保持其相对的份额：红色部分保持附着，黄色部分缓慢脱离——这是一个需要时间的过程。也就是说：天体在梨形体顶端呈圆形形成，然后才被拉伸和压扁；在变圆的过程中体积不变，附着的部分（红色）和正在脱离的部分（黄色）各自保持其份额。收缩属于后来的阶段。在几何学中，形状的变化和体积的变化也是两件不同的事：一个以相同体积变圆为球体的旋转椭球体——赤道后退，两极分开，而不损失体积。</li>
+<li><strong>不需要经典路径：</strong>要到达雅可比分支出来的那一点，地球需要约2.7小时的一天和今天角动量的2.74倍。在LEF模型中，条件是在别处评估的：不是在表面，而是在共转线上，在那里5.5小时的自转就已经给出轨道速度。因此，这条路径在今天存在的角动量之内就能闭合——约为1.007倍，这是一个参照性的比较，而不是对演化的完整计算（论文2；见条目B-2.01和B-2.04）。</li>
+<li><strong>月球物质在赤道上铺开（第二层级）：</strong>在梨形体出现之前，月球的物质在母体内部。关键在于，在月球铺开于地球之上、初始质量包括月球的情况下，自转速度是否不同。角动量以及在赤道上的铺开——而不是均匀分布——都会影响一天的长度。初步计算给出梨形体之前约5.2到约5.6小时。决定：保留现有的数字；这一变化是可能的，但并不显著。这一计算保存在进一步研究的文件中。</li>
+<li><strong>5.5小时是否包括梨形体？答案是：</strong>论文2的5.5小时是梨形体之前母体的——全部质量，地球的和月球的，在一个没有隆起的旋转椭球体中。</li>
+<li>在早期时代，梨形体是一种普遍的现实：年轻的行星自转快、炽热而柔软，它们的核尚未稳定。因此，地球的梨形体并非特例，而是那个时代环境的预期结果（见条目<a href="enc_pears_en.html">B-3.00 · 梨形体与一般的梨形体</a>）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 一个自转的球体</h3>
+<p>在一个自转流体天体的每一点上，引力向内作用，自转的效应从轴向外作用，周围物质的压力也在起作用。在赤道，自转的效应最强，在两极为零。物质流动，直到压力把两者都平衡，表面在每一点都垂直于有效重力。结果是：一个旋转椭球体。</p>
+<h3>2. 越快——越扁</h3>
+<p>在24小时一天的情况下，一个具有年轻地球大小和质量的天体扁率为百分之零点五。在10小时——约2.6%。在5.5小时——约9%：赤道半径6,721千米，极半径6,128千米。体积不变——只有形状改变。</p>
+<h3>3. 分岔</h3>
+<p>在约2.7小时的一天时，旋转椭球体到达另一种形状可能出现的那一点：雅可比椭球体，它的赤道也不再是一个圆。在2.49小时时，旋转椭球体达到其自转速率峰值，稍后，在约70%的扁率下，即使没有黏性它也会变得不稳定。这些站点中没有一个能保证分裂成两个天体。</p>
+<h3>4. LEF不走到那里</h3>
+<p>LEF的地球远离分岔点：5.5小时，扁率约9%。按转动能与引力能之比计，它只走了通往雅可比点的约五分之一。它不会整体分裂。取而代之的是，自转和不对称的质量——某一区域中的过剩质量——建成一个单独的隆起，即LEF的梨形体，内部压力则供给它直到共转线。这是一种不同的梨形：不是整个天体的平衡形状，而是一个局部的隆起。</p>
+<h3>5. 分层</h3>
+<p>在一个真实的、具有正在聚集的核的天体中，形状不那么扁，转动惯量也较小。一个完整的计算必须同时求解形状、分层和自转（论文14，课题2；见条目B-1.15和B-1.20）。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表：年轻地球的麦克劳林序列</h2>
+<div class="tw"><table class="lab"><tr><th>自转周期</th><th>扁率</th><th>赤道半径</th><th>极半径</th><th>它是什么</th></tr><tr><td>24小时</td><td>0.5%</td><td>6,527千米</td><td>6,497千米</td><td>作为比较：今天的自转</td></tr><tr><td>10小时</td><td>2.6%</td><td>6,575千米</td><td>6,402千米</td><td>木星和土星的速度</td></tr><tr><td>6.44小时</td><td>6.4%</td><td>6,662千米</td><td>6,236千米</td><td>单有梨形体，无分异</td></tr><tr><td>5.77小时</td><td>8.0%</td><td>6,701千米</td><td>6,165千米</td><td>在释放时刻</td></tr><tr><td>5.5小时</td><td>8.8%</td><td>6,721千米</td><td>6,128千米</td><td>LEF的母体</td></tr><tr><td>4小时</td><td>17.1%</td><td>6,938千米</td><td>5,750千米</td><td>比模型所需的任何速度都快</td></tr><tr><td>2.73小时</td><td>41.7%</td><td>7,802千米</td><td>4,547千米</td><td>雅可比分岔——经典路径</td></tr><tr><td>2.49小时</td><td>63.2%</td><td>9,097千米</td><td>3,345千米</td><td>序列的自转速率峰值</td></tr><tr><td>2.52小时</td><td>69.7%</td><td>9,699千米</td><td>2,942千米</td><td>动力学不稳定性</td></tr></table></div>
+<p>表格从上往下读：在达到峰值速度之前，自转越快，天体越扁——赤道变宽，两极靠近。在最后两行，顺序反转：更扁的旋转椭球体自转稍慢。计算针对一个均匀天体，其体积等于半径6,517千米的球体，质量为地球与月球之和（密度约5,214 kg/m³），并已对照麦克劳林方程复核。这些行不是时间线——每一行回答的是"在这个自转下会得到什么形状"。LEF模型处在第3到第5行；经典路径需要第7行。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"整个地球旋转直到分裂"（经典路径）——被否定：</strong>这需要约2.7小时的一天和今天角动量的2.74倍（论文2）。而且即使在那一点上，分岔也不能证明分裂。</li>
+<li><strong>"LEF的梨形体就是庞加莱的经典梨形"——被否定：</strong>经典梨形是整个天体的平衡形状；LEF的梨形体是一个由自转和不对称质量建成、由内部压力供给的单独隆起。</li>
+<li><strong>"在梨形体之前也把母体当作均匀的来计算"——未采纳：</strong>月球的物质在赤道上铺开，而不是均匀的。均匀解作为参照点和检验计算之用而保留；完整的计算被移到第二层级，论文中的数字保持不变。</li>
+<li><strong>"每一种平衡形状都是稳定的"——被否定：</strong>一种形状可以满足平衡方程，却仍会在微小扰动下发生改变。</li>
+<li><strong>"变圆就是收缩"——被否定：</strong>形状可以在相同体积下改变。体积的变化需要密度、温度或结构的变化。</li>
+<li><strong>用"皮塔饼"描述扁平的月球——被否定：</strong>皮塔饼是完全扁平的；正确的形状是一个蛋。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么仍悬而未决</h2>
+<ul>
+<li><strong>年轻的地球扁率约为8%到9%：</strong>赤道半径比极半径大约600千米。</li>
+<li><strong>悬而未决：</strong>一个在自转时铁在下沉的分层天体的形状——一个同时求解形状、分层和自转的自洽计算（论文14，课题2）。对方法的一个检验：当去掉分层、供给和隆起时，计算应恰好还原该表。</li>
+<li><strong>悬而未决（第二层级）：</strong>梨形体之前的一天，在月球质量以一条带状铺开于赤道的情况下——初步计算为约5.2到约5.6小时之间。数量级：月球的质量约为总质量的1.2%；如果它全部移入赤道上的一个环，转动惯量增加约1.8%，而一天（在相同角动量下）变化约六分钟——也就是说，并不是一个显著的变化。要求：确定该带的密度、厚度和角动量，并同时求解形状和一天的长度。</li>
+<li><strong>悬而未决：</strong>是什么维持了一个单独的隆起。在一个均匀的天体中，单靠自转并不会在赤道上选择一个位置；LEF把隆起归因于不对称的质量以及供给它的压力。要求：计算在模型的条件下这样一个隆起是增长还是衰减——如果它在整个范围内都衰减，那就是一个不利于该机制的结果。</li>
+<li><strong>悬而未决：</strong>变圆过程中环形坑形状的保持。当一个拉长的天体变圆时，表面积减小，而且并非在每个方向上都同等减小。要求：说明面积的变化集中在哪里——在环形坑之间、在皱褶中或在接缝中。检验：在不同纬度和区域测量月球上古老环形坑长轴与短轴之比（LRO/LOLA）——一个方向上的系统性扭曲将表明它们形成之后发生了变圆；没有这种扭曲，再加上环形坑之间的挤压脊，将支持模型的版本。</li>
+<li><strong>变圆与环形坑：</strong>体积不变的变圆缩短赤道半径并拉长极半径。它本身并不决定表面上的局部应变。要使环形坑保持其大小、而它们之间的距离缩短，缩短必须集中在可识别的地方——在环形坑之间的区域，或在外壳块段的移动中。</li>
+<li><strong>赤道上的一条带：</strong>一个均匀的麦克劳林椭球体不能同时表示赤道上的一条致密带；这需要对重力和形状进行新的计算。</li>
+<li><strong>什么会推翻它：</strong>证明在模型的条件下，一个局部隆起总是衰减、无法建成；或者测量表明，月球形状的变化完全发生在环形坑形成之后，并系统性地扭曲了它们。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_maclaurin_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_flatshape_zh.html">B-1.09 · 扁率与年轻地球的形状</a> · <a href="enc_centrifugal_zh.html">B-1.12 · 离心力</a> · <a href="enc_inertia_zh.html">B-1.15 · 转动惯量</a> · <a href="enc_darwingap_en.html">B-2.01 · 达尔文的速度差</a> · <a href="enc_ambudget_en.html">B-2.04 · 角动量收支</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Maclaurin, C. (1742). A Treatise of Fluxions, Book I, ch. XIV. Edinburgh: T. W. and T. Ruddimans. <a href="https://www.e-rara.ch/search/quick?query=Maclaurin+Treatise+of+Fluxions" rel="noopener">www.e-rara.ch/search/quick?query=Maclaurin+Treatise+of+Fluxions</a></li><li>Jacobi, C. G. J. (1834). Ueber die Figur des Gleichgewichts. Annalen der Physik und Chemie, 33, 229–233. <a href="https://doi.org/10.1002/andp.18341090808" rel="noopener">doi.org/10.1002/andp.18341090808</a></li><li>Poincaré, H. (1885). Sur l'équilibre d'une masse fluide animée d'un mouvement de rotation. Acta Mathematica, 7, 259–380. <a href="https://doi.org/10.1007/BF02402204" rel="noopener">doi.org/10.1007/BF02402204</a></li><li>Darwin, G. H. (1879). On the precession of a viscous spheroid, and on the remote history of the Earth. Philosophical Transactions of the Royal Society of London, 170, 447–538. <a href="https://doi.org/10.1098/rstl.1879.0073" rel="noopener">doi.org/10.1098/rstl.1879.0073</a></li><li>Chandrasekhar, S. (1969). Ellipsoidal Figures of Equilibrium. Yale University Press. <a href="https://search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar" rel="noopener">search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar</a></li><li>Eriguchi, Y., Hachisu, I., &amp; Sugimoto, D. (1982). Dumb-bell-shape equilibria and mass-shedding pear-shape of selfgravitating incompressible fluid. Progress of Theoretical Physics, 67(4), 1068–1075. <a href="https://doi.org/10.1143/PTP.67.1068" rel="noopener">doi.org/10.1143/PTP.67.1068</a></li><li>Hubbard, W. B. (2013). Concentric Maclaurin spheroid models of rotating liquid planets. The Astrophysical Journal, 768, 43. <a href="https://doi.org/10.1088/0004-637X/768/1/43" rel="noopener">doi.org/10.1088/0004-637X/768/1/43</a></li><li>Chambat, F., Ricard, Y., &amp; Valette, B. (2010). Flattening of the Earth: further from hydrostaticity than previously estimated. Geophysical Journal International, 183(2), 727–732. <a href="https://doi.org/10.1111/j.1365-246X.2010.04771.x" rel="noopener">doi.org/10.1111/j.1365-246X.2010.04771.x</a></li><li>Monnier, J. D., Che, X., Zhao, M., et al. (2012). Resolving Vega and the inclination controversy with CHARA/MIRC. The Astrophysical Journal Letters, 761, L3. <a href="https://doi.org/10.1088/2041-8205/761/1/L3" rel="noopener">doi.org/10.1088/2041-8205/761/1/L3</a></li><li>Ortiz, J. L., Santos-Sanz, P., Sicardy, B., et al. (2017). The size, shape, density and ring of the dwarf planet Haumea from a stellar occultation. Nature, 550, 219–223. <a href="https://doi.org/10.1038/nature24051" rel="noopener">doi.org/10.1038/nature24051</a></li><li>Dunham, E. T., Desch, S. J., &amp; Probst, L. (2019). Haumea's shape, composition, and internal structure. The Astrophysical Journal, 877, 41. <a href="https://doi.org/10.3847/1538-4357/ab13b3" rel="noopener">doi.org/10.3847/1538-4357/ab13b3</a></li><li>Staelen, C., Rambaux, N., Chambat, F., &amp; Castillo-Rogez, J. C. (2026). Equilibrium figure of Haumea and possible detection via stellar occultation. Astronomy &amp; Astrophysics, 710, L2. <a href="https://doi.org/10.1051/0004-6361/202659819" rel="noopener">doi.org/10.1051/0004-6361/202659819</a></li><li>Lock, S. J. (2026). Tectonics on early Earth driven by Earth's changing shape during tidal recession of the Moon. arXiv:2609.22474. <a href="https://arxiv.org/abs/2609.22474" rel="noopener">arxiv.org/abs/2609.22474</a></li><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
