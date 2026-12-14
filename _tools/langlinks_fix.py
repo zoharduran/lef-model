@@ -112,3 +112,52 @@ if PRINTFLOW:
         s=s.replace('</head>',PRINTFLOW+'</head>',1)
         if s!=o: open(f,'w',encoding='utf-8').write(s); fchanged+=1
 print('printflow',fchanged)
+
+# ---- Author's raw material (Zohar, 14.12.2026): not shown to visitors. Encrypted into raw/<slug>.json
+# (public key in raw/key.json; only the author's password opens it), reached by a tiny ✎ button at the end of the entry.
+_here=os.path.dirname(os.path.abspath(__file__))
+RAWJS=open(os.path.join(_here,'rawedit.js.html'),encoding='utf-8').read().strip() if os.path.exists(os.path.join(_here,'rawedit.js.html')) else None
+RAWCSS='<style id="rawedit-css">.rawedit{text-align:end;margin:40px 0 0;font-size:12px}.rawedit a{color:#9aa6b6;opacity:.35;text-decoration:none}.rawedit a:hover{opacity:1}@media print{.rawedit,.rawopen{display:none!important}}</style>'
+def _enc_raw(slug,htmltext):
+    import base64,json
+    from cryptography.hazmat.primitives import serialization,hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    K=json.load(open('raw/key.json'))
+    pub=serialization.load_der_public_key(base64.b64decode(K['pub']))
+    ck=AESGCM.generate_key(bit_length=256); iv=os.urandom(12)
+    c=AESGCM(ck).encrypt(iv,htmltext.encode('utf-8'),None)
+    k=pub.encrypt(ck,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None))
+    b=lambda x:base64.b64encode(x).decode()
+    json.dump({'k':b(k),'iv':b(iv),'c':b(c)},open(f'raw/{slug}.json','w'))
+rchanged=0
+if RAWJS and os.path.exists('raw/key.json'):
+    try:
+        import cryptography  # noqa
+        cando=True
+    except Exception:
+        cando=False; print('WARNING: python "cryptography" missing (pip install cryptography); raw sections left in place')
+    files=sorted(glob.glob('enc_*_*.html'))
+    # Hebrew first, so the encrypted file exists before other languages drop their note
+    files.sort(key=lambda f: 0 if f.endswith('_he.html') else 1)
+    for f in files:
+        m=re.match(r'enc_([a-z0-9]+)_([a-z]{2})\.html$',f)
+        if not m: continue
+        slug,L=m.group(1),m.group(2)
+        s=open(f,encoding='utf-8').read(); o=s
+        s=re.sub(r'<section id="raw">(?:(?!</section>).)*?(?=</body>)','',s,flags=re.S)  # broken, unclosed raw section
+        sec=re.search(r'<section id="raw">.*?</section>',s,re.S)
+        if sec and cando:
+            if L=='he': _enc_raw(slug,sec.group(0))
+            if L=='he' or os.path.exists(f'raw/{slug}.json'):
+                s=s.replace(sec.group(0),'')
+        if 'id="raw"' not in s:
+            btn=f'<p class="rawedit"><a href="#" data-raw="{slug}" title="✎" rel="nofollow">✎</a></p>'
+            if 'class="rawedit"' not in s and s.count('</main>')>=1:
+                i=s.rfind('</main>'); s=s[:i]+btn+s[i:]
+            if 'id="rawedit-css"' not in s: s=s.replace('</head>',RAWCSS+'</head>',1)
+            if RAWJS not in s:
+                s=re.sub(r'<script id="rawedit">.*?</script>','',s,flags=re.S)
+                s=s.replace('</body>',RAWJS+'</body>',1)
+        if s!=o: open(f,'w',encoding='utf-8').write(s); rchanged+=1
+print('raw locked',rchanged)
