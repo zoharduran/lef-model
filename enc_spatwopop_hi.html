@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="hi">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPA के भीतर क्रेटरों की दो आबादियाँ — LEF मॉडल विश्वकोश</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-hi.html"],.top .in>a[href="index-hi.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-hi.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-hi.html"]::before,.top .in>a[href="index-hi.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-hi.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-hi.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-hi.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-hi.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF मॉडल विश्वकोश की प्रविष्टि C-1.4.12: SPA के भीतर दो आबादियाँ हैं — पुराने, बड़े क्रेटर जिन्हें ऊष्मा ने मिटाया या समतल किया, और छोटे जो बाद में पृथ्वी द्वारा फेंके पदार्थ से, तप्त हो चुकी भूमि पर उतरे: बाहर 2.13 की तुलना में प्रति बड़े 4.62 छोटे, और ऊँची प्राचीरें (1.35 बनाम 0.92)। निर्णायक परीक्षण तैयार है।" name="description"/>
+<link href="https://lef-model.com/enc_spatwopop_hi.html" rel="canonical"/><link href="https://lef-model.com/enc_spatwopop_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spatwopop_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spatwopop_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spatwopop_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spatwopop_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_spatwopop_en.html" hreflang="x-default" rel="alternate"/><meta content="691f72ccfb13eadc" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;700&amp;family=Noto+Serif+Devanagari:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="hi">body{font-family:"Noto Sans Devanagari",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif Devanagari","Noto Sans Devanagari","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-hi.html">LEF मॉडल</a><span><a href="encyclopedia-hi.html">विश्वकोश</a> · <a href="encyclopedia-toc-hi.html">विषय-सूची</a> · <span dir="ltr">C-1.4.12</span> · <a href="LEF_enc_spatwopop_HI.pdf">PDF</a> · <a href="enc_spatwopop_he.html" hreflang="he">עברית</a> · <a href="enc_spatwopop_en.html" hreflang="en">English</a> · <a href="enc_spatwopop_es.html" hreflang="es">Español</a> · <a href="enc_spatwopop_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF विश्वकोश · रहस्यों का वृक्ष · चंद्रमा · SPA द्रोणी</p>
+<h1>SPA के भीतर क्रेटरों की दो आबादियाँ: मिटाया गया प्रारंभिक अभिलेख और तप्त ज़मीन पर बाद का अभिलेख</h1>
+<p>रहस्य-प्रविष्टि · C-1.4.12 · शोधपत्र 8 और 11.10 के निर्णय पर आधारित</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">पदानुक्रम में स्थान</span><p style="margin:0">LEF मॉडल → रहस्यों का वृक्ष → 1. चंद्रमा → 1.4 SPA द्रोणी → SPA के भीतर क्रेटरों की दो आबादियाँ · कहानी में: <a href="enc_story_hi.html#c9">A-09</a> से <a href="enc_story_hi.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · रहस्य</span><h2>रहस्य</h2>
+<p>सूची उन क्रेटरों का वर्णन करती है जिन्हें आज पहचाना जा सकता है। जिस क्रेटर की रूपरेखा मिट गई है वह उसमें प्रकट नहीं होता। एक क्रेटर जिसने केवल एक बहुत समतल अवनमन छोड़ा है, वह भी गिनती से बाहर हो सकता है, यद्यपि जिस पदार्थ में वह बना वह अभी भी क्षेत्र में है। इसलिए क्रेटर-मानचित्र सतह के इतिहास का परिणाम है: बनना, संशोधन, मिटाव और बाद का योग।</p>
+<p>SPA के भीतर, व्याख्या माँगने वाले दो निष्कर्ष साथ प्रकट होते हैं। केंद्रीय क्षेत्र में, उन्हीं अक्षांशों पर एक नियंत्रण की तुलना में, <bdi dir="ltr">20–80</bdi> km व्यास के हर क्रेटर के लिए <bdi dir="ltr">10–20</bdi> km व्यास के दोगुने से अधिक क्रेटर हैं। <bdi dir="ltr">20–80</bdi> km व्यास के क्रेटरों की आकृति के मापनों में, केंद्रीय क्षेत्र में अपने परिवेश के सापेक्ष ऊँची प्राचीरें पाई गईं। ये भिन्न आकार-परासों में दो मापन हैं; उनके बीच संबंध शोध-प्रश्न है। [R1]</p>
+<p>LEF मॉडल में, SPA छिद्रों और संपर्क-बिंदु के सामने प्रतिध्रुवीय तापन का उत्पाद है। तापन ने पदार्थ और भूभाग बदला। एक प्रारंभिक आबादी इस परिवर्तन के सम्मुख थी: उसके कुछ क्रेटरों ने अपनी आकृति पूरी तरह खोई, और कुछ एक धुँधले अभिलेख के रूप में बचे। एक बाद की आबादी ऐसे पदार्थ पर बनी जो स्थानीय तापन के मुख्य चरण से पहले ही गुज़र चुका था और स्थिर होने लगा था। आज दोनों आबादियाँ एक के ऊपर एक पड़ी हैं और उसी सूची में संयुक्त हैं।</p>
+<p>इसलिए केंद्रीय प्रश्न: क्या तापन का प्रभाव झेलने वाले क्रेटरों को उसके बाद जुड़े क्रेटरों से अलग किया जा सकता है, और क्या उनसे SPA में परिवर्तनों के अनुक्रम का पुनर्निर्माण किया जा सकता है?</p>
+<p>केंद्र में क्रेटर हैं। कमी सापेक्ष है, और वह व्यास, स्थान और गिनती-क्षेत्र की परिभाषा के साथ बदलती है। बाद का योग इस व्याख्या का भाग है कि प्रारंभिक अभिलेख आज धुँधला क्यों दिखता है: यह नए क्रेटर ठीक उस सतह पर रखता है जिससे उनके पूर्ववर्ती मिटाए गए।</p>
+</section>
+<section><span class="lab">02 · क्या मापा गया है</span><h2>क्या मापा गया है</h2>
+<p>नीचे स्थानीय संख्याएँ शोधपत्र 8 के और आधार-पत्र तथा 7.12.2026 की चर्चा में दर्ज परीक्षणों के परिणाम हैं। संदर्भ [R1] और [R2] इन आंतरिक स्रोतों की पहचान करते हैं। सूचियाँ और ऊँचाई-मानचित्र आँकड़ा-स्रोत हैं; दो आबादियों की व्याख्या नीचे, अलग से, प्रस्तुत है।</p>
+<p>छोटे से बड़े का अनुपात</p>
+<p>मूल प्रविष्टि में जाँची केंद्रीय 10° परास में, <bdi dir="ltr">20–80</bdi> km व्यास के हर क्रेटर के लिए <bdi dir="ltr">10–20</bdi> km व्यास के 4.62 क्रेटर थे, <bdi dir="ltr">3.18–7.20</bdi> के 95% परास के साथ। SPA के बाहर उन्हीं अक्षांशों पर नियंत्रण में, परिणाम 2.13 था, <bdi dir="ltr">1.99–2.28</bdi> के परास के साथ। केंद्र के बाहर वलयों में, परिणाम क्रम से थे: 2.88, 2.39, 2.81 और 2.79। केंद्रीय परास और नियंत्रण-परास अतिव्याप्त नहीं होते। [R1]</p>
+<p>यह पहचाने गए क्रेटरों के आकार-वितरण का मापन है। हर क्रेटर की आयु और उसे बनाने वाले पदार्थ का स्रोत आगे के साक्ष्य माँगते हैं।</p>
+<p>एक अन्य मापन में, केंद्र पर घनत्व की तुलना किनारे के बाहर वलय में घनत्व से हुई:</p>
+<div class="tw"><table class="lab"><tr><th>व्यास-समूह</th><th>संदर्भ-वलय के सापेक्ष केंद्र पर घनत्व</th></tr><tr><td><bdi dir="ltr">10–20</bdi> km</td><td>0.91</td></tr><tr><td><bdi dir="ltr">20–40</bdi> km</td><td>0.47</td></tr><tr><td><bdi dir="ltr">40–60</bdi> km</td><td>0.72</td></tr><tr><td>बड़ा समूह, स्रोत-तालिका में 60 km और ऊपर के रूप में दिखाया गया</td><td>0.53</td></tr></table></div>
+<p>ये वर्तमान घनत्व-अनुपात हैं। मान 0.91 का अर्थ है कि छोटे समूह में घनत्व संदर्भ-घनत्व के निकट है; इसे बचे प्रारंभिक क्रेटरों के अंश में बदलने के लिए, यह जानना होगा कि कितने क्रेटर जुड़े और कितने मिटाए गए। [R1]</p>
+<p>प्राचीरें, तल और प्राचीर-शिखा</p>
+<p>ऊँचाई-मापन LOLA से, LDEM_256 मानचित्र पर, लगभग 118 मीटर प्रति पिक्सेल के विभेदन पर किया गया, और इसमें <bdi dir="ltr">20–80</bdi> km व्यास के 1,058 क्रेटर शामिल थे। केंद्र के 20° के भीतर, 1.35 का एक प्रसामान्यीकृत प्राचीर-ऊँचाई सूचकांक प्राप्त हुआ, व्यास और अक्षांश के लिए मिलाए नियंत्रण में 0.92 की तुलना में। [R1]</p>
+<p>परिणाम सभी जाँची पृष्ठभूमि-परिभाषाओं में बना रहा: <bdi dir="ltr">1.5–2</bdi>, <bdi dir="ltr">2–3</bdi> और <bdi dir="ltr">3–4</bdi> त्रिज्याएँ, साथ ही एक व्यापक क्षेत्रीय समतल के विरुद्ध। केंद्रीय क्रेटरों का परिवेश इस तरह दबा नहीं कि वह पूरे प्राचीर-ऊँचाई लाभ को समझाए। इसलिए स्वयं प्राचीर और उसके परिवेश से उसका संबंध समझाना होगा। [R1]</p>
+<p>तलों के लिए, प्रसामान्यीकृत सूचकांक में 0.90 बनाम 1.03 प्राप्त हुआ, एक अंतर जो निर्णायक नहीं। परिवेश के सापेक्ष तल-स्तर के मापन में, केंद्र पर −952 मीटर प्राप्त हुआ, किनारे के बाहर वलय में −1,454 मीटर की तुलना में। जब केंद्रीय शिखरों से बचते हुए तल <bdi dir="ltr">0.3–0.6</bdi> त्रिज्या-परास में मापा गया, अनिश्चितता-परास में कोई अंतर न होना भी शामिल था। [R1]</p>
+<p>प्राचीर-ऊँचाई, तल-स्तर, क्रेटर-गहराई और केंद्रीय-शिखर ऊँचाई अलग से मापी जानी चाहिए। तल का उठना, प्राचीर का नीचे होना और शिखर में परिवर्तन भिन्न प्रक्रियाएँ हैं, भले ही उनमें से हर एक क्रेटर के रूप को प्रभावित करे।</p>
+<p><bdi dir="ltr">20–30</bdi> km व्यास के क्रेटरों में प्राचीर-शिखा की संकरी आकृति वैश्विक मानचित्र में अभी भी पर्याप्त रूप से विभेदित नहीं। एक प्रारंभिक तुलना शिखा का स्पष्ट समतलन नहीं दिखाती; थोड़ा चौड़ा आधार एक अनिर्णीत संभावना बनी रहती है। 30°–45° पट्टी में <bdi dir="ltr">1.10–1.13</bdi> की प्रसामान्यीकृत गहराई बताई गई। इस पट्टी की पहचान उसकी संख्यात्मक सीमाओं से होनी चाहिए, क्योंकि वह 39.57° की वृत्तीय गिनती-सीमा को पार करती है। [R1, R2]</p>
+<p>एक अन्य सूची में जाँच</p>
+<p>हाल की चर्चा ने 2010 की स्थलाकृतिक सूची में, 5,185 अभिलेखों वाली एक प्रति में, एक गिनती बताई। स्वयं SPA का अभिलेख हटाया गया; उसके तल पर क्रेटर बने रहे। इस गिनती ने भी एक अपेक्षाकृत रिक्त कोर और उसके बाहर घनत्व में वृद्धि दी। [R2]</p>
+<div class="tw"><table class="lab"><tr><th>गिनती-केंद्र से कोणीय दूरी</th><th>≥20 km व्यास के लिए क्रेटर-घनत्व, प्रति दस लाख km²</th><th>संदर्भ-वलय से अनुपात</th><th>≥40 km व्यास के लिए क्रेटर-घनत्व, प्रति दस लाख km²</th><th>संदर्भ-वलय से अनुपात</th></tr><tr><td>0°–10°</td><td>111</td><td>0.65</td><td>38</td><td>0.52</td></tr><tr><td>10°–20°</td><td>148</td><td>0.87</td><td>65</td><td>0.89</td></tr><tr><td>20°–30°</td><td>152</td><td>0.89</td><td>64</td><td>0.86</td></tr><tr><td>30°–39.57°</td><td>144</td><td>0.84</td><td>65</td><td>0.88</td></tr><tr><td>39.57°–50°</td><td>171</td><td>1.00</td><td>74</td><td>1.00</td></tr><tr><td>50°–60°</td><td>157</td><td>0.92</td><td>65</td><td>0.88</td></tr></table></div>
+<p>कोर में, ≥20 km व्यास के 32 क्रेटर और ≥40 km व्यास के 11 क्रेटर गिने गए। घनत्व-स्तंभों में अन्य संख्याएँ प्रति इकाई क्षेत्रफल संख्याएँ हैं, वलय में क्रेटरों की गिनती नहीं। [R2]</p>
+<p>दोनों गिनतियाँ अभिलेख में एक केंद्रीय कमी के अस्तित्व का समर्थन करती हैं। दूसरी गिनती, जिसकी आकार-सीमा यहाँ 20 km है, स्वयं <bdi dir="ltr">10–20</bdi> से <bdi dir="ltr">20–80</bdi> km का अनुपात पुनः उत्पन्न नहीं करती। उसके लिए दोनों आकार-समूहों को ढकने वाली गिनती चाहिए।</p>
+<p>किस केंद्र का वर्णन है?</p>
+<p>हाल की चर्चा ज्यामितीय केंद्र A, क्रेटर-कमी केंद्र B, गुंबद-केंद्र, और पतली-पर्पटी क्षेत्र के केंद्र G के बीच भेद करती है। दूसरी सूची में, ≥20 km व्यास के क्रेटरों के लिए और सारे भूभाग पर, परिणाम थे:</p>
+<div class="tw"><table class="lab"><tr><th>वृत्त का केंद्र</th><th>परिभाषा</th><th>10° वृत्त में क्रेटरों की संख्या</th><th>10° वृत्त में प्रति दस लाख km² घनत्व</th><th>5° वृत्त में प्रति दस लाख km² घनत्व</th></tr><tr><td>A</td><td>ज्यामितीय केंद्र: 53°S, 191°E</td><td>32</td><td>111</td><td>97</td></tr><tr><td>B</td><td>क्रेटर-न्यूनतम: 45.4°S, 197.9°E</td><td>25</td><td>87</td><td>69</td></tr><tr><td>गुंबद-केंद्र</td><td>51.4°S, 196.8°E</td><td>28</td><td>97</td><td>83</td></tr><tr><td>G</td><td>पतले क्षेत्र का केंद्र, A से लगभग 105 km दक्षिण-दक्षिण-पश्चिम</td><td>42</td><td>146</td><td>125</td></tr></table></div>
+<p>मॉडल के वर्तमान पठन में, B क्रेटर-अभिलेख के लिए महत्वपूर्ण तापन-केंद्र है। यह A से लगभग 270 km उत्तर-उत्तर-पूर्व में है। पुराने आँकड़े उसी केंद्र को सौंपे रहते हैं जिस पर वे गणित हुए; नई मॉडल-परिभाषा पर जाने के लिए हर परीक्षण का केंद्र बताना होगा। [R2]</p>
+<p>आज़माया गया आयु-सूचकांक</p>
+<p>हर क्रेटर के चारों ओर पदार्थ पर छोटे क्रेटरों के घनत्व के अनुसार एक विभाजन आज़माया गया। केंद्रीय प्राचीरें तीनों समूहों में ऊँची बनी रहीं। SPA के भीतर, मॉडल के अनुसार, तापन ने उन छोटे क्रेटरों का अभिलेख भी बदला जिन पर विभाजन निर्भर करता है। इसलिए परिणाम दिखाता है कि प्राचीर-मापन आज़माए विभाजन के प्रति दृढ़ है; सत्यापित निर्माण-क्रम द्वारा पृथक्करण अभी भी आवश्यक है। [R1]</p>
+</section>
+<section><span class="lab">03 · एक छवि</span><h2>छवि: एक ही तट पर पदचिह्नों के दो समूह</h2>
+<p>एक तट पर पदचिह्न छोड़े गए। फिर एक लहर गुज़री और रेत की सतह बदल दी। कुछ पदचिह्न गायब हुए, अन्य मुश्किल से बचे, और बाद में और लोग गुज़रे। एक बाद के फ़ोटो में, दो कालों के पदचिह्न साथ दिखते हैं।</p>
+<p>जो पदचिह्न गिनता है उसकी एक समस्या है: गायब हुए पदचिह्न उसे उपलब्ध नहीं। नया समूह ठीक वहीं विशेष रूप से स्पष्ट हो सकता है जहाँ पुराना समूह सबसे अधिक दुर्बल हुआ। स्वयं रेत भी बदल गई है, इसलिए एक नए पदचिह्न का एक प्रारंभिक पदचिह्न जैसी आकृति लेना आवश्यक नहीं।</p>
+<p>चित्र समझने के लिए, पहचानना होगा कि कौन किसे काटता है, सतह कहाँ बदली, और कौन-से पदचिह्न ढके या कटे हैं। क्रम स्थापित करने के लिए अकेली स्पष्टता पर्याप्त नहीं।</p>
+<p>प्रविष्टि में छवि की यही भूमिका है: एक पुराने अभिलेख को जो दुर्बल हुआ और एक नए योग को जो कमी छिपाता है स्पष्ट करना। तट की रेत एक मात्रात्मक क्रेटर-निर्माण प्रयोग नहीं।</p>
+</section>
+<section><span class="lab">04 · अन्य व्याख्याएँ और LEF</span><h2>अन्य व्याख्याएँ और LEF व्याख्या</h2>
+<p>स्वीकृत शोध</p>
+<p>स्वीकृत शोध में, चंद्र क्रेटर चित्रण, स्थलाकृति, अनुप्रस्थ-कटान संबंधों और आकार-वितरणों के माध्यम से दर्ज होते हैं। द्वितीयक क्रेटर, सतह-संशोधन और संतृप्ति गिनती को प्रभावित करते हैं। LOLA पर आधारित द्रोणी-शोध SPA में संतृप्ति से संगत घनत्वों का वर्णन करता है; ऐसी अवस्था में, पहचाने गए क्रेटरों की संख्या समय के साथ निर्माण और मिटाव दोनों को दर्शाती है। [5]</p>
+<p>एक क्रेटर की आकृति उसके व्यास, लक्ष्य के गुणों और परतबंदी, गुरुत्व और टक्कर-स्थितियों पर निर्भर करती है। गहराई-से-व्यास अनुपात संरक्षण-अवस्था का वर्णन करने में सहायता करता है, पर भूभाग के प्रकार और व्यास के लिए समायोजित करना होगा। [6]</p>
+<p>अत्यधिक सरंध्र पदार्थों में टक्कर-प्रयोग दिखाते हैं कि गुहा का एक भाग पदार्थ के संपीडन से बन सकता है, और क्रेटर से बाहर पदार्थ का उत्क्षेपण घट सकता है। प्रयोग रिक्तियों के प्रभाव के परीक्षण का आधार देते हैं; वे SPA में क्रेटर-प्राचीर ऊँचाइयों का सीधा अंशांकन नहीं। [3, 4]</p>
+<p>Chang’e-6 मिशन के नोराइट नमूनों ने लगभग 4.25 अरब वर्ष की प्रकाशित प्राचीन आयुएँ दी हैं और उनकी खनिज-बनावटों में अंतःस्थापित Fe–Ni धातु है, <bdi dir="ltr">8.5–22.9</bdi> के Ni/Co अनुपातों के साथ। अध्ययन धातु-संरचना की व्याख्या पिघल में एक टक्करकर्ता-योगदान के रूप में करता है। यह एक संरचना-आँकड़ा और उसकी वैज्ञानिक व्याख्या है, जिसे पदार्थ के मूल की चर्चा में ध्यान में रखना होगा। [9]</p>
+<p>LEF मॉडल पठन</p>
+<p>मॉडल SPA की व्याख्या के केंद्र में प्रतिध्रुवीय तापन रखता है। प्रारंभिक सक्रियता, लौटते पदार्थ का अवतरण और नीचे से तापन अतिव्याप्त कालों में हुए। पदार्थ के बदलते रहने के दौरान बना अभिलेख मिटाया जा सकता था; स्थानीय परिवर्तन दुर्बल होने के बाद जुड़ा अभिलेख बेहतर संरक्षित रहा।</p>
+<p>इस अनुक्रम के भीतर, मॉडल बड़े क्रेटरों के एक बड़े भाग को प्रारंभिक उत्सर्जनों से, और छोटे योग के एक बड़े भाग को देर के उत्सर्जनों से जोड़ता है। यह एक क्रियाविधि और एक चरण को आबादियों का आरोपण है। हर विशेष क्रेटर अपने परिवेश से अपने संबंधों का एक अलग निर्धारण माँगता है।</p>
+<p>मॉडल चर्चित प्रारंभिक पदार्थ को उसकी मैग्मीय सक्रियता के काल को सौंपता है। ऐसा कालानुक्रमिक मेल उस घटना के प्रकार से परखा जाता है जिसे आयु दर्ज करती है: पदार्थ का बनना, तापीय परिवर्तन या देर का क्रिस्टलन। एक नमूने के माध्यम से किसी क्रेटर का तिथि-निर्धारण करने के लिए, नमूने को क्रेटर के स्थान और निर्माण-ढंग से भी जोड़ना होगा।</p>
+<p>लौटते पदार्थ के पार्थिव मूल का दावा अपने स्वयं के संरचना और प्रक्षेपपथ परीक्षण माँगता है। दो आबादियों के बीच पृथक्करण, यदि मापा जाए, सबसे पहले तापन के सापेक्ष अभिलेख के क्रम का वर्णन करेगा।</p>
+<p>साहित्य से क्या लिया गया और प्रविष्टि में क्या नया है</p>
+<p>सूचियाँ, ऊँचाई-मानचित्र, सापेक्ष क्रम के सिद्धांत और सरंध्रता के प्रभाव पर शोध बाहरी आधार हैं। शोधपत्र 8 में बताए स्थानीय तुलना-मापन, और अभिलेख के मिटाव, लक्ष्य के संशोधन और देर के योग के बीच प्रस्तावित संबंध, मॉडल का कार्य हैं। केंद्रित परीक्षण तप्त क्षेत्र के भीतर और एक मिलाए नियंत्रण में सत्यापित निर्माण-क्रम वाले क्रेटर-युग्मों की तुलना है।</p>
+</section>
+<section><span class="lab">05 · क्रियाविधि</span><h2>शब्दों में क्रियाविधि</h2>
+<p>A. SPA प्रक्रिया के आरंभ से सक्रिय था</p>
+<p>मॉडल में, प्रतिध्रुवीय क्षेत्र प्रारंभिक चरणों में पहले से सक्रिय था। उस समय उसकी आकृति एक जुड़े, बदलते, चपटे पिंड का भाग थी। छिद्रों और संपर्क-बिंदु ने उस तापन से संबंध दिया जिसका स्रोत पृथ्वी थी।</p>
+<p>इसलिए "पुराने क्रेटर" अभिव्यक्ति को उस तापन-चरण के सापेक्ष पढ़ना चाहिए जिसने उनका अभिलेख बदला। लौटता पदार्थ भी सक्रियता के दौरान पहुँचा। मुख्य स्थानीय परिवर्तन से पहले, या उसके दौरान, बने क्रेटर जारी तापन के सम्मुख थे। यह परिभाषा यह माने बिना लंबी सक्रियता और अतिव्याप्त प्रक्रियाओं का वर्णन संभव बनाती है कि सभी प्रारंभिक क्रेटर SPA सक्रियता शुरू होने से पहले बने।</p>
+<p>B. प्रारंभिक आबादी और उसकी सीमाओं का लोप</p>
+<p>मॉडल के वर्णन में, प्रारंभिक चरणों में दबाव ने पदार्थ के बड़े खंड बाहर धकेले। उनके अवतरण ने कुछ बड़े क्रेटर बनाए। जिस क्षेत्र में तापन जारी रहा, क्रेटर-सीमाओं ने ऊँचाई और तीक्ष्णता खोई, और पदार्थ अपने परिवेश में पुनः समाहित हुआ। प्रक्रिया के अंत में एक धुँधला अभिलेख बचा; उसी अनुक्रम में आगे, अभिलेख पूरी तरह गायब हो सकता है।</p>
+<p>यह उसके बीच अंतर बनाता है जो भूभाग में था और जो आज उसमें मापा जा सकता है। एक नीची प्राचीर जिसे अभी भी पहचाना जा सकता है, सूची में प्रवेश करती है। पूरी तरह मिटी प्राचीर प्राचीर-मापन में शामिल नहीं होती। इसलिए यह अपेक्षा नहीं करनी चाहिए कि पहचाने गए क्रेटरों की माध्य प्राचीर क्षेत्र में कभी बने सभी क्रेटरों की अवस्था का वर्णन करे।</p>
+<p>मॉडल में, मिटाव तापन-केंद्र के क्षेत्र में प्रबल है और बाहर की ओर, पदार्थ के गुणों और मोटाई के अनुसार, दुर्बल होता है। संक्रमण एक ढलान के रूप में वर्णित है। चौड़े गिनती-वलय संक्रमण को खंडों में बाँटते हैं, पर यह स्थापित नहीं करते कि प्रकृति में एक तीखी सीमा थी।</p>
+<p>C. प्रारंभिक केंद्रीय छिद्र</p>
+<p>मॉडल के विकास के इतिहास में, केंद्र पर एक प्रारंभिक सागर का विस्तृत वर्णन भी प्रस्तुत हुआ: सीमाओं वाला एक बड़ा, सक्रिय छिद्र, गुंबद की <bdi dir="ltr">0–15</bdi>° परास में। उससे उत्सर्जित पदार्थ अन्य क्षेत्रों में लौट सकता था। जैसे क्षेत्रीय तापन जारी रहा, छिद्र की सीमाएँ आसपास की सतह के साथ बदलीं, जब तक कि पहले सागर की आकृति आवश्यक रूप से न बची। [R3]</p>
+<p>क्रेटर-अभिलेख के लिए निहितार्थ स्पष्ट है: एक प्रारंभिक उत्सर्जन-स्रोत अपनी सीमाएँ खो सकता है, जबकि उससे उत्सर्जित पदार्थ अन्यत्र संरक्षित रहता है या बाद के चरण में लौटता है। एक स्रोत की पहचान के लिए संरचना, पदार्थ की परतों और उनकी संरचना को जोड़ना चाहिए।</p>
+<p>एक बड़े सागर का प्रारंभिक वर्णन यहाँ व्याख्या के विकास के भाग के रूप में रखा गया है, और उसकी स्थिति पर निर्णय संपादक के लिए प्रश्नों में दर्ज है। वर्तमान शब्दांकन केंद्र पर एक स्थानीय विस्फुटन और पश्चिम तथा उत्तर-पश्चिम की ओर पदार्थ के प्रवाह की अनुमति देता है। यह एक स्थानीय विस्फुटन और SPA के पूरे क्षेत्रफल के बीच भेद करता है, जो भिन्न तीव्रताओं पर गर्म हुआ। अनावृत सागरों का आँकड़ा, लगभग 4%, पूरी द्रोणी को संदर्भित करता है; यह केंद्रीय क्षेत्र के भीतर आवरण-अंश नहीं। [R1–R3]</p>
+<p>D. बाद का योग</p>
+<p>दबाव गिरने और उत्सर्जन-स्थितियाँ बदलने के बाद, मॉडल छोटे और मध्यम खंडों के एक योग का वर्णन करता है। पृथ्वी लौटते पदार्थ का एक स्रोत बनी रही। इसके साथ, चंद्रमा के पार्श्व और दूर के छिद्र क्रमशः घटते आंतरिक दबाव में पदार्थ उत्सर्जित करते रह सकते थे।</p>
+<p>इन छिद्रों को निकट पक्ष के बड़े संपर्क-सागरों से अलग करना होगा। मॉडल के वर्णन में, संपर्क-सागर तब ठंडे और मुहरबंद हुए जब जुड़ाव से जुड़ा पोषण और दबाव रुका। अभिलेखागार में बाद का स्पष्टीकरण अन्य छिद्रों में अवशिष्ट सक्रियता छोड़ता है, जिससे एक छोटा योग भी बना। सक्रियता की अवधि और हर स्रोत का सापेक्ष भाग मॉडल के कालक्रम में निर्धारित करना होगा। [R3]</p>
+<p>इस पठन में, संपर्क-सागरों की अपेक्षाकृत चिकनी सतहें, कम क्रेटरों और स्थानीय अवशेषों के साथ, मुहरबंदी-चरण से संबंधित हैं। सागरों के बीच भेद के लिए हर सागर के तल पर अलग से गिनती और तल तथा उसके परिवेश के बीच अंतर रखना चाहिए। SPA में सक्रियता का ह्रास और चंद्रमा के भीतरी भाग का ठंडा होना भिन्न प्रतिक्रिया-समयों वाली संबंधित प्रक्रियाएँ हैं; SPA चिह्न का श्रेय मॉडल में जुड़ाव के दौरान तापन को दिया जाता है।</p>
+<p>यह संभावना भी जाँची गई कि देर का उत्सर्जन, प्रारंभिक धक्के के घटते महत्व के साथ, सह-घूर्णन तक पहुँचने के बाद घूर्णीय फेंक से जुड़ा है। यांत्रिक आवश्यकता हर स्रोत को एक निकास-गति, एक वापसी-प्रक्षेपपथ और एक अवतरण-गति से जोड़ना है। वही आवश्यकता समझाती है कि अभिलेखागार में उठाए प्रश्न की जाँच कैसे होनी चाहिए: कुछ पदार्थ क्यों लौटता है जबकि चंद्रमा अपनी कक्षा में चलता रहता है। दोनों प्रक्षेपपथ उनकी आरंभिक स्थितियों से व्युत्पन्न होने चाहिए।</p>
+<p>SPA के भीतर, बाद का योग ऐसी सतह पर दर्ज हुआ जो पुराने अभिलेख का एक भाग पहले ही खो चुकी थी। इस प्रकार मॉडल बड़े पर छोटे क्रेटरों का एक सापेक्ष आधिक्य उत्पन्न करता है। प्रारंभिक छोटे क्रेटर, सूक्ष्म उत्क्षेप और अन्य समयों पर जुड़े क्रेटर मिश्रण का भाग बने रहते हैं; अकेला आकार उन्हें अलग नहीं करता।</p>
+<p>E. भूमि अभिलेख के साथ बदली</p>
+<p>मॉडल में, तापन नीचे से उठता है। यह मैंटल उठाता है, पर्पटी बदलता है और पर्पटी के एक भाग को बगल की ओर फिसलने देता है। फिर ठंडा होना और रिक्तियों में परिवर्तन पदार्थ का आयतन और सतह की आकृति बदलते हैं। बाद का क्रेटर एक ऐसे आधार के भीतर बनता है जो पहले ही प्रारंभिक क्रेटर से भिन्न इतिहास से गुज़र चुका है।</p>
+<p>इसलिए ऊँची प्राचीरों के लिए प्रस्तावित व्याख्या: अवतरण ग्रहण करने वाला पदार्थ सामर्थ्य, रिक्ति-संरचना और परतबंदी में बदला। मॉडल इस परिवर्तन को एक भिन्न लक्ष्य-प्रतिक्रिया और प्राचीर-ऊँचाई से जोड़ता है। इसे 1.35 बनाम 0.92 के सूचकांक से मात्रात्मक रूप से जोड़ने के लिए, उपयुक्त पदार्थ और वेग-स्थितियों में क्रेटर-निर्माण की गणना करनी होगी।</p>
+<p>हाल के आँकड़े गहराइयों के बीच भेद भी माँगते हैं। 10 km गहराई पर रैखिक अनुमान में, केंद्र पर 4.4% और 10°–20° वलय में 3.2% रिक्तियाँ बताई गईं। मॉडल में, केंद्र पर मैंटल-पदार्थ और उसके बाहर पदार्थ का मिश्रण तापन पर भिन्न प्रतिक्रिया देते हैं। इसलिए उच्चतर तापन-तीव्रता यह नहीं माँगती कि हर परत में रिक्तियों का निरपेक्ष न्यूनतम ठीक उसी बिंदु पर हो। पूर्ण वर्णन C-1.4.10 और C-1.4.11 में है। [R2]</p>
+<p>30°–45° पट्टी में बढ़ी गहराई भी लक्ष्य-स्थितियों और अवतरण-स्थितियों का मेल माँगती है। कम संपीडित पदार्थ और भिन्न स्रोतों तथा दूरियों से लौटता पदार्थ दोनों अभिलेखागार में उठाए गए। उनके बीच भेद एक गणना-आवश्यकता है, एक अकेले गहराई-सूचकांक से निष्कर्ष नहीं।</p>
+<p>F. बाद की परतें चित्र को धुँधला करती हैं</p>
+<p>एक बाद का अभिलेख मानचित्र को कई तरीकों से बदलता है। एक नया क्रेटर एक पुराने क्रेटर को काट सकता है। उतरता पदार्थ प्राचीर का एक भाग ढक सकता या तल उठा सकता है। लौटते पदार्थ की परतें मोटाई जोड़ सकती और अगले अवतरण पर सतह की प्रतिक्रिया बदल सकती हैं। पूरी संरचना मिटाए बिना भी, योग वह बदलते हैं जो प्रेक्षक देखता है।</p>
+<p>मॉडल ने लौटते अवतरणों के साथ, क्षेत्र तक पहुँची सियाल परतों की भी चर्चा की। एक पूर्वानुमान उठाया गया कि प्रारंभिक, कम विभेदित पदार्थ गहराई पर सघनतर और लौह में अधिक समृद्ध होगा। यह परत के विरुद्ध संरचना का एक पूर्वानुमान है जो परीक्षण माँगता है; अकेली गहराई पदार्थ का स्रोत या आयु तय नहीं करती। [R3]</p>
+<p>हाल की टिप्पणी का यही बिंदु है कि नए क्रेटरों को हटाने से प्रारंभिक चित्र स्पष्ट होगा। व्यवहार में उन्हें पहचानना और मानचित्रित करना होगा, सभी तुलना-क्षेत्रों में वही परिभाषाएँ रखते हुए। केंद्र-गिनतियों के लिए प्रयुक्त सूचियाँ इस विभाजन के लिए आवश्यक स्वतंत्र आयुएँ नहीं देतीं। [R2]</p>
+<p>G. अभिलेख का एक मानचित्र और संरचना का एक मानचित्र</p>
+<p>वर्तमान व्याख्या के अनुसार, B चिह्नित करता है कि क्रेटर-अभिलेख कहाँ सबसे दुर्बल है, जबकि G चिह्नित करता है कि पर्पटी-संरचना कहाँ सबसे अधिक बदली। उत्तर-पूर्व में मोटा पदार्थ और दक्षिण-दक्षिण-पश्चिम में पतला पदार्थ उसी तापन-तंत्र पर भिन्न प्रतिक्रिया देते हैं। इस अंतर में देर के क्रेटर और उसके ऊपर जुड़ी परतें जुड़ती हैं। इसलिए मानचित्रों की साथ जाँच होनी चाहिए, हर माप की पहचान रखते हुए।</p>
+<p>ध्रुवों पर भारी-पदार्थ अवशेषों की चर्चा ने एक अतिरिक्त सिद्धांत उठाया: एक प्रारंभिक प्रक्रिया का अभिलेख गहराई पर संरक्षित रह सकता है जब सतह बहुत बदल गई हो। उसी चर्चा ने यह संभावना भी उठाई कि पदार्थ भीतर की ओर तब तक चलता रहा जब तक उसका कोई पहचानने योग्य चिह्न न बचा। ध्रुवों पर पदार्थ के एक गहरे उभार की खोज ध्रुवीय प्रविष्टि से संबंधित है। यहाँ यह क्रेटर-अनुक्रम को एक गहराई-अनुप्रस्थ-काट से जोड़ने की आवश्यकता को उचित ठहराती है, ध्रुवीय प्रस्ताव को SPA के भीतर एक निष्कर्ष में बदले बिना। [R3]</p>
+<p>H. छोटी खिड़की और आवश्यक अनुप्रस्थ-काट</p>
+<p>अभिलेखागार ने एक छोटी संक्रमण-खिड़की में बने क्रेटरों के एक परिवार की पहचान की समस्या उजागर की। ऐसा परिवार छोटा और व्यापक बाद के योग के भीतर अलग करने में कठिन हो सकता है। परिभाषित करना होगा कि उसके सदस्यों को कौन-सा चरण दर्ज करना है, और फिर जाँचना होगा कि क्या नमूना उन्हें पहचान सकता है।</p>
+<p>माँगी गई अनुप्रस्थ-काट स्थान, गहराई और कालक्रम को जोड़ती है:</p>
+<div class="tw"><table class="lab"><tr><th>अनुप्रस्थ-काट का घटक</th><th>जिस प्रश्न का उसे उत्तर देना है</th><th>आवश्यक साक्ष्य</th></tr><tr><td>प्रारंभिक आधार और उस पर अभिलेख</td><td>स्थानीय तापीय परिवर्तन से पहले क्या था?</td><td>कटी सीमाएँ, ढकी संरचनाएँ और परत-संबंध</td></tr><tr><td>तापन से संशोधित क्षेत्र</td><td>पदार्थ कहाँ, और किस गहराई पर बदला?</td><td>संरचना, बनावट, रिक्तियाँ और तापीय अभिलेख</td></tr><tr><td>लौटा और उतरा पदार्थ</td><td>क्या जुड़ा, और उसने क्या ढका या बदला?</td><td>परत-सीमाएँ, पदार्थ का स्रोत और अनुप्रस्थ-कटान संबंध</td></tr><tr><td>देर के क्रेटर</td><td>स्थानीय सतह के स्थिर होने के बाद क्या बना?</td><td>एक पहले की इकाई से सत्यापित अनुप्रस्थ-कटान संबंध और एक तुलनीय संरक्षण-अवस्था</td></tr></table></div>
+<p>अनुप्रस्थ-काट को मापी गहराई, अनुमानित सापेक्ष क्रम और नमूनाकरण से निर्धारित आयु को अलग करना होगा। दिए गए अभिलेख में चारों घटकों की कोई पूर्ण गहराई–आयु तालिका नहीं।</p>
+<p>रास्ते में क्या परखा गया: केंद्रों के निकट सागर</p>
+<p>एक प्रारंभिक चरण में प्रस्तावित हुआ कि B और G के बीच घनत्व-अंतर सागरों से और उनके चारों ओर की परतों से स्थानीय उत्सर्जन से उत्पन्न होता है। हाल की चर्चा ने दो प्रासंगिक सागरों और उनके चारों ओर एक 200 km प्रभामंडल को हटाकर परखा। G के चारों ओर घनत्व 146 से 119 हुआ, A के चारों ओर 111 से 113, और B के चारों ओर 87 से 108। हटाने के बाद, वृत्त-क्षेत्रफलों का क्रमशः 67%, 68% और 35% बचा; B के चारों ओर, 11 क्रेटर बचे। [R2]</p>
+<p>हटाने के बाद की संख्याएँ निकट हैं, <bdi dir="ltr">108–119</bdi> परास में, पर वे भिन्न मात्राओं में काटे गए क्षेत्रों का वर्णन करती हैं। चर्चा ने केंद्रों के बीच अंतर की व्याख्या से इन सागरों को बाहर रखने का एक मॉडल-निर्णय अपनाया: उन पर क्रेटर दिखाते हैं कि बाद का अभिलेख बनते समय उनकी सतहें पहले ही स्थिर हो चुकी थीं, जबकि क्षेत्रीय तापन जारी रहा। निर्णय के अनुरूप, मूल गिनतियाँ केंद्रों की कहानी में रखी गईं। स्वयं हटाना एक संवेदनशीलता-परीक्षण बना रहता है, एक स्पष्ट क्षेत्रफल और नमूने के साथ।</p>
+<p>यह निर्णय परखे गए विशेष सागरों और B बनाम G की व्याख्या से संबंधित है। केंद्र पर प्रस्तावित प्रारंभिक सागर, दबी परतें और अन्य छिद्रों से अवशिष्ट उत्सर्जन हर एक अपनी पहचान और समय-निर्धारण माँगते हैं। दबी इकाइयों का विस्तृत उपचार C-1.4.09 में है।</p>
+</section>
+<section><span class="lab">06 · मुख्य समीकरण</span><h2>मुख्य सूत्र</h2>
+<div class="eqs">
+<p>आकार-अनुपात</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><msub><mi>N</mi><mrow><mn>10</mn><mtext>–</mtext><mn>20</mn></mrow></msub><msub><mi>N</mi><mrow><mn>20</mn><mtext>–</mtext><mn>80</mn></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">R=\frac{N_{10\text{–}20}}{N_{20\text{–}80}}</annotation></semantics></math></span></div></div>
+<p>घनत्व और घनत्व-अनुपात</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mfrac><mi>N</mi><mi>A</mi></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>Q</mi><mi>D</mi></msub><mo>=</mo><mfrac><msub><mi mathvariant="normal">Σ</mi><mrow><mtext>centre</mtext><mo separator="true">,</mo><mi>D</mi></mrow></msub><msub><mi mathvariant="normal">Σ</mi><mrow><mtext>ref</mtext><mo separator="true">,</mo><mi>D</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\Sigma=\frac{N}{A}, \qquad Q_D=\frac{\Sigma_{\text{centre},D}}{\Sigma_{\text{ref},D}}</annotation></semantics></math></span></div></div>
+<p>प्रसामान्यीकृत प्राचीर-ऊँचाई</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mfrac><msub><mi>h</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">m</mi></mrow></msub><mrow><msub><mi>h</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false">(</mo><mi>D</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">H=\frac{h_{\mathrm{rim}}}{h_{\mathrm{expected}}(D)}</annotation></semantics></math></span></div></div>
+<p>दो आबादियों का प्रेक्षित अभिलेख</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>N</mi><mtext>observed</mtext></msub><mo>=</mo><msub><mi>N</mi><mtext>early, identified</mtext></msub><mo>+</mo><msub><mi>N</mi><mtext>late, identified</mtext></msub></mrow><annotation encoding="application/x-tex">N_{\text{observed}} = N_{\text{early, identified}} + N_{\text{late, identified}}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · वास्तविकता में</span><h2>वास्तविकता में चिह्न</h2>
+<p>बताए गए निष्कर्ष: केंद्रीय क्षेत्र में छोटे से बड़े क्रेटरों का बढ़ा अनुपात; बड़े क्रेटरों की एक केंद्रीय कमी जो दूसरी गिनती में भी प्रकट होती है; आकृतिमितीय नमूने में ऊँची प्राचीरें; और तलों में एक अंतर जो अभी निर्णायक नहीं। [R1, R2]</p>
+<p>जिस चिह्न को खोजना मॉडल माँगता है: तप्त क्षेत्र के भीतर संशोधित प्रारंभिक संरचनाओं की एक आबादी प्रकट होगी, और उन पर एक बाद का अभिलेख जिसका संरक्षण स्थिर हो चुके आधार से मेल खाता है। अंतर को एक मिलाए नियंत्रण के विरुद्ध एक क्रमबद्ध वितरण के रूप में प्रकट होना चाहिए, और तापन-मानचित्र तथा परत-संबंधों से जुड़ना चाहिए।</p>
+<p>युग्म "एक घिसे बड़े क्रेटर पर एक संरक्षित छोटा क्रेटर" परीक्षण के लिए एक उपयोगी उम्मीदवार है। परीक्षण की शक्ति आबादियों के बीच तुलना और तापीय परिवर्तन के सापेक्ष क्रम स्थापित करने में है। बड़े पर छोटे का एक अकेला मामला SPA का इतिहास परिभाषित नहीं करता।</p>
+<p>एक आगे का पूर्वानुमान है कि प्रारंभिक-अभिलेख घटक परिवर्तन के केंद्र को समग्र मानचित्र की तुलना में अधिक उजागर करेगा, जिसमें देर के क्रेटर जुड़े। इसके परीक्षण के लिए, यह जाँचने से पहले कि वांछित केंद्र प्राप्त हुआ या नहीं, आयु-वर्गीकरण सतह-संबंधों के माध्यम से स्थापित करना होगा।</p>
+</section>
+<section><span class="lab">08 · क्या इसका खंडन करेगा</span><h2>क्या पठन का खंडन करेगा, और क्या अभी खुला है?</h2>
+<p>तैयार परीक्षण</p>
+<p class="chk">SPA के भीतर 20 और एक नियंत्रण में 20 मेज़बान क्रेटरों का एक समुच्चय, <bdi dir="ltr">40–80</bdi> km व्यास, पहले से तैयार किया गया, जिसमें <bdi dir="ltr">1–10</bdi> km व्यास के 2,634 छोटे उम्मीदवार हैं। छवियों की जाँच से पहले नमूना स्थिर किया गया। दिए गए कार्य-अभिलेख में, दृश्य वर्गीकरण अभी पूरा नहीं हुआ। [R1, R3]</p>
+<p>हर उम्मीदवार के लिए तय करना होगा कि क्या वह मेज़बान के तल पर, उससे उत्क्षिप्त पदार्थ पर, एक दीवार या सीढ़ी पर, एक ऐसी अतिव्याप्ति में जो क्रम स्थापित नहीं करती, या एक अनुप्रस्थ-कटान संबंध में है जो बाद का निर्माण सिद्ध करता है। एक बड़े क्रेटर की प्राचीर के भीतर एक छोटे क्रेटर के केंद्र की स्थिति संबंध स्थापित करने के लिए पर्याप्त नहीं।</p>
+<p>क्रम स्थापित होने के बाद, प्राचीर, तल, प्राचीर-शिखा और संरक्षण-अवस्था अलग से मापी जानी चाहिए। उसी आकार के संरक्षित क्रेटरों के गहराई-अनुपात, आधार के लिए समायोजन के साथ, सहायता कर सकते हैं। चूँकि मॉडल स्वयं लक्ष्य-गुणों में परिवर्तन प्रस्तावित करता है, संरक्षण-सूचकांक में गहराई से स्वतंत्र सूचना भी शामिल होनी चाहिए। [6]</p>
+<p>परिणाम जो विशिष्ट दावों को दुर्बल करेंगे</p>
+<p>आबादियों का पृथक्करण: यदि पर्याप्त विभेदन-क्षमता के साथ मानचित्रण दिखाए कि बाद के योग को आरोपित क्रेटर उसी तापीय परिवर्तन से पहले बने जिसने उनके मेज़बानों को संशोधित किया, तो उसके बाद की आबादी को उनका आरोपण खंडित होगा।</p>
+<p>स्थानिक पूर्वानुमान: यदि सूची-पूर्णता, द्वितीयक स्रोतों, भूभाग-इकाइयों और मास्कों के लिए एक नियंत्रित सुधार के बाद केंद्रीय और नियंत्रण आबादियों के बीच अंतर लुप्त हो जाता है, तो यह अंतर स्थानीय व्याख्या को जो समर्थन देता है वह गिर जाएगा।</p>
+<p>प्राचीर-व्याख्या: यदि प्राचीर-ऊँचाई आबादी-संरचना या देर की भूमि-स्थितियों से समझाई जाती है, प्रस्तावित तापीय परिवर्तन से असंबंधित, तो प्राचीरों की व्याख्या बदलनी होगी। इस परिणाम की जाँच स्वयं क्रेटर-कमी के अस्तित्व से अलग होगी।</p>
+<p>प्रक्षेपपथ और गति: यदि प्रस्तावित पदार्थ-प्रक्षेपपथ क्रेटर बनाने के लिए आवश्यक स्थितियों में वापसी और अवतरण की अनुमति नहीं देते, तो संबंधित आबादी की स्रोत-क्रियाविधि दुर्बल होगी।</p>
+<p>परत-क्रम: यदि अनुप्रस्थ-कटान और आवरण-संबंध तापीय-परिवर्तन परत को उस अभिलेख के ऊपर रखते हैं जिसे उससे बाद का होना है, पहले से तय क्रम के विपरीत, तो घटनाओं का अनुक्रम सुधारना होगा।</p>
+<p>समान संरक्षण वाले छोटे और बड़े क्रेटर स्वयं इसका प्रमाण नहीं कि वे एक ही काल के हैं। एक साझा बाद का संशोधन एक पहले के अंतर को धुँधला कर सकता है। इसलिए परीक्षण से पहले परिभाषित करना होगा कि कौन-सा अंतर अपेक्षित है, किन स्थितियों में उसे संरक्षित रहना चाहिए, और नमूने की उसे पहचानने की क्षमता क्या है।</p>
+<p>पूर्णता की आवश्यकताएँ</p>
+<p>स्थिर नमूने का दृश्य मानचित्रण, प्राचीर-शिखाओं की अधिक सटीक प्रोफ़ाइलें, हर परिणाम का उस केंद्र और मास्क को आरोपण जिसके लिए वह गणित हुआ, और परतों को आयुओं से जोड़ने वाली एक अनुप्रस्थ-काट आवश्यक हैं। शोधपत्र 7, खंड D.3, में उल्लिखित युवा क्रेटरों का समूह परीक्षण का एक आरंभ-बिंदु है; अभिलेख को साफ़ करने के लिए उसके उपयोग से पहले स्थापित करना होगा कि उनकी आयुएँ कैसे निर्धारित हुईं। [R2]</p>
+</section>
+<section><span class="lab">09 · प्रयोग-पेटी</span><h2>प्रयोग-पेटी: स्वयं गणना करें</h2>
+<div class="callout"><span class="tag">प्रयोग-पेटी · आधिक्य कितना बड़ा है</span><p>छोटे क्रेटरों का आधिक्य कितना बड़ा है? 4.62 / 2.13 ≈ 2.2 — दोगुने से अधिक। और यह "युवा सतह" क्यों नहीं? एक युवा सतह में छोटे और बड़े क्रेटर समान मात्रा में कम होते — अनुपात लगभग 2.1 बना रहता। यहाँ लगभग सभी छोटे बचे (0.91), और मध्यम में से केवल लगभग आधे (0.47): 0.91 / 0.47 ≈ 1.9 — वही दिशा। और परास: केंद्र पर <bdi dir="ltr">3.18–7.20</bdi> बनाम बाहर <bdi dir="ltr">1.99–2.28</bdi> — केंद्र पर निचली सीमा बाहर की ऊपरी सीमा से ऊँची है।</p></div>
+</section>
+<section><span class="lab">10 · सारांश तालिका</span><h2>सारांश तालिका</h2>
+<div class="tw"><table class="lab"><tr><th>माप</th><th>दिया गया मान</th><th>स्थिति और अर्थ</th></tr><tr><td>छोटे से बड़े: केंद्र / नियंत्रण</td><td>4.62 / 2.13</td><td>प्रेक्षित आकार-वितरण; शोधपत्र 8</td></tr><tr><td>95% परास</td><td><bdi dir="ltr">3.18–7.20</bdi> / <bdi dir="ltr">1.99–2.28</bdi></td><td>दी गई विधि में अतिव्याप्त नहीं होते</td></tr><tr><td>केंद्र के बाहर वलयों में छोटे-से-बड़े अनुपात</td><td>2.88 / 2.39 / 2.81 / 2.79</td><td>गिनती-केंद्र से दूरी पर निर्भरता</td></tr><tr><td>आकार-समूह अनुसार सापेक्ष घनत्व</td><td>0.91 / 0.47 / 0.72 / 0.53</td><td><bdi dir="ltr">10–20</bdi> / <bdi dir="ltr">20–40</bdi> / <bdi dir="ltr">40–60</bdi> / बड़ा समूह</td></tr><tr><td>प्रसामान्यीकृत प्राचीर: केंद्र / नियंत्रण</td><td>1.35 / 0.92</td><td><bdi dir="ltr">20–80</bdi> km व्यास के क्रेटर</td></tr><tr><td>प्रसामान्यीकृत तल: केंद्र / नियंत्रण</td><td>0.90 / 1.03</td><td>अनिर्णायक अंतर</td></tr><tr><td>परिवेश के सापेक्ष तल-स्तर</td><td>−952 / −1,454 मीटर</td><td>केंद्र / किनारे के बाहर वलय</td></tr><tr><td>30°–45° पट्टी में प्रसामान्यीकृत गहराई</td><td><bdi dir="ltr">1.10–1.13</bdi></td><td>पट्टी-परिभाषा रखनी होगी</td></tr><tr><td>प्राचीर-नमूना</td><td>1,058 क्रेटर; <bdi dir="ltr">20–80</bdi> km</td><td>LOLA, LDEM_256; ~118 मीटर प्रति पिक्सेल</td></tr><tr><td>10° कोर में दूसरी गिनती, व्यास ≥20 km</td><td>32; घनत्व 111; अनुपात 0.65</td><td>गिनती, प्रति दस लाख km² घनत्व और अनुपात — अलग माप</td></tr><tr><td>10° कोर में दूसरी गिनती, व्यास ≥40 km</td><td>11; घनत्व 38; अनुपात 0.52</td><td>मापों के बीच वही भेद</td></tr><tr><td>प्रारंभिक पर देर के अध्यारोपण का परीक्षण</td><td>20 + 20 मेज़बान; 2,634 उम्मीदवार</td><td>मेज़बान <bdi dir="ltr">40–80</bdi> km; उम्मीदवार <bdi dir="ltr">1–10</bdi> km; दृश्य निरीक्षण आवश्यक</td></tr><tr><td>केंद्र और नियंत्रण के बीच आधिक्य-अनुपात</td><td>~2.2 गुना</td><td>27.11.2026 की गणना</td></tr><tr><td>तापन से संशोधित बड़े क्रेटरों पर संरक्षित छोटे क्रेटर</td><td>पूर्वानुमान</td><td>अनुप्रस्थ-कटान क्रम और नियंत्रण के विरुद्ध अंतर अभी तय नहीं</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">कच्ची सामग्री · लेखक के शब्द</span><h2>लेखक के कच्चे नोट</h2><p>इस प्रविष्टि के पीछे लेखक के मूल नोट हिब्रू में, बिना संपादन के, रखे गए हैं। <a href="enc_spatwopop_he.html#raw">उन्हें हिब्रू पृष्ठ पर पढ़ें</a>।</p></section>
+<section><span class="lab">12 · लिंक और आगे</span><h2>लिंक और आगे का द्वार</h2>
+<p>अवधारणाएँ: <a href="enc_returned_hi.html">B-5.02 · लौटता पदार्थ</a>; <a href="enc_record_hi.html">B-5.04 · क्रेटर और अभिलेख</a>।</p>
+<p>पूरक प्रविष्टियाँ:</p>
+<p><a href="enc_clast_hi.html">C-1.3.18 · अंतिम बिखेरने वाली पृथ्वी</a> — बाद के योग का स्रोत।</p>
+<p><a href="enc_cages_hi.html">C-1.3.20 · गिनती-आयु बनाम प्रत्यक्ष आयु</a> — हर माप क्या तिथि देता है।</p>
+<p><a href="enc_spadeficit_hi.html">C-1.4.01 · SPA के केंद्र में क्रेटरों की कमी</a> — कमी का मानचित्र और केंद्र की परिभाषा।</p>
+<p>C-1.4.02 · प्रतिध्रुवीय तापन — तापन का स्रोत और उसका क्रम।</p>
+<p>C-1.4.09 · दबी इकाइयाँ — परतें जो एक प्रारंभिक अभिलेख छिपाती हैं।</p>
+<p><a href="enc_spapores_hi.html">C-1.4.10 · SPA की सरंध्रता</a>; C-1.4.11 · SPA की पर्पटी — वह संरचना जिस पर बाद का अभिलेख बना।</p>
+<p>C-1.4.14 · एक स्थानिक वस्तु के रूप में SPA; C-1.4.15 · SPA और ध्रुव; C-1.4.16 · SPA की आकृति — केंद्र और ज्यामितीय परिवर्तन।</p>
+<p>C-1.4.17 · SPA का तल; C-1.4.18 · रिक्त हुआ स्रोत — परतों की संरचना और उनका इतिहास।</p>
+<p><a href="enc_pubdata_en.html">D-2.06 · सार्वजनिक आँकड़े</a> — परीक्षणों के लिए कच्ची सामग्री।</p>
+<p class="chk">आगे का द्वार क्रेटर-मानचित्र को पदार्थ-अनुप्रस्थ-काट से जोड़ना है। प्रारंभिक अभिलेख कहाँ संरक्षित रहा, बाद का अभिलेख कहाँ जुड़ा, और उनमें से हर एक के नीचे कौन-सी परत है? वहाँ से चर्चा चंद्रमा की संरचना और उसकी समस्थानिक पहचान की ओर, C-1.5.01 में, जारी रहती है।</p>
+<p>स्रोत</p>
+<p>LEF मॉडल स्रोत और आधार-सामग्री</p>
+<p>[R1] मूल प्रविष्टि C-1.4.12 और संलग्न पत्र के भाग 1 में दिए शोधपत्र 8 के परिणाम। संख्याएँ जैसी दी गईं वैसी रखी गईं।</p>
+<p>[R2] 7.12.2026 की चर्चा, पत्र का भाग 2: दूसरी गिनती, केंद्र, सागर-हटाने का परीक्षण, पर्पटी और रिक्ति-संरचना, और स्थानीय विस्फुटन की अनुमति देने वाला नवीनतम सुधार।</p>
+<p>[R3] भाग 3a, सभी 11 अभिलेख, और भाग 3b प्रविष्टि से उनकी प्रासंगिकता के अनुसार। नकल किए रिपोर्टिंग-अभिलेख मॉडल के कथनों से अलग किए गए हैं; उनका उपचार अलग टिप्पणी में विस्तृत है।</p>
+<p>बाहरी साहित्य और आँकड़े</p>
+<p>वैश्विक चंद्र क्रेटर-सूची, 2019: स्थान, व्यास, सूची-तुलना और आकार-वितरण। DOI: 10.1029/2018JE005592.</p>
+<p>त्रि-आयामी आकृतिमितीय सूचना सहित वैश्विक सूची, 2021: गहराई और आकृति मापनों का एक स्रोत; इसके निर्माण में पहले की सूचियों के अभिलेखों का विलय शामिल है। DOI: 10.1029/2020JE006728.</p>
+<p>अत्यधिक सरंध्र पदार्थ में क्रेटर-निर्माण के एक कारक के रूप में संपीडन, प्रयोग, 1999: रिक्ति-बंदी की भूमिका की जाँच का आधार। DOI: 10.1038/45985.</p>
+<p>सरंध्र पिंडों पर क्रेटर, 2003: क्रेटर-निर्माण और उत्क्षिप्त पदार्थ पर सरंध्रता का प्रभाव। DOI: 10.1016/S0019-1035(03)00024-1.</p>
+<p>चंद्र द्रोणियों का अनुक्रम और आयुएँ उन पर क्रेटर-आबादियों से, 2012: LOLA का उपयोग और संतृप्ति की चर्चा। DOI: 10.1029/2011JE003951.</p>
+<p>संरक्षित चंद्र क्रेटरों की आकृतिमिति और क्रेटर-रूपों के बीच संक्रमण, 2018: आकार और आधार-प्रकार अनुसार आकृति की तुलना का स्रोत। DOI: 10.1029/2018JE005545.</p>
+<p>पहले LOLA प्रेक्षण, 2010: ऊँचाई-मापनों का आधार। शोधपत्र का अभिलेख।</p>
+<p>बड़े चंद्र क्रेटरों का वितरण, 2010: दूसरी गिनती के लिए प्रयुक्त स्थलाकृतिक सूची। DOI: 10.1126/science.1195050.</p>
+<p>Chang’e-6 नमूने और SPA से प्राचीन पदार्थ का तिथि-निर्धारण, 2025: नोराइटों में आयुएँ, बनावटें और धातु-संरचना। DOI: 10.1093/nsr/nwaf103.</p>
+</section>
+<section id="sources"><span class="lab">स्रोत</span><h2>स्रोत</h2>
+<h3>LEF मॉडल के शोधपत्र</h3>
+<ul><li><a href="paper08_hi.html">शोधपत्र 8 · दक्षिणी ध्रुव–एटकेन</a></li></ul>
+<h3>बाहरी साहित्य और आँकड़े</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Wang, Y., Wu, B., Xue, H., Li, X., &amp; Ma, J. (2021). An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis. Journal of Geophysical Research: Planets, 126, e2020JE006728. <a href="https://doi.org/10.1029/2020JE006728" rel="noopener">doi.org/10.1029/2020JE006728</a></li><li>Housen, K. R., Holsapple, K. A., &amp; Voss, M. E. (1999). Compaction as the origin of the unusual craters on the asteroid Mathilde. Nature, 402, 155–157. <a href="https://doi.org/10.1038/45985" rel="noopener">doi.org/10.1038/45985</a></li><li>Fassett, C. I., et al. (2012). Lunar impact basins: Stratigraphy, sequence and ages from superposed impact crater populations measured from Lunar Orbiter Laser Altimeter (LOLA) data. JGR Planets, 117, E00H06. <a href="https://doi.org/10.1029/2011JE003951" rel="noopener">doi.org/10.1029/2011JE003951</a></li><li>Krüger, T., Hergarten, S., &amp; Kenkmann, T. (2018). Deriving morphometric parameters and the simple-to-complex transition diameter from a high-resolution, global database of fresh lunar impact craters. JGR Planets, 123, 2667–2690. <a href="https://doi.org/10.1029/2018JE005545" rel="noopener">doi.org/10.1029/2018JE005545</a></li><li>Housen, K. R., &amp; Holsapple, K. A. (2003). Impact cratering on porous asteroids. Icarus, 163, 102–119. <a href="https://doi.org/10.1016/S0019-1035(03)00024-1" rel="noopener">doi.org/10.1016/S0019-1035(03)00024-1</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S" rel="noopener">ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S</a></li></ol>
+<p style="font-size:14px;color:#5b6676">तिथि के साथ "गणना" से चिह्नित गणनाएँ इस प्रविष्टि के लिए, ऊपर के आँकड़ों और स्रोतों के आधार पर, की गईं।</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
