@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>为什么自转本身不是输送 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-2.10：为什么自转的地球不能简单地把月球甩出去。地表以每秒2,133米的速度运动，而轨道需要7,701米。自转一路都在起作用——它与过剩的质量一起造出梨形体，减轻负荷，并通过附着给物质以轨道速度。物质本身则由来自内部的压力和来自外部的硅铝层带来。" name="description"/>
+<link href="https://lef-model.com/enc_notransport_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_notransport_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_notransport_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_notransport_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_notransport_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_notransport_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_notransport_en.html" hreflang="x-default" rel="alternate"/><meta content="8da371c60e1cbba9" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-2.10</span> · <a href="LEF_enc_notransport_ZH.pdf">PDF</a> · <a href="enc_notransport_he.html" hreflang="he">עברית</a> · <a href="enc_notransport_en.html" hreflang="en">English</a> · <a href="enc_notransport_es.html" hreflang="es">Español</a> · <a href="enc_notransport_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 共转线</p>
+<h1>为什么自转本身不是输送：自转减轻，压力运送</h1>
+<p>基本概念条目 · B-2.10 · 依据论文2和3</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 2. 共转线 → 为什么自转不是输送 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>年轻的地球自转得很快——每5.5小时一周。一个自然的问题是：也许是自转本身把月球甩了出去？本条目解释为什么不是。从地表释放的物质运动得不够快，无法留在轨道上，于是落回。而且即使在地表附近，离心力也比引力小得多。因此，单靠自转并不能运送月球。</p>
+<p>但自转在整个路程上都起作用，而不只是在最后。它与一侧过剩的质量一起造出梨形体。沿着梨形体，它减轻负荷——在基部减轻一点，在顶端附近减轻很多。并且通过附着，它把旋转运动传给物质，使物质到达共转线时已经具有轨道速度。把物质本身带到正在生长的天体上的，是输送：从内部供给的内部压力，以及从外部堆积在顶端的硅铝层。</p>
+<ul>
+<li><strong>术语——输送：</strong>向正在生长的天体持续供给物质——从内部借助压力，从外部借助硅铝层的滑移——而不是一次性的抛射（论文3）。</li>
+<li><strong>术语——弹道抛射：</strong>物质被释放一次后自行运动，没有任何东西推动或托住它；只有引力作用于它。</li>
+<li><strong>术语——共转：</strong>以与地球相同的角速度运动。物质可以沿梨形体向外移动，同时仍保持共转。</li>
+</ul>
+<p>本条目讨论的问题是：为什么从地表抛射会失败；自转减轻了多少；以及取而代之抬升物质的是什么。</p>
+<p>本条目不讨论离心力本身（见条目<a href="enc_centrifugal_zh.html">B-1.12</a>）、有效重力（见条目<a href="enc_effgrav_zh.html">B-1.13</a>）、浮力（见条目<a href="enc_buoyancy_zh.html">B-1.14</a>）、源压力（见条目<a href="enc_source150_zh.html">B-1.02</a>）或达尔文的速度差（见条目<a href="enc_darwingap_zh.html">B-2.01</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>要进入环绕今天地球的低轨道，大约需要每秒7.8千米的速度。今天赤道处的地表只以约每秒0.47千米的速度运动；这就是为什么火箭在赤道附近向东发射——自转能节省一点，但只是一点。</li>
+<li>被火山快速抛出的石块会落回来。即使非常强烈的喷发也不会把物质送入轨道。</li>
+<li>一颗地球静止卫星在离中心约42,164千米处，以与地球自转相同的速率环绕地球，不需要发动机。但它是乘火箭到达那里的，火箭给了它合适的速度；在那个高度上，自转的速度与轨道的速度相等。</li>
+<li><strong>进入轨道计算的地球质量（GM）：</strong>‎3.986004418 × 10¹⁴立方米每秒平方（IERS 2010）。本条目中所有的数字都使用这一数值。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>从一颗自转行星的表面释放的天体，以地表的速度横向运动。如果这一速度低于轨道速度，它的路径就是一条返回行星的椭圆。</li>
+<li>在随行星一同旋转的物质中，引力随距离的平方减弱，离心力随距离增长。因此两者之比随距离的立方增长——一条简单的力学定律。</li>
+<li>物质要远离转轴并继续以同样的速率旋转，就必须被给予角动量。这只能通过来自另一个物体的力实现——物质内部的应力，或者一个不对称质量的拉力。自由的物质保持其角动量，因此在远离时会变慢。</li>
+<li>在达尔文的经典分裂模型中，物质要单靠自转离开地表，整颗行星就必须自转到几乎解体的程度——而这需要远多于今天的角动量（见条目<a href="enc_darwingap_zh.html">B-2.01</a>）。</li>
+<li><strong>根据公认的模型，月球不是被自转甩出去的：</strong>它是由一次巨大撞击抛入轨道的物质云建成的。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>抛射会失败：</strong>在以5.5小时自转的母体赤道上，地表以约每秒2,133米的速度运动，而紧贴地表的轨道需要约7,701米——自转只给出约28%的速度。被释放的物质横向运动得太慢，于是落回（论文2；论文3）。</li>
+<li><strong>自转减轻，而不运送：</strong>在地表，它抵消约7.7%的引力；对于一个与地球相接触、具有月球质量的天体（其中心离地心约8,991千米）——约18%。"自转减轻负荷；它并不承载负荷"（论文3）。</li>
+<li><strong>减轻作用沿途增长：</strong>在到共转线的半路上，自转抵消八分之一的引力；在90%的路程处——约73%；而在共转线本身——全部。</li>
+<li><strong>附着传递自转：</strong>从地表上升到共转线并继续随地球旋转的物质，必须获得5.5倍的角动量。在共转线上它具有每秒5,020米——恰好是轨道速度。被抬升到那里却没有获得角动量的物质，只会以约每秒906米的速度运动。因此，"附着"不只是"接触"：附着是自转进入物质的途径（依据论文3的计算）。</li>
+<li><strong>内部压力在离心作用之外额外起作用：</strong>压力一直很强，并被将要成为月球的那座山丘封住。它抬起了山丘，并继续抬升隆起。</li>
+<li><strong>是压力，不是管道：</strong>这是内部压力——就像在橙子或柚子里。有一个封闭的外部，因此内部压力积聚起来，因为它无处逃逸。但这里没有管道，也没有柱子。</li>
+<li><strong>从内部受压，从外部受拉：</strong>梨形体从内部受压，从外部受离心力拉。因此物质"喜欢"爬进梨形体：那里引力较弱而离心作用较强，物质滑向那里——就像物质顺坡而下。</li>
+<li><strong>是什么造出了梨形体：</strong>不是压力，而是自转与不对称的质量。自转造出梨形体，压力供给它。压力是来自内部的输送——它把物质推入已经形成的梨形体。在早期阶段，它通过许多地方的冒泡涌出地表，后来则通过月海涌出。</li>
+<li><strong>月球也是从外部建成的：</strong>内部压力是存在的，但月球的大部分并不是由它建成的。它的大部分是由硅铝层建成的，硅铝层一直从外部滑移并堆积在顶端（见B-3各条目）。</li>
+<li><strong>自转一路都在帮忙：</strong>离心力也帮助了离开，而不仅仅是引力。而"发射"是在月球仍附着时完成的。</li>
+<li><strong>在共转线上——一根绳和一个投石索：</strong>在某一时刻，附着点承受不住应力，月球像软木塞一样弹出，越过了共转线。直到脱离为止，角动量都是通过附着本身传递的。脱离之后，引力继续把它们联系在一起，但单靠中心引力并不增加轨道能量；在每一圈轨道上使月球远离的，是地球的潮汐隆起，它转得比月球快，并把月球向前拉（见条目<a href="enc_linetoorbit_zh.html">B-2.09</a>）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 它不能被抛出</h3>
+<p>离开地表的物质以地表的速度横向运动——约为轨道速度的四分之一。引力把它的路径弯曲得太厉害：它的椭圆进入地球，于是它落回。</p>
+<h3>2. 单靠自转不能把它抬升</h3>
+<p>在地表附近，引力是离心作用的13倍。即使在一个与地球相接触、具有月球质量的天体的中心，引力仍是离心作用的5倍以上。这样一个天体的"重量"仍约为它在今天地球表面上重量的五分之二。必须有东西承载这份重量。</p>
+<h3>3. 自转和质量造出梨形体</h3>
+<p>一侧——太平洋区域——过剩的质量与快速的自转，造成了一种不断增长的失衡，就像一个朝一个方向滚动的雪球。梨形体就是这样形成的。压力并没有造出它；压力供给它。</p>
+<h3>4. 压力从内部供给，硅铝层从外部建造</h3>
+<p>内部压力——母体中心约150吉帕——压在所有的壁上，其中包括朝向梨形体的壁，并把物质从深处推入隆起，经过一个宽阔的基部（见条目<a href="enc_source150_zh.html">B-1.02</a>）。这是像在橙子里那样的压力，不是管道，也不是柱子。在外部，轻的硅铝质外壳沿着梨形体缓慢地滑向顶端，并在那里堆积——这是月球建造的主要部分。</p>
+<h3>5. 自转沿途减轻负荷——倾斜的水箱</h3>
+<p>隆起越高，作用在它上面的引力越弱，离心作用越强（见条目<a href="enc_effgrav_zh.html">B-1.13</a>）。这可以用一个宽大的水箱来想象：如果它的一侧引力正常，另一侧引力较弱，水面就不会保持水平——它会倾斜地静止下来，在引力较弱的一侧较高。用物理学的语言说，流体的自由表面停留在引力与自转共同达到平衡的面上。沿着梨形体，这个面朝顶端升高，因此物质"滑"入梨形体，就像顺坡而下——只不过这里它是因为引力较弱而向外去的。</p>
+<h3>6. 附着传递角动量——这需要做功</h3>
+<p>物质要在远离时继续随地球旋转，就必须在自转方向上受到一个横向的推力。在附着的物质中，这一推力来自结构本身。因此抬升需要两种功：向上的功，对抗引力；以及横向的功，使物质加速。自转节省了约30%的向上功——但作为回报，它需要横向的功（见表）。</p>
+<h3>7. 在共转线上速度与轨道相符</h3>
+<p>当天体的质心到达共转线时，它的自转速度恰好等于圆轨道的速度。在那里离心作用等于引力，天体可以进入环绕地球的轨道（见条目<a href="enc_linetoorbit_zh.html">B-2.09</a>）。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：为什么抛射不够</h2>
+<div class="tw"><table class="lab"><tr><th>位置（离中心的距离）</th><th>自转给出的速度</th><th>所需的轨道速度</th><th>引力</th><th>离心作用</th><th>自转所抵消的引力份额</th></tr><tr><td>赤道处的地表（6,721千米）</td><td>2,133 m/s</td><td>7,701 m/s</td><td>8.82 m/s²</td><td>0.68 m/s²</td><td>7.7%</td></tr><tr><td>与地球相接触的今天大小的月球的中心（8,458千米）</td><td>2,684 m/s</td><td>6,865 m/s</td><td>5.57 m/s²</td><td>0.85 m/s²</td><td>15.3%</td></tr><tr><td>与地球相接触的具有月球质量的天体的中心（8,991千米）</td><td>2,853 m/s</td><td>6,658 m/s</td><td>4.93 m/s²</td><td>0.91 m/s²</td><td>18.4%</td></tr><tr><td>10,000千米</td><td>3,173 m/s</td><td>6,313 m/s</td><td>3.99 m/s²</td><td>1.01 m/s²</td><td>25.3%</td></tr><tr><td>12,000千米</td><td>3,808 m/s</td><td>5,763 m/s</td><td>2.77 m/s²</td><td>1.21 m/s²</td><td>43.7%</td></tr><tr><td>13,000千米</td><td>4,125 m/s</td><td>5,537 m/s</td><td>2.36 m/s²</td><td>1.31 m/s²</td><td>55.5%</td></tr><tr><td>15,000千米</td><td>4,760 m/s</td><td>5,155 m/s</td><td>1.77 m/s²</td><td>1.51 m/s²</td><td>85.3%</td></tr><tr><td>共转线（15,818千米）</td><td>5,020 m/s</td><td>5,020 m/s</td><td>1.59 m/s²</td><td>1.59 m/s²</td><td>100%</td></tr></table></div>
+<p>本表从上往下读，针对一天5.5小时、随地球一同旋转的物质。离中心越远，自转给出的速度越高，轨道所需的速度越低。它们只在最后一行相遇——在共转线上。最后一列等于到共转线相对距离的立方。两行"相接触的月球"的区别在于天体的大小：今天大小的月球（半径1,737千米）在其中心离地心约8,458千米时相接触；一个具有月球质量、密度为泡沫化物质（1,500 kg/m³）的天体，半径约2,270千米，其中心离地心约8,991千米——这是论文3所用的点。这些数字只用地球的质量计算。</p>
+</section>
+<section><span class="lab">07 · 表格</span><h2>表格：附着传递自转</h2>
+<div class="tw"><table class="lab"><tr><th>它如何到达共转线</th><th>在共转线上的横向速度</th><th>相对于地表的角动量</th><th>会怎样</th></tr><tr><td>在附着状态下被抬升，并继续随地球旋转</td><td>5,020 m/s</td><td>5.54倍</td><td>恰好与圆轨道相符</td></tr><tr><td>被抬升而没有获得角动量（仅作比较）</td><td>906 m/s</td><td>1×</td><td>比轨道速度慢5.5倍；向内落</td></tr><tr><td>同一距离上的圆轨道</td><td>5,020 m/s</td><td>5.54倍</td><td>参考值</td></tr></table></div>
+<p>第二行是一个思想实验：它假定有某种东西抬升了物质而没有给它角动量。它表明单靠抬升是不够的——物质还必须继续旋转，而这正是附着所提供的。</p>
+</section>
+<section><span class="lab">08 · 表格</span><h2>表格：从地表到共转线的功收支</h2>
+<div class="tw"><table class="lab"><tr><th>分量（每千克，缓慢抬升，一天恒为5.5小时）</th><th>每千克兆焦</th></tr><tr><td>引力能的增加</td><td>34.11</td></tr><tr><td>在自转帮助下的向上功</td><td>23.78</td></tr><tr><td>自转在向上功中给出的节省</td><td>30.3%</td></tr><tr><td>横向功，使物质加速到旋转运动</td><td>20.65</td></tr><tr><td>对物质所做的总功</td><td>44.43</td></tr></table></div>
+<p>每千克的收支针对的是固定场中的小质量；在大天体中，场本身会改变。横向功是物质所获得横向运动能量（每千克10.32兆焦）的两倍：一半进入运动，一半为抬升买单。这就是自转"减轻"负荷的方式——但不是免费的。</p>
+</section>
+<section><span class="lab">09 · 考虑过并被否定的</span><h2>我们考虑过并排除了什么——以及为什么</h2>
+<ul>
+<li><strong>"月球是被自转甩出去的"——被排除：</strong>从地表释放的物质运动得太慢，会落回（论文2；论文3）。</li>
+<li><strong>"快速的自转抬升了月球"——被排除：</strong>在地球附近，离心作用不到引力的五分之一；自转减轻负荷，但不承载负荷（论文3）。</li>
+<li><strong>"只要把物质带到共转线的高度就够了"——被排除：</strong>被抬升而没有获得角动量的物质，以约每秒906米而不是5,020米的速度到达共转线。物质必须保持附着并继续旋转。</li>
+<li><strong>"自转只在最后、在共转线上才发挥作用"——被排除：</strong>自转与过剩的质量一起造出梨形体，在整个路程上减轻负荷，并在物质到达共转线之前就把角动量传给它。</li>
+<li><strong>"浮力把天体抬升到了共转线"——被排除：</strong>一个已经位于地表以上的天体，没有可以相对漂浮的周围介质。在连续的物质内部，浮力仍然起作用（见条目<a href="enc_buoyancy_zh.html">B-1.14</a>）。</li>
+<li><strong>"压力造出了梨形体"——被排除：</strong>梨形体是由一种旋转变形形成的。自转造成了一种不断增长的失衡，并把质量集中在一侧。压力供给；它不创造。</li>
+<li><strong>物质的"管道"或"柱子"——被排除：</strong>这是像在橙子里那样的内部压力，以及一个从内部受压、从外部受拉的宽阔梨形体。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>地球与月球之间的连接是宽阔、炽热而大质量的——不是一根狭窄的管道（论文3）。它宽得足以既传递物质，又传递物质所需的角动量。</li>
+<li>在对整个结构的计算中，可以分别追踪来自内部的物质和来自硅铝层的物质，并检验角动量沿附着传递的速率。</li>
+<li><strong>悬而未决：</strong>经由压力从内部到达的物质，与从外部滑移并堆积在顶端的硅铝质物质之间的比例（见B-3各条目）。</li>
+<li><strong>悬而未决：</strong>一侧质量与自转之间的失衡如何发展成梨形体。在对均匀自转流体的经典计算中（Eriguchi et al., 1982），梨形状以物质从顶端甩出而告终。LEF模型提出了一条不同的路径——一个不均匀的地球，一侧有过剩的质量——这需要一个专门的计算。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_notransport_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>供给分配检验：</strong>必须确定从外部到达的硅铝层与从内部供给的物质之间的质量比，并与月球的成分相对照：背面厚厚的月壳，以及富含水和挥发物的内部。</li>
+<li><strong>驱动力检验：</strong>绝对的内部压力很大，但只有可用的超压才驱动物质。对变化的引力、自转和超压的综合计算，必须表明存在流向顶端的持续流动。</li>
+<li><strong>释放速度检验：</strong>如果压力在脱离的时刻给了月球显著的径向速度，最初的轨道就会比0.037更偏心；这一速度是对B-2.10与B-2.09之间联系的检验。</li>
+</ul>
+</section>
+<section><span class="lab">12 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_centrifugal_zh.html">B-1.12 · 离心力</a> · <a href="enc_effgrav_zh.html">B-1.13 · 有效重力：引力减去自转</a> · <a href="enc_buoyancy_zh.html">B-1.14 · 浮力：轻物质上升</a> · <a href="enc_source150_zh.html">B-1.02 · 150吉帕的源压力</a> · <a href="enc_darwingap_zh.html">B-2.01 · 达尔文的速度差</a> · <a href="enc_corotation_zh.html">B-2.02 · 共转线</a> · B-2.09 · 从共转线到轨道</li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Darwin, G. H. (1879). On the precession of a viscous spheroid, and on the remote history of the Earth. Philosophical Transactions of the Royal Society of London, 170, 447–538. <a href="https://doi.org/10.1098/rstl.1879.0073" rel="noopener">doi.org/10.1098/rstl.1879.0073</a></li><li>Petit, G., &amp; Luzum, B. (Eds.) (2010). IERS Conventions (2010). IERS Technical Note No. 36. Frankfurt am Main: Verlag des Bundesamts für Kartographie und Geodäsie. <a href="https://iers-conventions.obspm.fr/content/tn36.pdf" rel="noopener">iers-conventions.obspm.fr/content/tn36.pdf</a></li><li>Fitzpatrick, R. (2016). Rotational hydrostatics. In Fluid Mechanics (lecture notes). University of Texas at Austin. <a href="https://farside.ph.utexas.edu/teaching/336L/Fluid/node33.html" rel="noopener">farside.ph.utexas.edu/teaching/336L/Fluid/node33.html</a></li><li>Eriguchi, Y., Hachisu, I., &amp; Sugimoto, D. (1982). Dumb-bell-shape equilibria and mass-shedding pear-shape of selfgravitating incompressible fluid. Progress of Theoretical Physics, 67(4), 1068–1075. <a href="https://doi.org/10.1143/PTP.67.1068" rel="noopener">doi.org/10.1143/PTP.67.1068</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
