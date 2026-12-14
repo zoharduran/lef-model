@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>经典分裂路径的重新计算 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-4.10：达尔文的分裂模型被放弃，是因为它需要太多的角动量。针对LEF母体的重新计算：仅仅到达雅可比分岔点就需要今天角动量的2.74倍和2.73小时的一天。LEF的附着转移需要1.007倍。区别在于：速度条件是在哪里评估的。" name="description"/>
+<link href="https://lef-model.com/enc_classicfission_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_classicfission_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_classicfission_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_classicfission_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_classicfission_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_classicfission_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_classicfission_en.html" hreflang="x-default" rel="alternate"/><meta content="6f2fd219d937426b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-4.10</span> · <a href="LEF_enc_classicfission_ZH.pdf">PDF</a> · <a href="enc_classicfission_he.html" hreflang="he">עברית</a> · <a href="enc_classicfission_en.html" hreflang="en">English</a> · <a href="enc_classicfission_es.html" hreflang="es">Español</a> · <a href="enc_classicfission_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 轨道</p>
+<h1>经典分裂路径的重新计算：2.74倍对1.007倍</h1>
+<p>基本概念条目 · B-4.10 · 依据论文2和14</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 4. 轨道 → 经典分裂路径 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>1879年，查尔斯·达尔文的儿子乔治·达尔文提出，月球诞生于地球：年轻的地球自转得如此之快，以至于变得不稳定并分裂，小的那部分成为了月球。这就是"经典分裂路径"。这一想法在20世纪被放弃了，主要是因为一个原因：它需要太多的角动量——是今天地月系统所拥有的数倍。LEF模型也说月球来自地球，因此对它来说，准确地表明区别在哪里是很重要的。本条目针对LEF母体重新计算经典路径的参考点，解释这个数说明了什么——以及没有说明什么——并加以比较。</p>
+<ul>
+<li><strong>术语——角动量：</strong>系统的"旋转量"：转动惯量乘以自转速率。没有外力时它是守恒的，因此，如果月球来自地球，今天几乎所有的角动量都曾在母体之中。</li>
+<li><strong>术语——雅可比分岔：</strong>在均匀自转流体的形状序列中，出现拉长形状可能性的那一点（见条目<a href="enc_maclaurin_zh.html">B-1.17</a>）。这是一个稳定性发生变化的点——而不是物质离开的时刻。</li>
+<li><strong>术语——均匀天体与中心集中的天体：</strong>经典计算假定一个密度均匀的天体（转动惯量因子0.4）。一个质量集中在核中的天体表现不同。</li>
+</ul>
+<p>本条目讨论的问题是：经典路径需要什么；对于LEF母体究竟需要多少；这个数说明了什么；以及区别从何而来。</p>
+<p>本条目不讨论平衡形状本身（见条目<a href="enc_maclaurin_zh.html">B-1.17</a>）、达尔文的速度差（见条目<a href="enc_darwingap_zh.html">B-2.01</a>）、LEF的角动量收支（见条目<a href="enc_ambudget_zh.html">B-2.04</a>）或为什么自转不是输送的问题（见条目<a href="enc_notransport_zh.html">B-2.10</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>今天地月系统的角动量：</strong>约<bdi dir="ltr">3.44×10³⁴</bdi> kg·m²/s——其大部分在月球的轨道中。</li>
+<li>如果所有这些角动量都只在地球中，以今天的转动惯量，它会每约4小时自转一周。</li>
+<li>月球的成分非常接近地球地幔的成分——在氧、钛等的同位素上。正是这一点重新唤起了人们对月球来自地球的模型的兴趣。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>经典分裂要求整个地球自转得足够快，使它的平衡形状失去稳定性。在对均匀天体的计算中，扁平形状序列中自转速率最大的那一点，给出的要求约为可用角动量的四倍——因此这一想法被放弃了。</li>
+<li><strong>即使达到不稳定也不能保证产生卫星：</strong>在对自转天体的数值模拟中，天体有时从赤道甩出质量，而不是分裂。在一个质量集中在核中的天体中，从赤道甩出质量甚至可以在雅可比点之前就开始。</li>
+<li>早在1963年就有人提出，分裂发生在核形成期间，因为铁的下沉使自转加快（Wise 1963）。</li>
+<li><strong>经典分裂的其他问题：</strong>过剩的角动量后来到哪里去了，以及为什么月球没有落回。</li>
+<li>几个新的撞击模型从今天2到3倍的角动量出发，需要一个轨道机制来去除过剩部分（Ćuk &amp; Stewart 2012）。在这一讨论中，区分角动量大小之和与垂直于黄道的分量也很重要（Tian &amp; Wisdom 2020）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>重新计算：</strong>对于LEF母体——地球和月球的质量，等体积半径6,517千米，密度均匀——雅可比分岔点位于约2.73小时的一天、约7,802千米的赤道半径，以及约<bdi dir="ltr">9.42×10³⁴</bdi>的角动量——今天的2.74倍（论文2；计算）。</li>
+<li><strong>这个数没有说明什么：</strong>在这一点上，表面仍远未达到轨道速度——赤道处的速度约为那里圆速度的60%，有效重力仍约为5.6 m/s²，指向内部。也就是说，2.74倍是整个天体不稳定的代价——甚至在任何物质离开之前（计算）。</li>
+<li><strong>LEF的初始天体：</strong>5.5小时的一天持有今天角动量的1.007倍——几乎恰好等于今天的，再加上此后太阳潮汐带走的约百分之一，这是按照Ćuk和Stewart的估计（论文2）。用精确的JPL常数，这个数是1.0076。</li>
+<li><strong>区别在于位置：</strong>经典路径需要整个天体不稳定。LEF路径并不使用这一条件：一个单一的隆起——梨形体——在附着并旋转的状态下升起，速度条件是在共转线上评估的。在那里，5.5到5.77小时的自转就已经给出轨道速度——在赤道上离中心约15,900到16,400千米处，在纬度22.5°处约17,300千米处（论文2；见条目B-4.06）。</li>
+<li><strong>文献中的数值：</strong>4.08这个数值适用于序列上的另一个点——自转速率最大的点——熟悉的"四倍"就是从那里来的。梨形点的3.5这一数值未被采用，因为对表格的核实尚未完成（论文2）。</li>
+<li><strong>开始时也许更快：</strong>地球起初可能自转得更快，并随着梨形体的生长减慢到5.5小时。在计算中：当质量升入梨形体时，转动惯量增大，自转减慢——而总角动量并不改变。即使那样，要求也达不到2.74倍（见条目B-2.08和B-2.10）。</li>
+<li><strong>一个朝向月球拉长的形状：</strong>地球可能曾朝向月球拉长——一个椭圆或一个梨形——月球坐在顶端。在模型中——这是一个局部的梨形体，而不是整个天体的平衡形状（见条目<a href="enc_maclaurin_zh.html">B-1.17</a>）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 经典路径</h3>
+<p>整个地球加速。它变得越来越扁。在约2.7小时的一天时，它到达分岔点：出现拉长形状的可能性。在文献中，从这里开始，梨形、从赤道甩出质量或分裂都是可能的——这取决于结构和黏度。但要到达那里，需要今天角动量的近三倍。</p>
+<h3>2. 过剩的部分到哪里去</h3>
+<p>如果月球是这样诞生的，那么分裂之后系统拥有今天角动量的2.74倍。需要一个机制来去除其中约64%——而这是一个悬而未决的问题。</p>
+<h3>3. LEF路径</h3>
+<p>地球以5.5小时自转——扁率约9%，离分岔点非常远。它不会分裂。一个单一的隆起——梨形体——由自转和一个不对称的质量建成，直到顶端到达共转线。</p>
+<h3>4. 在共转线上</h3>
+<p>在那里，5.5到5.77小时的自转已经给随地球一同旋转的物质以轨道速度。不需要表面达到这一速度。</p>
+<h3>5. 收支</h3>
+<p>母体在5.5小时时持有的角动量是今天的1.007倍。没有大的过剩需要去除。仍需计算的是附着结构本身：角动量如何在地球、梨形体和顶端的天体之间分配。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：通往同一个月球的两条路径</h2>
+<div class="tw"><table class="lab"><tr><th></th><th>经典路径（雅可比分岔，均匀天体）</th><th>LEF路径（附着转移）</th></tr><tr><td>地球的自转周期</td><td>约2.73小时</td><td>5.5小时</td></tr><tr><td>扁率</td><td>约42%</td><td>约9%</td></tr><tr><td>赤道半径</td><td>约7,802千米</td><td>约6,721千米</td></tr><tr><td>表面速度相对于那里的轨道速度</td><td>约60%</td><td>约27%</td></tr><tr><td>在哪里达到轨道速度</td><td>不在这一点上——整个天体是不稳定的</td><td>在共转线上，赤道上约15,900千米</td></tr><tr><td>角动量，相对于今天</td><td>2.74倍</td><td>1.007倍</td></tr><tr><td>之后需要去除的过剩</td><td>约64%</td><td>几乎没有</td></tr></table></div>
+<p>本表针对同一个母体，比较通往同一产物——一个来自地球的月球——的两条路径。决定性的区别在第五行：在哪里要求轨道速度——在整个天体上还是只在共转线上——决定了其余的一切。注意，自转周期之比（2倍）并不是角动量的全部差异（2.74倍）：另一个约1.35的因子来自随扁率增大的转动惯量（论文2；计算）。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并排除了什么——以及为什么</h2>
+<ul>
+<li><strong>"LEF就是达尔文的分裂"——被排除：</strong>在经典分裂中，整个地球分裂；在LEF中，一个单一的隆起到达共转线，而地球远离分岔点（论文2）。</li>
+<li><strong>"2.74倍是表面达到轨道速度的代价"——不准确：</strong>在雅可比点，表面只有轨道速度的60%。2.74倍是整个天体不稳定的代价。</li>
+<li><strong>"分裂总是需要四倍"——不准确：</strong>4.08这个数值属于序列上的另一个点；对于LEF母体的雅可比分岔——2.74倍。而一个集中在核中的天体与均匀天体不同。</li>
+<li><strong>"梨形点的3.5这一数值"——未被采用：</strong>对表格的核实尚未完成（论文2）。</li>
+<li><strong>"更大的半径能解决角动量的差距"——不能：</strong>在雅可比点、在同样的质量下，所需的角动量随半径的平方根增长。</li>
+<li><strong>"1.007倍证明附着转移是可行的"——单靠它不能：</strong>这是初始天体的角动量。抬升、附着和分离的可行性需要对附着结构进行动力学计算（见条目<a href="enc_notransport_zh.html">B-2.10</a>）。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>在LEF的初始状态中，地月系统并没有持有大量过剩的角动量；今天所有的，大致就是母体中曾有的。</li>
+<li><strong>要求：</strong>对附着结构——地球、梨形体和顶端的天体——的计算，表明角动量如何在它们之间分配，以及梨形体如何在数千千米的高度上支撑自己（见条目<a href="enc_notransport_zh.html">B-2.10</a>）。</li>
+<li><strong>悬而未决：</strong>对这一质量和密度的雅可比序列和梨形分支进行完整的现代计算——也针对一个集中在核中的天体（论文14，课题11）。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_classicfission_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_maclaurin_zh.html">B-1.17 · 自转天体的平衡形状（麦克劳林）</a> · <a href="enc_darwingap_zh.html">B-2.01 · 达尔文的速度差</a> · <a href="enc_ambudget_zh.html">B-2.04 · 角动量收支</a> · <a href="enc_notransport_zh.html">B-2.10 · 为什么自转本身不是输送</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Darwin, G. H. (1879). On the precession of a viscous spheroid, and on the remote history of the Earth. Philosophical Transactions of the Royal Society of London, 170, 447–538. <a href="https://doi.org/10.1098/rstl.1879.0073" rel="noopener">doi.org/10.1098/rstl.1879.0073</a></li><li>Chandrasekhar, S. (1969). Ellipsoidal Figures of Equilibrium. Yale University Press. <a href="https://search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar" rel="noopener">search.worldcat.org/search?q=Ellipsoidal+Figures+of+Equilibrium+Chandrasekhar</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Ćuk, M., &amp; Stewart, S. T. (2012). Making the Moon from a fast-spinning Earth: A giant impact followed by resonant despinning. Science, 338, 1047–1052. <a href="https://doi.org/10.1126/science.1225542" rel="noopener">doi.org/10.1126/science.1225542</a></li><li>Tian, Z., &amp; Wisdom, J. (2020). Vertical angular momentum constraint on lunar formation and orbital history. Proceedings of the National Academy of Sciences, 117, 15460–15464. <a href="https://doi.org/10.1073/pnas.2003496117" rel="noopener">doi.org/10.1073/pnas.2003496117</a></li><li>Park, R. S., Folkner, W. M., Williams, J. G., &amp; Boggs, D. H. (2021). The JPL Planetary and Lunar Ephemerides DE440 and DE441. The Astronomical Journal, 161, 105. <a href="https://doi.org/10.3847/1538-3881/abd414" rel="noopener">doi.org/10.3847/1538-3881/abd414</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
