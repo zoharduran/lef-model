@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPA 중심의 충돌구 부족 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 C-1.4.01: SPA의 중심은 테두리 바깥에서 발견되는 충돌구의 약 절반(0.51)을 지니며, 젊은 표면을 빼면 결손이 깊어진다. 최소점은 고요의 바다 맞은편 점의 경도에 놓인다. 중간 크기 충돌구가 빠져 있고, 작은 것은 거의 빠지지 않았으며, 테두리는 높다 — 버너의 열이 아래에서 지웠다." name="description"/>
+<link href="https://lef-model.com/enc_spadeficit_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_spadeficit_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_spadeficit_en.html" hreflang="x-default" rel="alternate"/><meta content="da5d3fd6517fd6e7" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">C-1.4.01</span> · <a href="LEF_enc_spadeficit_KO.pdf">PDF</a> · <a href="enc_spadeficit_he.html" hreflang="he">עברית</a> · <a href="enc_spadeficit_en.html" hreflang="en">English</a> · <a href="enc_spadeficit_es.html" hreflang="es">Español</a> · <a href="enc_spadeficit_ru.html" hreflang="ru">Русский</a> · <a href="enc_spadeficit_ja.html" hreflang="ja">日本語</a> · <a href="enc_spadeficit_zh.html" hreflang="zh">中文</a> · <a href="enc_spadeficit_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_spadeficit_fr.html" hreflang="fr">Français</a> · <a href="enc_spadeficit_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 수수께끼의 나무 · 달 · SPA 분지</p>
+<h1>SPA 중심의 충돌구 부족: 아래에서 온 열이 지웠다</h1>
+<p>수수께끼 항목 · C-1.4.01 · 논문 8과 10.6, 10.11, 12.7의 결정에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_spadeficit_KO.pdf">PDF로 읽기</a><a href="LEF_enc_spadeficit_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 수수께끼의 나무 → 1. 달 → 1.4 SPA 분지 → SPA 중심의 충돌구 부족 · 이야기 속에서: <a href="enc_story_ko.html#c9">A-09</a>에서 <a href="enc_story_ko.html#c15">A-15</a>까지</p></div>
+</section>
+<section><span class="lab">01 · 수수께끼</span><h2>수수께끼</h2>
+<p>남극–에이트켄 분지, SPA는 달 뒷면의 거대하고 오래된 구조다. 받아들여진 연구에서 그것은 달에서 가장 크고 가장 오래된, 잘 보존된 충돌 분지로 식별된다. 창어 6호 시료 연구는 그 형성을 약 42억 5천만 년 전의 사건으로 돌린다. [R1]</p>
+<p>오래된 표면에는 시간에 걸쳐 그 위에 생긴 충돌구의 기록이 보존된다. 기록은 표면이 바뀔 때 바뀐다. 충돌구는 덮이거나, 기복을 잃거나, 알아보기 어려울 때까지 흐려질 수 있다. 새 충돌구의 형성도 이전 기록을 바꾼다. 그래서 충돌구 세기는 표면의 나이만이 아니라 그 위에 보존된 것을 기술한다.</p>
+<p>논문 8에 기록된 분석에서 SPA의 결손은 그 안쪽 지역에 모여 있다. 중심은 작업 테두리 바로 바깥 땅의 밀도의 약 절반의 밀도를 보존한다. 거기에도 충돌구가 있지만, 집단은 둘레에 비해 성기다. 결손은 모든 크기에 걸쳐 고르지 않다. 지름 <bdi dir="ltr">20~40</bdi> km 충돌구가 특히 빠져 있고, <bdi dir="ltr">10~20</bdi> km에서는 차이가 훨씬 작다. 또한 측정된 중심 충돌구는 더 얕은 반면, 보고된 테두리 높이 값은 더 높다.</p>
+<p>위치도 질문을 일으킨다. 충돌구 최소점은 기하학적 중심의 북북동에 놓인다. 지각이 30 km보다 얇은 지역의 중심은 그 남남서에 놓인다. 가장 약한 기록의 자리와 얇은 지역의 중심은 같은 점이 아니다.</p>
+<p>LEF 모델에서 SPA는 분출구 맞은편과 접촉점 맞은편의 대척 가열의 산물이다. 충돌구 결손은 가열의 기록이다. 그 세기, 공간 분포, 두꺼운 물질과 얇은 물질의 응답, 그리고 그 뒤 더해진 충돌구. 모델에서 뜻을 지닌 중심은 충돌구 최소점 B다. 기하학적 중심 A는 측정에 쓰이고, G는 얇은 지역의 중심을 기술한다. 그 사이의 구별이 이 항목의 핵심이다.</p>
+</section>
+<section><span class="lab">02 · 측정된 것</span><h2>측정된 것</h2>
+<p>세기 고리란 무엇이고, 중심부란 무엇인가?</p>
+<p>세기 고리는 선택된 중심 둘레로 지도에 그린 띠다. 각 띠에서 충돌구를 세어 그 안의 달 표면 넓이로 나눈다. 이것은 측정을 위한 나눔이다. 분지의 산맥 고리와 충돌구 테두리는 지형에서 따로 식별된다.</p>
+<p>원래 세기의 기하학적 중심부는 A 둘레 0°와 10° 사이의 원이다. 모든 방향으로 약 300 km, 지름 약 600 km. 작업 원의 분지 반지름은 약 1,200 km다. 중심부는 그 넓이의 약 7%를 차지한다. 계산 기록은 6.6%의 값도 준다. 그래서 분지 전체의 평균은 가장자리에 큰 무게를 주며 중심 결손을 가릴 수 있다.</p>
+<p>나중에 B 둘레, 돔 중심 둘레, G 둘레의 원도 재어진다. 각 원은 다른 측정이다. 여기서 "중심부"라는 말은 SPA의 중심 지역을 가리킨다. 달의 내핵은 다른 대상이다.</p>
+<p>자료 근원과 포함된 넓이</p>
+<p>아래의 세기, 비, 단면은 논문 8의 기록과 2026.12.7의 확인에 따라 주어진다. 그것은 목록과 지도에 대한 분석 결과다. 세 측정 틀을 구별해야 한다:</p>
+<p>뺀 넓이 밖 땅의 주 분석. 지름 20 km 이상 충돌구는 2019년 목록에서, 더 작은 충돌구와 깊이 자료는 2021년 목록에서 가져왔다. LROC 지도의 현무암 평원, 작업 틀의 달의 바다 34개와 그 공급 돔, 그리고 각 달의 바다 둘레 200 km 후광을 뺐다. 같은 제외 규칙이 시험 넓이와 비교 넓이에 적용되었다. [R2, R3]</p>
+<p>2010년 목록의 둘째 세기. 이것은 LOLA 고도 자료로 지어진 목록에 근거한 따로 된 세기다. 여기 주어진 공간 비교는 국지 제외 확인 전에, 땅 전체에 걸쳐 계산되었다. [R4]</p>
+<p>가까운 두 달의 바다를 빼는 민감도 확인. B, A, G 둘레에서 푸앵카레와 아폴로를 빼기 전과 뒤의 밀도를 비교했다. 이 확인에서는 측정에 남은 넓이도 바뀌었다.</p>
+<p>"오래된 땅"은 첫 분석에서 제외 뒤 남은 땅에 쓰인 이름이다. 이 넓이 전부에 고른 나이를 매기려면 추가 지질 확인이 필요하다. 지도에 나타나는 현무암 단위를 빼는 것 자체가 남은 땅 전부의 연대 결정은 아니다.</p>
+<p>달의 바다 34개 목록은 모델의 작업 목록이다. 완성 기록은 장소들이 돔 위에 놓이는 것을 조건으로 하지 않고, GRAIL 중력 경사 지도의 검토로 선택되었다고 밝힌다. 이 목록과 LROC 현무암 지도는 두 다른 정보 층이다. 각각은 자기 경계와 선택 규칙을 지켜야 한다. 작업 목록의 달의 바다 수가 달의 모든 달의 바다의 수는 아니다.</p>
+<p>목록에는 무엇이 보존되는가?</p>
+<p>세기는 알아볼 수 있는 구조를 가리킨다. 2010년 고도 목록은 잴 수 있는 테두리와 중앙 움푹함이 남아 있다면, 열화되고 부분적으로 덮이고 묻힌 충돌구도 포함한다. 그래서 "목록에 오른 충돌구"는 젊거나 날카로운 충돌구의 동의어가 아니다. [R4]</p>
+<p>모델에는 세기에 이르지 못하는 기록도 있다. 더 이상 알아볼 수 없을 때까지 기복이 바뀐 충돌구, 또는 물질이 녹아 둘레에 합쳐진 구조. 반면 테두리가 물러졌지만 알아볼 수 있게 남은 충돌구는 여전히 목록에 포함될 수 있다. 이 두 무리 위에 나중 충돌구가 더해졌다. 그래서 측정된 집단은 형성, 변화, 생존, 식별의 결합 결과다.</p>
+<p>이 구별은 시험을 날카롭게 한다. 목록의 결손만으로는 얼마나 많은 구조가 열 속에서 사라졌는지 재지 못한다. 영상과 고도에서 낮은 잔재의 찾기를 포함해, 분지 안과 밖의 고른 식별 확인이 필요하다. "달의 모든 충돌구의 수"에 관한 질문도 먼저 지름 문턱, 구조의 정의, 특정 목록을 요구한다. 제한된 표본의 기록 수를 그것으로 옮겨서는 안 된다.</p>
+<p>첫째 측정: 결손은 안에 모여 있다</p>
+<p>논문 8은 지름 20 km 이상 충돌구에 대해 다음 비교를 준다. 밀도는 100만 km²당이다.</p>
+<div class="tw"><table class="lab"><tr><th>비교</th><th>SPA</th><th>비교 넓이</th><th>보고된 차이</th></tr><tr><td>SPA 대 달의 나머지</td><td>213.9</td><td>230.2</td><td>7% 적음</td></tr><tr><td>같은 위도, 남위 90°에서 남위 13.4°의 달의 나머지 대 SPA</td><td>213.9</td><td>239.5</td><td>11% 적음</td></tr></table></div>
+<p>평균 차이는 중심의 차이보다 작다. 기록 세기 S는 주어진 지역의 충돌구 밀도 나누기 테두리 바깥 비교 고리의 밀도다. 1.00의 값은 비교 고리와 같은 밀도를, 0.51의 값은 그것의 0.51인 밀도를 가리킨다. 그것은 알려진 오래된 집단에서 지워진 충돌구 비율의 직접 측정이 아니다.</p>
+<p>작업 중심은 남위 53°, 동경 191°다. 첫 분석의 표에서 비교 고리는 39.6°~50°로 기술된다. 중심에서 바깥으로 다음을 얻는다:</p>
+<div class="tw"><table class="lab"><tr><th>세기 지역</th><th>S, 지름 20 km 이상</th><th>S, 지름 40 km 이상</th></tr><tr><td>0°–10°</td><td>0.51</td><td>0.57</td></tr><tr><td>10°–20°</td><td>0.81</td><td>0.77</td></tr><tr><td>20°–30°</td><td>0.92</td><td>0.88</td></tr><tr><td>30°–39.6°</td><td>0.91</td><td>0.88</td></tr><tr><td>39.6°~50°, 비교 고리</td><td>1.00</td><td>1.00</td></tr></table></div>
+<p>첫 분석의 중심 원에서 지름 20 km 이상 충돌구 29개가 세어졌다. 제외가 넓어지면서 중심은 땅 전체에서 0.59, 현무암 평원과 달의 바다를 뺀 뒤 0.56, 후광을 뺀 뒤 0.51을 준다. 이 분석 안에서 결손은 남으며 오히려 강해진다.</p>
+<p>측정 지역의 모양을 바꿔도 결손은 사라지지 않는다. 2,400 × 2,050 km 타원에 대한 측정에서, 바깥 절반의 <bdi dir="ltr">230~235</bdi>와 바로 바깥의 <bdi dir="ltr">231~248</bdi>에 비해 100만 km²당 122와 132의 중심부 밀도가 보고되었다.</p>
+<p>논문 7의 세기 기록도 작업 원에 걸쳐 100만 km²당 약 195개의 가중 평균을, 둘레에 대해 0.88의 비로 준다. 이 수는 213.9 대 230.2 비교와 다른 계산 틀에서 온다. 여기서 그 뜻은 평균의 효과를 보여 주는 것이다. 작은 중심부는 큰 지역의 평균에 적게 기여한다.</p>
+<p>둘째 측정: 다른 목록의 같은 일반 구조</p>
+<p>2010년 목록은 따로 지어졌으며 고도 측정에 근거한다. 확인에 쓰인 사본은 DeepMoon과 함께 배포되며 5,185개 기록을 담는다. SPA 자체의 기록은 세기에서 뺐다. 그 바닥의 충돌구는 남았다. 2026.12.7의 기록은 다음 결과를 준다:</p>
+<div class="tw"><table class="lab"><tr><th>A에서의 거리</th><th>밀도, 20 km 이상</th><th>S</th><th>밀도, 40 km 이상</th><th>S</th></tr><tr><td>0°–10°</td><td>111</td><td>0.65</td><td>38</td><td>0.52</td></tr><tr><td>10°–20°</td><td>148</td><td>0.87</td><td>65</td><td>0.89</td></tr><tr><td>20°–30°</td><td>152</td><td>0.89</td><td>64</td><td>0.86</td></tr><tr><td>30°–39.57°</td><td>144</td><td>0.84</td><td>65</td><td>0.88</td></tr><tr><td>39.57°–50°</td><td>171</td><td>1.00</td><td>74</td><td>1.00</td></tr><tr><td>50°–60°</td><td>157</td><td>0.92</td><td>65</td><td>0.88</td></tr></table></div>
+<p>중심부에서 지름 20 km 이상 충돌구 32개가 세어졌고, 그중 11개가 40 km 이상이다. 여기서도 안쪽 지역은 그 둘레 고리보다 성기다.</p>
+<p>두 세기의 값은 같지 않으며, 제외 조건도 같지 않다. 일치는 공간 구조에 있다. 성긴 중심부, 그리고 둘레 밀도에 더 가까운 바깥 고리. 두 식별 작업은 따로 이루어졌지만, LOLA를 포함한 입력 자료를 공유한다. 그래서 패턴의 되풀이는 목록 선택에 대한 그 견고함을 강화하지만, 두 세기를 모든 오차 근원이 독립인 것처럼 다뤄서는 안 된다. [R2, R4]</p>
+<p>A 둘레의 세기 고리. 그림의 수는 지름 20 km 이상 충돌구에 대한, 땅 전체에 걸친 둘째 세기의 S 값이다. 반지름은 각 거리를 나타낸다. 점선은 39.57°의 작업 원 경계를 표시한다. 그림은 측정 지역을 보여 준다. SPA의 지질 윤곽과 B의 위치는 따로 된 지도를 요구한다.</p>
+<p>최소점, 방향, 네 중심</p>
+<p>논문 8 기록의 충돌구 밀도 최소점은 남위 45.4°, 동경 197.9°, A의 북북동 약 270 km에 놓인다. 그것은 150, 200, 250 km의 세 측정 창 크기로 식별되었다. 거기 보고된 기록 세기는 0.45다.</p>
+<p>그 경도 동경 197.9°는 고요의 바다 맞은편 점의 경도 동경 198.8°에 가깝다. 최근 논의에서 두 점 사이 거리는 607 km로 주어졌고, 비의 바다 맞은편 점에서는 860 km의 거리가 주어졌다. 창어 6호 장소는 최소점에서 212 km에 놓인다. 이것은 장소의 겹침이 아니라 방향과 경도의 가까움이다.</p>
+<p>중심 둘레 여덟 부채꼴로 나누면, 다른 부채꼴의 <bdi dir="ltr">144~251</bdi>에 비해, 보고된 밀도는 북동 부채꼴에서 100만 km²당 충돌구 45개, 북쪽에서 112개다.</p>
+<p>땅 전체, 지름 20 km 이상 충돌구에 대한 2010년 목록의 중심 비교는 다음을 준다:</p>
+<div class="tw"><table class="lab"><tr><th>원 중심</th><th>10° 안의 충돌구 수</th><th>10° 안의 밀도</th><th>5° 안의 밀도</th></tr><tr><td>B — 충돌구 최소점</td><td>25</td><td>87</td><td>69</td></tr><tr><td>돔 중심, 남위 51.4°, 동경 196.8°</td><td>28</td><td>97</td><td>83</td></tr><tr><td>A — 기하학적 중심</td><td>32</td><td>111</td><td>97</td></tr><tr><td>G — 30 km보다 얇은 지역의 중심</td><td>42</td><td>146</td><td>125</td></tr></table></div>
+<p>5° 열의 값은 100만 km²당 밀도다. 네 중심은 다른 방식으로 정의되며, 그 둘레의 원은 일부 겹친다. 비교는 중심 위치가 세기에 미치는 효과를 보여 준다.</p>
+<p>충돌구 지름과 함께 무엇이 바뀌는가?</p>
+<p>논문 8 분석은 중심과 테두리 바깥 고리 사이에 다음 비를 준다:</p>
+<div class="tw"><table class="lab"><tr><th>충돌구 지름</th><th>중심의 기록 세기</th></tr><tr><td><bdi dir="ltr">10~20</bdi> km</td><td>0.91</td></tr><tr><td><bdi dir="ltr">20~40</bdi> km</td><td>0.47</td></tr><tr><td><bdi dir="ltr">40~60</bdi> km</td><td>0.72</td></tr><tr><td>60 km 이상</td><td>0.53</td></tr></table></div>
+<p>지름 <bdi dir="ltr">10~20</bdi> km 충돌구 수와 <bdi dir="ltr">20~80</bdi> km에서의 그 수 사이의 비는 중심에서 4.62, 범위 <bdi dir="ltr">3.18~7.20이다.</bdi> SPA 밖 같은 위도의 대조 넓이에서 그것은 2.13, 범위 <bdi dir="ltr">1.99~2.28이다.</bdi></p>
+<p>이것은 크기 분포의 측정이다. 충돌구 나이와 그 형성 순서는 따로 정해야 한다. 타원형 구조를 잴 때 "지름"이 긴 축인지, 짧은 축인지, 넓이 등가 지름인지 정의해야 한다. 정의를 바꾸면 구조가 한 크기 무리에서 다른 무리로 옮겨갈 수 있다.</p>
+<p>깊이와 테두리</p>
+<p>깊이 대 지름 비는 다음과 같이 바뀐다:</p>
+<div class="tw"><table class="lab"><tr><th>지름</th><th>중심에서</th><th>테두리 바깥</th></tr><tr><td><bdi dir="ltr">10~20</bdi> km</td><td>0.075</td><td>0.078</td></tr><tr><td><bdi dir="ltr">20~40</bdi> km</td><td>0.066</td><td>0.076</td></tr><tr><td><bdi dir="ltr">40~80</bdi> km</td><td>0.045</td><td>0.061</td></tr></table></div>
+<p>논문 8에 기록된 엄격한 시험에서, 중심 20° 안의 지름 <bdi dir="ltr">40~80</bdi> km 충돌구는 18% 얕다, 범위 4%~33%. LOLA 지도의 테두리 확인에서, 지름 <bdi dir="ltr">20~80</bdi> km 충돌구 1,058개 표본에서, 같은 위도와 지름의 대조 무리의 0.92에 비해 중심에서 1.35의 값이 보고되었다. 테두리 지수의 정의와 그 단위는 동반 기록에 나와야 한다. 주어지지 않은 단위를 값에 붙여서는 안 된다.</p>
+<p>2012년 연구 초록은 보이는 달의 바다가 식별된 표본 장소를 뺀 뒤에도 SPA 안 충돌구와 분지의 이상한 얕아짐을 보고했다. 확인은 60 km보다 큰 구조를 다뤘다. 그것은 지역적 얕아짐 현상의 존재를 지지한다. 그것은 여기 주어진 1,058개 충돌구 표본의 측정이 아니다. [R5]</p>
+<p>바닥, 테두리, 봉우리는 따로 된 측정이다</p>
+<p>얕음은 바닥의 솟음, 테두리의 낮아짐, 또는 둘의 결합에서 생길 수 있다. 중앙봉은 충돌구 안에 기복을 더한다. 바닥 측정에 그것을 넣으면 계산된 깊이가 바뀔 수 있다. 그래서 봉우리 없는 바닥 높이, 바깥 둘레에 대한 테두리 높이, 바닥에 대한 봉우리 높이를 재야 한다.</p>
+<p>같은 원리가 분지 고리에 적용된다. 고리와 분지 안 사이의 높이 차만으로는 고리가 솟았는지 안이 가라앉았는지 정해지지 않는다. 지역 기준면을 둔, 바깥, 고리, 안을 가로지르는 단면이 필요하다. 모델은 안의 가라앉음과 두꺼운 지역에서 고리 일부의 보존을 제안한다. 시험은 각 높이에서, 여덟 부채꼴 각각에서의 상대 변화다.</p>
+</section>
+<section><span class="lab">03 · 비유</span><h2>비유: 뜨거운 판 위의 밀랍</h2>
+<p>곳마다 두께가 다른 밀랍 판을 펴고 크고 작은 자국을 누른다. 정해진 넓이에서 아래로부터 데운다. 뜨거운 곳에서 물질은 물러지고, 자국은 서서히 모양을 잃는다. 얇은 지역과 두꺼운 지역은 다르게 응답한다. 하나에서는 변화가 넓은 넓이로 퍼질 수 있고, 다른 하나에서는 두꺼운 물질 위 기복의 일부가 남는다.</p>
+<p>가열이 약해진 뒤 새 자국이 더해진다. 최종 그림은 보존된 오래된 자국, 약해진 자국, 새 자국을 담는다. 열이 어디서 작용했는지 이해하려면 오래된 변화와 나중 더함을 모두 식별해야 한다.</p>
+<p>변화 얼룩의 중심은 가열이 가장 셌던 아래의 점과 다를 수 있다. 판의 두께가 얼룩의 모양에 영향을 준다. 이것이 모델이 제안된 가열 초점 B와, 모양 중심 A와 얇은 지역의 중심 G 사이에서 하려는 구별이다.</p>
+</section>
+<section><span class="lab">04 · 다른 설명들과 LEF</span><h2>다른 설명들과 LEF 설명</h2>
+<p>다른 설명들</p>
+<p>SPA 형성의 받아들여진 설명은 큰 충돌이다. 창어 6호가 가져온 시료의 해석에서 약 42억 5천만 년의 나이가 제안되었다. 연대 결정은 조사된 물질에 기록된 사건을 가리키며, 그것을 분지 형성으로 돌리는 것은 그 조성과 지질 맥락에도 기댄다. [R1]</p>
+<p>같은 연구는 충돌체에서 온 물질의 기여로 해석된, <bdi dir="ltr">8.5~22.9의</bdi> Ni/Co 비를 지닌 Fe–Ni 금속을 보고했다. 그래서 시료를 바깥 물질의 증거가 발견되지 않은 것으로 기술해서는 안 된다. [R1]</p>
+<p>바닥의 충돌구 기록은 분지가 생긴 뒤 바뀔 수 있다. 검토되는 과정에는 보이거나 묻힌 화산 메움, 나중 충돌에서 분출된 물질의 덮임, 뜨거운 내부 위 기복의 변화, 땅 단위 나이의 차이, 충돌구 집단의 포화가 포함된다. 포화에서 새 충돌구의 형성은 이전 것의 기록을 해치므로, 밀도는 나이와 함께 끝없이 늘지 않는다. 2차 충돌구도 크기 분포를 바꾼다. [R2, R6]</p>
+<p>SPA 안 충돌구 크기 분포의 차이는 고도 목록의 이전 분석에서도 기록되었다. 여기 주장되는 새로움은 공간 시험과 제안된 메커니즘의 결합이지, 분지가 일부 크기 무리에서 결손을 지닌다는 관찰 자체가 아니다. [R4]</p>
+<p>2012년 얕아짐 연구는 그것이 시험한 점성 흐름 모델로 그 크기 범위 전체에 걸친 비슷한 상대적 얕아짐을 설명하지 못했다. 그것은 묻힌 화산 메움의 가능성을 확인을 위해 열어 두었다. 그래서 얕음만으로는 모든 메커니즘 사이를 정하지 못한다. [R5]</p>
+<p>받아들여진 연구에서 현무암 달의 바다는 화산 단위다. 안에 현무암을 지닌 분지, 국지 현무암 조각, 현무암 표면 위의 충돌구는 지도화에서 다른 대상이다. 특히 아폴로 분지와 그 안의 현무암 단위를 구별해야 한다. [R9]</p>
+<p>복잡한 충돌구의 중앙봉은 연구에서 충돌 공동의 변형과 붕괴의 일부로, 중심에서 솟는 물질과 기반의 일시적 약화와 함께 연구된다. 그 모양은 크기, 속도, 물질 성질에도 달려 있다. "탄성 되튐"의 단순한 기술은 이 메커니즘을 대신하지 않으며, 지구에 주어진 지름 문턱은 달의 문턱이 아니다. [R10]</p>
+<p>LEF 설명</p>
+<p>LEF 모델에서 열은 자라는 달 천체와 지구 사이의 부착 안에서 아래로부터 SPA에 이르렀다. 분출구와 접촉점은 열을 공급하는 계의 일부다. 활동은 천체를 짓는 동안 일찍 시작하며, 최종 자국은 그 모양이 바뀌고, 물질의 성질이 바뀌고, 물질이 계속 그 표면에 이르면서 발달한다.</p>
+<p>모델은 B의 약한 기록을 가장 센 가열로 돌린다. 그것은 다른 방향으로의 얇은 지역의 퍼짐을 두꺼운 물질과 얇은 물질의 다른 응답으로 설명한다. 나중 충돌구 집단은 이미 열로 바뀐 기록 위에 더해졌다.</p>
+<p>연구에서 무엇을 가져오고 여기서 무엇을 제안하는가?</p>
+<p>목록, 고도 지도, 현무암 지도, 중력 자료는 공개 과학 근원이다. 지각 두께와 공극률은 자료에 맞춘 내부 구조 모델에서 도출된다. 중력 자료는 깊이의 빈틈의 직접 영상이 아니다. [R7]</p>
+<p>이 항목에서 LEF 분석의 기여는 시험의 결합이다. 정의된 제외 조건 아래의 세기, 거리와 방향에 따른 나눔, 목록의 비교, 중심의 분리, 지름에 따른 나눔, 깊이와 테두리의 비교. B를 버너의 초점으로 식별하고 그것과 G 사이의 차이를 설명하는 것은 결과에 대한 모델의 해석이다.</p>
+</section>
+<section><span class="lab">05 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 천체를 짓는 동안 작용한 가열</h3>
+<p>모델에 따르면, 지구에서 온 열은 부착 지대와 분출구를 지나 달 천체의 내부로, SPA 아래까지 이어졌다. 방향은 아래에서 위로다. 물리적 질문은 열이 얼마나 높이, 얼마나 오래, 어떤 넓이에 걸쳐 이르렀는가다.</p>
+<p>SPA는 천체를 짓는 일에 동반하는 과정이라는 뜻에서 처음부터 활동한다. 가열이 작용하는 동안 표면과 그 위의 기록이 바뀐다. 충돌구 일부는 이미 물질 위에 있고, 일부는 짓는 동안 생긴다. 물질이 충분히 데워지는 곳에서 기복은 약해지고, 물질은 변형되며, 충돌구 일부는 알아볼 수 있는 구조로 보존되기를 멈춘다.</p>
+<p>모델은 오랜 가열에 지역에 걸쳐 다양한 정도의 녹음과 물러짐을 돌린다. 각 장소의 변화 정도는, 설명에서, 가열의 세기와 물질의 두께로 정해진다.</p>
+<p>열은 물러진 지역 안의 높이 차도 평평하게 한다. 그래서 약한 기록은 여러 방식으로 드러날 수 있다. 더 적은 알아볼 수 있는 충돌구, 바뀐 바닥, 모양의 일부를 잃은 테두리. 나중 충돌구의 출현은 같은 지역 위에 새 기록을 더한다.</p>
+<p>모델의 기술에서, 녹아 합쳐져 사라진 충돌구와 열로 바뀐 고리로 남은 충돌구를 구별해야 한다. 첫째는 달의 바다 물질이 활동하는 동안 정체성을 잃었다. 표면 아래에 온전한 구조가 남을 필요는 없지만, 잔재는 남을 수 있다. 둘째는 알아볼 수 있게 남았지만, 그 테두리가 높이나 날카로움을 잃었다. 접촉 평원에서는 천체 아래의 지구에서 비롯된 가열이 제안되었다. 비의 바다 같은 활동 단위 위의 충돌구에 대해서는 바닥 아래 달 물질로부터의 가열도 제안되었다. 이것들은 모델의 연대기에 놓여야 하는 다른 근원 틀이다.</p>
+<p>SPA로 옮겨지는 것은 기록 종류 사이의 구별이다. 달의 바다 연구의 세기를 그것으로 자동으로 옮겨서는 안 된다. 34개 작업 장소, 늦은 것으로 기술된 날카로운 충돌구 3개, 접촉 평원의 열로 바뀐 구조 33개는 중심부 충돌구 29개의 세기와 다른 틀에 속한다. 모델에서 큰 것은 더 이르고 더 긴 활동에 드러났고, 작은 것 일부는 많은 단위가 이미 언 뒤 마그마 폭풍의 끝에 생겼다. 개별 사례를 이 무리에 배정하는 것은 후속 연구의 요구 조건이다.</p>
+<h3>2. B는 버너 위의 중심부다</h3>
+<p>작업 지도는 일곱 점을 구별한다:</p>
+<div class="tw"><table class="lab"><tr><th>표지</th><th>그것이 가리키는 것</th><th>위치</th></tr><tr><td>A</td><td>작업 원의 기하학적 중심</td><td>남위 53°, 동경 191°</td></tr><tr><td>B</td><td>충돌구 밀도 최소점</td><td>남위 45.4°, 동경 197.9°</td></tr><tr><td>C</td><td>고요의 바다 맞은편 점</td><td>남위 25.4°, 동경 198.8°</td></tr><tr><td>D</td><td>비의 바다 맞은편 점</td><td>남위 37°, 동경 161.5°</td></tr><tr><td>E</td><td>창어 6호 장소</td><td>남위 41.625°, 동경 206.022°</td></tr><tr><td>F</td><td>아폴로 분지의 중심</td><td>남위 36.1°, 동경 208.3°</td></tr><tr><td>G</td><td>GRAIL 모델 1에서 계산된 지각 두께가 30 km 미만인 지역의 중심</td><td>A의 남남서 약 105 km</td></tr></table></div>
+<p>모델은 B를 가열의 참된 중심부로 식별한다. 거기서 기록이 가장 약하고, 재구성에서 버너가 거기 놓인다. A는 현재 모양을 기술하고 재는 데 쓸모 있는 중심이다. 열적 뜻은 그것이 기하학적 중심이라는 것에서 따라 나오지 않는다.</p>
+<p>중심 지도는 돔 중심과, 지구 중심에서 부착된 천체로 가는 재구성된 축도 보여야 한다. 질량 중심, 자전축, 화학과 자기 이상의 중심, 깊은 질량의 중심은 그 나름의 정의를 요구한다. 그것들은 여기서 확인된 좌표가 없으며, 비슷한 이름을 근거로 그 어느 것도 B나 G와 같다고 해서는 안 된다.</p>
+<p>B와 C의 경도의 가까움은 모델이 검토하는 기하의 일부다. 그 사이 607 km의 거리는 "공급 지대 맞은편"과 점 대 점 겹침의 구별을 요구한다. 활동 시기의 부착 위치, 천체의 모양과 축을 재구성하는 것은 항목 C-1.4.02와 C-1.4.15의 대척성 시험에 속한다.</p>
+<h3>3. 두꺼운 지각과 얇은 지각은 다르게 응답했다</h3>
+<p>모델에서 두께 차이는 지역적이다. 두꺼운 쪽은 분지 밖의 두꺼운 고지로 이어지고, 얇은 쪽은 그 둘레로 이어진다. 세기 고리의 경계가 이 차이를 만드는 것이 아니다.</p>
+<p>북동 방향, E–F 지역과 그 너머 쪽으로 설명은 뒷면의 두꺼운 배경에 기댄다. 열은 이 방향으로도 이르러 길을 따라 기록을 바꾼다. 두꺼운 물질은 열을 흡수하고 그 바깥 부분의 변화를 늦추므로, 기록 일부가 더 잘 보존된다. 이 기술은 모델이 재구성하는 지역 구조를 가리킨다. 아폴로 안과 착륙 장소의 오늘 국지 지각 두께는 따로 보여야 한다.</p>
+<p>이 틀에서 더 두꺼운 물질이 보존된 곳에 고리 모양의 솟음이 남을 수 있다. 모델은 고리가 낮거나 없는 조각도 설명해야 한다. 여덟 방향 단면 사이의 비교는 고리의 보존이 두께와 관련되는지, 그리고 변화가 고리 자체에 있는지, 분지 안에 있는지, 둘 모두에 있는지 확인해야 한다.</p>
+<p>남남서 쪽으로 얇은 물질은 더 넓은 넓이에 걸쳐 응답한다. 이것은 열의 효과가 B 둘레로 대칭이 아닌 모양을 준다. 모양의 중심은 변화가 더 퍼진 쪽으로 기운다.</p>
+<p>논문 8 §B3은 얇은 지역이 북동 쪽으로 24°, 남쪽으로 37°에 이르며, 그 중심이 A의 남남서 약 105 km에 놓인다고 밝힌다. 이것은 그 특정 지각 두께 모델에서 정의된 지역의 크기다. GRAIL 모델들 사이에서 그것을 비교하는 것은 설명의 견고함을 확인하는 일의 일부다.</p>
+<h3>4. B 대 G: 가열 초점 대 지각 응답의 중심</h3>
+<p>충돌구의 드묾과 지각 두께는 두 성질을 기술한다. 충돌구 밀도는 형성, 보존, 나중 더함에 달려 있다. 지각 두께는 층의 구조와 그것을 계산하는 데 쓰인 가정을 기술한다.</p>
+<p>모델에서 B는 가열이 표면 기록을 가장 많이 바꾼 자리를 표시한다. G는 얇은 지각이 남은 지역의 중심을 표시한다. 지각의 상대적 얇음과 열에 대한 계속된 응답이 얇은 지역이 가열 초점에서 멀리 발달하게 한다.</p>
+<p>10° 원에서 B와 G 둘레로 각각 87과 146의 밀도를 얻는다. 5° 원에서 — 69와 125. 차이가 질문의 바탕이다. 설명은 같은 틀 안에서 가열 지도, 두께 지도, 그 뒤 기록에 더해진 것을 재현해야 한다.</p>
+<p>그래서 모든 계산에서 B를 G로 바꾸어서는 안 된다. 버너를 확인하려면 B 둘레의 단면이 필요하다. 얇은 지역의 중심을 확인하려면 G의 정의가 필요하다. 돔 중심, 남위 51.4°, 동경 196.8°는 넷째 기준점으로 지킨다.</p>
+<h3>5. 중심부에서 바깥으로의 전이는 경사로다</h3>
+<p>모델은 너비를 지닌 전이를 기술한다. 중심부 안에서 기록은 약하고, 그것을 떠나면 기록이 강해진다. 강해짐의 비율은 전이를 따라 달라질 수 있다. 넓은 고리는 평균을 보이므로 그 자세한 모양을 가린다.</p>
+<p>구조를 더 보려고, 2010년 목록에서 넓은 범위와 함께 2.5° 고리를 포함한 더 고운 나눔의 단면을 확인했다:</p>
+<div class="tw"><table class="lab"><tr><th>A에서의 거리</th><th>100만 km²당 충돌구</th></tr><tr><td>0°–5°</td><td>97</td></tr><tr><td>5°–7.5°</td><td>100</td></tr><tr><td>7.5°–10°</td><td>127</td></tr><tr><td>10°–12.5°</td><td>192</td></tr><tr><td>12.5°–15°</td><td>132</td></tr><tr><td>15°–17.5°</td><td>121</td></tr><tr><td>17.5°–20°</td><td>158</td></tr><tr><td>20°–25°</td><td>178</td></tr><tr><td>25°–30°</td><td>130</td></tr><tr><td>30°–35°</td><td>139</td></tr><tr><td>35°–39.57°</td><td>148</td></tr><tr><td>39.57°–45°</td><td>161</td></tr><tr><td>45°–50°</td><td>180</td></tr></table></div>
+<p>기록은 좁은 고리가 <bdi dir="ltr">7~40</bdi>개 충돌구를 담는다고 밝힌다. 수는 성긴 안쪽 지역과 그 밖의 흔들림을 보인다. 그것은 고리에서 고리로 이어서 오르지 않는다. 경사로의 너비와 기울기를 재려면 세기 불확실성을 지닌 단면 맞춤이 필요하다.</p>
+<p>모델은 전이가 중심부와 첫 고리 사이 지역, 10°~20°에서 표면 아래로도 이어지기를 요구한다. 논문 8 §B2에서 지형 잔차 — 지각 두께에 근거한 계산이 설명하지 못하는 깊이의 부분 — 는 서서히 줄어든다:</p>
+<div class="tw"><table class="lab"><tr><th>범위</th><th>보고된 잔차</th></tr><tr><td>0°–5°</td><td><bdi dir="ltr">1.1~1.8</bdi> km</td></tr><tr><td>5°–10°</td><td><bdi dir="ltr">1.0~1.6</bdi> km</td></tr><tr><td>10°–15°</td><td><bdi dir="ltr">0.6~1.2</bdi> km</td></tr></table></div>
+<p>이것은 제안된 경사로와 비교할 단면이다. 위치의 겹침을 확인하려면 두 단면을 같은 중심 B 둘레로 계산하고, 지각 두께와 공극률을 더해야 한다. A나 돔 중심 둘레의 결과는 이 확인을 대신하지 못한다.</p>
+<h3>6. 왜 결손은 중간 크기 충돌구에서 특히 센가?</h3>
+<p>모델에서 가열의 영향을 받은 충돌구 집단에는 활동 당시 있던 기록이 포함된다. 달 천체로 되돌아온 지구 물질은 그것을 짓는 동안 충돌구를 만들었다. 나중에 지구가 계속 분출한 물질 — 작고 중간 크기의 조각을 포함 — 에서 충돌구가 더해졌다.</p>
+<p>모델의 기술에 따르면, 지구로부터의 물질 분출은 분리 뒤에도 이어졌다. 나중 더함은 달 표면 위의 고른 흩뿌림으로 기술되므로, 가열이 이미 오래된 기록을 약하게 한 지역에도 충돌구를 더한다. 이 흩뿌림의 역학적 근거는 항목 C-1.3.18에 속한다.</p>
+<p>큰 이른 천체와 작은 늦은 물질 사이의 제안된 구별은 분포에 대한 가능한 설명을 준다. 중간 크기 기록의 큰 부분은 이미 변화에 드러났고, 나중 더함은 특히 작은 충돌구 집단을 새롭게 했다. 이렇게 모델은 <bdi dir="ltr">20~40</bdi> km 무리의 0.47과 <bdi dir="ltr">10~20</bdi> km 무리의 0.91의 비를 읽는다.</p>
+<p>그러나 모델 자신의 기술에 따르면, 작은 충돌구는 섞인 집단이다. 그것은 이른 작은 충돌구, 늦은 단계에 더해진 충돌구, 튀김의 기록을 포함한다. 큰 충돌구도 여러 건설 단계 동안 더해졌다. 그래서 설명은 지름에 근거해 각 충돌구에 나이를 붙이는 것이 아니라, 형성 순서로 시험된다.</p>
+<p>결정적 시험은 충돌구 사이의 관계다. 무엇이 무엇을 자르며, 나중 더함 아래 어떤 기복이 보존되는가. 테두리 날카로움은 보존 상태를 기술한다. 상대 나이는 자름과 덮임 관계로 확인해야 한다. 확장은 항목 C-1.4.12에 있다.</p>
+<p class="chk">모델의 역사는 늦은 국지 근원의 제안도 지킨다. 편평화와 압력이 줄면서 활동은 약해졌지만, 남은 달의 압력이 기존 또는 새 분출구를 통해 작은 물질을 계속 분출할 수 있었다. 기록 보관소의 설명은 봉해진 가까운 달의 바다와 활동이 서서히 바랜 옆이나 먼 달의 바다를 구별한다. 몇 분출구의 튀김 흩뿌림이 작은 충돌구의 분포를 넓힐 수 있었다. 이 제안의 늦은 집단에서의 몫은 지구로부터의 계속된 분출이라는 현재 설명에 맞대어 아직 정해야 한다. 그것은 B–G 차이에 대해 배제된 국지 설명으로 달의 바다를 되돌리지 않는다.</p>
+<h3>7. 새 충돌구가 오래된 기록을 흐린다</h3>
+<p>오늘의 지도는 여러 단계의 결과다. 이전 기록이 열로 바뀌었다. 천체 표면이 모양을 바꿨다. 더 많은 충돌구가 생겼다. 모델에서 기하학적 변화를 겪은 표면 위에 있던 충돌구는 표면과 함께 바뀔 수 있는 반면, 늦은 충돌구는 다른 단계를 보존한다.</p>
+<p>가열 위치를 시험하려면 상대 나이 순서를 지닌 집단 지도가 필요하다. 세기에 쓰인 목록에는 각 충돌구의 독립된 나이가 없다. 논문 7 §D.3의 젊은 충돌구 무리는 기준을 SPA에 맞추는 조건으로 확인의 출발점이다.</p>
+<p>큰 충돌구의 넓이 안에 놓인 작은 충돌구의 중심만으로는 덮임 관계가 증명되지 않는다. 바닥, 벽, 테두리, 그리고 그 사이 관계를 영상과 고도 지도에서 식별해야 한다. 기록 보관소에서 이 확인은 열린 요구 조건으로 남았다.</p>
+<p>모델은 앞선 반구와 뒤따르는 반구 사이 드러남의 차이가 시간에 걸쳐 테두리를 바꿨을 가능성도 검토했다. 그래서 보존된 테두리가 미리 더 젊다고 정해지지 않는다. 나이, 열 변화, 열화, 방향을 갈라야 하며, 기반의 조건과 물질 도착의 조건을 확인해야 한다.</p>
+<h3>8. 깊이의 빈틈, 얕음, 높은 테두리</h3>
+<p>모델은 뒷면 일부를 지었고 빈틈을 지녔던 되돌아온 물질을 기술한다. 가열은 깊이의 물질을 바꾸고 그 빈틈 일부를 닫았다. 표면 가까이에서는 휘발성 물질의 빠져나감과 물질의 움직임이 다른 빈틈을 남길 수 있었다. 그래서 표면 공극률을 깊이의 공극률과 갈라야 한다.</p>
+<p>최근 논의에서 공극률 모델로부터 표면 가까이 약 <bdi dir="ltr">19~20</bdi>%가 주어졌다. 깊이 10 km에서 선형 모델은 다음을 주었다. 중심 4.4%, 10°~20° 고리 3.2%, 20°~30°에서 5.1%, 30°~40°에서 6.2%, 테두리 바깥 8.8%, 뒷면 고지 7.9%. 중심에서 테두리 바깥까지의 다섯 지역에 대해 지수 모델은 2.9% / 3.1% / 3.6% / 4.2% / 7.1%를 주었다.</p>
+<p>이 수는 공극률이 추론되는 모델에 달려 있다. 중심과 이웃 고리의 순서도 두 기술에서 같지 않다.</p>
+<p>현재 LEF 설명은 가열 세기와 물질 조성의 결합이다. 맨틀이 솟았고, 열에 민감한 지각은 옆으로 미끄러졌으며, 중심과 고리에는 다른 조성의 물질이 남았다. 가열이 바랜 뒤 지역은 수축했고, 모델의 기술에서 수축은 열 초점 가까이에서 가장 셌다.</p>
+<p>현재 LEF 해석에서 중심의 물질은 맨틀 물질이며, 이웃 고리의 지각과 섞인 물질보다 빈틈을 더 지킨다. 모델은 이 구별을 써서 선형 공극률 모델의 값을 설명한다. 조성 자체의 확인은 따로 된 요구 조건이다. 빈틈의 닫힘과 조성의 변화는 함께 검토되는데, 그것들이 모든 모델에서 같은 고리에 공극률 최소를 요구하지 않기 때문이다. 구조와 확인의 세부는 항목 C-1.4.10과 C-1.4.16에 있다.</p>
+<p>데워진 집단의 낮고 둥근 테두리와, 이미 바뀐 기반 위에 생긴 집단의 높은 테두리는 모델에서 두 단계에 속한다. 단계를 구별하지 않고 그것들을 같은 평균에 합치면 찾는 메커니즘을 가릴 수 있다.</p>
+<p>높은 테두리에 대한 제안된 설명은 빈틈이 이미 닫힌 물질이 더 많은 물질의 도착에 다르게 응답한다는 것이다. 에너지의 더 적은 부분이 빈틈을 닫는 데 가고, 더 큰 몫이 물질을 파내고 테두리를 올리는 데 참여할 수 있다. 모델은 이렇게 깊이의 변화와 나중 충돌구의 모양 사이의 연결을 제안한다.</p>
+<p>데워진 지역 밖에서 모델은 빈틈을 더 지킨 되돌아온 물질을 기술한다. 거기 더 큰 깊이에 대해 제안된 설명은 덜 다져진 기반이 다른 파냄과 깊어짐을 허용했다는 것이다. 이 연결도 물질 도착의 조건과 충돌구 형성 동안의 다짐에 맞대어 확인해야 한다.</p>
+<p>얕음에는 형성 뒤 변화의 가능한 역사도 있다. 또한 모델의 기술에서, 다른 거리와 다른 착지 조건에서 도착하는 되돌아온 물질은 다른 깊이를 만들 수 있다. 그래서 충돌구가 생길 때 땅의 상태, 그 도착 조건, 그리고 그 뒤 겪은 변화를 가르는 재구성이 필요하다. 다공성 물질로의 충돌 연구는 다짐을 검토하는 바탕을 주지만, 그것만으로 여기 보고된 테두리 값을 정하지는 않는다. [R8]</p>
+<p>모델의 추가 제안에서, 뒷면의 층진 기반에 도착하는 뜨거운 물질은 그 일부를 다지고 녹이며, 바닥이 가라앉을 수 있다. 앞면에서는 도착이 같은 층진 기반을 다지지 않으며, 바닥에 물질이 더해지면 둘레에 대해 그것을 올릴 수 있다고 제안되었다. 중앙봉과 테두리는 바닥과 따로 검토된다. 모델은 그것들을 도착 에너지와 자전의 효과에도 잇고, 기록 보관소의 기술은 천체의 양쪽에서 자전으로 인한 그것들의 다짐을 제안했다. 이 나눔은 어떤 조건이 높은 테두리와 함께 얕은 바닥을 주는지 확인하려면 기반, 하중, 물질 움직임의 결합 계산을 요구한다.</p>
+<p>열 변화와 메움 사이의 확인은 기복 전체의 모양을 요구한다. 모델의 제안에서 가열은 테두리와 봉우리의 날카로운 부분도 약하게 한다. 메움은 바닥을 올리고, 그 끝을 같은 정도로 낮추지 않고 그 드러난 높이를 줄일 수 있다. 날카로움만으로 정해서는 안 된다. 덮임과 나중 변화를 고려하며, 끝과 바닥을 같은 둘레에 대해 재야 한다.</p>
+<p>충돌구 1,457개의 따로 된 기록 보관소 보고에서 동경 270°와 90°의 지역이 비교되었다. 중앙 기복을 빼자 깊이 비가 바뀌었고, 보정 뒤 보고된 모든 신뢰 구간이 1을 포함했다. 이것은 바닥과 봉우리를 따로 된 측정으로 지키는 방법론적 교훈이다. 그 보고는 SPA 표본이 아니며, 그 수치 세부는 편집자를 위한 질문에 남겨져 있다. 2012년 연구 확인도 메움을 시험하려고 바닥 위 봉우리 높이와 봉우리와 테두리 사이 높이 차의 비교를 제안했다. [R5]</p>
+<h3>9. 젊은 표면을 뺀 뒤 남는 결손</h3>
+<p>첫 분석에서 현무암 평원, 달의 바다, 후광을 빼도 결손은 사라지지 않는다. 0.59, 그다음 0.56, 그다음 0.51. 그래서 이 분석의 조건 아래 결손은 뺀 단위 밖의 땅에서도 보존된다.</p>
+<p>모델은 이 결과를 써서 설명을 물질의 지역 변화와 아래로부터의 가열에 모은다. 묻힌 메움과 땅 단위의 다른 변화의 확인은 따로 된 시험이다. B와 G 둘레의 두 달의 바다의 확인도 다른 넓이를 지닌 다른 실험이며, 그 결과는 아래에 온전히 주어진다.</p>
+<h3>10. 충돌구의 변화 너머 중심에서 무슨 일이 일어났는가?</h3>
+<p>모델의 현재 기술에서 중심의 가열은 국지적 터져 나옴과 깊은 물질의 바깥으로의 움직임에 이를 수 있었다. 나온 물질은 서쪽과 서북서쪽으로 흐를 수 있었다. 물질의 빠져나감과 그것의 제자리 머묾은 두 다른 질문이다. 중심에서의 바깥 흐름은 모델이 SPA 전체를 메운 거대한 달의 바다를 상정하지 않고 국지 활동을 기술하게 한다.</p>
+<p>기록 보관소에는 0°와 15° 사이 돔 지역의 오래된 달의 바다의 제안도 있으며, 그 경계는 지역 가열이 이어지는 동안 약해졌다. 최종 기술에서 오래된 달의 바다의 지위는 따로 된 결정을 요구한다. 그 묻힌 잔재를 찾는 것은 항목 C-1.4.17의 시험이다.</p>
+<p>부착 동안 북서쪽으로의 물질 움직임은 화학 집중과 자기 그림의 일부에 대해 제안된 설명이다. 편평화에서 풀려날 때 SPA의 위치와 모양의 변화는 더 넓은 기하학적 과정이다. 구별은 지켜진다. B의 위치, 위 물질의 움직임, 분지 모양의 변화는 하나로 다른 것을 대신하지 않고 계산에서 이어야 하는 세 주제다.</p>
+<h3>11. 충돌구 근원의 시험으로서의 물질 조성</h3>
+<p>모델은 분출구와 그 둘레에 내려앉은 물질 사이의 연결을 조성으로 시험하자고 제안한다. 초승달의 토륨 초점에 있는 두 충돌구가 중심 달의 바다의 물질이 이른 장소로 제안되었다. 시험은 그 서명이 국지 근원의 것에 가까운지, 그리고 다른 충돌구가 먼 근원을 요구하는지다. 조성의 비슷함은 가능한 귀속을 강화한다. 토륨의 부족만으로는 근원이 정해지지 않는다.</p>
+<p>모델의 입장에 따르면, 달의 바다 가까운 물질은 달의 바다 자체에서 비롯된다. 여기서 예측이 따라 나온다. 그 둘레 고리에서 거리가 커질수록 달의 바다 물질의 몫이 줄 것이다. 철과 티타늄은 토륨과 따로 검토된다. 풍부도가 다른 원소의 날 농도가 아니라, 배경과 적절한 근원에 대한 각 원소의 풍부화나 고갈을 비교해야 한다.</p>
+<p>모델은 충돌구가 풍부한 국지 층을 걷어 내어 그 테두리 밖으로 흩뿌리고, 바닥에 그 아래 더 가난한 물질을 드러낼 수 있다고도 제안한다. 그래서 철이나 티타늄이 가난한 바닥이 풍부한 둘레 안에 놓일 수 있다. 측정된 조성은 이렇게 근원, 기반, 드러남, 분출을 결합한다. 설명을 시험하려면 덮임 순서와 함께 바닥, 테두리, 그 바깥 물질, 달의 바다의 지도가 필요하다.</p>
+<p>동반하는 화학 제안에서 더 풍부하고 더 오래 액체로 남은 것으로 기술된 접촉 지대는 일찍 언 먼 지역과 구별된다. 공급계를 따라 더 멀리 간 물질은 지구의 물질 분화를 배경으로 더 가난하다고 제안되었다. 여기에 토륨이 티타늄보다 더 많이 안쪽으로 움직이는, 토륨과 티타늄의 안쪽 분리의 제안이 더해졌다. 모델은 여기서 각 성분의 조성 수지와 이동 경로를 요구한다. "무거운 물질"이라는 표지만으로는 원소가 녹은 물질 안에서 어떻게 움직이는지 정해지지 않는다. 평원에 대한 바닥의 과잉은 가난한 평원을 반영할 수 있다. 티타늄이 풍부한 평원은 그것과 바닥 사이의 대비를 줄일 수 있다. 그래서 비의 양쪽을 확인해야 한다.</p>
+<p>분출구와 충돌구 사이의 지질적 구별은 그것들을 세기 설명에 쓰기 전에 한다. 모델의 제안에서 아폴로와 오펜하이머에 대해 의심이 제기되었고, 다른 경우에서는 코페르니쿠스 H라 불리는 장소가 그 가장자리의 충돌구와 구별되었다. 얕은 바닥만으로는 분류가 풀리지 않는다. 분출구 가까이 돌아와 내려앉은 물질도 얕은 장소를 만들 수 있다. 이름, 경계, 조성, 구조를 정의에 넣어야 한다. 화학 확장은 항목 C-<bdi dir="ltr">1.4.17~18에</bdi> 속한다.</p>
+</section>
+<section><span class="lab">06 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>100만 km²당 충돌구 밀도 — 세기에 실제로 포함된 넓이로:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><msup><mn>10</mn><mn>6</mn></msup><mtext> </mtext><mfrac><mi>N</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\rho=10^{6}\,\frac{N}{A_{\mathrm{eff}}}</annotation></semantics></math></span></div></div>
+<p>기록 세기 — 지역의 밀도 나누기 테두리 바로 바깥 고리의 밀도:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>S</mi><mo>=</mo><mfrac><mrow><mi>N</mi><mi mathvariant="normal">/</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow><mrow><msub><mi>N</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>A</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mo separator="true">,</mo><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{S=\frac{N/A_{\mathrm{eff}}}{N_{\mathrm{ref}}/A_{\mathrm{ref,eff}}}}</annotation></semantics></math></span></div></div>
+<p>각 거리 θ1과 θ2 사이 구 위 고리의 넓이(제외 뒤 — 남은 넓이만):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup><mrow><mo fence="true">(</mo><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>1</mn></msub><mo>−</mo><mi>cos</mi><mo>⁡</mo><msub><mi>θ</mi><mn>2</mn></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">A=2\pi R^{2}\left(\cos\theta_1-\cos\theta_2\right)</annotation></semantics></math></span></div></div>
+<p>작은 것 대 큰 것의 비 — 두 무리 모두 같은 넓이에 걸쳐, 같은 선택 규칙으로:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><mi>N</mi><mo stretchy="false">(</mo><mn>10</mn><mtext>–</mtext><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">)</mo></mrow><mrow><mi>N</mi><mo stretchy="false">(</mo><mn>20</mn><mtext>–</mtext><mn>80</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">Q=\frac{N(10\text{–}20\ \mathrm{km})}{N(20\text{–}80\ \mathrm{km})}</annotation></semantics></math></span></div></div>
+<p>높이의 분리: 둘레 위의 테두리, 둘레 아래의 바닥, 바닥 위의 봉우리:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>r</mi></msub><mo>=</mo><msub><mi>z</mi><mi>r</mi></msub><mo>−</mo><msub><mi>z</mi><mn>0</mn></msub><mo separator="true">,</mo><mspace width="2em"></mspace><mi>F</mi><mo>=</mo><msub><mi>z</mi><mn>0</mn></msub><mo>−</mo><msub><mi>z</mi><mi>f</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>H</mi><mi>p</mi></msub><mo>=</mo><msub><mi>z</mi><mi>p</mi></msub><mo>−</mo><msub><mi>z</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">H_r=z_r-z_0,\qquad F=z_0-z_f,\qquad H_p=z_p-z_f</annotation></semantics></math></span></div></div>
+<p>테두리에서 바닥까지의 깊이 — 같은 깊이가 테두리와 바닥의 다른 조합에서 나온다:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><msub><mi>z</mi><mi>r</mi></msub><mo>−</mo><msub><mi>z</mi><mi>f</mi></msub><mo>=</mo><msub><mi>H</mi><mi>r</mi></msub><mo>+</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">d=z_r-z_f=H_r+F</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<p>설명이 재현해야 하는 기록된 결과는:</p>
+<p>첫 분석의 제외 뒤에도, 분지 둘레에 비해 중심의 성긴 기록.</p>
+<p>둘째 목록에서 성긴 중심부와 더 찬 고리의 일반 구조의 되풀이.</p>
+<p>A의 북북동, B의 충돌구 최소점.</p>
+<p>국지 제외 조건에 민감한, B와 얇은 지역 중심 G 사이의 분리.</p>
+<p>크기 무리 사이의 차이: <bdi dir="ltr">20~40</bdi> km 무리의 특히 센 결손.</p>
+<p>중심 충돌구 표본의 상대적 얕음, 그리고 대조에 대한 높은 테두리 값.</p>
+<p>모델이 시험에 부치기를 요구하는 서명은 중심부에서 바깥으로의 너비를 지닌 전이, 내부 구조의 전이와의 그 공간적 일치, 그리고 늦은 충돌구를 떼어 낸 뒤 오래된 집단의 더 뚜렷한 변화다. 여기에 열로 바뀐 고리, 테두리 끝과 봉우리, 분출구 둘레 물질의 근원 서명, 비탈 방향의 확인이 더해진다. 이것들은 이미 보고된 결과와 따로 된 예측과 요구 조건이다.</p>
+</section>
+<section><span class="lab">08 · 확인하고 배제한 것</span><h2>무엇을 확인하고 배제했는가</h2>
+<p>B와 G의 차이에 대한 설명으로서의 달의 바다</p>
+<p>논의 동안 G 가까운 달의 바다가 B와의 비교에 영향을 준다는 제안이 있었다. 논문 5의 달의 바다 34개 목록을 확인했다:</p>
+<div class="tw"><table class="lab"><tr><th>장소</th><th>확인에 쓰인 위치</th><th>G에서의 거리</th><th>B에서의 거리</th><th>쓰인 대략의 분지 반지름</th></tr><tr><td>푸앵카레</td><td>남위 58°, 동경 163°</td><td>423 km</td><td>747 km</td><td>약 160 km</td></tr><tr><td>아폴로</td><td>남위 37°, 동경 209°</td><td>715 km</td><td>359 km</td><td>약 262 km</td></tr></table></div>
+<p>푸앵카레는 실제로 G에 더 가깝다. 반면 아폴로는 B에 더 가깝다. 두 넓이를 각각 둘레 200 km 후광과 함께 뺐다.</p>
+<div class="tw"><table class="lab"><tr><th>10° 원의 중심</th><th>제외 전 밀도</th><th>제외 뒤 밀도</th><th>남은 원의 넓이</th></tr><tr><td>B</td><td>87</td><td>108</td><td>35%</td></tr><tr><td>A</td><td>111</td><td>113</td><td>68%</td></tr><tr><td>G</td><td>146</td><td>119</td><td>67%</td></tr></table></div>
+<p>제외 뒤 세 밀도는 서로 더 가깝다. <bdi dir="ltr">108~119.</bdi> B 둘레에는 충돌구 11개만 남았다.</p>
+<p>모델의 결정: 달의 바다에 근거한 국지 설명은 B–G 차이의 선호 설명에서 빠진다. 모델은 가열 초점으로서의 B와 두꺼운 지각과 얇은 지각의 다른 응답에 기댄다. 그것은 달의 바다 표면 위의 충돌구를, 아래로부터의 가열이 아직 효과를 내는 동안 그 국지 활동이 멈춘 뒤 더해진 기록으로 해석한다.</p>
+<p>확인의 결과: 수가 바뀌었고 그 사이 차이가 좁아졌다. B 둘레에서는 넓이의 특히 큰 부분이 빠졌다. 그래서 확인은 달의 바다가 전혀 효과가 없었다는 통계적 증명이 아니라, 민감도 확인으로 기록된다. 원래 수 87 / 111 / 146은 땅 전체에 걸친 세기의 기술로, 수 108 / 113 / 119는 제외 뒤 세기의 기술로 지킨다.</p>
+<p>표면 위 충돌구의 존재만으로는 표면과 그 충돌구 사이의 상대 순서가 정해진다. 그 아래 가열의 지속은 추가 증거를 요구한다.</p>
+<p>표현에서 배제된 기술</p>
+<p>빈 중심부. 세기는 중심 충돌구 집단을 담는다. 적절한 용어는 약한 기록이나 낮은 밀도다.</p>
+<p>넓은 고리로 정해진 계단. 넓은 고리만으로는 전이의 너비가 드러나지 않는다. 모델의 현재 표현은 경사로이며, 그 모양을 재야 한다.</p>
+<p>기하학적 중심만으로 정해진 열원. A는 작업 중심으로 남는다. B는 모델의 해석에서 선택된 초점이다.</p>
+<p>보이는 현무암만 빼는 것에 근거한 대안 사이의 결정. 남은 땅의 분석은 중요한 시험이다. 묻힌 현무암의 질문과 나이와 덮임의 질문은 정의된 시험으로 남는다.</p>
+<p>길을 따른 숙고</p>
+<p>지역 가열과 국지 분출구</p>
+<p>설명의 발달은 아래로부터의 가열의 기술, 이른 중심 달의 바다의 제안, 국지 터져 나옴의 가능성 사이를 오갔다. 최근 기술은 중심의 터져 나옴과 거기서 서쪽과 서북서쪽으로의 흐름을 허용한다. 그것은 기록 변화의 주 메커니즘으로 지역 가열을 지킨다.</p>
+<p>SPA 전체에 주어진 보이는 달의 바다의 몫은 약 4%다. 이것은 분지 전체 넓이에 걸친 몫이다. 그것은 중심 지역만의 드러난 몫을 정하지 않으며, 한때 거기 덮이거나 바뀐 단위가 있었는지 정하지 않는다.</p>
+<p>조성 논의는 우주에 드러난 물질과 덮개 아래 남은 물질 사이의 구별을 더한다. 현재 제안에 따르면 토륨과 칼륨은 녹은 물질과 함께 움직일 수 있으며, 드러난 칼륨 일부는 잃어지고 일부는 덮개 아래 보존되었다. 위의 화학 지도만으로 모든 깊이의 가열 세기를 추론해서는 안 된다. 세부와 확인은 항목 C-1.4.17에 있다.</p>
+<p>공급 단계와 달의 바다의 정의</p>
+<p class="chk">천체 발달의 이른 기술은 평평한 상태에서 반구로, 거기서 24%로 표시된 상태로, 끝으로 분리로의 순서를 제안했다. 반구 밑동의 지름은 6,000 km로, 분리 지대는 3,000 km로 기술되었다. 표면의 퍼짐은 대략 태평양의 넓이와 이어졌다. 공급의 기술은 약 일곱 분출구, 그리고 전이와 관련된 약 넷이나 다섯을 언급했다. 무리 사이의 관계는 정의가 필요하다. 물질은 흐름이나 분출로 나와 천체로 돌아왔다. 이것은 모델의 재구성에서의 크기와 단계 역할이다. 24%의 정의, 규모, 넓이 비는 완성을 요구한다.</p>
+<p class="chk">평평한 단계에서 반구로의 전이에서, 나중에 중간과 새 것으로 분류된 분출구가 덮여 있는 동안 오래된 분출구로 물질을 먹였다고 제안되었다. 같은 순서에서 중간 분출구는 중간 단계에 드러났고, 드러난 뒤 그것이 계속 밀어냈는지의 질문은 남았다. 가장 새롭고 큰 분출구는 마그마 폭풍 뒤에 드러났다고 기술되었다. 그 전에 물질은 덮개 아래 그것을 지났고, 그것은 드러난 뒤 물질을 밀어내지 않았다. 이 구별은 분출구 세대를 나중의 가까운, 옆의, 먼 나눔과 맞추기를 요구한다.</p>
+<p class="chk">시각적 분류도 제안되었다. 은빛 모양의 옆의 오래된 달의 바다, 매끈하고 윤기 나는 표면의 중심의 새 달의 바다, 고리를 지닌 중간 것, 앞면과 뒷면을 구별하며. 이것은 분류 제안의 바탕이지, 색에 의한 연대 결정이 아니다. 기술된 재구성 지도에서 반구 밑동은 가로로 누운 타원의 긴 축을 따라 하늘색 선으로, 24% 범위는 검은 선으로 표시되었다. 지도 자체는 부록에 붙지 않았으므로, 그 색은 여기서 중력, 조성, 나이의 측정으로 쓰이지 않는다.</p>
+<p>모양 변화와 물질 움직임</p>
+<p>모델에는 부착 동안의 둥글어짐 — 천체가 더 둥글어지지만 편평하게 남는 — 이 있고, 방출 뒤 편평화의 추가 완화가 있다. SPA의 주 가열은 부착계로 돌려진다. 천체의 나중 식음은 다른 공급 조건을 지닌 열 역사의 이어짐이다.</p>
+<p>모양 변화는 천체 표면에 이미 있던 충돌구의 거리, 넓이, 밀도를 바꿀 수 있다. 모델의 제안에서 늘어난 지역은 더 얇아질 수도 있다. 이 기여는 이전 지역 얇음, 가열 동안 물질의 미끄러짐, 되돌아온 물질의 도착으로 더해진 층과 갈라야 한다. 그래서 물리적 확인은 재구성된 오래된 모양을 가리켜야 하고, 관측과의 비교는 현재 지도에서 한다.</p>
+<p>모델의 기술에서 SPA의 위치 변화 방향은 남극 쪽이다. 분지의 남쪽으로의 좁아짐과 그 긴 축의 방향이 모양 변화 시험의 일부로 제안되었다.</p>
+<p>나란히, 모델은 SPA 설명에 달려 있지 않은 극의 충돌구 붐빔에 대한 일반 가설을 검토한다. 팽창 동안 물질이 내부에서 솟아 극 지역에서 적도 쪽으로 퍼졌다. 더 구형의 모양으로 돌아올 때 무거운 물질이 안쪽으로 돌아와 바깥층을 극 쪽으로 끌었다. 제안은 최대 팽창 단계의 무거운 물질 집중의 예측도 낸다. 모델은 여기서 넓이의 기하학적 변화와 물질의 실제 움직임을 갈라야 하며, 중력의 역할을 정의해야 한다. 특정 지역의 더 큰 중력 자체가 수평 흐름의 계산은 아니다.</p>
+<p>극의 붐빔, 충돌구 모양의 변화, 타원율은 넓이, 지름, 방향, 상대 나이에 따른 세기로 시험된다. 극 범위와 목록을 미리 정의하고, 모양 변화 가설을 검토된 대안과 비교해야 한다. 붐빔이 방출 전에 일어나는지, 나중 편평화의 완화 동안 일어나는지도 정해야 한다. 확장은 항목 C-<bdi dir="ltr">1.4.15~16에</bdi> 있다.</p>
+<p>방향 예측으로서의 비탈</p>
+<p>모델은 벽과 바닥의 방향에서도 자전의 효과를 찾자고 제안한다. 자세한 표현에서, 뒷면 적도 고리에서는 지구에서 먼 끝의 더 높은 바닥이, 앞면 고리에서는 지구에 가까운 끝의 더 높은 바닥이 제안되었다. 먼 고리에서는 두 충돌구 벽이 같은 방향, 지구에서 먼 쪽으로 기우는 것이, 가까운 고리에서는 벽이 지구 쪽으로 기우는 것이 제안되었다. 바닥 높이 차이가 하나의 충돌구를 가리키는지 고리의 부분을 가리키는지 정의해야 한다. 그것은 반드시 달의 두 절반의 평균 높이 비교와 같지 않다.</p>
+<p class="chk">이전 제안은 뒷면 쪽으로의 일반 기울기를 찾았다. 두 예측은 여기서 통일되지 않는다. 기준틀, 단계, 자전 속도를 선택하고, 각 지역에서 기대되는 방향을 계산해야 한다. 그 뒤에야 앞선 반구와 뒤따르는 반구에서, 지구 방향과 그에 수직으로 단면을 확인해야 한다. 현재 SPA 세기는 이 방향 예측의 시험이 아니다.</p>
+<p>깊은 질량, 섞임, 축 체계</p>
+<p>모델은 조밀한 물질이 위로 밀려, 내부로 가라앉기 시작했다가 둘레가 굳고 내부 활동이 약해졌을 때 멈췄다는 제안도 제기했다. 제안은 물질이 처음부터 하나의 조밀한 덩어리였을 것을 요구하지 않는다. 그 크기와 중심 15° 지역 사이의 제안된 비슷함, 그리고 그 남쪽 움직임의 방향은 깊이 지도에서 확인해야 한다. 이것은 얇은 지역의 중심 G와 가열 초점 B와 따로 된 논의다.</p>
+<p>동반 제안은 산소의 분포를 조밀한 물질의 분리, 기체의 방출, 온도 변화에 잇는다. 가라앉는 물질이 산소를 안쪽으로 나르고 중심의 고갈을 일으켰다고 제안되었고, 식음이 나중 산소 흡수를 제한했다고 제안되었다. 그것을 물리적으로 정식화하려면, 자유 산소인지, 광물에 묶인 산소인지, 산화 상태인지 정의하고 물질 수지를 닫아야 한다. 접촉 지대에서 물의 제안된 역할도 압력, 상, 움직임의 경로를 요구한다. 이 주제들은 여기서 충돌구 결손의 메커니즘을 그것들로 정하지 않고, 조성 항목에서의 명확화를 위해 지킨다.</p>
+<p class="chk">밝고 어두운 물질의 패턴은 완전한 섞임 전에 멈춘 흐름의 표시로, 그리고 분출구와 그 둘레 사이 결 방향의 변화의 표시로 제안되었다. 두 액체의 특정 비유는 기록 보관소에서 고쳐졌다. 흐름과 얼음의 질문은 지켜진다. 영상의 색 자체가 원소나 광물의 식별은 아니다.</p>
+<p>달의 핵의 영향 아래 지구 축의 변화, 달 질량 중심의 변화, 공급 천체의 뒤로의 기울기에 대한 가설도 제기되었다. 한 재구성 제안에서 공급 밑동은 미국 지역을 향하고, 일본 지역은 무너진 뒤따르는 쪽에 배정되며, 지구 맨틀의 깊은 구조 LLVP와의 연결이 제안된다. 앞선 쪽의 줄무늬는 같은 제안에서 늘어남과 무너짐으로 돌려졌다. 이것들은 축과 근원 항목을 위한 기하학적 가설이다. 그것은 B의 위치를 새로 정하지 않는다. 지도는 자전축, 지구 중심으로 가는 선, 질량 중심, 열 경로를 따로 보여야 한다.</p>
+</section>
+<section><span class="lab">09 · 무엇이 반증하는가</span><h2>무엇이 해석을 반증하며, 무엇이 아직 열려 있는가?</h2>
+<p>정할 수 있는 시험</p>
+<p>결손 지도의 견고함. 맞춘 땅 단위를 정의하고, 식별 완전성을 확인하고, 제외 규칙을 대칭으로 적용한 뒤 중심 결손이 사라진다면, 설명은 지역 결손만의 것으로 바뀌어야 할 것이다.</p>
+<p>B의 위치. 모델은 공간적 안정성을 지닌 초점을 요구한다. 그것이 목록, 창 크기, 제외 마스크, 충돌구 표집과 함께 어떻게 움직이는지 확인해야 한다. 안정된 초점이 없다면, B를 버너로 점 식별하는 것은 세기에 기대지 않는다.</p>
+<p>공급 지대와의 연결. 대척성의 재구성은 부착된 천체의 정의된 기하에서 출발해야 한다. 재구성된 초점이 미리 정한 조건 아래 공급 지대와 맞지 않는다면, 설명의 방향 성분은 실패한다.</p>
+<p>공유된 경사로. B 둘레에서 충돌구 단면과 지각 두께, 밀도, 지형 잔차를 모두 재야 한다. 위치와 규모에서 맞는 전이의 부재는 현재 표현의 표면 아래 경사로 예측을 약하게 할 것이다.</p>
+<p>나이의 순서. 기록의 새롭게 됨을 설명하는 작은 충돌구가 바뀐 집단보다 나중이 아니라면, 집단 새롭게 됨의 메커니즘을 바꿔야 한다.</p>
+<p>깊이, 테두리, 봉우리를 함께. 가열과 다짐 메커니즘은 분지 밖의 비슷한 충돌구와 비교해, 바닥 높이, 둘레 위 테두리 높이, 봉우리 높이, 보존 상태를 한꺼번에 설명해야 한다. 변화에 앞선 충돌구를 그 뒤 생긴 것과 갈라야 한다.</p>
+<p>사라진 기록과 남은 기록. 모델이 부분 변화를 예측하는 지역에 낮거나 둥근 고리 잔재의 과잉이 있는지 확인해야 한다. 목록에서의 부재만으로는 녹음이 증명되지 않으며, 묻힌 충돌구는 물질이 기반에 합쳐진 충돌구와 같지 않다.</p>
+<p>국지 근원으로의 물질 귀속. 분출구 가까운 물질이 그 조성과 맞지 않거나, 화학 경사가 다른 기반의 드러남에서 온다면, 국지 귀속 규칙을 바꿔야 한다. 이 시험은 충돌구 밀도를 설명하려고 분출구 분류를 쓰는 것에 앞서야 한다.</p>
+<p>확인의 계획. 각 주장은 명시적 지위를 받는다. 측정된 자료, 수행된 계산, 예측, 또는 빠진 확인. 세기의 수정은 기록에 맞대어 확인된다. 물리적 또는 기하학적 수정은 가정과 계산에 맞대어 확인된다. 논문의 초록은 그 온전한 결과와 맞아야 한다.</p>
+<p>확인을 완성하기 위한 요구 조건</p>
+<p>목록과 판, 충돌구 목록, 뺀 넓이의 경계, 각 지역의 남은 넓이, 각 중심의 정의, 불확실성 범위를 포함한 재현 기록이 필요하다. 점이 훑기에서 선택되었으므로, 최소점 찾기 자체를 불확실성 추정에 넣어야 한다.</p>
+<p>영상과 고도 지도에서의 상대 나이 확인이 필요하다. 조성의 효과와 빈틈의 효과를 가르며, 관련된 모든 지각 두께 모델에서 같은 단면의 비교도 필요하다.</p>
+<p>가열 메커니즘은 열 전달 경로, 활동 기간, 에너지원, 그리고 온도에 대한 물질 응답의 기술을 요구한다. 이것들은 오래된 기하, 두께 변화, 보존된 기록의 정도에 맞아야 한다. 세부는 항목 C-1.4.02에 속한다. 그 결과는 시험 가능한 예측으로 여기 돌아와야 한다.</p>
+</section>
+<section><span class="lab">10 · 실험 상자</span><h2>실험 상자: 직접 계산해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 결손은 얼마나 확실한가</span><p>⟋ 깨끗이 한 뒤 중심에 얼마의 넓이가 남는가? 중심 둘레 10°의 모자는 2π × 1,737² × (1 − cos 10°) ≈ 29만 km²다. 그 안에 충돌구 29개가 125.7의 밀도로 세어졌다 — 곧 29 / 125.7 ≈ 23만 km²의 오래된 땅이 재어졌다. 그리고 세기는 얼마나 확실한가? 충돌구 29개로 세기의 상대 불확실성은 약 1/√29 ≈ 19%다. 결손 — 1.00 대신 0.51 — 은 이것보다 훨씬 크다. 온전한 유의성은 비교 고리의 불확실성도 요구한다.</p></div>
+</section>
+<section><span class="lab">11 · 요약 표</span><h2>요약 표</h2>
+<div class="tw"><table class="lab"><tr><th>척도</th><th>보고된 값</th><th>근원과 틀</th></tr><tr><td>SPA 대 달의 나머지</td><td>230.2에 비해 213.9. 7% 적음</td><td>논문 8</td></tr><tr><td>SPA 대 같은 위도</td><td>239.5에 비해 213.9. 11% 적음</td><td>논문 8</td></tr><tr><td>고리의 S, 20 km 이상</td><td>0.51 / 0.81 / 0.92 / 0.91 / 1.00</td><td>첫 분석</td></tr><tr><td>고리의 S, 40 km 이상</td><td>0.57 / 0.77 / 0.88 / 0.88 / 1.00</td><td>첫 분석</td></tr><tr><td>제외가 넓어지면서의 중심</td><td>0.59 / 0.56 / 0.51</td><td>세 제외 틀</td></tr><tr><td>타원 중심부 대 바깥 절반</td><td><bdi dir="ltr">230~235</bdi>에 비해 <bdi dir="ltr">122~132</bdi></td><td>논문 8</td></tr><tr><td>타원 바로 바깥</td><td><bdi dir="ltr">231–248</bdi></td><td>논문 8</td></tr><tr><td>B</td><td>남위 45.4°, 동경 197.9°; ‏S=0.45</td><td>논문 8</td></tr><tr><td>A에서 B의 어긋남</td><td>약 270 km, 북북동</td><td>논문 8</td></tr><tr><td>북동 / 북 / 다른 부채꼴</td><td>45 / 112 / <bdi dir="ltr">144–251</bdi></td><td>100만 km²당 밀도</td></tr><tr><td>지름별 S: <bdi dir="ltr">10~20</bdi> / <bdi dir="ltr">20~40</bdi> / <bdi dir="ltr">40~60</bdi> / 60 이상</td><td>0.91 / 0.47 / 0.72 / 0.53</td><td>논문 8</td></tr><tr><td>작은 것 대 큰 것, 중심</td><td>4.62 ‏(<bdi dir="ltr">3.18–7.20</bdi>)</td><td>논문 8</td></tr><tr><td>작은 것 대 큰 것, 대조</td><td>2.13 ‏(<bdi dir="ltr">1.99–2.28</bdi>)</td><td>같은 위도</td></tr><tr><td>얕음, <bdi dir="ltr">40~80</bdi> km</td><td>18% ‏(4%–33%)</td><td>엄격한 시험</td></tr><tr><td>테두리 값, 중심 / 대조</td><td>1.35 / 0.92</td><td>지수의 정의는 완성이 필요하다</td></tr><tr><td>제외 뒤 중심 측정 넓이</td><td>29만 km² 가운데 약 23만</td><td>2026.11.27의 기록된 계산</td></tr><tr><td>2010년 목록의 중심부, 지름 20 km 이상</td><td>충돌구 32개. 밀도 111. S=0.65</td><td>기록된 계산, 2026.12.7</td></tr><tr><td>2010년 목록의 중심부, 지름 40 km 이상</td><td>충돌구 11개. 밀도 38. S=0.52</td><td>같은 틀</td></tr><tr><td>10° 원의 밀도: B / 돔 / A / G</td><td>87 / 97 / 111 / 146</td><td>땅 전체</td></tr><tr><td>5° 원의 밀도: B / 돔 / A / G</td><td>69 / 83 / 97 / 125</td><td>땅 전체</td></tr><tr><td>두 달의 바다를 뺀 뒤의 밀도: B / A / G</td><td>108 / 113 / 119</td><td>민감도 확인</td></tr><tr><td>남은 넓이의 비율: B / A / G</td><td>35% / 68% / 67%</td><td>같은 민감도 확인</td></tr></table></div>
+</section>
+<section><span class="lab">13 · 링크와 다음</span><h2>링크와 다음으로 가는 문</h2>
+<p>관련 개념: B-5.02 — 되돌아오는 물질. B-5.04 — 충돌구와 기록.</p>
+<p>근원과 세기: C-1.3.18 — 마지막 흩뿌리개로서의 지구. C-1.3.24 — 깨끗한 계수. C-1.4.14 — 공간 대상으로서의 SPA.</p>
+<p>빈틈과 충돌구: C-1.4.10 — SPA의 공극률. C-1.4.12 — 두 충돌구 집단.</p>
+<p>위치와 구조: C-1.4.15 — SPA와 남극. C-1.4.16 — 분지의 모양, 바닥, 깊이의 구조.</p>
+<p>물질과 그 역사: C-1.4.08 — 자기. C-1.4.17 — 바닥 물질. C-1.4.18 — 물질의 근원.</p>
+<p>검증: D-2.06 — 공개 자료.</p>
+<p>다음으로 가는 문: B가 가열 초점을 지킨다면, 분출구와 접촉점에서 온 열이 어떻게 그것에 이르렀는지, 그리고 그 둘레의 가열 분포가 어떻게 생겼는지 설명해야 한다. 이것이 항목 C-1.4.02 — 지하 버너 — 의 주제다.</p>
+<p>과학 근원</p>
+<p>다음 근원은 문헌, 목록, 추론의 한계에 대한 기술을 지지한다. 특정 LEF 세기는 그 옆에 인용된 논문과 내부 계산으로 돌려진다.</p>
+<p>R1. South Pole–Aitken Massive Impact 4.25 Billion Years Ago Revealed by Chang’e-6 Samples, 2025. DOI: 10.1093/nsr/nwaf103.</p>
+<p>R2. A New Global Database of Lunar Impact Craters &gt;<bdi dir="ltr">1–2</bdi> km, 2019. DOI: 10.1029/2018JE005592.</p>
+<p>R3. An Improved Global Catalog of Lunar Impact Craters (≥1 km) With 3D Morphometric Information and Updates on Global Crater Analysis, 2021. DOI: 10.1029/2020JE006728.</p>
+<p>R4. Global Distribution of Large Lunar Craters: Implications for Resurfacing and Impactor Populations, 2010. DOI: 10.1126/science.1195050. Catalogue description: LPSC 2011, abstract 1006.</p>
+<p>R5. Anomalous Shallowing of Lunar Impact Craters in the South Pole-Aitken Basin from LOLA Observations, 2012. LPSC, abstract 2707.</p>
+<p>R6. Lunar Impact Basins: Stratigraphy, Sequence and Ages from Superposed Impact Crater Populations Measured from LOLA Data, 2012. DOI: 10.1029/2011JE003951.</p>
+<p>R7. The Crust of the Moon as Seen by GRAIL, 2013. DOI: 10.1126/science.1231530.</p>
+<p>R8. Compaction as the Origin of the Unusual Craters on the Asteroid Mathilde, 1999. DOI: 10.1038/45985.</p>
+<p>R9. Mare Volcanism in Apollo Basin Evaluating the Mare Basalt Genesis Models on the Moon, 2024. DOI: 10.3390/rs16214078.</p>
+<p>R10. Effect of Impact Velocity and Acoustic Fluidization on the Simple-to-Complex Transition of Lunar Craters, 2017. DOI: 10.1002/2016JE005236.</p>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper08_ko.html">논문 8 · 남극–에이트켄</a></li><li><a href="paper06_ko.html">논문 6 · 충돌구</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Wang, Y., Wu, B., Xue, H., Li, X., &amp; Ma, J. (2021). An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis. Journal of Geophysical Research: Planets, 126, e2020JE006728. <a href="https://doi.org/10.1029/2020JE006728" rel="noopener">doi.org/10.1029/2020JE006728</a></li><li>Fassett, C. I., et al. (2012). Lunar impact basins: Stratigraphy, sequence and ages from superposed impact crater populations measured from Lunar Orbiter Laser Altimeter (LOLA) data. JGR Planets, 117, E00H06. <a href="https://doi.org/10.1029/2011JE003951" rel="noopener">doi.org/10.1029/2011JE003951</a></li><li>Housen, K. R., Holsapple, K. A., &amp; Voss, M. E. (1999). Compaction as the origin of the unusual craters on the asteroid Mathilde. Nature, 402, 155–157. <a href="https://doi.org/10.1038/45985" rel="noopener">doi.org/10.1038/45985</a></li><li>Sori, M. M., &amp; Zuber, M. T. (2012). Anomalously shallow craters in the South Pole–Aitken basin. (as cited in Paper 8)</li><li>Garrick-Bethell, I., &amp; Zuber, M. T. (2009). Elliptical structure of the lunar South Pole–Aitken basin. Icarus, 204, 399–408. <a href="https://doi.org/10.1016/j.icarus.2009.05.032" rel="noopener">doi.org/10.1016/j.icarus.2009.05.032</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S" rel="noopener">ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="spadeficit" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
