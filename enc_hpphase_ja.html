@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>高圧相 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目C-1.5.10：月そのものの中の圧力は低い — 中心で約4.7 GPa — だからその高圧鉱物は衝撃鉱物である。接触のドームの中からのアポロ14号のジルコンは、地球の地殻の条件の下で、衝撃なしに結晶化した — モデルが接触帯について予測する通りに。" name="description"/>
+<link href="https://lef-model.com/enc_hpphase_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_hpphase_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_hpphase_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_hpphase_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_hpphase_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_hpphase_en.html" hreflang="x-default" rel="alternate"/><meta content="07e7ca293ffcbae1" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">C-1.5.10</span> · <a href="LEF_enc_hpphase_JA.pdf">PDF</a> · <a href="enc_hpphase_he.html" hreflang="he">עברית</a> · <a href="enc_hpphase_en.html" hreflang="en">English</a> · <a href="enc_hpphase_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 謎の樹 · 月 · 起源の痕跡</p>
+<h1>高圧相：接触帯のゆっくりとしたプレス</h1>
+<p>謎の項目 · C-1.5.10 · 論文3と14と11月23日、11月26日の決定に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 謎の樹 → 1. 月 → 1.5 起源の痕跡 → 高圧相 · 物語の中では：<a href="enc_story_ja.html#c9">A-09</a>から<a href="enc_story_ja.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 謎</span><h2>謎</h2>
+<p>鉱物はそれが形成された圧力を記録する。シリカ（SiO₂）は低い圧力では石英、より高い圧力ではコーサイト、さらに高い圧力ではスティショバイトである。月そのものの中では圧力は低い。その中心でさえわずか約5 GPa、マントルでは4未満である。だから月で見つかるあらゆる高圧鉱物は説明を必要とする。それは強く短い打撃で形成された — あるいは月に存在しない圧力で、別のどこかで。何が、どこで見つかったか。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li><strong>月そのものの中で：</strong>マントルの圧力は4 GPa未満である（Zhang et al. 2024）。中心で — 約5 GPa。</li>
+<li><strong>嫦娥5号の土壌で：</strong>ザイフェルト石とスティショバイト — 非常に高い圧力でのみ形成されるシリカの形。著者はそれを衝突からの衝撃波の結果と読む（Geophysical Research Letters 2022）。</li>
+<li><strong>フラ・マウロ地域からのアポロ14号の試料14321（「ビッグ・バーサ」）で：</strong>約<bdi dir="ltr">4.0–4.1</bdi> Ga（40〜41億年）の花崗岩の破片の中のジルコンの粒で、月では深さ約170 kmでしか見つからない圧力 — そして地球ではすでに深さ約20 kmで — で結晶化したもの。月のマグマのそれより低い温度で、酸素に、そしておそらく水に富む環境で。それは衝撃の印を示さない。著者はこれが月へ投げられた地球の破片であると示唆する（Bellucci et al. 2019）。他の者は慎重で、さらなる検証を待つ。</li>
+<li>フラ・マウロ地域は接触のドームの中 — その中心から約29° — にある（論文14、話題22）。</li>
+<li><strong>受け入れられた研究では：</strong>月のほとんどすべての高圧鉱物は衝撃鉱物である。そして地球の物質は、存在するなら、地球からの隕石で届いた。</li>
+</ul>
+</section>
+<section><span class="lab">03 · たとえ</span><h2>たとえ：ゆっくりとしたプレスの刻印</h2>
+<p>粘土の塊に手のひらを押しつける — 粘土は押しつぶされ、それから少し跳ね返る。同じ塊を一瞬で蹴る — それは裂けて散る。しかし何時間もゆっくり押すプレスは粘土そのものを変える。それは密で、一様で、割れ目のないものになる。粘土のかけらを渡される者は、それがゆっくり押されたのか突然踏まれたのかを — その中で何が起こったかから — 言える。</p>
+</section>
+<section class="slbox"><span class="lab">04 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>月そのものの中の圧力は低い。高圧鉱物は短い衝撃か深部での長く続く圧力の下で形成される。衝撃は痕跡 — ガラス、割れ目、変形 — を残す。</li>
+<li>受け入れられた研究では、地球の条件の下で結晶化した物質は、まれな出来事で — 隕石として — 月に届いた。</li>
+<li>測定とザイフェルト石とスティショバイトの衝撃の産物としての解釈は科学文献から取られている。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li>LEFモデルでは、月の物質は地球のものであり、接触帯では分離まで、荷重の下で地球に付着したままであった — だから地球の圧力で結晶化した鉱物がそこで予想され、まれではない。</li>
+<li>新しいもの：接触帯のゆっくりとした圧力と衝撃の区別、そして場所による予測。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 接触でのゆっくりとした圧力</h3>
+<p>接触が6,000から3,000 kmへ狭まるにつれて、接触にわたる荷重が高いがゆっくりとした圧力をつくった（論文14、話題22）。接触は両側から圧縮された — 下からの地球の圧力とその側からの月の圧力（B-4.02）。</p>
+<h3>2. 衝撃かゆっくりとした圧力か</h3>
+<p>短い衝撃波は長石をガラス（マスケリナイト）に変え、割れ目と変形を残す。ゆっくりとした圧力は、衝撃の印なしに、結晶が密な形 — シリカからのコーサイトとスティショバイト、長石からのジェダイト — で再成長することを許す（論文14、話題22）。</p>
+<h3>3. 地球で結晶化した物質</h3>
+<p>月の物質は地球のものであり、そのほとんどは — 外から洋梨体を登ったシアルである。地球で、数キロメートルの深さで、地球の圧力と酸素の下で結晶化した物質は、これらの条件を共に運んだ。接触帯のそのような破片は月へ投げられる必要はない。それはすでにそこにあった。</p>
+<h3>4. 接触の中のフラ・マウロ</h3>
+<p>アポロ14号のジルコンは接触のドームの中から来た。それは地球の地殻の条件の下で、衝撃の印なしに結晶化した — モデルが接触帯の物質について予測する通りに。</p>
+<h3>5. どこを探すか</h3>
+<p>予測：接触のドームの中からの試料 — まずアポロ14号から — では、ゆっくりとした圧力の下で形成された高圧の結晶が見つかるであろう。接触の外の帯からの似た試料では、衝撃の印だけが見つかるであろう（論文14、話題22）。</p>
+</section>
+<section><span class="lab">07 · 主要な式</span><h2>主要な式</h2>
+<div class="eqs">
+<p>一様な球の中心の圧力：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mn>3</mn></mfrac><mi>G</mi><msup><mi>ρ</mi><mn>2</mn></msup><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">P_c=\frac{2\pi}{3}G\rho^2R^2</annotation></semantics></math></span></div></div>
+<p>深さでの圧力：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≈</mo><mi>ρ</mi><mtext> </mtext><mi>g</mi><mtext> </mtext><mi>h</mi></mrow><annotation encoding="application/x-tex">P\approx\rho\,g\,h</annotation></semantics></math></span></div></div>
+<p>接触にわたる圧力：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mi>F</mi><mi>A</mi></mfrac></mrow><annotation encoding="application/x-tex">P=\frac{F}{A}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 現実における痕跡</span><h2>現実における痕跡</h2>
+<ul>
+<li>月の高圧鉱物、そのほとんどは衝撃から。</li>
+<li>衝撃の印なしに地球の地殻の条件の下で結晶化したアポロ14号の破片。</li>
+<li>接触のドームの中のフラ・マウロ地域。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 何が反証となるか</span><h2>何が読みを反証し、何がまだ未解決か</h2>
+<ul>
+<li><strong>反証となるもの：</strong>接触のドームからの試料にゆっくり形成された高圧の結晶がないなら、あるいはそれがドームとその外の帯で等しく現れるなら（論文14、話題22）。</li>
+<li><strong>未解決：</strong>接触が狭まるにつれての接触にわたる圧力を計算すること。アポロ14号の試料と接触の外からの試料を同じ方法で調べること。そしてアポロ14号からのより多くのジルコンを調べること — それも地球の条件の下で結晶化したか。</li>
+</ul>
+</section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、反証となるもの</h2>
+<ul>
+<li><strong>検証：</strong>前もって定めた接触帯の中での、衝撃でない高圧の歴史の空間的かつ微細構造的な過剰。</li>
+<li><strong>反証となるもの：</strong>月の試料のすべての高圧相が、接触帯の近くの異常なしに、衝撃の印を担うなら。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 実験ボックス</span><h2>実験ボックス：自分で計算してみよう</h2>
+<div class="callout"><span class="tag">実験ボックス · 月の中心の圧力は何か</span><p>月の中心の圧力は何か。一様な球について：P_c = (2π/3) × 6.67 × 10⁻¹¹ × 3,344² × (1.737 × 10⁶)² ≈ 4.7 × 10⁹ Pa — 約4.7 GPa。スティショバイトは約10 GPaを超えてのみ形成される。だから月自身の圧力がそれをつくる場所は月にない — 中心でも、そしてもちろん表面の近くでも。それは衝撃から、あるいは月のものでなかった圧力から来うる。</p></div>
+</section>
+<section><span class="lab">11 · まとめの表</span><h2>まとめの表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>値</th><th>出典</th></tr><tr><td>月のマントルの圧力</td><td>4 GPa未満</td><td>Zhang et al. 2024</td></tr><tr><td>月の中心の圧力（一様な球）</td><td>約4.7 GPa</td><td>計算、2026年11月27日</td></tr><tr><td>嫦娥5号の土壌のザイフェルト石とスティショバイト</td><td>衝撃から</td><td>GRL 2022</td></tr><tr><td>アポロ14号の試料14321のジルコン</td><td>月で深さ約170 km / 地球で約20 kmに相当する圧力。衝撃なし</td><td>Bellucci et al. 2019</td></tr><tr><td>ジルコンの年代</td><td>約<bdi dir="ltr">4.0–4.1</bdi> Ga（40〜41億年）</td><td>Bellucci et al. 2019</td></tr><tr><td>接触のドームの中心からのフラ・マウロ</td><td>約29°</td><td>論文14</td></tr><tr><td>接触</td><td>6,000 → 3,000 km</td><td>論文3</td></tr></table></div>
+</section>
+<section><span class="lab">12 · リンクと次へ</span><h2>リンクと次への扉</h2>
+<ul>
+<li><strong>物語の中では：</strong><a href="enc_story_ja.html#c9">A-09</a> · 段階3 · 洋梨体。<a href="enc_story_ja.html#c12">A-12</a> · 段階5 · 解放。</li>
+<li><strong>関連する概念：</strong><a href="enc_shelltip_ja.html">B-3.06 · 成長する月の地殻は先端に座し、熱い物質がその下と内部へ流れ込む</a> · <a href="enc_peel_ja.html">B-4.01 · 剥離</a> · <a href="enc_stefan_ja.html">B-4.02 · 粘性のある接触</a>。</li>
+<li><strong>近くの謎：</strong><a href="enc_isoident_ja.html">C-1.5.01 · 同位体の同一性</a> · <a href="enc_noforeign_ja.html">C-1.5.02 · 異物はない</a> · <a href="enc_volwater_ja.html">C-1.5.09 · 揮発性物質と水</a>。</li>
+<li><strong>検証：</strong><a href="enc_pubdata_en.html">D-2.06 · 公開データ</a>。</li>
+<li><strong>次への扉：</strong>圧力は空隙を閉じる。月の地殻の空隙は、押しつぶされる泡のように、深さと共に閉じるか。<a href="enc_porodepth_en.html">C-1.5.11 · 深さごとの空隙率</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_hpphase_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper03_ja.html">論文3 · LEF機構：実際</a></li><li><a href="paper14_ja.html">論文14 · 研究テーマ</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Zhang, H., Yang, W., Zhang, D., et al. (2024). Long-term reduced lunar mantle revealed by Chang’e-5 basalt. Nature Communications, 15, 8328. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11437062/" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC11437062/</a></li><li>New occurrence of seifertite and stishovite in Chang’E-5 regolith (2022). Geophysical Research Letters. <a href="https://doaj.org/article/008b1517defc4bbfb9158c2b8e739b5f" rel="noopener">doaj.org/article/008b1517defc4bbfb9158c2b8e739b5f</a></li><li>Bellucci, J. J., Nemchin, A. A., Grange, M., Robinson, K. L., Collins, G., Whitehouse, M. J., Snape, J. F., Norman, M. D., &amp; Kring, D. A. (2019). Terrestrial-like zircon in a clast from an Apollo 14 breccia. Earth and Planetary Science Letters, 510, 173–185. <a href="https://ui.adsabs.harvard.edu/abs/2019E&amp;PSL.510..173B" rel="noopener">ui.adsabs.harvard.edu/abs/2019E&amp;PSL.510..173B</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P=document.documentElement.lang||'en',T=P;
+if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
