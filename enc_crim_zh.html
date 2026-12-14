@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>四个经度上的坑缘：着陆瞬间的力 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-1.3.13：最高的坑缘在背面，最低的在正面，破碎而拉长的在前导半球——符合四面的解读。在接触区的玄武岩平原上，热量蚀去了坑缘朝向平原的那一侧。" name="description"/>
+<link href="https://lef-model.com/enc_crim_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_crim_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_crim_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_crim_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_crim_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_crim_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_crim_en.html" hreflang="x-default" rel="alternate"/><meta content="d99b6ceb4e098a66" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-1.3.13</span> · <a href="LEF_enc_crim_ZH.pdf">PDF</a> · <a href="enc_crim_he.html" hreflang="he">עברית</a> · <a href="enc_crim_en.html" hreflang="en">English</a> · <a href="enc_crim_es.html" hreflang="es">Español</a> · <a href="enc_crim_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 月球 · 环形坑</p>
+<h1>四个经度上的坑缘：着陆瞬间的力</h1>
+<p>谜题条目 · C-1.3.13 · 依据论文6以及10月10日、10月13日和11月17日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 谜题之树 → 1. 月球 → 1.3 环形坑与两极 → 四个经度上的坑缘 · 在故事中：<a href="enc_story_zh.html#c9">A-09</a>至<a href="enc_story_zh.html#c14">A-14</a></p></div>
+</section>
+<section><span class="lab">01 · 谜题</span><h2>谜题</h2>
+<p>环形坑的坑缘是环绕它的墙。在公认的研究中，它由从坑中抛出、堆积在周围的物质构成，它的形状取决于撞击坑的大小和年龄——而不取决于它位于何处。但当在月球的四个区域比较同样大小的环形坑时，坑缘是不同的：在背面最高，在正面最低，而在前导半球更破碎、更参差不齐、更拉长。而在接触区的玄武岩平原上，坑缘恰恰缺少朝向平原的那一侧。环形坑的坑缘记录了什么？</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>在赤道上四个30°球冠——前导半球（西经90°）、背面（180°）、后随半球（东经90°）和正面（0°）——中的1,457个直径20–100千米的环形坑，不含月海、SPA和大盆地。在每个环形坑周围的72个方向上测量坑缘，所有数值都除以环形坑的直径（论文6）。</li>
+<li>坑缘的不规则度，对于直径20–30千米的环形坑，在每个组中保存较好的一半里：前导半球9.2，背面7.5，后随半球7.4，正面7.1（直径的千分之几）；前导除以后随1.25（<bdi dir="ltr">1.00–1.48</bdi>）（论文6）。</li>
+<li><strong>相邻方向之间的坑缘跳跃：</strong>直径的千分之3.9、3.5、3.5、3.4；前导除以后随1.14（<bdi dir="ltr">1.03–1.39</bdi>）（论文6）。</li>
+<li><strong>强烈拉长的坑缘（长直径比短直径大五分之一以上）：</strong>前导半球17%，后随半球12%（论文6）。</li>
+<li>坑缘高出地面的高度，以直径的千分之几计——20–30千米：前导半球12.7，背面15.8，后随半球17.2，正面15.2；30–50千米：14.4、18.7、13.1、13.6；50–100千米：12.5、17.4、14.3、10.3（论文6）。</li>
+<li><strong>在接触区的玄武岩平原上，对于40千米及以上的环形坑：</strong>坑缘顶脊比接触区外的玄武岩平原上低375米，比高地上低345米；坑缘在朝向玄武岩平原的方向上比在朝向高地的方向上多缺失24%（<bdi dir="ltr">10–35</bdi>%）；在接触区之外——0%（论文6）。</li>
+<li>在同样的接触区环形坑中，玄武岩平原一侧剩下的顶脊更钝：锐度低35 m/km²，宽度大0.14千米，角度宽5.3°（论文6）。</li>
+<li><strong>2026年11月17日的倾斜检查：</strong>如果一个底面在释放的时刻冻结，它会倾斜最多每千米187米；今天的底面以这种模式倾斜最多每千米4米，而且一个旋转到另一个位置的模式在20%的情况下与坑缘的吻合至少与原始模式一样好（检查，2026年11月17日）。</li>
+</ul>
+</section>
+<section><span class="lab">03 · 一个意象</span><h2>意象：陶工的转盘</h2>
+<p>在一个转动的转盘上，陶工拉起一道柔软的陶土墙。当转盘转得快时，陶土被向外拉，墙升高并张开。如果陶工用手从外面压，墙就保持低矮。当陶土变干时，形状保留下来——其中记录了它在柔软的整个时间里作用于它的力。环形坑的坑缘也是如此：它在着陆后柔软地立了一会儿，共同自转的力塑造了它，直到它冻结。</p>
+</section>
+<section><span class="lab">04 · 其他解释与LEF</span><h2>其他解释与LEF的解释</h2>
+<ul>
+<li><strong>一致之处：</strong>坑缘由从环形坑中抛出的物质构成；它的形状随大小和年龄而变化；在玄武岩平原上许多坑缘很低。</li>
+<li><strong>不同之处：</strong>在公认的研究中，撞击坑由来自外部的天体形成，玄武岩平原上的低坑缘是玄武岩在其周围淹没的坑缘：顶脊本身保持完整，只有下部斜坡被遮住——就像一座沙堡周围水位上涨。在LEF模型中，环形坑是在天体与地球一起旋转时形成的，坑缘记录了着陆瞬间作用于柔软物质的力。在接触区炽热的玄武岩平原上，从下方升起的热量蚀去了坑缘接触玄武岩平原的那一侧，顶脊本身下降并变钝。</li>
+<li><strong>借用了什么，新意何在：</strong>高程模型（SLDEM2015，LOLA）、环形坑目录（Robbins；Wang和Wu，2021）和玄武岩地图（LROC）取自科学文献。新意在于：在四个经度上、对同样大小的环形坑、不含月海，在72个方向上测量坑缘；以及把坑缘朝向玄武岩平原的一侧与朝向高地的一侧区分开，每个环形坑都作为它自己的对照。</li>
+</ul>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 坑缘记录了力</h3>
+<p>在每个环形坑中，每一部分都保留着它自己的记录：坑底——物质落在的地面；中心——着陆的能量；坑缘——着陆瞬间作用的力（C-1.3.02）。</p>
+<h3>2. 背面——被向外拉</h3>
+<p>在共同的自转中，背面朝外，远离地球。自转向外的推力在那里与天体的重力相反，向上抛出的物质升起并保持在高处——就像水从旋转轮子的外缘甩出。这就是为什么在30千米以上，那里的坑缘最高。</p>
+<h3>3. 前导半球——被压下</h3>
+<p>前导半球迎面撞上落向它的物质（C-1.3.08）。物质随着重力和地面朝它的运动一起落下，坑缘被压低。同样强烈的着陆打碎了坑缘——参差不齐的坑缘——并拉长了它，因为与运动的地面相遇的物质是斜向到达的。三个标志都指向同一个方向。</p>
+<h3>4. 后随半球——普通的</h3>
+<p>在后随半球，着陆是普通的，远离物质运动的地面把坑底稍微带走了一些——因此坑缘比前导半球立得稍高。</p>
+<h3>5. 正面——被压缩</h3>
+<p>正面朝向地球。同样向外的推力在那里指向地面，坑缘被压缩。这就是为什么在那里的大环形坑中，坑缘是所有地方中最低的。</p>
+<p>四面的解读——背面被拉出、前导被压下、后随普通、正面被压缩——是在2026年10月10日作为对数据将显示什么的预期而提出的。</p>
+<h3>6. 侵蚀，而不是新鲜</h3>
+<p>前导半球的坑缘也是侵蚀最严重的：它们朝向运动方向，多年来被磨损。后随半球的坑缘则避开了这个方向。这是侵蚀，而不是新鲜（2026年10月10日提出）。这就是为什么不规则度只在每个大小组中保存较好的一半里测量。</p>
+<h3>7. 在炽热的平原上——从下方被蚀</h3>
+<p>接触区的玄武岩平原位于地球之上，热量从下方到达它们。落在它们上面的环形坑遇到了一片炽热的玄武岩平原，平原蚀去了坑缘接触它的那一侧：顶脊本身下降并变钝。淹没做不到这一点——它到达不了顶脊（2026年10月13日提出）。在接触区之外没有从下方被加热的玄武岩平原上，坑缘在玄武岩平原一侧并没有缺失得更多。两者同时成立：淹没，在每一片玄武岩平原上都可以看到，以及热量的侵蚀——只在接触区。</p>
+<h3>8. 释放的时刻——没有被保存</h3>
+<p>有人提出了这样的问题（2026年11月17日）：坑缘和坑底是否也保留了释放时刻的拉伸——背面的坑缘向外倾斜，正面的朝向地球。检查没有发现记录：底面的倾斜最多约为它们若在那一时刻冻结时会保留的倾斜的2%。提出的原因：时间窗口很短，那一时刻形成的环形坑家族很小，难以识别。</p>
+</section>
+<section><span class="lab">06 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>每个高度按直径归一化，以千分之几计：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mi>h</mi><mi>D</mi></mfrac><mtext>  </mtext><mo stretchy="false">(</mo><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\frac{h}{D}\ \ (\times10^{-3})</annotation></semantics></math></span></div></div>
+<p>两个区域之间的比值；比值为1——没有差异：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mtext>leading</mtext><mtext>trailing</mtext></mfrac></mrow><annotation encoding="application/x-tex">\frac{\text{leading}}{\text{trailing}}</annotation></semantics></math></span></div></div>
+<p>倾斜——以每千米上升多少米表示的坡度：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>187</mn><mtext> m/km</mtext><mo>≈</mo><msup><mn>10.6</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">187\ \text{m/km}\approx10.6^\circ</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li>最高的坑缘在背面，最低的在正面。</li>
+<li>在20–30千米的环形坑中，前导半球的坑缘更参差不齐、更拉长。</li>
+<li><strong>在接触区的玄武岩平原上：</strong>低而钝的顶脊，以及在玄武岩平原一侧缺失的坑缘——而且只在那里。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 什么会推翻它</span><h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul>
+<li><strong>会推翻它的：</strong>对于同样大小的环形坑，在所有四个经度上坑缘有同样的高度和同样的不规则度；或者在接触区之外的玄武岩平原上，坑缘也在玄武岩平原一侧缺失。</li>
+<li><strong>悬而未决：</strong>对于大环形坑的坑缘，一些范围包括零；去掉月海后正面的地面很小，那里的样本最小；古老的环形坑也更浅，因此仅凭形状不能完全把年龄与着陆分开。需要一个在共同自转下着陆建成坑缘的模型，给出每一项差异的预期大小；以及对5–20千米的环形坑进行同样的测量。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>预测：</strong>在同样直径下，背面环形坑的坑缘将更高</li>
+<li><strong>检验：</strong>在匹配的大小下，两面的坑缘高度对比直径</li>
+<li><strong>会推翻它的：</strong>背面的坑缘相同或更低</li>
+</ul>
+</section>
+<section><span class="lab">09 · 实验框</span><h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 有多少米</span><p>直径的千分之4.5是多少米？在一个直径25千米的环形坑中：0.0045 × 25,000 ≈ 112米——前导半球的坑缘比后随半球低这么多。再看不规则度：直径的千分之9.2约为230米，而后随半球约为185米。现在看倾斜：每千米187米是一个约10.6°的角；每千米4米约为四分之一度——约为会被保留的倾斜的2%。</p></div>
+</section>
+<section><span class="lab">10 · 汇总表</span><h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>坑缘不规则度，20–30千米：前导 / 背面 / 后随 / 正面</td><td>直径的千分之9.2 / 7.5 / 7.4 / 7.1</td><td>论文6</td></tr><tr><td>前导除以后随：不规则度 / 跳跃</td><td>1.25 (<bdi dir="ltr">1.00–1.48</bdi>) / 1.14 (<bdi dir="ltr">1.03–1.39</bdi>)</td><td>论文6</td></tr><tr><td>强烈拉长的坑缘：前导 / 后随</td><td>17% / 12%</td><td>论文6</td></tr><tr><td>坑缘高度，50–100千米：前导 / 背面 / 后随 / 正面</td><td>直径的千分之12.5 / 17.4 / 14.3 / 10.3</td><td>论文6</td></tr><tr><td>接触区平原：顶脊比接触区外平原上 / 比高地上低</td><td>375 / 345米</td><td>论文6</td></tr><tr><td>平原一侧坑缘缺失：接触区 / 接触区外</td><td>+24% (<bdi dir="ltr">10–35</bdi>%) / 0%</td><td>论文6</td></tr><tr><td>底面倾斜：释放时预期 / 测得</td><td>187 / 最多每千米4米</td><td>检查，2026年11月17日</td></tr><tr><td>25千米环形坑中直径的千分之4.5</td><td>约112米</td><td>计算，2026年11月27日</td></tr></table></div>
+</section>
+<section><span class="lab">11 · 链接与下一步</span><h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c9">A-09</a> · 第3阶段 · 梨形体；<a href="enc_story_zh.html#c10">A-10</a> · 第4阶段 · 变圆；<a href="enc_story_zh.html#c12">A-12</a> · 第5阶段 · 释放；<a href="enc_story_zh.html#c14">A-14</a> · 第7阶段 · 远离。</li>
+<li><strong>相关概念：</strong><a href="enc_returned_zh.html">B-5.02 · 返回物质</a> · <a href="enc_craters_zh.html">B-5.03 · 没有小行星的环形坑</a> · <a href="enc_stefan_zh.html">B-4.02 · 黏性接触</a>。</li>
+<li><strong>相关谜题：</strong><a href="enc_cheights_zh.html">C-1.3.02 · 三个高度</a> · <a href="enc_cnearfar_zh.html">C-1.3.07 · 正面对背面：什么被抹去，谁最后着陆</a> · <a href="enc_cleadtrail_zh.html">C-1.3.08 · 前导对后随：数量对强度</a> · <a href="enc_cstates_zh.html">C-1.3.05 · 熔化的、抹平的、锐利的</a> · <a href="enc_mproc_zh.html">C-1.2.12 · 风暴洋</a>。</li>
+<li><strong>检验：</strong><a href="enc_pubdata_en.html">D-2.06 · 公开数据：今天就能做的55项检验</a>。</li>
+<li><strong>通往下文之门：</strong>坑缘记录了力。着陆的能量记录在立于中间的东西上：<a href="enc_cpeak_en.html">C-1.3.14 · 中央峰：着陆强度与共同的自转</a>。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_crim_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper06_zh.html">论文6 · 撞击坑</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Wang, Y., Wu, B., Xue, H., Li, X., &amp; Ma, J. (2021). An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis. Journal of Geophysical Research: Planets, 126, e2020JE006728. <a href="https://doi.org/10.1029/2020JE006728" rel="noopener">doi.org/10.1029/2020JE006728</a></li><li>Barker, M. K., et al. (2016). A new lunar digital elevation model from the Lunar Orbiter Laser Altimeter and SELENE Terrain Camera. Icarus, 273, 346–355. <a href="https://ntrs.nasa.gov/citations/20170002253" rel="noopener">ntrs.nasa.gov/citations/20170002253</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2010). Initial observations from the Lunar Orbiter Laser Altimeter (LOLA). Geophysical Research Letters, 37, L18204. <a href="https://ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S" rel="noopener">ui.adsabs.harvard.edu/abs/2010GeoRL..3718204S</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
