@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>引力束缚与速度上限 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-5.08：抛得太快的物质会永远离开，不会造成环形坑。在旋转的母体上，上限约为每秒10.75千米——自转已经支付了一部分。被竖直向上抛出的物质落在喷口以西：以每秒5千米抛出时约1,000千米。以及为什么旧的冲击上限不是一条普遍规律。" name="description"/>
+<link href="https://lef-model.com/enc_escapecap_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_escapecap_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_escapecap_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_escapecap_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_escapecap_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_escapecap_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_escapecap_en.html" hreflang="x-default" rel="alternate"/><meta content="a97438a4a5f3ab22" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-5.08</span> · <a href="LEF_enc_escapecap_ZH.pdf">PDF</a> · <a href="enc_escapecap_he.html" hreflang="he">עברית</a> · <a href="enc_escapecap_en.html" hreflang="en">English</a> · <a href="enc_escapecap_es.html" hreflang="es">Español</a> · <a href="enc_escapecap_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 返回物质</p>
+<h1>引力束缚与速度上限：直到每秒10.7千米——物质都会返回</h1>
+<p>基本概念条目 · B-5.08 · 依据论文6</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 5. 返回物质 → 引力束缚与速度上限 · 在故事中：<a href="enc_story_zh.html#c7">第1阶段（A-07）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>向外抛出的物质上升、减速并落回——如果它没有被抛得太快的话。超过某一速度，即逃逸速度，它就离开母体，在这一趟中不会返回来造成环形坑。因此，环形坑所能记录的速度有一个上限。本条目计算LEF旋转母体上的这一上限，并解释另外两件事：为什么被竖直向上抛出的物质落在喷口以西，以及为什么过去提出的"冲击上限"不是适用于地月系统所有物质的普遍规律。</p>
+<ul>
+<li><strong>术语——引力束缚：</strong>总能量为负的物质被束缚在天体上——它无法逃逸，最终会返回。</li>
+<li><strong>术语——希尔半径：</strong>小天体周围的一个距离，在其以内，小天体的吸引力超过大天体的潮汐拉力。这是一个动力学尺度，而不是一堵墙。</li>
+</ul>
+<p>本条目讨论的问题是：上限是多少；自转节省了什么；为什么物质落在西边；以及是什么限制了着陆速度。</p>
+<p>本条目不讨论喷口处的能量（见条目<a href="enc_ventenergy_zh.html">B-5.06</a>）、物质团与物质云（见条目<a href="enc_landblob_zh.html">B-5.07</a>）、冲击趋势（见条目<a href="enc_shocktrend_en.html">B-5.09</a>）或后随一侧的环形坑（见C-1.3各条目）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>从今天地球逃逸的速度：</strong>约每秒11.2千米；从月球：约2.4。</li>
+<li>地球和火星一样，自西向东自转。</li>
+<li>在月球样品中有经受过强烈冲击的矿物——压力达几十到一百吉帕甚至更高。测得的压力取决于物质和方法，并且必须归属于某个特定的事件。</li>
+<li>前导一侧与后随一侧之间的不对称取决于所选择的环形坑种群：在年轻的辐射纹环形坑中发现了前导一侧的过剩；在LEF的计数中，在某些大小组中发现了后随一侧的过剩（见C-1.3各条目）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>在中心引力场中被抛出的天体保持其总能量。如果它是负的——天体返回；如果是正的——天体逃逸。</li>
+<li>在一颗自转的行星上，赤道上的物质已经随表面一起侧向运动。在抛射中，一部分能量已经由自转支付了。</li>
+<li>从一颗自转行星上竖直向上抛出的物质"落后"于地面，落在西边——科里奥利效应。原因是：它的角动量守恒，因此随着它远离，它的侧向速度减小，它的角速率降到地面的角速率之下。</li>
+<li><strong>从地球逃逸的物质不一定就丢失了：</strong>它的一部分留在环绕太阳的轨道上，并在后来再次撞击地球。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>上限：</strong>在母体上、在赤道表面（6,721千米），相对于地面仍使物质保持束缚的径向抛射速度约为每秒10.748千米。凡是抛得比这慢的——都会返回；超过它的——就离开（论文6）。这个数假定母体包含地球和月球的合计质量；仅用地球质量时为10.680（计算，2026年12月6日）。</li>
+<li><strong>自转支付了一部分：</strong>从一个静止天体逃逸的速度是每秒10.958千米。赤道表面以每秒2.133千米的速度向东运动。在竖直向上的抛射中，两个速度以直角合成，因此节省很小：每秒0.21千米，约为能量的3.8%。在向东的水平抛射中，节省是完全的：每秒2.13千米，8.83就够了（计算，2026年12月6日；论文6）。</li>
+<li><strong>落在西边：</strong>被竖直向上抛出的物质保持它原有的角动量；随着它上升，它转动得比下面的表面慢——就像一个女孩在旋转木马上向外走，落后于她脚下的木板。以每秒5千米抛出时——在空中28分钟后，落在喷口以西约1,031千米处（论文6；经积分验证，2026年12月6日）。</li>
+<li><strong>着陆速度的界限：</strong>在竖直向上的抛射中，没有阻力时，物质以它被抛出时的速度回到表面——因此在从喷口的抛射中，相对于地面的着陆速度小于每秒10.75千米。一个更宽的界限，适用于从任何方向来的任何被束缚的物质：一个被束缚的天体运动得不会比逃逸速度（10.96）快，而在迎面着陆时，表面的速度（2.13）要加到它上面——最高可达每秒13.09千米，就像两辆迎面相遇的汽车（计算，2026年12月6日）。旧的冲击上限113或97吉帕取决于所选择的轨道和物质——而一个超过它们的样品本身并不能排除地球来源（论文6）。</li>
+<li><strong>几乎没有月球：</strong>月球差一点就没有形成——假如它没有到达共转线，或者梨形体的升起被推迟了，梨形体的所有物质，包括月球，都会回到地球，地球就会有多得多的大陆。这是模型的一个情景；它并不是从上限本身的计算中推导出来的。</li>
+<li><strong>消退：</strong>小环形坑比大环形坑多，因为在活动末期岩浆风暴减弱，沸腾下降，冒泡也不那么剧烈了。随着喷口中的压力下降，抛射速度下降，返回物质造成的环形坑也更小（见条目B-5.09和C-1.3）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 抛射</h3>
+<p>物质竖直向上离开喷口。它已经随表面一起向东侧向运动。</p>
+<h3>2. 上升并减速</h3>
+<p>引力使它减速。如果它被抛出的速度低于上限——它到达一个最大高度，然后下落。</p>
+<h3>3. 向西落后</h3>
+<p>在高处，同样的侧向速度所覆盖的角度更小。它下面的地面在它前方向东移动。它落在喷口以西。</p>
+<h3>4. 以同样的速度着陆</h3>
+<p>没有阻力，并且在一个飞行期间不变的球形天体上，它以同样的能量回到它离开时的高度——并相对于表面以它被抛出时的速度着陆。如果着陆在另一个纬度上，或者在一个已经改变了的天体上，速度就不同。</p>
+<h3>5. 超过上限</h3>
+<p>被抛得快于每秒10.75千米的物质离开母体。在这一趟中它不会在外壳上造成环形坑；它的一部分可以在后来从环绕太阳的轨道上返回。</p>
+</section>
+<section><span class="lab">06 · 表格</span><h2>表格：按抛射速度，物质会怎样</h2>
+<div class="tw"><table class="lab"><tr><th>径向抛射速度</th><th>会怎样</th><th>备注</th></tr><tr><td>2 km/s</td><td>上升到约250千米，在喷口以西约52千米处返回</td><td>在空中约8.5分钟</td></tr><tr><td>5 km/s</td><td>上升到约1,930千米，在喷口以西约1,031千米处返回</td><td>在空中约28分钟</td></tr><tr><td>8 km/s</td><td>上升到约8,700千米，向西落后约8,400千米</td><td>在空中约1.6小时</td></tr><tr><td>10 km/s</td><td>上升到约45,000千米；地面在它下面转了将近两圈</td><td>约11小时；地图上的着陆点已不再在西边</td></tr><tr><td>超过10.75 km/s</td><td>逃逸——在这一趟中不会返回</td><td>束缚上限</td></tr></table></div>
+<p>本表从上往下读，针对从母体赤道（6,721千米，地球和月球的质量）、在一天5.5小时、没有阻力也没有扁率的情况下竖直向上的抛射。抛得越快，物质升得越高，向西落后得越多。超过约每秒9.1千米时，落后超过半圈，超过约9.6时——超过一整圈；地图上的着陆点就不再简单地"在西边"了（积分计算，2026年12月6日；论文6）。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"适用于地月系统所有物质的同一个冲击上限"——被否定：</strong>旧的上限取决于所选择的轨道和物质（论文6）。</li>
+<li><strong>"被束缚的物质总是落在外壳上"——被否定：</strong>它可以落在别处、被母体吞没，或与正在发育的天体相遇（论文6）。</li>
+<li><strong>"希尔半径是一堵墙，月球的引力在那里消失"——被否定：</strong>它是一个动力学尺度（论文6）。</li>
+<li><strong>"物质保持它的侧向速度"——被否定：</strong>角动量守恒，侧向速度随高度减小。结果——向西落后——不变。</li>
+<li><strong>"总是更远地落在西边"——被否定：</strong>超过约每秒9.1千米时，落后超过半圈，地面可以在它下面转不止一圈。</li>
+<li><strong>"永远离开"——被否定：</strong>从地球逃逸的物质可以在后来从环绕太阳的轨道上返回。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么悬而未决</h2>
+<ul>
+<li>从喷口抛出的物质主要落在它们以西。</li>
+<li>返回物质的着陆速度是有界的；有非常强烈冲击的样品本身并不能排除地球来源。</li>
+<li><strong>要求：</strong>表明高达约每秒10.7千米的速度能在相应的物质中产生样品中测得的冲击压力（几十吉帕），并把每一个压力归属于一个事件。</li>
+<li><strong>要求：</strong>在环形坑目录中检验<bdi dir="ltr">20–40</bdi>千米和<bdi dir="ltr">40–60</bdi>千米组中后随一侧的过剩，并与发现前导一侧过剩的研究相对照（见C-1.3各条目）。</li>
+<li><strong>悬而未决：</strong>完整的三维轨迹，包括抛射角、扁率、蒸汽包层以及一个正在发育的天体——条目中的数字是对真空中一个球形天体的近似。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_escapecap_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>轨迹检验：</strong>负的能量并不保证落在表面上；不被地球束缚的物质可以在向外的途中撞击月球。需要在地球–梨形体–月球系统中进行轨迹计算。</li>
+<li><strong>压力检验：</strong>97或113吉帕的冲击压力不是一个普遍的极限；它们取决于物质、角度和相对速度。</li>
+<li><strong>什么会推翻它：</strong>一个收支计算表明，内部压力无法产生所需的物质团种群。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_ventenergy_zh.html">B-5.06 · 喷口可用的能量</a> · <a href="enc_landblob_zh.html">B-5.07 · 着陆的物质团、物质云与保存性的表面</a> · <a href="enc_centrifugal_zh.html">B-1.12 · 离心力</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper06_zh.html">论文6 · 撞击坑</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Williams, D. R. (2024). Planetary Fact Sheet. NASA Space Science Data Coordinated Archive. <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" rel="noopener">nssdc.gsfc.nasa.gov/planetary/factsheet/</a></li><li>Park, R. S., Folkner, W. M., Williams, J. G., &amp; Boggs, D. H. (2021). The JPL Planetary and Lunar Ephemerides DE440 and DE441. The Astronomical Journal, 161, 105. <a href="https://doi.org/10.3847/1538-3881/abd414" rel="noopener">doi.org/10.3847/1538-3881/abd414</a></li><li>Morota, T., &amp; Furumoto, M. (2003). Asymmetrical distribution of rayed craters on the Moon. Earth and Planetary Science Letters, 206, 315-323. <a href="https://doi.org/10.1016/S0012-821X(02)01111-1" rel="noopener">doi.org/10.1016/S0012-821X(02)01111-1</a></li><li>Reyes-Ruiz, M., et al. (2012). Dynamics of escaping Earth ejecta and their collision probabilities with different Solar System bodies. Icarus, 220, 777-786. <a href="https://doi.org/10.1016/j.icarus.2012.06.017" rel="noopener">doi.org/10.1016/j.icarus.2012.06.017</a></li><li>Hamilton, D. P., &amp; Burns, J. A. (1991). Orbital stability zones about asteroids. Icarus, 92, 118-131. <a href="https://doi.org/10.1016/0019-1035(91)90039-V" rel="noopener">doi.org/10.1016/0019-1035(91)90039-V</a></li><li>Zhang, Q. B., Braithwaite, C. H., &amp; Zhao, J. (2017). Hugoniot equation of state of rock materials under shock compression. Philosophical Transactions of the Royal Society A, 375, 20160169. <a href="https://doi.org/10.1098/rsta.2016.0169" rel="noopener">doi.org/10.1098/rsta.2016.0169</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
