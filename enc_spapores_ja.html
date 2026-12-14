@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>SPAの空隙率 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目C-1.4.10：表面ではSPAは高地と同じくらい多孔質だが、深さ10 kmでは盆地の内部の空隙はほとんど閉じている。圧力はどこでも等しく空隙を閉じる。盆地の内部での強い閉鎖はそこに持続した熱を必要とする — そしてそれは失われた深さの多くを説明する。" name="description"/>
+<link href="https://lef-model.com/enc_spapores_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_spapores_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_spapores_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_spapores_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_spapores_en.html" hreflang="x-default" rel="alternate"/><meta content="c1699afec6c87ca9" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">C-1.4.10</span> · <a href="LEF_enc_spapores_JA.pdf">PDF</a> · <a href="enc_spapores_he.html" hreflang="he">עברית</a> · <a href="enc_spapores_en.html" hreflang="en">English</a> · <a href="enc_spapores_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 謎の樹 · 月 · SPA盆地</p>
+<h1>SPAの空隙率：下からの加熱と深部に残った空隙</h1>
+<p>謎の項目 · C-1.4.10 · 論文8と10月5日、10月9日、10月17日の決定に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 謎の樹 → 1. 月 → 1.4 SPA盆地 → SPAの空隙率 · 物語の中では：<a href="enc_story_ja.html#c9">A-09</a>から<a href="enc_story_ja.html#c15">A-15</a></p></div>
+</section>
+<section><span class="lab">01 · 謎</span><h2>謎</h2>
+<p>空隙率は物質の中で空隙が占める体積の割合である。粒の間の空間、割れ目、揮発性物質が逃げた後に残った空隙。地面の密度を理解するには、それが何でできているかと、どれだけの空隙を含むかの両方を知る必要がある。重い粒の物質は多孔質でありえ、より軽い粒の物質は緻密でありうる。</p>
+<p>SPAでは表面の像が深部の像と異なる。論文8の計算では、表面に帰される空隙率は裏側の高地のそれに近い。対照的に深さ10 kmでは、盆地の内側の地域は縁と比較の地域に対して空隙に乏しい。内側の地域から外へ動くと、全般的な傾向は空隙率の増加である。</p>
+<p>この像の中には説明が収めなければならない細部がある。線形の深さのモデルでは、中心の円の空隙率は4.4%であり、隣の輪、10°〜20°では3.2%である。LEFによれば最も強い加熱を受けた地域が、空隙の最も小さな割合が残った地域である必要はない。</p>
+<p>LEFの説明は加熱を物質の組成に結びつける。加熱は下から上がり、深部の空隙を減らした。中心では、マントルの物質は地殻と混ざった物質よりその空隙をよく保つ。さらに外では、受けた加熱が着実に減り、残った空隙の割合が大きくなる。</p>
+<p>謎の全体はこうである。多孔質の上の層の下に緻密な内部がどう形成されたか、空隙率は盆地にわたってどう変わるか、そして中心と隣の輪の違いは過程を経た物質について何を告げるか。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<p>重力から空隙へ</p>
+<p>GRAILは月の重力場を測った。重力、地形、組成の共同の分析は、全体の密度と深さで変わる構造を推定することを可能にする。空隙率は全体の密度を粒の密度と比べることで導かれる。ある深さの空隙率の値は逆解析と計算の結果であり、その深さの空隙の直接の数え上げではない。</p>
+<p>ここでの詳しい数は、項目の源の資料で与えられた通りの論文8の結果である。その方法論的な起源は重力と密度の文献にある。輪と二つの比較の地域へのその区分は論文8の処理である。衛星の測定、処理の結果、モデルが提供する説明を区別しなければならない。</p>
+<p>同様に、「表面の空隙率」という表現はここでは密度モデルの表面の値を示す。それは最上部の塵の層の直接の粒の測定ではない。</p>
+<p>輪と二つの比較の地域</p>
+<p>表の輪は幾何学的な中心のまわりで測られた：</p>
+<p>$53^\circ S,\qquad 191^\circ E$</p>
+<p>これらは地図に描かれた距離の帯である。0°〜10°の円は内側の地域である。その後の帯は輪である。その境界は合計の方法の境界であり、物質の中の壁や段ではない。</p>
+<p>比較は二つの地域に対して保たれる：</p>
+<p>裏側の高地 — 高い地面の比較の地域。</p>
+<p>裏側の残り — 論文8のマスクで定義された広い比較の地域。</p>
+<p>選んだ背景が違いの大きさを変えるので、両方の地域が必要である。そのマスクは地図に二色で示し、その間の重なりを記すべきである。</p>
+<p>粒子の密度</p>
+<div class="tw"><table class="lab"><tr><th>地域</th><th>粒の密度、kg/m³</th></tr><tr><td>SPAの中心</td><td>3,005</td></tr><tr><td>SPAの縁</td><td>2,906</td></tr><tr><td>裏側の高地</td><td>2,897</td></tr><tr><td>裏側の残り</td><td>~2,920</td></tr></table></div>
+<p>出典：与えられた通りの論文8。</p>
+<p>数はその体積への空隙の寄与なしに物質を記述する。だから高い密度を空隙の閉じに帰する前に、中心のより重い組成を計算に含めなければならない。</p>
+<p>表面に帰される空隙率</p>
+<div class="tw"><table class="lab"><tr><th>地域</th><th>空隙率</th></tr><tr><td>SPAの輪</td><td>18.9%–19.7%</td></tr><tr><td>裏側の高地</td><td>20.3%</td></tr><tr><td>裏側の残り</td><td>14.5%</td></tr></table></div>
+<p>出典：与えられた通りの論文8。</p>
+<p>表面では類似は主に裏側の高地に対するものである。裏側の残りと比べると、SPAの値はより高い。だから両方の背景をあらゆる比較で見えるように保つべきである。</p>
+<p>深さ10 kmの空隙率</p>
+<div class="tw"><table class="lab"><tr><th>幾何学的な中心からの距離</th><th>指数モデル</th><th>線形モデル</th></tr><tr><td>0°–10°</td><td>2.9%</td><td>4.4%</td></tr><tr><td>10°–20°</td><td>3.1%</td><td>3.2%</td></tr><tr><td>20°–30°</td><td>3.6%</td><td>5.1%</td></tr><tr><td>30°–40°</td><td>4.2%</td><td>6.2%</td></tr><tr><td>縁の帯、40°〜50°</td><td>7.1%</td><td>8.8%</td></tr><tr><td>裏側の高地</td><td>6.2%</td><td>7.9%</td></tr><tr><td>裏側の残り</td><td>9.6%</td><td>12.8%</td></tr></table></div>
+<p>出典：与えられた通りの論文8。</p>
+<p>両方の深さのモデルは、縁と両方の比較の地域に対して空隙に乏しい内側の地域を示す。内側の最小の位置はモデルによる。指数モデルでは中心の円に、線形モデルでは10°〜20°の輪にある。これらは同じ基礎のデータを記述する二つの仕方であり、二つの独立した測定ではない。対2.9% / 4.4%と7.1% / 8.8%は誤差の範囲ではない。</p>
+<p>深さと共の減少が意味するもの</p>
+<p>線形モデルでは、中心での比較は表面の19.7%から深さ10 kmの4.4%へである。ほぼ五分の四の相対的な減少。与えられた高地の例では、比較は20%から7.9%へである。約五分の三の減少。20%は例での丸めた値である。20.3%は表面の表の値のままである。</p>
+<p>比較は今日の深さの間の違いを記述する。それを時を通じて閉じた空隙の量に変えるには、それぞれの深さでの物質の初期の空隙率を定義する必要がある。</p>
+<p>盆地の深さへのつながり</p>
+<p><bdi dir="ltr">0–20</bdi> kmの範囲の空隙の閉じについて与えられた推定は、約<bdi dir="ltr">0.5–1.2</bdi> kmの沈下を与える。薄い地殻のモデルだけでは説明されない残差の深さは：</p>
+<div class="tw"><table class="lab"><tr><th>地域</th><th>残差の深さ</th></tr><tr><td>0°–10°</td><td><bdi dir="ltr">1.1–1.8</bdi> km</td></tr><tr><td>10°–20°</td><td><bdi dir="ltr">0.5–1.2</bdi> km</td></tr><tr><td>縁</td><td><bdi dir="ltr">0.2–0.3</bdi> km</td></tr></table></div>
+<p>出典：論文8。C-1.4.11。</p>
+<p>最近の議論で与えられたより狭い区分では、残差は0°〜5°の範囲で<bdi dir="ltr">1.1–1.8</bdi> km、5°〜10°の範囲で<bdi dir="ltr">1.0–1.6</bdi> km、10°〜15°の範囲で<bdi dir="ltr">0.6–1.2</bdi> kmである。ここでも像は緩やかな移行である。</p>
+<p>幾何学的な中心と熱の焦点</p>
+<p>現在のLEFの読みでは、熱の焦点はクレーター密度の最小と同定される：</p>
+<p>$45.4^\circ S,\qquad 197.9^\circ E$</p>
+<p>これは空隙率の表が計算された幾何学的な中心とは異なる点である。だから表の「中心」という語は南緯53°、東経191°のまわりの測定の円を指す。熱の焦点のまわりで予測を検証するには、モデルの焦点のまわりの追加の処理と、ドームの中心と薄い地殻の地域の中心の別の検討が必要である。空間的な関係はC-1.4.01とC-1.4.14に詳しく述べられる。</p>
+</section>
+<section><span class="lab">03 · たとえ</span><h2>たとえ：熱源の上の二つの穴のあいた層</h2>
+<p>荷重に異なって応答する物質でできた天体を想像しよう。両方が空隙を含む。一方の物質は熱いときにより容易にその形を変える。他方は調べた条件の下でその構造をよりよく保つ。熱源が天体の下にあり、その影響は内側の地域で強く、外へ減る。</p>
+<p>深部では、加熱とその上の物質の重さが共に働く。物質が変わりうる所では、空隙の壁が互いに近づき、天体はより緻密になる。上の部分では、外へ通る揮発性物質が道を開き、空隙を残しうる。このようにして、上の部分がその深い部分より多孔質な天体が得られうる。</p>
+<p>今、空隙をよりよく保つ物質をまさに中心に置こう。それがより多くの加熱を受けても、そのそばのより敏感な物質より多くの空隙を保ちうる。さらに外では、加熱の減少が支配的な要因になり、空隙率は上がる。</p>
+<p>これはLEFが提案する過程の系列のたとえである。たとえが中心の物質に与える性質は、まさにモデルが月の物質で定義し検証しなければならない性質である。</p>
+</section>
+<section><span class="lab">04 · 他の説明とLEF</span><h2>他の説明とLEFの説明</h2>
+<p>受け入れられた研究での記述</p>
+<p>研究は組成から生じる密度と空隙率から生じる密度を分ける。SPAの組成は、約3,000 kg/m³の桁の高い粒の密度に対応する。深さによる分析は、裏側の他の部分と比べて盆地の中のより浅い多孔質の層を指す。</p>
+<p>衝突盆地の研究も、空隙率に乏しい中心とより多孔質なまわりを見出した。調べた仕組みは、衝撃波による空隙の圧密、融解物の生成とその固化、破砕、放出物の層を含む。だから盆地の中心の低い空隙率は、衝突の過程の枠組みの中で説明をもつ現象である。</p>
+<p>LEFモデルでの記述</p>
+<p>SPAは噴出口と接触点の反対の対蹠的な加熱の産物である。加熱は月が付着している間に下から地域に届いた。それはマントルの物質を上げ、その上の地殻に影響し、物質が横へ滑ることを許し、深部の空隙の体積を減らした。</p>
+<p>中心の物質とそのまわりの物質は異なって応答する。中心に、モデルはその空隙をよりよく保つマントルの物質を置く。そのまわりには地殻と混ざった物質があり、そこでは加熱がいくらか弱くても空隙の閉じがより大きくありうる。さらに外では、加熱の減少が空隙のより大きな割合の保存を許す。</p>
+<p>区別する検証</p>
+<p>検証は共同の当てはめである。加熱の源の位置、深さによる物質の構造、空隙率、地殻の厚さ、残差の深さ、クレーターの記録がすべて同じ過程と定められた時間軸に合わなければならない。</p>
+<p>読みの新しさ</p>
+<p>放射方向の空隙率の断面を読むことはすでに文献に存在する。</p>
+<p>ここで提案される寄与は、輪と二つの比較の地域の組をLEFの仕組みに結びつけることである。下からの加熱、中心とそのまわりの物質の違い、空隙と残差の深さの比較、モデルで定められた熱の焦点のまわりの検証。このつながりの妥当性は、それを計算し、そこから従う予測を検証する能力による。</p>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 外側の部分はいくつかの過程を経た物質で築かれた</h3>
+<p>モデルでは、裏側の外側の部分は、そこに届いたシアルの物質と、その上に繰り返し置かれた戻ってくる物質で築かれた。裏側で月の面の外へ放出された物質は戻ってそこに着地し、クレーターをつくり、層を加えた。戻ってくる物質はここで、月の系に戻り、そこから永久に失われない物質と定義される。</p>
+<p>この過程の中で、加熱、揮発性物質の喪失、圧密が働いていた。だから初期の空隙は必ずしも単一の仕組みから生じたのではない。物質の断片の間の空間、揮発性物質が逃げた後に残った空隙、層の間の境界があった。この背景は、地面が後の加熱にどう応答したかを理解するのに重要である。</p>
+<p>外側の建設の物質と並んで、現在の説明はSPAの中心にマントルの物質の上昇を置く。必要な断面は、この物質、地殻、戻ってくる物質の相対的な位置を示すべきである。</p>
+<h3>2. 地域はその発達の初めから活動的であった</h3>
+<p>LEFでは、SPAの対蹠的な活動は付着の間に始まる。それは、地球からの熱の供給が行われた噴出口と接触点に結びつけられる。今日見える盆地の形は、月の形が変わる間に続いた過程の結果を保存する。</p>
+<p>ここからまた、地域で活動的であった初期の構造のいくつかが後にその境界を失った可能性も従う。中心に初期の海が存在したかの問いは下で論じられる。初期の対蹠的な活動は現在の説明の一部である。</p>
+<h3>3. 加熱は下から上がった</h3>
+<p>熱はSPAの深部に届き、そこから上へ動いた。幾何学的な問いは、加熱がどれだけ高く届き、どの層に影響し、盆地にわたってどう変わったかである。</p>
+<p>モデルによれば、加熱はマントルを上げた。その上の加熱に敏感な地殻は横へ滑った。効果は地殻の厚さによっても変わった。厚い覆いは表面の応答を変え、薄い覆いは効果が異なる面積と異なる程度で現れることを許した。だから外側の形の中心、薄い地殻の中心、クレーターの消去の焦点は異なる場所にありうる。</p>
+<p>物質が熱く変形できるままである間、その上の荷重がその空隙を減らしえた。過程の定量的な記述は、温度、圧力、加熱の期間、組成、空隙の中の物質の圧力を含まなければならない。</p>
+<h3>4. 中心では加熱と組成が共に働く</h3>
+<p>元の予測は、中心は深部でより少ない空隙をもち、外へより多く保存されるというものであった。最近の議論は物質そのものの効果を加える。</p>
+<p>中心に、モデルはそのまわりの地殻と混ざった物質よりその空隙をよく保つマントルの物質を置く。このようにしてそれは線形モデルの値を説明する。内側の円の4.4%対10°〜20°の輪の3.2%。</p>
+<p>加熱の強さと空隙の最終的な割合は異なる量である。物質は、荷重と加熱へのその応答が異なるなら、より強い加熱を経てもなおより多くの空隙で過程を終えうる。これを計算するには初期の状態と物質の性質の両方が必要である。高い粒の密度だけでは十分でない。</p>
+<p>説明は線形の断面の異常を狙う。指数の断面は中心で2.9%、隣の輪で3.1%を示し、だから同じ局所的な異常を必要としない。組成の検証は、断面の違いが物質の本当の性質を反映するのか、再構成の方法を反映するのかを定めるべきである。</p>
+<h3>5. 外へより多くの空隙が保存される</h3>
+<p>内側の輪から外へ、深部の空隙率は両方の計算で上がる。線形モデルでは3.2%から5.1%、6.2%、8.8%へ上がる。指数モデルでは3.1%から3.6%、4.2%、7.1%へ上がる。</p>
+<p>LEFは傾向を効果の焦点からの距離と共の受けた加熱の減少に帰する。より遠い物質はより少ない熱の圧密を経て、だから空隙のより大きな割合を保った。</p>
+<p>「外へより多くの空隙」はここでより高い体積の割合を記述する。それは空隙そのものが中心から縁へ動いたとは主張しない。</p>
+<p>空間的な移行は傾斜路である。広い輪でデータを要約すると、それぞれの帯の値が与えられるが、物質は帯の間で次第に変わる。地殻の厚さと組成は盆地のまわりで一様でないので、傾斜路は深さと方向によって調べるべきである。</p>
+<h3>6. 上の層は深部と異なる記録を保存した</h3>
+<p>モデルでは、揮発性物質の通過と上の部分での蒸発が空隙をつくり、深部ではそれを閉じるのを助ける条件が支配した。だから上の部分の比較的高い空隙率は、より密な深部の物質の上に存在しうる。</p>
+<p>開いた通過の道、後に閉じた道、残った空隙を区別しなければならない。熱い間に閉じた道は今日開いたままの空隙ではない。説明は、どの空隙が上の層に保存され、どれがその下で閉じたかを示すことを必要とする。</p>
+<p>モデルの現在の定式化は、深部の物質が出てきて西と西北西へ流れた、中心での局所的な突破の可能性を含む。この可能性は盆地全体が連続した海で覆われたことを必要としない。出てきた物質は別の場所へ動きえた。</p>
+<p>別の場所では、提案された説明によれば、物質の真空への露出を制限する薄い覆いがあった。覆いの位置、気体を通す能力、空隙との関係は定義を必要とする。揮発性物質の喪失と床に残された物質へのつながりはC-1.4.05、C-1.4.07、C-1.4.17に詳しく述べられる。</p>
+<h3>7. 冷却が物質の変化の結果を固定した</h3>
+<p>分離と共に、地球からの直接の供給は止まった。残る熱は減衰し、物質は冷えた。モデルでは、最大の加熱を経た地域は過程の間により大きな体積の変化も経た。</p>
+<p>ここでは三つの異なる成分が働く。物質が変形できる間の空隙の閉じ。冷えるにつれての物質の収縮。そして柱からの物質のずれや喪失。最終的な高さを生むのはこれらの組み合わせである。</p>
+<p>永続的なくぼみは冷却の後に残った変化を必要とする。LEFでは、地殻の横の滑り、空隙の閉じ、物質の喪失が不可逆な変化の成分を与える。付着の間の加熱が過程を形づくる。それに続く冷却がその結果を完成させて固定する。</p>
+<p>空隙の閉じの時機は冷却の存在だけでは定まらない。物質がまだ圧密できた段階と、後の段階で新しい割れ目が形成された可能性を計算しなければならない。</p>
+<h3>8. 空隙率と残差の深さは同じ収支に合わなければならない</h3>
+<p>空隙を閉じることは柱の体積を減らし、だからその表面を下げうる。<bdi dir="ltr">0–20</bdi> kmの範囲での<bdi dir="ltr">0.5–1.2</bdi> kmの推定は、与えられた残差の深さの一部の桁である。</p>
+<p>10°〜20°の輪では、残差の深さの範囲は<bdi dir="ltr">0.5–1.2</bdi> kmである。中心では<bdi dir="ltr">1.1–1.8</bdi> kmである。元の定式化では、中心での圧密の寄与は残差の三分の一から全部までと記述された。これは桁の比較であり、物質のあらゆる柱についての証明された一致ではない。</p>
+<p>くぼみのどれだけが空隙で説明されるかを定めるには、それぞれの深さとそれぞれの地域で閉じた体積を計算し、地形と比べなければならない。残る説明されない深さは、地殻の動き、揮発性物質の喪失、密度の変化と共に調べなければならない。物質の収支なしに残りすべてを蒸発に帰してはならない。</p>
+<p>比較の独立性も限られている。空隙率の計算と地殻の厚さの計算は、同じ重力のデータのいくつかと関連する密度の仮定を使う。これは共同の一貫性の検証であり、そこでは共有された誤差も計算しなければならない。</p>
+<h3>9. 受け止める物質がクレーターの記録を変える</h3>
+<p>モデルでは、戻ってくる物質は異なる状態の表面に着地した。熱く柔らかい物質は、すでに形成された記録を変えうる。冷えてより緻密になった物質は新しい着地に異なって応答する。</p>
+<p>ここから、内側の地域の後期のクレーターが、縁の外の帯のより多孔質な物質で形成されたクレーターより高い縁と小さな相対的な深さを示すという予測が従う。この予測は、大きさ、着地の条件、保存の状態の似たクレーターの比較と、物質の応答の計算を必要とする。</p>
+<p>空隙の割合だけでは縁の高さや床の深さは定まらない。物質の強さ、層構造、後の加熱、着地する物質の速さも考慮しなければならない。詳しい議論はC-1.4.01にある。</p>
+<p>途中での検討</p>
+<p>境界が変わった初期の海。中心で初期の海が活動的であり、長く続く加熱がその境界を変えたり消したりした可能性が提起された。可能性は初期の活動を後の記録に結びつける。現在の定式化では局所的な突破が可能である。大きな初期の海の地位はなお決定を必要とする。埋もれた物質の痕跡はC-1.4.09に属する。</p>
+<p>共回転の段階の間とその後の自転による放出。外へ押された物質と、共回転に達した後に自転で投げ出された物質の後期の放出の区別が提起された。それはまた、月が軌道に残る間になぜ放出された物質が戻るかの問いにも結びつく。答えには初期の条件と物質と月の別々の軌道が必要である。空隙率の値はそれを定めない。B-5.02と共回転と軌道の項目に続く。</p>
+<p>月の形の変化。扁平化からの解放の間のSPAの位置と形の変化は、天体の広い動きに属する。空隙の閉じは物質の体積の局所的な変化に属する。二つの過程は、その間の区別を保ちながら、断面と時間軸で合わせなければならない。C-1.4.15とC-1.4.16に続く。</p>
+<p>縁と床の傾き。共回転とマグマの嵐の終わりに近い時間の窓で形成されたクレーターについて別の検証が提案された。この仮説では、外を向く赤道の輪では床はその遠い側で高く近い側で低く、両方の壁は外へ傾く。地球を向く輪では床はその近い側で高く遠い側で低く、壁は地球の方へ傾く。計算は、提案された効果の一部を相殺する月の重力も含まなければならない。これらの輪は地球に対する月の幾何に属する。それはSPAのまわりの測定の輪とは異なる。検証の定義により、SPAと海はそこから除かれる。予測はクレーターの項目に保たれる。</p>
+</section>
+<section><span class="lab">06 · 主な式</span><h2>主要な式</h2>
+<div class="eqs">
+<p>空隙の中の物質の質量が無視できるとき：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}=\rho_{\mathrm{grain}}(1-\phi)</annotation></semantics></math></span></div></div>
+<p>そしてしたがって：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi>ϕ</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\phi=1-\frac{\rho_{\mathrm{bulk}}}{\rho_{\mathrm{grain}}}}</annotation></semantics></math></span></div></div>
+<p>空隙がその質量が無視できない流体や他の物質を含むとき：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϕ</mi><mo stretchy="false">)</mo><msub><mi>ρ</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>+</mo><mi>ϕ</mi><msub><mi>ρ</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}} =(1-\phi)\rho_{\mathrm{solid}}+\phi\rho_{\mathrm{pore}}</annotation></semantics></math></span></div></div>
+<p>指数の断面は次のように書かれる：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ϕ</mi><mn>0</mn></msub><msup><mi>e</mi><mrow><mo>−</mo><mi>z</mi><mi mathvariant="normal">/</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\phi(z)=\phi_0 e^{-z/d}</annotation></semantics></math></span></div></div>
+<p>密度の線形の表現で：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">\rho_{\mathrm{bulk}}(z)=\rho_{\mathrm{bulk},0}+az</annotation></semantics></math></span></div></div>
+<p>そしてしたがって、柱の中の一定の粒の密度を仮定して：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msub><mi>ρ</mi><mrow><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow><mo separator="true">,</mo><mn>0</mn></mrow></msub><mo>+</mo><mi>a</mi><mi>z</mi></mrow><msub><mi>ρ</mi><mrow><mi mathvariant="normal">g</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\phi(z)=1-\frac{\rho_{\mathrm{bulk},0}+az}{\rho_{\mathrm{grain}}}</annotation></semantics></math></span></div></div>
+<p>項目の単純な推定は：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>≈</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mtext> </mtext><mi>H</mi></mrow><annotation encoding="application/x-tex">\Delta h\approx\Delta\phi\,H</annotation></semantics></math></span></div></div>
+<p>固体の物質の質量が保存され、その粒の密度が変わらない一定の面積の柱について：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>i</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>i</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub><mo stretchy="false">)</mo><msub><mi>H</mi><mi>f</mi></msub></mrow><annotation encoding="application/x-tex">(1-\phi_i)H_i=(1-\phi_f)H_f</annotation></semantics></math></span></div></div>
+<p>ここから：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mo>−</mo><msub><mi>H</mi><mi>f</mi></msub><mo>=</mo><msub><mi>H</mi><mi>i</mi></msub><mfrac><mrow><msub><mi>ϕ</mi><mi>i</mi></msub><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>ϕ</mi><mi>f</mi></msub></mrow></mfrac></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\Delta h=H_i-H_f =H_i\frac{\phi_i-\phi_f}{1-\phi_f}}</annotation></semantics></math></span></div></div>
+<p>初期の全体積から失われた割合、\epsilon_V を直接定義するなら、次が得られる：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>h</mi><mo>=</mo><msub><mi>ϵ</mi><mi>V</mi></msub><msub><mi>H</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\Delta h=\epsilon_V H_i</annotation></semantics></math></span></div></div>
+<p>深さと共の圧力</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>z</mi></msubsup><msub><mi>ρ</mi><mrow><mi mathvariant="normal">b</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo stretchy="false">(</mo><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><msup><mi>z</mi><mo lspace="0em" mathvariant="normal" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">P(z)=\int_0^z \rho_{\mathrm{bulk}}(z')\,g(z')\,dz'</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">07 · 現実の中で</span><h2>現実における痕跡</h2>
+<p>モデルが説明しようとする印はいくつかの関連する部分からなる：</p>
+<p>比較的多孔質な上の層：SPAで18.9%〜19.7%、裏側の高地の20.3%に近い。</p>
+<p>深さ10 kmで空隙に乏しい内側の地域：指数モデルと線形モデルで、中心の円で2.9% / 4.4%。</p>
+<p>外への上昇の傾向：縁の帯で最大7.1% / 8.8%。</p>
+<p>モデルによる内側の違い：線形モデルでは10°〜20°の輪が中心より低い。指数モデルでは中心が最小である。</p>
+<p>内側の地域でのより大きな残差の深さ：それを空隙の閉じに合わせるには体積と質量の収支が必要である。</p>
+<p>緩やかな移行：モデルは地表下の構造の傾斜路を予測し、それはクレーターの記録の移行に対して検証される。</p>
+<p>これらのデータは今日の記録の異なる形である。LEFの説明は、同じ幾何と一貫した物質の定義を使って、それらを共に再現しなければならない。</p>
+</section>
+<section><span class="lab">08 · 何が反証となるか</span><h2>何が読みを反証し、何がまだ未解決か</h2>
+<p>説明の成分を反証しうる検証</p>
+<p>深部での違いが消える。深さで変わる組成を含む重力の逆解析が、内側の地域が両方の比較の地域に対して空隙に乏しくないことを示すなら、それを強められた空隙の閉じを経た地域と記述する基礎は取り除かれるであろう。</p>
+<p>物質の違いが失敗する。中心と隣の輪で必要な物質と条件が線形の空隙率の順序を生めないなら、マントルの物質での空隙の保存の説明は退けられるであろう。</p>
+<p>空間的な当てはめが失敗する。地殻の厚さと組成を含めた後でも深さによる構造がモデルの熱の焦点に合わないなら、対蹠的な加熱と空隙の断面のつながりは変えなければならないであろう。</p>
+<p>閉じない体積の収支。消えうる空隙の体積がそれに帰される沈下の寄与を説明するには小さすぎるなら、圧密、物質の動き、物質の喪失の間の寄与の区分を補正しなければならない。</p>
+<p>検証を完成させる要件</p>
+<p>深さの関数としての粒の密度と全体の密度の断面が必要であり、幾何学的な中心と熱の焦点のまわりの別々の計算、二つの比較の地域の明示的なマスク、逆解析のパラメータの間の依存を考慮した不確かさの推定も必要である。</p>
+<p>熱と力学の計算も必要である。それぞれの物質がどれだけ長く空隙の閉じを許す条件の下に留まったか、揮発性物質の圧力がどう変わるか、構造がいつ固定されるか。中心のマントルの解釈は、提案された物質を空隙率が計算される深さに置くことを必要とする。</p>
+<p>検証の段階では、輪の平均だけに頼ることを完全な地図と方向ごとの断面に置き換えるべきである。このようにして傾斜路と地殻がつくる非対称の両方を検証できる。</p>
+</section>
+<section><span class="lab">09 · 実験ボックス</span><h2>実験ボックス：自分で計算してみよう</h2>
+<div class="callout"><span class="tag">実験ボックス · どれだけ沈むか</span><p>表の一行の確認：中心で、2,412 / 3,005 ≈ 0.80 — つまり測られた通り約20%が空（19.7%）。今度は沈下：空隙が閉じるときにその体積の12%を失う物質は12%薄くなる。厚さ9 kmの物質は0.12 × 9 ≈ 1.1 km沈み、15 kmの厚さなら — 1.8 km：まさに中心の失われた深さ、<bdi dir="ltr">1.1–1.8</bdi> km。</p></div>
+</section>
+<section><span class="lab">10 · まとめの表</span><h2>まとめの表</h2>
+<div class="tw"><table class="lab"><tr><th>尺度</th><th>与えられた値</th><th>地位と意味</th></tr><tr><td>粒の密度：中心 / 縁 / 高地 / 裏側の残り</td><td>3,005 / 2,906 / 2,897 / ~2,920 kg/m³</td><td>論文8の組成の推定</td></tr><tr><td>表面の空隙率：SPA / 高地 / 裏側の残り</td><td>18.9%–19.7% / 20.3% / 14.5%</td><td>モデルの表面の値</td></tr><tr><td>深さ10 kmの空隙率、中心：指数 / 線形</td><td>2.9% / 4.4%</td><td>二つの深さの仮定</td></tr><tr><td>深さ10 kmの空隙率、10°〜20°：指数 / 線形</td><td>3.1% / 3.2%</td><td>線形の最小はここ</td></tr><tr><td>深さ10 kmの空隙率、20°〜30°：指数 / 線形</td><td>3.6% / 5.1%</td><td>外への上昇</td></tr><tr><td>深さ10 kmの空隙率、30°〜40°：指数 / 線形</td><td>4.2% / 6.2%</td><td>外への上昇</td></tr><tr><td>深さ10 kmの空隙率、40°〜50°：指数 / 線形</td><td>7.1% / 8.8%</td><td>表の縁の帯</td></tr><tr><td>深さ10 kmの空隙率、高地：指数 / 線形</td><td>6.2% / 7.9%</td><td>比較の地域</td></tr><tr><td>深さ10 kmの空隙率、裏側の残り：指数 / 線形</td><td>9.6% / 12.8%</td><td>比較の地域</td></tr><tr><td>表面から10 kmへの相対的な減少：中心 / 高地</td><td>ほぼ五分の四 / 約五分の三</td><td>断面に沿った空間的な違い</td></tr><tr><td>圧密からの沈下、<bdi dir="ltr">0–20</bdi> km</td><td>~<bdi dir="ltr">0.5–1.2</bdi> km</td><td>論文8で与えられた推定</td></tr><tr><td>残差の深さ：0°〜10° / 10°〜20° / 縁</td><td><bdi dir="ltr">1.1–1.8</bdi> / <bdi dir="ltr">0.5–1.2</bdi> / <bdi dir="ltr">0.2–0.3</bdi> km</td><td>地殻と密度のモデルによる</td></tr><tr><td>9 / 15 kmの柱での全体積の12%の喪失</td><td>1.1 / 1.8 km</td><td>2026年11月27日の計算例</td></tr><tr><td>中心のマントルの物質での空隙の保存</td><td>物質の性質の計算を必要とする</td><td>線形の異常のLEFの説明</td></tr><tr><td>加熱の源</td><td>下から、噴出口と接触点に対蹠的</td><td>LEFの仕組み</td></tr></table></div>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_spapores_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">12 · リンクと次へ</span><h2>リンクと次への扉</h2>
+<p>関連する概念：B-1.07 · 温度、粘性、時間。<a href="enc_returned_ja.html">B-5.02 · 戻ってくる物質</a>。共回転と軌道の項目。</p>
+<p>近くの謎：<a href="enc_ctwolayer_ja.html">C-1.3.29 · 二層の地殻</a>。<a href="enc_spadeficit_ja.html">C-1.4.01 · SPAの中心にクレーターがないこと</a>。C-1.4.02 · 加熱の源。<a href="enc_spavolat_ja.html">C-1.4.05 · 揮発性物質を失ったマントル</a>。C-1.4.07 · 揮発性物質の通過。C-1.4.08 · 磁気。C-1.4.09 · 埋もれた物質と構造。C-1.4.14 · 空間的な対象としてのSPA。<a href="enc_spapole_en.html">C-1.4.15 · SPAと南極</a>。C-1.4.16 · 盆地の形。C-1.4.17 · 床とその組成。<a href="enc_porodepth_en.html">C-1.5.11 · 深さごとの空隙率</a>。</p>
+<p>検証：<a href="enc_grail_en.html">D-2.03 · GRAIL</a>。</p>
+<p>次への扉：空隙率は空隙が物質の中でどれだけの空間を占めたかを定める。地殻の厚さはマントルの上にどれだけの地殻の物質が残ったかを定める。二つの量を合わせて、くぼみのどれだけが圧密で、どれだけが物質のずれで形成されたかを確かめなければならない。<a href="enc_spacrust_en.html">C-1.4.11 · SPAの失われた地殻</a>に続く。</p>
+<p>出典</p>
+<p>内部の出典：論文8 · 南極エイトケン。元の項目の表。2026年12月7日の議論。手紙の古記録の言明。輪の表と残差の深さは与えられた内部の出典に従って与えられる。</p>
+<p>外部の文献とデータ — 個人名なしに題名で：</p>
+<p>The Crust of the Moon as Seen by GRAIL. Science, 339, <bdi dir="ltr">671–675,</bdi> 2013. 重力、地殻の密度、空隙率のつながりの基礎。DOI: 10.1126/science.1231530.</p>
+<p>GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, <bdi dir="ltr">5771–5777,</bdi> 2014. 深さによる線形と指数の密度構造の当てはめ。DOI: 10.1002/2014GL060240.</p>
+<p>Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003, 2012. 組成からの粒の密度の推定と全体の密度からのその分離。DOI: 10.1029/2012JE004062.</p>
+<p>Gravity Field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) Mission. Science, 339, <bdi dir="ltr">668–671,</bdi> 2013. 地球物理の処理が基づく重力場の測定。DOI: 10.1126/science.1231507.</p>
+<p>Crustal Porosity of Lunar Impact Basins. Journal of Geophysical Research: Planets, 125, e2019JE006335, 2020. 盆地の空隙率の断面と、中心の圧密とそのまわりのより高い空隙率の説明。DOI: 10.1029/2019JE006335.</p>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper08_ja.html">論文8 · 南極エイトケン</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Wieczorek, M. A., et al. (2013). The crust of the Moon as seen by GRAIL. Science, 339, 671–675. <a href="https://doi.org/10.1126/science.1231530" rel="noopener">doi.org/10.1126/science.1231530</a></li><li>Besserer, J., et al. (2014). GRAIL gravity constraints on the vertical and lateral density structure of the lunar crust. Geophysical Research Letters, 41, 5771–5777. <a href="https://doi.org/10.1002/2014GL060240" rel="noopener">doi.org/10.1002/2014GL060240</a></li><li>Huang, Q., &amp; Wieczorek, M. A. (2012). Density and porosity of the lunar crust from gravity and topography. Journal of Geophysical Research: Planets, 117, E05003. <a href="https://doi.org/10.1029/2012JE004062" rel="noopener">doi.org/10.1029/2012JE004062</a></li><li>Zuber, M. T., et al. (2013). Gravity field of the Moon from the Gravity Recovery and Interior Laboratory (GRAIL) mission. Science, 339(6120), 668-671. <a href="https://doi.org/10.1126/science.1231507" rel="noopener">doi.org/10.1126/science.1231507</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
