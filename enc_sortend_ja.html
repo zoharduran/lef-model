@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>分化が最終状態に与える影響 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目B-1.20：解放の瞬間に地球が分化しているほど、一日は短く、線は近い。分化なしの6.44時間と17,569 kmから、3倍密な核の5.27時間と15,382 kmまで。モデルは中間を採用する。5.77時間、16,331 kmである。" name="description"/>
+<link href="https://lef-model.com/enc_sortend_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_sortend_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sortend_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sortend_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sortend_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_sortend_en.html" hreflang="x-default" rel="alternate"/><meta content="5146736d323889b5" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">B-1.20</span> · <a href="LEF_enc_sortend_JA.pdf">PDF</a> · <a href="enc_sortend_he.html" hreflang="he">עברית</a> · <a href="enc_sortend_en.html" hreflang="en">English</a> · <a href="enc_sortend_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 道具箱 · 基本概念</p>
+<h1>分化が最終状態に与える影響：解放の瞬間に地球はどれほど分化していたか</h1>
+<p>基本概念の項目 · B-1.20 · 論文2に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 道具箱 → 1. 持ち上げる力 → 分化が最終状態に与える影響 · 物語の中では：<a href="enc_story_ja.html#c6">段階0（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>二つの天体は、同じ質量、同じ半径、同じ角運動量をもちながら、異なる速さで自転しうる。違いは内部にある。軸の近くにより多くの質量がある天体では慣性モーメントが小さく、それはより速く自転する。この項目は、月が解放された瞬間に地球がどれほど分化していたか、そしてそれがどんな違いを生むかを問う。鉄が中心へ多く沈んでいるほど一日は短く、一日によって位置が定まる共回転線は近い。これを確かめるため、論文2は、未分化の天体から内側の層が外側の3倍の密度をもつ天体まで、五つの状態を計算した。モデルが採用する状態は中間、すなわち2倍の密度の内側の層である。</p>
+<ul>
+<li><strong>用語 — 密度比：</strong>内側の層が外側の何倍密か。1は一様な天体、2は2倍密な内部、3は進んだ分化。これは構造を記述する数であって、完了した分化の百分率ではない。</li>
+<li><strong>用語 — 最終状態：</strong>解放の瞬間の地球の状態。質量がどう分布し、一日がいくつで、共回転線がどこにあるか。「最終」とは洋梨体の段階の終わりであり、地球はその後も冷え、分化し続ける。</li>
+</ul>
+<p>この項目は次の問いを扱う。分化の程度は一日と線をどう変えるのか。可能な範囲はどれだけか。そしてなぜモデルは中間の値を選んだのか。</p>
+<p>この項目は、相殺そのもの（項目<a href="enc_offset_ja.html">B-1.19</a>を参照）、過程としての分化（項目<a href="enc_sorting_ja.html">B-1.10</a>を参照）、慣性モーメント（項目<a href="enc_inertia_ja.html">B-1.15</a>を参照）、共回転線（項目<a href="enc_corotation_en.html">B-2.02</a>を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li><strong>今日の地球：</strong>地震学の標準モデルPREMによれば、核・マントル境界は中心から約3,480 km、半径（6,371 km）の約55%にある。核の密度（約9,900〜13,100 kg/m³）はマントル（約3,300〜5,500）の2〜3倍である。慣性モーメント係数は0.3307である（Dziewonski and Anderson, 1981、Williams, 1994）。</li>
+<li>単純な二層計算では、半径の55%までの内側の層は体積の約6分の1（16.6%）しか占めない。それが2倍密なら、すでに質量の約28.5%を保持する。</li>
+<li><strong>他の天体が目盛りを埋める。月：</strong>0.3931。ほぼ一様で、核はわずか約<bdi dir="ltr">300–400</bdi> kmである（Williams et al., 2014、Sossi et al., 2024）。火星：約0.364。幅の広い核で約1,835 km（地球と同じく半径の約54%）だが、密度は低い（Le Maistre et al., 2023）。木星の月カリスト：約0.355。部分的にしか分化していないと考えられている天体である（Anderson et al., 2001）。</li>
+<li>ハフニウム–タングステンの時計は、金属がケイ酸塩から早く、最初の数千万年のうちに分離したことを示している（Kleine et al., 2009。項目C-1.5.07を参照）。</li>
+<li>月の形成時の地球の分化の程度について、直接の測定はない。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li>一般的なモデルによれば、地球の核は大部分が早く築かれ、月を生んだジャイアント・インパクトの時にはすでに存在していた。タングステンと親鉄性金属における月と地球のマントルの類似は、ふつうその兆候と読まれる（Sossi et al., 2024）。</li>
+<li><strong>二層の天体の慣性モーメントは二つの数で定まる：</strong>内側の層がどの半径まで達するかと、それが何倍密か。内側の層が密であるほど係数は小さい。55%だけでなく、どの内側の半径でもそうである。</li>
+<li><strong>同じ角運動量と同じ質量：</strong>一日は係数に正比例して変わる。共回転線は一日の3分の2乗で変わるので、一日より動きが小さい。10%短い一日は線を約6.8%近づける。</li>
+<li>分化を経る天体はその扁平さも変え、扁平さは慣性モーメントを変える。そのため正確な計算は、層、密度、形、自転を一緒に解く（Kong, Zhang and Schubert, 2010、Reuver et al., 2016）。</li>
+<li><strong>歴史：</strong>早くも1963年にWiseは、核の形成が慣性モーメントを減らし、地球を分裂まで速めたと提案した（項目<a href="enc_centrifugal_ja.html">B-1.12</a>を参照）。</li>
+<li>自転は金属の沈下そのものに影響する。シミュレーションと実験室の実験では、速い自転はマグマオーシャンの中の金属の滴の落下を、緯度と滴の大きさに応じて変え、ときにはそれらを浮遊させたままにする（Moeller and Hansen, 2013、Kriaa, Landeau and Le Bars, 2024）。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>核は洋梨体の間に、速い速さで自らを秩序づける：</strong>そのように速い自転で、核が自らを秩序づけない理由はない。核の秩序づけの計算は、それだけで一つの論文である。</li>
+<li><strong>この秩序づけが洋梨体の減速を相殺する：</strong>核は同時に自らを秩序づけるので、一日は約5.7時間のはずである。ここには伸長と収縮の両方があったからである（項目<a href="enc_offset_ja.html">B-1.19</a>を参照）。</li>
+<li><strong>しかし洋梨体の時代の地球は完全には分化していなかった：</strong>マントルの一部と核の一部の両方が加わった可能性がある。地球の核も地球全体も、今日のようには分化していなかった。そのため月の層を今日の地球の層によって定めることはできない。月もまた、完全に分化する前に凍りついた（項目<a href="enc_sorting_ja.html">B-1.10</a>を参照）。</li>
+<li>したがって今日の地球の層を解放の瞬間に写してはならない。地球についても月についても。「核」と「マントル」という名は、当時のその層の役割を記述するものである。</li>
+<li><strong>線は分化と共に動き、ゲームのルールを変える：</strong>共回転線は境界線であるが、状況、すなわちバレリーナや分化と共に動きうる。それは受け身の線ではなく能動的な役者である。それは月を離脱させ、洋梨体を引いていた質量を切り離す。線がわずかに遠かったなら、月はその質量のすべてと共に地球へ戻り、巨大な大陸を加えていたであろう。</li>
+<li><strong>採用された状態：</strong>半径の55%までの内側の層が、外側の2倍の密度をもつ。これは慣性モーメント係数0.360を与え、解放の瞬間の角運動量が求める0.355に近い（論文2）。つまり一様な天体と今日の地球の中間であり、火星やカリストに近い。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 同じ出発</h3>
+<p>すべての状態は同じ親天体から出発する。一様で、5.5時間に1回自転し、同じ角運動量をもつ。</p>
+<h3>2. 同じ収支</h3>
+<p>すべての状態で同じ洋梨体が築かれ、同じ角運動量がそれに移る。分化がなければ、それは地球を5.5時間から6.44時間へ遅くする（項目<a href="enc_offset_ja.html">B-1.19</a>を参照）。</p>
+<h3>3. 異なる分化</h3>
+<p>状態の間で変わるのは、解放の瞬間までに鉄がどこまで沈んでいたかである。質量が内側へ動くと、慣性モーメントは減り、地球は速くなる。腕を引き寄せるバレリーナのように。2倍密な核では加速が一日を5.77時間へ戻し、2.5倍密な核では減速のほぼすべてを打ち消す。一日は約5.5時間へ戻る。</p>
+<h3>4. 線</h3>
+<p>線は一日と共に動く。分化なしの約17,600 kmから、最も進んだ分化での約15,400 kmまで。約2,200 kmの範囲で、地球の半径の3分の1以上である。採用された状態では、線は分化なしの場合より約1,240 km近い。</p>
+<h3>5. 洋梨体と線は両方向から出会う</h3>
+<p>洋梨体は外へ伸び、線は内へ近づく。ほとんど伸びるのをやめた洋梨体でも、分化が一日を十分に短くすれば、線に出会いうる（下を参照）。</p>
+<h3>6. 時間の順序ではない</h3>
+<p>表の行は解放の瞬間のありうる状態であって、時間の段階ではない。それらは「もし」の問いに答える。地球がより多く、あるいはより少なく分化していたら何が起きたか。それを時間の物語にするには、分化の歩みも計算しなければならない。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：分化の程度による一日と線</h2>
+<div class="tw"><table class="lab"><tr><th>内側の層が密である倍率</th><th>慣性モーメント係数</th><th>解放の瞬間の一日</th><th>共回転線</th><th>未分化の天体に対する線</th><th>何であるか</th></tr><tr><td>1</td><td>0.400</td><td>6.44時間</td><td>17,569 km</td><td>—</td><td>未分化 — 洋梨体だけ</td></tr><tr><td>1.5</td><td>0.379</td><td>6.08時間</td><td>16,907 km</td><td>−662 km</td><td>部分的な分化</td></tr><tr><td>2</td><td>0.360</td><td>5.77時間</td><td>16,331 km</td><td>−1,238 km</td><td>採用された状態</td></tr><tr><td>2.5</td><td>0.344</td><td>5.51時間</td><td>15,827 km</td><td>−1,742 km</td><td>核が減速のほぼすべてを打ち消す</td></tr><tr><td>3</td><td>0.330</td><td>5.27時間</td><td>15,382 km</td><td>−2,187 km</td><td>進んだ分化、今日の地球に近い</td></tr></table></div>
+<p>表は上から下へ読む。内側の層が密であるほど、慣性モーメントは小さく、解放の瞬間の一日は短く、線は近い。すべての行で内側の層は半径の55%まで達する（論文2）。</p>
+<p>係数の列は二層の式から再確認し、正確である。一日と線は論文2で、層、扁平な形、自転を一緒に解く解の中で計算されている。一日が単に係数に比例するという単純な球の計算では、わずかに長い一日が得られる。採用された状態では5.77ではなく5.80時間（約2分）、密な端では5.27ではなく5.32である。この小さな隔たりは形の寄与である。</p>
+<p>ここでは線は、地球の最終的な質量のまわりで、点のまわりのように計算されている。系を二つの天体（地球と月を合わせて）として計算すると、採用された状態の線は16,399 kmへ動く（論文2）。速い地球の扁平さはさらに約30 km外へ加える。どちらの補正も行の間の違いより小さい。</p>
+</section>
+<section><span class="lab">07 · 構造</span><h2>分化、形、核の大きさ</h2>
+<ul>
+<li><strong>一つではなく二つの数：</strong>同じ密度比でも、内側の層の大きさを変えると異なる結果になる。単純な球の計算で、2倍の密度のとき、半径の50%までの層では一日約5.90時間、線は約16,580 km。55%までなら約5.80時間と約16,380 km。60%までなら約5.71時間と約16,210 km。つまりこの範囲での核の大きさの変化は、線を約370 km動かす。</li>
+<li><strong>同じ係数、異なる構造：</strong>係数0.360は、2倍密な広い層（半径の55%）からも、より狭くより密な核、すなわち半径の約41%まで3倍密、あるいは約35%まで4倍密な核からも得られる。自転は係数だけを「見る」。それらの構造のどれがそこにあったかは知らない。そのため55%は便利な表現であって、核が当時すでに今日の境界に達していたという主張ではない。</li>
+<li><strong>いくつもの方向からの分化：</strong>内側の層の密度が増えることも、層の半径が大きくなることもあり、扁平な形もそれらと共に変わる。それぞれが慣性モーメントを異なる仕方で減らし、一日と線への結果は似ている。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 規模</span><h2>表：太陽系の規模でのLEFの最終状態</h2>
+<div class="tw"><table class="lab"><tr><th>天体</th><th>慣性モーメント係数</th><th>天体に対する核の半径</th><th>それが意味すること</th></tr><tr><td>一様な球（基準）</td><td>0.400</td><td>—</td><td>まったく分化していない</td></tr><tr><td>今日の地球</td><td>0.3307</td><td>約0.55</td><td>高度に分化している</td></tr><tr><td>解放の瞬間のLEFの地球</td><td>0.360</td><td>0.55（表現として）</td><td>中間の分化 — 2倍の密度</td></tr><tr><td>月</td><td>0.3931</td><td>約<bdi dir="ltr">0.17–0.23</bdi></td><td>ほぼ一様、小さな核</td></tr><tr><td>火星</td><td>約0.364</td><td>約0.54</td><td>中程度の密度の幅広い核</td></tr><tr><td>カリスト（木星）</td><td>約0.355</td><td>不明</td><td>部分的に分化</td></tr></table></div>
+<p>表は基準の行の後、太陽からの距離の順に並んでいる。異なる天体の数はまったく同じ仕方で定義されているわけではなく、比較は桁と概念の比較である。モデルが採用する状態は、太陽系の実際の天体の範囲の内側にあり、その端にはない（項目<a href="enc_inertia_ja.html">B-1.15</a>を参照）。</p>
+</section>
+<section><span class="lab">09 · 先端 · 線</span><h2>洋梨体の先端と線：両方向からの出会い</h2>
+<ul>
+<li><strong>単純な比：</strong>洋梨体の先端の中心からの距離を、線の距離で割ったもの。比が1より小さい間は先端は内側にあり、1に達すると両者は出会う。</li>
+<li><strong>比は二つのやり方で大きくなる：</strong>洋梨体が伸びる（分子が大きくなる）か、分化が一日を短くし線が近づく（分母が小さくなる）か。両方が一緒に起こりうる。ここでいう「線はバレリーナや分化と共に動く」とはこのことである。</li>
+<li><strong>説明のためだけの数値例：</strong>距離17,000 kmにある先端。未分化の天体では線は17,569 kmにあり、先端は内側にある。採用された状態では線は16,331 kmにあり、同じ先端はすでに外側にある。洋梨体が動かなくても、分化が先端を線の反対側へ移したのである。</li>
+<li><strong>同じ硬貨の裏側：</strong>地球がより少なく分化していたなら、線はより遠かったであろう。モデルによれば、線に届く前に伸びるのをやめた洋梨体は月を解放しない。物質は地球へ戻り、それと共に巨大な大陸になりえたものも戻る。</li>
+</ul>
+</section>
+<section><span class="lab">10 · 検討して退けたもの</span><h2>検討して退けたもの — そしてその理由</h2>
+<ul>
+<li><strong>「地球は洋梨体の時代にすでに今日と同じほど分化していた」 — 採用しない：</strong>それほど分化していなかった。採用された状態は中間である。</li>
+<li><strong>「地球はまったく分化していなかった」 — 採用しない：</strong>核は洋梨体の間に、速い速さで自らを秩序づける。未分化の行は対照の行として表に残る。</li>
+<li><strong>「行は時間の段階である」 — 正しくない：</strong>それらは感度の確認のためのありうる状態である（論文2）。</li>
+<li><strong>「2倍の密度とは分化が半分完了したことを意味する」 — 正しくない：</strong>密度比は構造を記述するのであって、すでに沈んだ鉄の百分率ではない。どれだけの鉄が分離したかは別の問いであり、別に計算しなければならない。</li>
+<li><strong>「中間の値が最もありそうだ」 — そのようにして選ばれたのではない：</strong>中間は両方向を確かめることを可能にする作業点である。選択は角運動量の要件（0.355）と、分化が部分的だったという事実に基づくのであって、確率に基づくのではない。</li>
+<li><strong>「当時の核の半径は表から導ける」 — 導けない：</strong>同じ係数はいくつもの構造から得られる（「分化、形、核の大きさ」を参照）。</li>
+<li>「線が近づくにつれて洋梨体は短くなるので、密な端での一日は単純な比より短い」 — 確かめたが、説明としては採用しない。表と単純な球の計算の隔たりは、論文2における形と層の結合した解によって説明される。</li>
+<li><strong>「扁平さは線を何百kmも動かす」 — 確かめて退けた：</strong>計算では、5.77時間の地球の扁平さは線をわずか約30 kmしか動かさない。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>解放の瞬間の一日は5.27〜6.44時間の間にあり、おそらく約5.77であった。</li>
+<li>月は中心から約15,400〜約17,600 kmの間で解放され、おそらく約16,300であった。</li>
+<li><strong>確認：</strong>独立した二層計算は、係数の列と、一日と線の向きを再現するはずである。これはこの項目で確かめられ、表は確認に合格した。</li>
+<li><strong>確認：</strong>すべてのありうる構造（密度1.5〜2.5倍、半径の50%〜60%までの核）が洋梨体と線の同じ出会いを与えるなら、モデルの結論は正確な選択に依存しない。出会いが一つの狭い点でしか起こらないなら、シナリオもそれに応じて狭い。</li>
+<li><strong>要件：</strong>5.5時間に1回自転する天体における核の秩序づけの計算。自転が沈下を妨げうるにもかかわらず、洋梨体の間に2倍の密度に達するほど鉄が速く沈むかどうか（論文14、テーマ2。それだけで一つの論文である）。</li>
+<li><strong>要件：</strong>分化が始まると、沈む鉄のエネルギーが内部を温め、沈下を速める。モデルは、解放が分化が最後まで進んだ後ではなく、地球が途中にあったときに起きたことを示さなければならない。</li>
+<li><strong>未解決：</strong>洋梨体の間の部分的な分化が、早い金属分離を示すハフニウム–タングステンの時計とどう合うのか（項目<a href="enc_hfw_en.html">C-1.5.07</a>を参照）。</li>
+<li><strong>まだ計算しなければならないこと：</strong>係数の比（0.360対0.400）だけで一日を短くする単純な比較は、約5.80時間を与える。論文2の結合計算は5.77を与える。地球がより速く自転すると線が近づき、そこへ運ばれる物質が受け取る角運動量が減り、自転がもう少し速くなるからである。結合計算の再現（12月7日）は約5.76時間を与え、よく一致する。誰でも正確に再現できるように、式と丸めないデータを公表しなければならない。また、洋梨体の形とその角運動量の両方を固定しながら、同時に共通の自転速度を変えることはできない。</li>
+<li><strong>密度比が語ること：</strong>密度比2と係数約0.360は、それだけでは化学的な分化が部分的だったことを証明しない。すでに化学的に分離した核とマントルも、そのような係数を与えうる。モデルは、どの物質がまだ分離していなかったかを語り、それを後の構造の秩序づけから区別しなければならない。</li>
+<li><strong>何が反証となるか：</strong>初期の地球の条件のもとで、係数約0.360を与える密度分布が洋梨体の間に形成されえないこと、あるいはそのような分化が共回転線を、解放が不可能になるように動かすことを示す計算またはシミュレーション。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_sortend_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">13 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>関連する概念：</strong><a href="enc_offset_ja.html">B-1.19 · 相殺：持ち上げと分化は共に働く</a> · <a href="enc_inertia_ja.html">B-1.15 · 慣性モーメント</a> · <a href="enc_sorting_ja.html">B-1.10 · 分化</a> · <a href="enc_corotation_en.html">B-2.02 · 共回転線</a> · C-1.5.07 · ハフニウム–タングステン：早く止まった時計 · <a href="enc_centrifugal_ja.html">B-1.12 · 遠心力</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper02_ja.html">論文2 · LEF機構：原理</a></li><li><a href="paper14_ja.html">論文14 · 研究テーマ</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Dziewonski, A. M., &amp; Anderson, D. L. (1981). Preliminary reference Earth model (PREM). Physics of the Earth and Planetary Interiors, 25, 297–356. <a href="https://doi.org/10.1016/0031-9201(81)90046-7" rel="noopener">doi.org/10.1016/0031-9201(81)90046-7</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Sossi, P. A., Nakajima, M., &amp; Khan, A. (2024). Composition, structure and origin of the Moon. Treatise on Geochemistry, 3rd ed. (arXiv:2408.16840). <a href="https://arxiv.org/abs/2408.16840" rel="noopener">arxiv.org/abs/2408.16840</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Anderson, J. D., Jacobson, R. A., McElrath, T. P., et al. (2001). Shape, mean radius, gravity field, and interior structure of Callisto. Icarus, 153, 157–161. <a href="https://doi.org/10.1006/icar.2001.6664" rel="noopener">doi.org/10.1006/icar.2001.6664</a></li><li>Kleine, T., et al. (2009). Hf–W chronology of the accretion and early evolution of asteroids and terrestrial planets. Geochimica et Cosmochimica Acta, 73, 5150–5188. <a href="https://doi.org/10.1016/j.gca.2008.11.047" rel="noopener">doi.org/10.1016/j.gca.2008.11.047</a></li><li>Kong, D., Zhang, K., &amp; Schubert, G. (2010). Shapes of two-layer models of rotating planets. Journal of Geophysical Research: Planets, 115, E12003. <a href="https://doi.org/10.1029/2010JE003720" rel="noopener">doi.org/10.1029/2010JE003720</a></li><li>Reuver, M., de Meijer, R. J., ten Kate, I. L., &amp; van Westrenen, W. (2016). Boundary conditions for the formation of the Moon. Netherlands Journal of Geosciences, 95(2), 131–139. <a href="https://doi.org/10.1017/njg.2015.24" rel="noopener">doi.org/10.1017/njg.2015.24</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Moeller, A., &amp; Hansen, U. (2013). Influence of rotation on the metal rain in a Hadean magma ocean. Geochemistry, Geophysics, Geosystems, 14(4), 1226–1244. <a href="https://doi.org/10.1002/ggge.20087" rel="noopener">doi.org/10.1002/ggge.20087</a></li><li>Kriaa, Q., Landeau, M., &amp; Le Bars, M. (2024). Influence of planetary rotation on metal-silicate mixing and equilibration in a magma ocean. Physics of the Earth and Planetary Interiors, 352, 107168. <a href="https://doi.org/10.1016/j.pepi.2024.107168" rel="noopener">doi.org/10.1016/j.pepi.2024.107168</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
