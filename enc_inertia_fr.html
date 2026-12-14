@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Le moment d'inertie — L'Encyclopédie du modèle LEF</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-fr.html"],.top .in>a[href="index-fr.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-fr.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-fr.html"]::before,.top .in>a[href="index-fr.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-fr.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-fr.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-fr.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-fr.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Entrée B-1.15 de l'Encyclopédie du modèle LEF : le moment d'inertie — la difficulté de changer la rotation d'un corps, selon la répartition de sa masse. L'effet ballerine : une masse qui se déplace vers l'intérieur accélère la rotation, une masse qui se déplace vers l'extérieur la ralentit. La poire ralentit, le noyau accélère, et le décalage entre eux fixe le jour." name="description"/>
+<link href="https://lef-model.com/enc_inertia_fr.html" rel="canonical"/><link href="https://lef-model.com/enc_inertia_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_inertia_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_inertia_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_inertia_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_inertia_hi.html" hreflang="hi" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="x-default" rel="alternate"/><meta content="4d551c4ec918443b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-fr.html">LE MODÈLE LEF</a><span><a href="encyclopedia-fr.html">L'Encyclopédie</a> · <a href="encyclopedia-toc-fr.html">Table des matières</a> · <span dir="ltr">B-1.15</span> · <a href="LEF_enc_inertia_FR.pdf">PDF</a> · <a href="enc_inertia_he.html" hreflang="he">עברית</a> · <a href="enc_inertia_en.html" hreflang="en">English</a> · <a href="enc_inertia_es.html" hreflang="es">Español</a> · <a href="enc_inertia_ru.html" hreflang="ru">Русский</a> · <a href="enc_inertia_ja.html" hreflang="ja">日本語</a> · <a href="enc_inertia_zh.html" hreflang="zh">中文</a> · <a href="enc_inertia_hi.html" hreflang="hi">हिन्दी</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">ENCYCLOPÉDIE LEF · LA BOÎTE À OUTILS · NOTION DE BASE</p>
+<h1>Le moment d'inertie : l'effet ballerine</h1>
+<p>Entrée concept · B-1.15 · D'après les articles 1, 2 et 11</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_inertia_FR.pdf">Lire en PDF</a><a download="" href="LEF_enc_inertia_FR.pdf">Télécharger le PDF</a><a href="encyclopedia-toc-fr.html">Table des matières</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position dans la hiérarchie</span><p style="margin:0">Le modèle LEF → La Boîte à outils → 1. La force qui soulève → Le moment d'inertie · Dans l'histoire : <a href="enc_story_fr.html#c6">Étape 0 (A-06)</a></p></div>
+</section>
+<section><span class="lab">01 · CE QUE C'EST</span><h2>Ce que c'est</h2>
+<p>Le moment d'inertie mesure la difficulté de changer la rotation d'un corps. Il ne dépend pas seulement de la quantité de masse, mais aussi de l'endroit où elle se trouve par rapport à l'axe de rotation : la distance à l'axe intervient au carré, si bien qu'un kilogramme à deux mètres « pèse » quatre fois plus pour la rotation qu'un kilogramme à un mètre. Quand il n'y a pas de couple extérieur, le moment cinétique d'un corps se conserve — si la masse se déplace vers l'intérieur, le corps tourne plus vite, et si elle se déplace vers l'extérieur, il ralentit. C'est « l'effet ballerine » : une danseuse ou une patineuse tourne plus vite quand elle ramène les bras, et ralentit quand elle les écarte.</p>
+<p>Dans le modèle LEF, l'effet ballerine est un outil central : la poire déplace de la masse vers l'extérieur et ralentit la Terre, et le noyau qui se concentre déplace de la masse vers l'intérieur et l'accélère. Les deux mouvements agissent dans le même corps en même temps, et le moment d'inertie est le langage qui permet de les réunir dans un seul bilan.</p>
+<ul>
+<li><strong>Terme — le moment d'inertie (I) :</strong> la somme de toutes les masses, chacune multipliée par le carré de sa distance à l'axe de rotation. Il décrit la répartition de la masse, et existe même quand le corps est au repos.</li>
+<li><strong>Terme — le facteur de moment d'inertie (k) :</strong> un nombre sans dimension, I divisé par la masse fois le carré du rayon. Dans une sphère uniforme, il vaut 0,4 ; moins quand la masse est concentrée au centre, et plus quand elle est à l'extérieur.</li>
+<li><strong>Terme — le moment cinétique :</strong> la « quantité de rotation » d'un corps : le moment d'inertie fois la vitesse de rotation. Sans couple extérieur, il se conserve.</li>
+</ul>
+<p>Cette entrée traite des questions : ce que sont le moment d'inertie et l'effet ballerine ; comment la forme, la densité et les vides le modifient ; ce qu'il révèle de l'intérieur des planètes ; et comment il fixe la durée du jour de la jeune Terre pendant la poire et pendant la différenciation.</p>
+<p>Cette entrée ne traite pas du décalage lui-même et de son calcul (voir les entrées B-1.19 et B-1.20), de la vitesse de rotation et de son ralentissement (voir l'entrée <a href="enc_spinrate_fr.html">B-1.11</a>), de la différenciation (voir l'entrée <a href="enc_sorting_fr.html">B-1.10</a>), ni de la ligne de corotation (voir l'entrée <a href="enc_corotation_en.html">B-2.02</a>).</p>
+</section>
+<section><span class="lab">02 · CE QUI EST MESURÉ</span><h2>Ce qui est mesuré</h2>
+<ul>
+<li><strong>Le facteur de moment d'inertie d'une planète est déduit d'une combinaison de deux types de mesures :</strong> le mouvement de l'axe de rotation (la précession — l'oscillation lente de l'axe, les nutations et les librations) et le champ de gravité. On vérifie ainsi comment le corps répond aux couples connus que le Soleil et la Lune exercent sur lui (Williams, 1994). Les valeurs selon la distance au Soleil — dans le tableau ci-dessous.</li>
+<li><strong>La Terre :</strong> 0,3307. La masse est fortement concentrée au centre, dans le noyau de fer.</li>
+<li><strong>Mercure :</strong> deux mesures différentes à partir des données de MESSENGER — 0,333 ± 0,005 par suivi radio (Genova et al., 2019), et 0,343 ± 0,006 par des mesures d'altimétrie laser (Bertone et al., 2021). L'écart entre les méthodes reste ouvert.</li>
+<li><strong>Vénus :</strong> 0,337 ± 0,024 — mesuré pour la première fois en 2021, à partir de mesures radar de la précession de l'axe de rotation (Margot et al., 2021).</li>
+<li><strong>La Lune :</strong> 0,3931 — très proche d'une sphère uniforme ; son noyau est très petit (Williams et al., 2014, données GRAIL et laser).</li>
+<li><strong>Mars :</strong> environ 0,364, d'après le suivi radio d'InSight (Le Maistre et al., 2023).</li>
+<li><strong>Les géantes :</strong> Jupiter environ 0,264 et Saturne environ 0,218 — des valeurs que les modèles d'intérieur prédisent à partir des champs de gravité de Juno et Cassini (Militzer et Hubbard, 2023). Pour Uranus et Neptune, le facteur n'a pas encore été mesuré, et les modèles donnent environ <bdi dir="ltr">0,225–0,229</bdi> et environ <bdi dir="ltr">0,234–0,239</bdi> (Movshovitz et Fortney, 2022).</li>
+<li><strong>En patinage artistique, l'effet se voit directement :</strong> une patineuse qui ramène les bras multiplie plusieurs fois la vitesse de sa rotation.</li>
+<li><strong>L'effet ballerine dans la Terre actuelle :</strong> la fonte des glaciers et des calottes déplace de l'eau de près de l'axe (les pôles) vers les océans près de l'équateur. Le moment d'inertie grandit, et le jour s'allonge : depuis 2000, d'environ 1,33 milliseconde par siècle — plus qu'à aucun moment du XXᵉ siècle. Dans un scénario de fortes émissions, d'ici 2100 cet effet pourrait atteindre 2,62 ± 0,79 millisecondes par siècle, et dépasser le ralentissement dû à la marée lunaire (Kiani Shahvandi et al., 2024).</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · AUTRES EXPLICATIONS</span><div class="sci"><h2>Autres explications</h2>
+<ul>
+<li><strong>La définition :</strong> le moment d'inertie est la somme des masses, chacune multipliée par le carré de sa distance perpendiculaire à l'axe. Une petite masse au bord peut donc affecter la rotation plus qu'une grande masse près de l'axe. Si une petite masse est déplacée d'une distance à une autre, le changement qu'elle cause est la masse fois la différence entre les carrés des distances — si bien que, pour calculer la matière qui monte d'une planète, il faut savoir à la fois d'où elle vient et où elle arrive (OpenStax, 2016).</li>
+<li><strong>La conservation du moment cinétique :</strong> le moment cinétique se conserve quand il n'y a pas de couple extérieur — pas nécessairement quand il n'y a pas de force extérieure. Une force qui agit le long d'une droite passant par le centre peut déplacer un corps sans changer son moment cinétique. C'est pourquoi l'effet ballerine fonctionne même dans l'espace, sans gravité extérieure.</li>
+<li><strong>Vitesse et jour :</strong> si le moment d'inertie diminue de 10 % et que le moment cinétique se conserve, le jour raccourcit d'exactement 10 %, et la vitesse de rotation augmente de 11,1 % (parce qu'elle est l'inverse du jour). Quand on parle du facteur k plutôt que de I lui-même, cela ne vaut que si la masse et le rayon restent les mêmes : une augmentation uniforme de toutes les distances de 10 % augmente I de 21 %, et allonge le jour de 21 %.</li>
+<li><strong>L'énergie :</strong> quand la ballerine ramène les bras, son énergie de rotation augmente. Le supplément vient du travail que font ses muscles en tirant les bras vers l'intérieur contre la force centrifuge. Dans une planète, c'est la gravité qui remplit ce rôle : le fer qui s'enfonce libère de l'énergie gravitationnelle, dont une partie devient rotation plus rapide et une partie chaleur. Le calcul d'un changement de rotation a donc besoin de deux bilans : celui du moment cinétique et celui de l'énergie.</li>
+<li><strong>Ce que révèle le facteur :</strong> la masse d'une planète dépend de la densité fois le carré du rayon, et le moment d'inertie — de la densité fois la puissance quatre du rayon. Les couches extérieures pèsent donc bien plus dans le moment d'inertie. Dans une sphère uniforme, la moitié intérieure du rayon contient 12,5 % de la masse, mais seulement 3,1 % du moment d'inertie ; et les 20 % extérieurs du rayon contiennent 48,8 % de la masse et 67,2 % du moment d'inertie.</li>
+<li><strong>La limite de l'information :</strong> masse et moment d'inertie ne sont que deux nombres, et plusieurs structures internes différentes peuvent donner les deux. Pour connaître la taille du noyau et sa composition, on les combine avec d'autres mesures — réponse aux marées, sismologie et nutations.</li>
+<li><strong>Densité, concentration et différenciation sont trois choses différentes :</strong> la densité moyenne est la masse divisée par le volume ; le moment d'inertie dit où est la masse ; la différenciation est une séparation entre matériaux. Même une sphère de composition uniforme est comprimée en profondeur, si bien que « non différencié » ne signifie pas exactement k = 0,4 — cette valeur appartient à une sphère de densité totalement uniforme.</li>
+<li><strong>L'histoire :</strong> dès 1963, Wise proposa que la formation du noyau ait accéléré la Terre jusqu'à la fission. L'ampleur de l'effet dépend de l'état initial et du rythme, si bien qu'il n'a pas de nombre unique connu d'avance (voir l'entrée <a href="enc_centrifugal_fr.html">B-1.12</a>).</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · FORME · DENSITÉ · TROUS</span><h2>Forme, densité et vides</h2>
+<ul>
+<li><strong>Même masse, même rayon extérieur — formes différentes :</strong> une sphère pleine et uniforme 0,400 ; un disque mince et uniforme (autour de l'axe qui lui est perpendiculaire) 0,500 ; une coquille sphérique mince 0,667 ; un anneau mince 1. Plus la masse est loin de l'axe, plus le facteur est grand (OpenStax, 2016).</li>
+<li><strong>Le disque et la ballerine :</strong> l'accélération de la ballerine dépend du rapport entre le moment d'inertie avant et après le changement — pas de la forme elle-même. Si toutes les distances à l'axe diminuent dans le même rapport, dans la sphère comme dans le disque le moment d'inertie diminue du carré de ce rapport, et la rotation s'accélère d'autant.</li>
+<li><strong>L'aplatissement :</strong> la matière qui se déplace parallèlement à l'axe (en descendant du pôle) ne change pas sa contribution au moment d'inertie ; la matière qui s'étale latéralement, vers l'équateur, l'augmente. Dans une sphère aplatie uniforme, le moment d'inertie autour de l'axe ne dépend que du rayon équatorial : si le volume est conservé et que l'équateur s'élargit — le moment d'inertie grandit.</li>
+<li><strong>La planche trouée :</strong> percer des trous retire de la masse, cela réduit donc le moment d'inertie — et la même force fera tourner la planche plus vite. Un trou loin de l'axe le réduit davantage qu'un trou proche. Mais il y a ici plusieurs expériences différentes, et dans chacune le résultat est différent — voir le tableau ci-dessous.</li>
+<li><strong>Le facteur k et le moment d'inertie ne sont pas la même chose :</strong> les trous réduisent toujours I, mais k — la répartition de la masse rapportée à la taille — change selon l'emplacement des trous. Des trous au centre laissent la masse loin de l'axe, et k grandit (le corps ressemble davantage à une coquille ou à un anneau) ; des trous au bord concentrent la masse restante, et k diminue ; des trous uniformes partout ne changent pas k.</li>
+<li>La matière qui quitte un corps en rotation emporte son moment cinétique avec elle. Un détachement net d'une partie qui tournait avec le corps laisse la rotation du reste presque inchangée.</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · L'EXPLICATION LEF</span><div class="lefm"><h2>L'explication LEF</h2>
+<ul>
+<li><strong>L'effet ballerine fait partie du modèle dès le départ :</strong> à chaque étape, il faut vérifier la vitesse de rotation et le changement du moment d'inertie, et s'ils sont pertinents pour cette étape.</li>
+<li><strong>Une boucle à double sens :</strong> dans un corps en rotation rapide, la rotation elle-même étale la matière vers l'extérieur, et la matière qui s'étale ralentit la rotation. Dans la jeune Terre : la rotation rapide aide à construire la poire ; la poire qui s'allonge augmente le moment d'inertie ; et le ralentissement freine un allongement supplémentaire.</li>
+<li><strong>Qui cause quoi :</strong> avec la ballerine aussi, il est impossible de dire qui cause quoi — écarte-t-elle les bras, ou la rotation les écarte-t-elle. C'est une question de perception. Et même sans gravité, ramener les bras accélère la rotation.</li>
+<li><strong>La rotation avant tout :</strong> comme pour la ballerine, ainsi pour la Terre qui n'était pas encore rassemblée et était entièrement en morceaux — la rotation l'a consolidée avant même la différenciation et avant que ne se forme une gravité concentrée. Autrement dit, le moment cinétique existe déjà quand la matière est encore dispersée, avant qu'un noyau ne se forme et avant que le corps ne prenne forme, et la rotation participe à l'organisation dès le premier instant.</li>
+<li><strong>La forme et la densité décident :</strong> une ballerine plate comme un disque, plutôt que sphérique, ralentit moins. Et un corps moins dense, plus creux, est « moins ballerine » — comme une planche trouée. Ce qui décide à la fin est le rapport du moment d'inertie après le changement au moment d'inertie avant : retirer de la masse près de l'axe n'a pas le même effet que la retirer au bord.</li>
+<li><strong>Le décalage :</strong> la poire qui s'allonge déplace de la masse vers l'extérieur et ralentit ; le noyau qui s'organise déplace de la masse vers l'intérieur et accélère. La poire seule aurait déplacé la ligne de corotation vers l'extérieur ; quand on tient compte de la différenciation, la ballerine est compensée. Le noyau s'organise en même temps, si bien que le jour devrait être d'environ 5,7 heures — parce qu'il y a eu ici à la fois allongement et contraction (voir l'entrée <a href="enc_offset_en.html">B-1.19</a>).</li>
+<li><strong>La ligne se déplace avec la ballerine :</strong> la ligne de corotation est une ligne de partage, mais elle peut se déplacer selon les circonstances — la ballerine ou la différenciation. C'est un acteur actif, pas seulement une ligne passive. Quand la poire a atteint la ligne, la partie au-delà s'est détachée, et il n'est resté aucune masse pour continuer à tirer et allonger la poire — et la poire est revenue.</li>
+<li><strong>Ce qui se serait passé si la ligne avait été plus loin :</strong> si la ligne avait été un peu plus loin, la Lune — à cause du dessèchement, de la différenciation et du ralentissement de la rotation — serait revenue avec toute sa masse sur la Terre. Cela aurait ajouté des continents géants, et changé le visage de la Terre.</li>
+<li>L'oscillation de la poire a été rapide, parce que la poire est revenue, et que l'effet de la ballerine a été compensé.</li>
+<li><strong>Le retard de la pointe :</strong> il est possible que la pointe de la poire ait pris du retard sur la rotation de la Terre à cause de la ballerine — et donc que le point de départ de la Lune soit plus proche de l'est, et très loin de la Ceinture de feu à l'ouest. La matière qui s'éloigne de l'axe et garde son moment cinétique tourne plus lentement que le corps — la pointe peut donc prendre du retard, et le retard accumulé peut déplacer le lieu d'origine sur la carte.</li>
+<li>La différenciation accélère la rotation, et n'est pas une cause de ralentissement (voir l'entrée <a href="enc_spinrate_fr.html">B-1.11</a>).</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · LE MÉCANISME</span><h2>Le mécanisme en mots</h2>
+<h3>1. Une sphère presque uniforme</h3>
+<p>Au début, la Terre est mélangée et non différenciée : la masse est répartie presque uniformément, et k est proche de 0,4. Elle tourne une fois toutes les 5,5 heures, et possède déjà tout son moment cinétique.</p>
+<h3>2. La poire — les bras s'ouvrent</h3>
+<p>La rotation et la masse asymétrique construisent un renflement unique, la pression interne l'alimente, et il s'allonge vers l'extérieur depuis la latitude 22. La masse qui se déplace vers l'extérieur augmente le moment d'inertie. Le moment cinétique se conserve, si bien que la Terre ralentit. À elle seule, la poire aurait allongé le jour de 5,50 à 6,44 heures (article 2).</p>
+<h3>3. Le noyau — les bras se ferment</h3>
+<p>En même temps, le fer s'enfonce vers le centre et le noyau s'organise. La masse qui se déplace vers l'intérieur réduit le moment d'inertie, et l'énergie gravitationnelle libérée se transforme en partie en rotation plus rapide. Quand on ajoute à la poire la concentration du noyau (une couche intérieure deux fois plus dense que l'extérieure), le jour au moment de la libération est plus court de 0,67 heure qu'avec la poire seule.</p>
+<h3>4. Le décalage</h3>
+<p>Les deux processus agissent ensemble et s'annulent presque. Au moment de la libération, le jour est de 5,77 heures — un allongement d'environ un quart d'heure seulement par rapport à 5,5. De ce fait, la ligne de corotation bouge à peine, et reste à environ 16 300 km du centre (voir les entrées B-1.19 et B-2.02).</p>
+<h3>5. La libération</h3>
+<p>La matière à la pointe de la poire portait du moment cinétique alors même qu'elle était attachée. Au moment du détachement, le moment cinétique n'est pas créé — il est seulement redistribué : la rotation propre de la Terre, la rotation propre de la Lune, et le mouvement des deux l'une autour de l'autre.</p>
+<h3>6. Après la libération</h3>
+<p>La Lune part, et son moment cinétique passe dans l'orbite. La Terre continue de se différencier lentement, et son facteur de moment d'inertie continue de diminuer vers la valeur actuelle, 0,3307.</p>
+<h3>Tableau : le facteur de moment d'inertie dans le Système solaire</h3>
+<div class="tw"><table class="lab"><tr><th>Corps</th><th>Facteur de moment d'inertie</th><th>Ce qui se trouve derrière le nombre</th><th>Ce que cela signifie</th></tr><tr><td>Sphère uniforme (référence)</td><td>0.400</td><td>calcul mathématique</td><td>la masse est répartie uniformément</td></tr><tr><td>Mercure</td><td>0.333 ± 0.005 / 0.343 ± 0.006</td><td>MESSENGER : radio / laser</td><td>un très grand noyau par rapport à sa taille ; un écart entre les méthodes</td></tr><tr><td>Vénus</td><td>0.337 ± 0.024</td><td>précession radar, 2021</td><td>un noyau ; grande incertitude</td></tr><tr><td>La Terre aujourd'hui</td><td>0.3307</td><td>précession et champ de gravité</td><td>très différenciée</td></tr><tr><td>La Lune</td><td>0.3931</td><td>GRAIL et laser</td><td>presque uniforme ; petit noyau</td></tr><tr><td>Mars</td><td>environ 0,364</td><td>InSight</td><td>un grand noyau, mais moins dense</td></tr><tr><td>Jupiter</td><td>environ 0,264</td><td>modèles d'après Juno</td><td>très concentrée au centre</td></tr><tr><td>Saturne</td><td>environ 0,218</td><td>modèles d'après Cassini</td><td>la plus concentrée</td></tr><tr><td>Uranus</td><td>environ <bdi dir="ltr">0,225–0,229</bdi></td><td>modèles ; non mesuré</td><td>très concentrée</td></tr><tr><td>Neptune</td><td>environ <bdi dir="ltr">0,234–0,239</bdi></td><td>modèles ; non mesuré</td><td>un peu moins concentrée qu'Uranus</td></tr></table></div>
+<h3>Tableau : même masse, même rayon extérieur — formes différentes</h3>
+<div class="tw"><table class="lab"><tr><th>Forme</th><th>Facteur de moment d'inertie</th><th>Où est la masse</th></tr><tr><td>Sphère pleine et uniforme</td><td>0.400</td><td>remplit tout le volume</td></tr><tr><td>Disque mince et uniforme</td><td>0.500</td><td>étalée dans un plan</td></tr><tr><td>Coquille sphérique mince</td><td>0.667</td><td>sur la coquille</td></tr><tr><td>Anneau mince</td><td>1.000</td><td>toute au rayon depuis l'axe</td></tr></table></div>
+<h3>Tableau : la planche trouée — quatre expériences différentes</h3>
+<div class="tw"><table class="lab"><tr><th>Ce qui est changé</th><th>Ce qui arrive au moment d'inertie</th></tr><tr><td>La densité est abaissée partout dans le même rapport, sans changer la forme</td><td>I et la masse diminuent ensemble ; le facteur k ne change pas</td></tr><tr><td>De la matière est déplacée du centre vers le bord, à masse égale</td><td>I grandit — le corps tourne plus lentement (l'effet ballerine)</td></tr><tr><td>On perce des trous — de la masse est retirée</td><td>I diminue, davantage si le trou est loin de l'axe</td></tr><tr><td>La masse est conservée et le corps est gonflé (mousse)</td><td>I grandit avec le carré de la taille</td></tr></table></div>
+<h3>Tableau : la jeune Terre dans le modèle LEF, selon le degré de différenciation (couche intérieure jusqu'à 55 % du rayon)</h3>
+<div class="tw"><table class="lab"><tr><th>Couche intérieure plus dense d'un facteur</th><th>Facteur de moment d'inertie</th><th>Jour au moment de la libération</th><th>La ligne de corotation</th></tr><tr><td>1 (non différenciée)</td><td>0.400</td><td>6,44 heures</td><td>17 569 km</td></tr><tr><td>1.5</td><td>0.379</td><td>6,08 heures</td><td>16 907 km</td></tr><tr><td>2 (l'état retenu)</td><td>0.360</td><td>5,77 heures</td><td>16 331 km</td></tr><tr><td>2.5</td><td>0.344</td><td>5,51 heures</td><td>15 827 km</td></tr><tr><td>3</td><td>0.330</td><td>5,27 heures</td><td>15 382 km</td></tr></table></div>
+<p>Le premier tableau est ordonné selon la distance au Soleil. Les valeurs ne sont pas définies exactement de la même manière : pour la Lune, le moment d'inertie de la partie solide est normalisé par le rayon moyen, pour Jupiter et Saturne par le rayon équatorial, et pour les géantes il s'agit de prédictions de modèles ; la comparaison entre elles est une comparaison de concept, pas du dernier chiffre.</p>
+<p>Le dernier tableau se lit de haut en bas : plus le noyau est dense, plus le moment d'inertie est petit, plus le jour au moment de la libération est court, et plus la ligne de corotation est proche. La colonne du facteur est calculée par la formule à deux couches (nous l'avons revérifiée) ; le jour et la ligne sont calculés dans l'article 2, avec la poire, et détaillés dans l'entrée B-1.19. La première ligne est la poire seule, sans différenciation ; la troisième ligne est l'état que retient le modèle.</p>
+</section>
+<section><span class="lab">07 · ENVISAGÉ ET REJETÉ</span><h2>Ce que nous avons envisagé et rejeté — et pourquoi</h2>
+<ul>
+<li><strong>« La différenciation ralentit la rotation » — rejeté :</strong> elle déplace de la masse vers l'intérieur et l'accélère.</li>
+<li><strong>« Le jour peut être calculé à partir de la seule poire » — rejeté :</strong> la poire seule donne un jour trop long, 6,44 heures ; sans le décalage avec le noyau, l'image est fausse (article 2).</li>
+<li><strong>« Avec la ballerine, on sait clairement qui cause quoi » — rejeté :</strong> écarte-t-elle les bras ou la rotation les lui écarte-t-elle — c'est une question de perception. L'équation de conservation lie la forme à la rotation, mais ne dit pas qui a commencé ; cela est fixé par les forces et les conditions initiales.</li>
+<li><strong>« Le moment cinétique ne se conserve que s'il n'y a aucune force extérieure » — corrigé :</strong> la condition est qu'il n'y ait pas de couple extérieur. C'est pourquoi la ballerine fonctionne même dans l'espace, et même quand la gravité tire tout le corps vers son centre.</li>
+<li><strong>« Un corps moins dense ou plat répond toujours moins » — corrigé :</strong> la réponse dépend de l'expérience faite. Une planche percée de trous perd de la masse et du moment d'inertie ; mais un corps qui gonfle à masse égale reçoit un moment d'inertie plus grand. Ce qui fixe l'intensité de l'effet est le rapport entre avant et après.</li>
+<li><strong>« Si le moment cinétique se conserve, l'énergie de rotation se conserve aussi » — rejeté :</strong> quand le moment d'inertie diminue de 10 %, l'énergie de rotation augmente de 11 %. Le supplément vient d'un travail interne — les muscles chez la ballerine, la gravité dans le fer qui s'enfonce.</li>
+<li><strong>« Mesurer k révèle à lui seul la taille du noyau » — rejeté :</strong> k est un seul nombre ; un petit noyau très dense et un grand noyau moins dense peuvent donner la même valeur.</li>
+<li><strong>« Le facteur actuel d'une planète dit quand elle s'est différenciée » — rejeté :</strong> il décrit la structure actuelle ; pour reconstituer l'histoire, il faut davantage d'informations et une description de l'évolution.</li>
+<li><strong>« Le moment cinétique de la Lune a été créé au moment du détachement » — rejeté :</strong> la matière à la pointe de la poire portait du moment cinétique alors même qu'elle était attachée ; le détachement ne fait que le redistribuer.</li>
+</ul>
+</section>
+<section><span class="lab">08 · PRÉDICTIONS · OUVERT</span><h2>Ce que le modèle prédit et ce qui reste ouvert</h2>
+<ul>
+<li>Le facteur de moment d'inertie de la Terre au moment de la libération était d'environ 0,355 à 0,360 — entre une sphère uniforme et la Terre actuelle. La valeur 0,360 appartient au modèle à deux couches ; le facteur de tout le système, avec la poire, est calculé dans l'entrée B-1.19.</li>
+<li><strong>La ligne de corotation se déplace légèrement à chaque changement de la répartition de la masse :</strong> vers l'extérieur avec la poire, vers l'intérieur avec le noyau.</li>
+<li><strong>La latitude 22 :</strong> la matière à la latitude 22 se trouve plus près de l'axe qu'à la même profondeur à l'équateur, et apporte donc environ 86 % de la contribution qu'elle aurait à l'équateur. Le calcul de la poire doit en tenir compte.</li>
+<li><strong>Ouvert :</strong> si la pointe de la poire a pris du retard sur la rotation, et de combien de degrés. Pour le vérifier, il faut calculer la différence de vitesse le long de tout le chemin aller et retour, et la relier à la carte. Exigence : la carte des continents et des océans a changé depuis par le mouvement des plaques, si bien que la comparaison avec la Ceinture de feu doit passer par une reconstitution de l'emplacement de la région source au moment de la libération.</li>
+<li><strong>Ouvert :</strong> comment la forme (aplatissement, poire) et les trous dans la matière (mousse) modifient quantitativement l'effet ballerine — un calcul complet exige de résoudre ensemble la forme, les couches et la rotation (article 14, thème 2).</li>
+<li><strong>Ouvert :</strong> l'oscillation de la poire. Le moment d'inertie n'en est qu'une partie ; le rythme de l'oscillation dépend aussi de la force qui ramène la poire et du rythme auquel le mouvement s'amortit.</li>
+<li><strong>Ce qui reste à calculer :</strong> les facteurs du modèle à deux couches sont reproductibles ; les jours du tableau — 6,44 heures pour la poire sans le décalage et 5,77 à la libération — exigent un calcul complet de la répartition de la masse dans la poire et du moment cinétique, avec un centre et un rayon définis.</li>
+<li><strong>Ce que la chaleur ne peut pas faire :</strong> la chaleur dans le noyau peut entraîner du mouvement et transférer du moment cinétique entre des parties de la planète, mais pas créer de moment cinétique nouveau dans une planète isolée. Le refroidissement seul n'est donc pas une loi générale de ralentissement.</li>
+<li><strong>Le détachement et le reste :</strong> un détachement net n'accélère pas à lui seul le reste, parce que la matière qui part emporte son moment cinétique avec elle. Ce qui accélère la Terre, c'est le noyau qui s'organise, qui déplace de la masse vers l'intérieur.</li>
+<li><strong>Ce qui le réfuterait :</strong> un calcul montrant que le jour obtenu à partir de la combinaison complète de l'allongement de la poire et de l'organisation du noyau contredit la position de la ligne de corotation dont la Lune a besoin pour partir.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">BRUT · LES MOTS DE L'AUTEUR</span><h2>Les notes brutes de l'auteur</h2><p>Les notes originales de l'auteur sur lesquelles repose cette entrée sont conservées en hébreu, sans retouche. <a href="enc_inertia_he.html#raw">Les lire sur la page hébraïque</a>.</p></section>
+<section><span class="lab">10 · LIENS</span><h2>Liens</h2>
+<ul>
+<li><strong>Notions liées :</strong> <a href="enc_spinrate_fr.html">B-1.11 · La vitesse de rotation de la jeune Terre et son ralentissement</a> · <a href="enc_sorting_fr.html">B-1.10 · La différenciation</a> · <a href="enc_centrifugal_fr.html">B-1.12 · La force centrifuge</a> · B-1.19 · Le décalage · <a href="enc_corotation_en.html">B-2.02 · La ligne de corotation</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">SOURCES</span><h2>Sources</h2>
+<h3>Articles du modèle LEF</h3>
+<ul><li><a href="paper01_fr.html">Article 1 · Le modèle</a></li><li><a href="paper02_fr.html">Article 2 · Le mécanisme LEF en principe</a></li><li><a href="paper11_fr.html">Article 11 · La naissance des lunes</a></li><li><a href="paper14_fr.html">Article 14 · Thèmes de recherche</a></li></ul>
+<h3>Littérature externe et données</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ling, S. J., Sanny, J., &amp; Moebs, W. (2016). University Physics, Volume 1, chapters 10–11 (rotation; angular momentum). OpenStax, Rice University. <a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum" rel="noopener">openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Genova, A., Goossens, S., Mazarico, E., Lemoine, F. G., Neumann, G. A., Kuang, W., et al. (2019). Geodetic evidence that Mercury has a solid inner core. Geophysical Research Letters, 46(7), 3625–3633. <a href="https://doi.org/10.1029/2018GL081135" rel="noopener">doi.org/10.1029/2018GL081135</a></li><li>Bertone, S., Mazarico, E., Barker, M. K., Goossens, S., Sabaka, T. J., Neumann, G. A., &amp; Smith, D. E. (2021). Deriving Mercury geodetic parameters with altimetric crossovers from the Mercury Laser Altimeter (MLA). Journal of Geophysical Research: Planets, 126, e2020JE006683. <a href="https://doi.org/10.1029/2020JE006683" rel="noopener">doi.org/10.1029/2020JE006683</a></li><li>Margot, J.-L., Campbell, D. B., Giorgini, J. D., Jao, J. S., Snedeker, L. G., Ghigo, F. D., &amp; Bonsall, A. (2021). Spin state and moment of inertia of Venus. Nature Astronomy, 5, 676–683. <a href="https://doi.org/10.1038/s41550-021-01339-7" rel="noopener">doi.org/10.1038/s41550-021-01339-7</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Militzer, B., &amp; Hubbard, W. B. (2023). Relation of gravity, winds, and the moment of inertia of Jupiter and Saturn. The Planetary Science Journal, 4, 95. <a href="https://doi.org/10.3847/PSJ/acd2cd" rel="noopener">doi.org/10.3847/PSJ/acd2cd</a></li><li>Movshovitz, N., &amp; Fortney, J. J. (2022). The promise and limitations of precision gravity: application to the interior structure of Uranus and Neptune. The Planetary Science Journal, 3, 88. <a href="https://doi.org/10.3847/PSJ/ac60ff" rel="noopener">doi.org/10.3847/PSJ/ac60ff</a></li><li>Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S., &amp; Soja, B. (2024). The increasingly dominant role of climate change on length of day variations. Proceedings of the National Academy of Sciences, 121(30), e2406930121. <a href="https://doi.org/10.1073/pnas.2406930121" rel="noopener">doi.org/10.1073/pnas.2406930121</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Les calculs marqués « calcul » avec une date ont été faits pour cette entrée, à partir des données et des sources ci-dessus.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
