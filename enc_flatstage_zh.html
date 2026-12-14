@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>扁平阶段与汇聚的硅铝 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-3.05：扁平阶段——炽热、柔韧、湿润的硅铝层，即沸腾的熔岩，攀向山丘的中心，向内汇聚了1.4到2.4倍；到处都在冒泡，但没有风暴，也没有记录——记录只随梨形体和刚性表面才开始。" name="description"/>
+<link href="https://lef-model.com/enc_flatstage_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_flatstage_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_flatstage_en.html" hreflang="x-default" rel="alternate"/><meta content="498ea0aea993ff52" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-3.05</span> · <a href="LEF_enc_flatstage_ZH.pdf">PDF</a> · <a href="enc_flatstage_he.html" hreflang="he">עברית</a> · <a href="enc_flatstage_en.html" hreflang="en">English</a> · <a href="enc_flatstage_es.html" hreflang="es">Español</a> · <a href="enc_flatstage_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 梨形体及其顶端的天体</p>
+<h1>扁平阶段与汇聚的硅铝</h1>
+<p>基本概念条目 · B-3.05 · 依据论文1和3以及11月24日的决定</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 3. 梨形体及其顶端的天体 → 扁平阶段与汇聚的硅铝 · 在故事中：<a href="enc_story_zh.html#c7">A-07</a>至<a href="enc_story_zh.html#c8">A-08</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>穹顶升起之前的阶段。在供给区——一个太平洋大小的巨大区域——之上覆盖着硅铝层：不是一个界限分明的干燥层，而是柔韧、炽热、湿润的物质——沸腾的熔岩。当区域的中心开始升起时，这种熔岩从四面八方攀向正在形成的山丘的中心，硅铝层向内汇聚，就像桌上的桌布在中心被提起时向内收拢一样。在这个阶段，到处都在冒泡、到处都是熔岩——但还没有"岩浆风暴"：没有强烈的物质向上喷射，也还没有写下任何环形坑记录。</p>
+</section>
+<section><span class="lab">02 · 一个意象</span><h2>意象：桌上的桌布</h2>
+<p>想象一张铺在桌上的大桌布。当用手提起它的中心时，桌布不会伸展——它从四面向内收拢，边缘处形成褶皱。硅铝层在山丘开始升起时正是这样向其中心汇聚的——只不过硅铝层不是干燥的布：它是沸腾的熔岩，向中心流动并攀升。</p>
+</section>
+<section><span class="lab">03 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li>不把一张平的纸揉皱或拉伸，就无法用它包住一个球面——这是卡尔·弗里德里希·高斯（1827）的一个著名几何定理。因此，一个变成穹顶的扁平层必须向内收拢。</li>
+<li>今天的火山显示出两种不同的释放气体的方式。在夏威夷，熔岩炽热而流动，气体被相对平静地释放——通过冒泡和高达数百米的熔岩喷泉。相反，在圣海伦斯火山和皮纳图博火山，物质黏稠，上方有一个坚硬的塞子：气体被困住，压力积聚，当塞子破裂时，物质以巨大的力量被抛出。</li>
+<li>地表之上的高压使水保持溶解在熔融物质中，并抑制爆炸性喷发。在地表压力为地球92倍的金星上，这样的爆炸性喷发很少见。</li>
+<li>一个厚的蒸汽大气向太空辐射的能量不能超过约每平方米280瓦（地球的一个已知数值；它取决于引力和大气的成分）。只要热量从下方以高于这一速率的速率流出，地表就保持炽热发红。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li>年轻的地球炽热，被蒸汽大气包裹；要把物质猛烈地抛入太空，需要一个使压力积聚并聚焦的结构；而炽热、柔软的物质无法保存环形坑。</li>
+<li>在公认的研究中，没有一个炽热湿润的硅铝层从四面八方汇聚到供给区之上的单一山丘的阶段。</li>
+<li>气体的释放方式、外部压力的作用以及保存环形坑的条件，取自科学文献。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li>在LEF模型中，这是那些在过程末尾将成为月壳的物质的起点。</li>
+<li>LEF增加的是：一个扁平阶段，在其中硅铝层汇聚到山丘上，而环形坑记录尚未开始。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 炽热、柔韧、湿润的硅铝层</h3>
+<p>在供给区之上覆盖着硅铝层——轻、炽热、柔韧、湿润的物质：沸腾的熔岩。它不是一个界限分明的干燥层。在它下面和它内部，是富含水和气体的物质。这就是在过程末尾将成为月壳的物质。</p>
+<h3>2. 水在哪里</h3>
+<p>海洋尚未形成。很多水仍被困在物质中并与之混合。另一部分已经从中释放出来，位于物质之外——在沸腾的熔岩与大气之间。地表上根本没有液态水：在这样的温度和压力下，熔岩上方的水是致密的蒸汽，而在压力高于221巴、温度高于374度时——是"超临界水"，它既不是液体也不是气体。</p>
+<h3>3. 冒泡——有；风暴——还没有</h3>
+<p>在黏度低的炽热物质中，气泡形成、长大并很容易地升到表面。因此在这个早期阶段，到处都在冒泡、到处都是熔岩。但要以每秒数千米的速度把物质向上抛，就需要一个使压力积聚的结构，以及一个使压力聚焦的开口。在扁平阶段，压力以弥散的方式在各处释放，没有一个使压力积聚的单一焦点。</p>
+<h3>4. 没有月海</h3>
+<p>在这个阶段也没有月海。地球自转很快，它的外部也在运动——向哪个方向尚不清楚；它尚未分异，并且炽热发红。月海需要一个外壳——某种界定其边缘的刚性的东西。只要一切都是沸腾的、混合的熔岩，压力遍布整个区域，就到处都在冒泡：物质一直在出去又回来——但没有月海，也没有记录（<a href="enc_record_en.html">B-5.04 · 环形坑与记录</a>）。</p>
+<h3>5. 大气抑制气泡</h3>
+<p>在年轻的地球之上，是一个压力达数百巴的致密蒸汽大气。如此高的外部压力使更多的水保持溶解在熔融物质中，因此其中形成的气泡更少，喷发也平静得多。</p>
+<h3>6. 也就没有记录</h3>
+<p>即使物质在这里那里被喷出，炽热的表面也无法保存环形坑。在柔软的物质中，一个直径100千米的环形坑会在几千年内被抹去，而在熔融物质中——几乎立刻就被抹去（见B-1.07）。随时间推移的地质记录保存在非常刚性的物质中；在B-1.07的计算条件下，需要约10²³ Pa·s或更高的黏度（阈值取决于引力、环形坑大小和持续时间）。而只要从下方上升的热量多于蒸汽大气能向太空释放的热量，地表就保持炽热发红。</p>
+<h3>7. 硅铝层向内汇聚</h3>
+<p>太平洋的面积——不含边缘海约<bdi dir="ltr">1.0×10¹⁴</bdi> m²，含边缘海约<bdi dir="ltr">1.65×10¹⁴</bdi> m²——是硅铝层最终将覆盖的上部穹顶面积（<bdi dir="ltr">7.0×10¹³</bdi> m²）的1.4到2.4倍。因此，当区域的中心开始升起时，硅铝层从四面八方流向它并攀升，向内汇聚了最多约2倍。因此，这个盆地标志的是汇聚物质的源区——而不是穹顶本身的足迹。在这个阶段，硅铝层并不长距离滑动；沿梨形体向上的滑动发生在较晚的阶段（见B-3.04）。</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 240"><rect fill="#b5562e" height="34" width="378.5" x="40" y="30"></rect><text fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="426.5" y="52.0">1.65×10¹⁴</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="670.0" y="52.0">太平洋，含边缘海</text><rect fill="#d08a68" height="34" width="229.4" x="40" y="90"></rect><text fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="277.4" y="112.0">1×10¹⁴</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="670.0" y="112.0">太平洋，不含边缘海</text><rect fill="#2a5d8f" height="34" width="160.6" x="40" y="150"></rect><text fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="208.6" y="172.0">0.7×10¹⁴</text><text direction="ltr" fill="#1d2430" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="670.0" y="172.0">上部穹顶</text><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="13" font-weight="700" text-anchor="middle" x="340.0" y="222.0">面积（m²）· 1.4到2.4倍——硅铝层向内汇聚</text></svg><figcaption>源区比穹顶大：太平洋——硅铝层的源区——的面积是硅铝层最终覆盖的上部穹顶面积的1.4到2.4倍。因此，当区域的中心开始升起时，沸腾的硅铝层从四面八方流向它并攀升，向内汇聚。</figcaption></figure>
+<h3>8. 是什么把硅铝层吸向内部</h3>
+<p>决定隆起位置的铁富集（见B-3.01）使它上方的水平面略微升高，于是硅铝层——炽热、轻、湿润——从四面八方流向它。这就是扁平阶段的向内汇聚，从驱动它的力的角度来看。</p>
+<h3>9. 记录何时开始</h3>
+<p>记录只有在两个条件同时满足时才开始：一个梨形体，它把内部压力聚焦到喷口中——就像一个打开的塞子；以及一个刚性到足以保存环形坑的表面。这种状态出现在梨形体顶端正在建造的天体的表面上，它面向外太空冷却下来。这时风暴爆发：物质从喷口被抛出，落回天体上，并在它上面挖出环形坑。小的环形坑形成得早，那时天体还略微扁平；大的环形坑在接近最大扁平状态时形成。</p>
+</section>
+<section><span class="lab">07 · 关键公式</span><h2>关键公式</h2>
+<div class="eqs">
+<p>汇聚比——源区面积与穹顶面积之比：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><msub><mi>A</mi><mtext>source</mtext></msub><msub><mi>A</mi><mtext>dome</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><mn>1.0</mn><mtext>–</mtext><mn>1.65</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>14</mn></msup></mrow><mrow><mn>7.0</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>13</mn></msup></mrow></mfrac><mo>=</mo><mn>1.4</mn><mtext>–</mtext><mn>2.4</mn></mrow><annotation encoding="application/x-tex">\frac{A_{\text{source}}}{A_{\text{dome}}}=\frac{1.0\text{–}1.65\times10^{14}}{7.0\times10^{13}}=1.4\text{–}2.4</annotation></semantics></math></span></div></div>
+<p>全部海洋的蒸汽所产生的地表压力（M_w——水的质量）：</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><msub><mi>M</mi><mi>w</mi></msub><mtext> </mtext><mi>g</mi></mrow><mrow><mn>4</mn><mi>π</mi><msup><mi>R</mi><mn>2</mn></msup></mrow></mfrac><mo>≈</mo><mn>270</mn><mtext> bar</mtext></mrow><annotation encoding="application/x-tex">P=\frac{M_w\,g}{4\pi R^2}\approx 270\ \text{bar}</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 现实中的印记</span><h2>现实中的印记</h2>
+<ul>
+<li><strong>太平洋——汇聚的硅铝层的源区：</strong>一个单一的盆地，面积为穹顶的1.4到2.4倍。</li>
+<li>月球背面的月壳——汇聚的硅铝层，随穹顶升起并在那里冷却成月壳。</li>
+<li><strong>困难之处，正如论文所指出的：</strong>今天太平洋的洋底年轻于1.8亿年；这一解读指的是位于其下方的、一种更深更古老的岩石圈不对称性。</li>
+</ul>
+</section>
+<section><span class="lab">09 · 在故事中</span><h2>在故事中的作用</h2>
+<p>第1阶段（<a href="enc_story_zh.html#c7">A-07</a>）：隆起诞生；沸腾的硅铝层冒泡并攀向山丘的中心。第2阶段（<a href="enc_story_zh.html#c8">A-08</a>）：穹顶升起；在它上方，以及后来在顶端的天体上，记录开始了。</p>
+</section>
+<section><span class="lab">10 · 解决了什么</span><h2>解决了哪些问题</h2>
+<ul>
+<li><strong>月壳的物质从哪里来：</strong>来自覆盖着一个太平洋大小区域、并汇聚到山丘上的硅铝层。</li>
+<li><strong>为什么没有来自最早炽热时期的记录：</strong>没有聚焦压力的结构，而且表面太热，无法保存环形坑。</li>
+<li><strong>记录何时开始：</strong>随着梨形体的出现以及顶端天体上刚性表面的形成。</li>
+</ul>
+</section>
+<section><span class="lab">预测 · 检验</span><h2>预测、检验以及什么会推翻它</h2>
+<ul>
+<li><strong>面积检验：</strong>太平洋源区面积（约10¹⁴ m²）与穹顶面积（约7×10¹³ m²）之比是对汇聚的检验：结合硅铝层的成分和厚度，它可以变成一个完整的质量收支。</li>
+<li><strong>记录检验：</strong>被保存下来的环形坑只在穹顶升起并冷却之后才开始。在一直保持柔软的物质中，不应期望有升起之前的环形坑记录。</li>
+<li><strong>压力检验：</strong>270巴是一个尺度：如果全部海洋的水都是蒸汽时的压力。如此高的压力抑制爆炸性喷发，并使水保持溶解，这正是扁平阶段与喷口阶段的区别所在。</li>
+<li><strong>什么会推翻它：</strong>有证据表明两极的环形坑密度是在没有释放之后的变圆的情况下形成的，或者月球的释放远在它越过共转线之前就发生了。</li>
+</ul>
+</section>
+<section><span class="lab">11 · 实验框</span><h2>实验框：自己试一试</h2>
+<div class="callout"><span class="tag">实验框 · 桌上的毛巾</span><p>把一条大毛巾铺在桌上，用笔在上面标出几个彼此等距的点。现在用手指把毛巾的中心提起几厘米。你会注意到边缘的点彼此靠近了，毛巾上形成了褶皱。现在试着把平铺的毛巾盖在一个球上——无论你怎么做，它都会起皱。一个变成穹顶的扁平层正是这样表现的。</p></div>
+</section>
+<section><span class="lab">12 · 历史</span><h2>这一想法的简史</h2>
+<p>高斯在1827年证明，一张平的纸不揉皱或拉伸就无法铺在球面上——这就是为什么每一张平面的地球地图都有变形。二十世纪的火山学区分了炽热熔岩的平静喷发与爆炸性喷发。在LEF模型中，这两个想法在扁平阶段相遇：硅铝层向内汇聚，而压力仍在平静地释放。</p>
+</section>
+<section><span class="lab">13 · 一览</span><h2>实验汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>参数</th><th>数值</th><th>来源</th></tr><tr><td>源区面积（不含 / 含边缘海）</td><td>1.0 / 1.65 ×10¹⁴ m²</td><td>论文3 §B.1</td></tr><tr><td>上部穹顶的面积</td><td><bdi dir="ltr">7.0×10¹³</bdi> m²</td><td>论文3 §B.2</td></tr><tr><td>汇聚比</td><td><bdi dir="ltr">1.4–2.4</bdi></td><td>论文3 §B.1</td></tr><tr><td>蒸汽大气的压力</td><td>数百巴</td><td>论文1</td></tr><tr><td>假如全部海洋都是蒸汽时的压力</td><td>约270巴</td><td>计算，2026年11月24日</td></tr><tr><td>超临界水</td><td>高于221巴和374°C</td><td>水的数据</td></tr><tr><td>蒸汽大气的辐射上限</td><td>约280 W/m²</td><td>文献</td></tr><tr><td>能保存记录的黏度</td><td>10²³ Pa·s及以上</td><td>B-1.07</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>在故事中：</strong><a href="enc_story_zh.html#c7">A-07</a> · 第1阶段；<a href="enc_story_zh.html#c8">A-08</a> · 第2阶段。</li>
+<li><strong>相关概念：</strong><a href="enc_foam_zh.html">B-1.03 · 泡沫化岩浆</a> · <a href="enc_viscosity_zh.html">B-1.07 · 温度、黏度、时间</a> · <a href="enc_bulgeonset_zh.html">B-3.01 · 隆起的开端</a> · <a href="enc_sialslide_zh.html">B-3.04 · 硅铝在硅镁之上滑动</a> · <a href="enc_shelltip_en.html">B-3.06 · 正在形成的月壳位于顶端，热物质在其下方流动并流入其中</a>。</li>
+<li><strong>谜题：</strong><a href="enc_cvapour_en.html">C-1.3.11 · 蒸汽大气</a>。</li>
+</ul>
+</section>
+<section><span class="lab">15 · 下一步</span><h2>通往下文之门</h2>
+<p>硅铝层汇聚了，穹顶升起了。在梨形体的顶端，面向太空，天体开始从上方冷却——一个刚性的表面在炽热而运动的物质之上形成。两者如何共存——<a href="enc_shelltip_en.html">B-3.06 · 正在形成的月壳位于顶端，热物质在其下方流动并流入其中</a>。</p>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_flatstage_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper03_zh.html">论文3 · LEF机制的实践</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Goldblatt, C., Robinson, T. D., Zahnle, K. J., &amp; Crisp, D. (2013). Low simulated radiation limit for runaway greenhouse climates. Nature Geoscience, 6, 661–667. <a href="https://doi.org/10.1038/ngeo1892" rel="noopener">doi.org/10.1038/ngeo1892</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
