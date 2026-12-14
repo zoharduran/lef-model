@@ -7,3 +7,7 @@
 - Every non-Hebrew page carries `<script id="langlinks">` before `</body>` (on click it goes to the page-language version if it already exists).
 - **After every translation round run `python3 _tools/langlinks_fix.py`** in the repo root. It rewrites fixed links and injects the script into new pages. It also covers the contents pages and the foreword (encyclopedia-foreword-X). Where no X version exists, it falls back to English rather than Hebrew.
 - Links to the foreword (0.1–0.3) carry no #section jump, so the page opens at the top (Zohar, 14.12.2026). The fix tool enforces this, Hebrew contents included.
+
+## PDF buttons (Zohar, 14.12.2026)
+- Every entry (and the foreword and story pages) shows three buttons under the title: Read as PDF (pdf.html?f=FILE — in-site reader, pdf.js in /pdfjs), Download PDF, Contents. The entry itself still opens as HTML by default.
+- `_tools/langlinks_fix.py` adds the buttons to new pages; run it after every translation round.

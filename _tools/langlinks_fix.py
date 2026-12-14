@@ -70,3 +70,33 @@ for f in sorted(files):
     if s!=o:
         open(f,'w',encoding='utf-8').write(s); changed+=1
 print('changed',changed)
+
+# ---- PDF buttons (Zohar, 14.12.2026): Read as PDF · Download PDF · Contents, under the title of every entry
+LBL={'he':('קריאה כ־PDF','הורדת PDF','תוכן העניינים'),'en':('Read as PDF','Download PDF','Contents'),
+'es':('Leer en PDF','Descargar PDF','Índice'),'fr':('Lire en PDF','Télécharger le PDF','Table des matières'),
+'de':('Als PDF lesen','PDF herunterladen','Inhaltsverzeichnis'),'ru':('Читать в PDF','Скачать PDF','Содержание'),
+'ja':('PDFで読む','PDFをダウンロード','目次'),'zh':('以 PDF 阅读','下载 PDF','目录'),'ko':('PDF로 읽기','PDF 내려받기','목차'),
+'hi':('PDF में पढ़ें','PDF डाउनलोड करें','विषय-सूची')}
+CSS='<style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style>'
+def tocof(L):
+    return f'encyclopedia-toc-{L}.html' if os.path.exists(f'encyclopedia-toc-{L}.html') else f'encyclopedia-{L}.html'
+pchanged=0
+for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-foreword-*.html')):
+    s=open(f,encoding='utf-8').read(); o=s
+    m=re.search(r'href="(LEF_enc_[a-z0-9]+_[A-Z]{2}\.pdf)"',s)
+    if not m: continue
+    pdf=m.group(1); L=pdf[-6:-4].lower(); rd,dl,tc=LBL.get(L,LBL['en'])
+    if '<header class="hero">' in s:
+        s=re.sub(r'<div class="pdfbtns">.*?</div>','',s,flags=re.S)
+        s=re.sub(r'<style id="pdfbtns-css">.*?</style>','',s,flags=re.S)
+        row=f'<div class="pdfbtns"><a class="rd" href="pdf.html?f={pdf}">{rd}</a><a href="{pdf}" download>{dl}</a><a href="{tocof(L)}">{tc}</a></div>'
+        s2,k=re.subn(r'(<header class="hero"><div class="in">.*?)(\s*</div></header>)',lambda mm:mm.group(1)+row+mm.group(2),s,count=1,flags=re.S)
+        if k==1:
+            s=s2.replace('</head>',CSS+'</head>',1)
+    elif '<div class="btns">' in s:
+        s=re.sub(r'<a class="btn primary" href="pdf\.html\?f=[^"]*">[^<]*</a>','',s)
+        s=re.sub(r'<div class="btns"><a class="btn primary"([^>]*)>',r'<div class="btns"><a class="btn"\1>',s,count=1)
+        s=s.replace('<div class="btns">',f'<div class="btns"><a class="btn primary" href="pdf.html?f={pdf}">{rd}</a>',1)
+    if s!=o:
+        open(f,'w',encoding='utf-8').write(s); pchanged+=1
+print('pdf buttons',pchanged)

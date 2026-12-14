@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
+<title>PDF — The LEF Model</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#e9e6df;font-family:Arial,Helvetica,sans-serif;color:#16294a}
+.bar{position:sticky;top:0;z-index:5;background:#16294a;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.bar .in{max-width:980px;margin:0 auto;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.bar a{color:#fff;text-decoration:none;font-size:15px}
+.bar a.home{font-weight:700;letter-spacing:.06em;font-size:13px;color:#f2c9a0}
+.bar .sp{flex:1}
+.bar a.b{border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:6px 14px}
+.bar a.b:hover{background:#fff;color:#16294a}
+#title{max-width:980px;margin:14px auto 0;padding:0 14px;font-size:14px;color:#5b6b82}
+#pages{max-width:980px;margin:10px auto 40px;padding:0 10px}
+.pg{display:block;margin:0 auto 14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18);width:100%;height:auto}
+.ph{margin:0 auto 14px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.18);width:100%}
+#msg{max-width:980px;margin:40px auto;padding:0 14px;text-align:center;font-size:17px}
+#msg a{color:#16294a}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+<a class="home" id="home" href="index.html">THE LEF MODEL</a>
+<span class="sp"></span>
+<a class="b" id="back" href="encyclopedia-en.html">←</a>
+<a class="b" id="toc" href="encyclopedia-en.html">Contents</a>
+<a class="b" id="dl" href="#" download>Download PDF</a>
+</div></div>
+<div id="title"></div>
+<div id="msg">…</div>
+<div id="pages"></div>
+<script type="module">
+const T={
+he:['חזרה לערך','תוכן העניינים','הורדת PDF','טוען…','לא ניתן להציג את הקובץ כאן.','פתיחת הקובץ ישירות','עמוד'],
+en:['Back to the entry','Contents','Download PDF','Loading…','The file cannot be shown here.','Open the file directly','Page'],
+es:['Volver a la entrada','Índice','Descargar PDF','Cargando…','No se puede mostrar el archivo aquí.','Abrir el archivo directamente','Página'],
+fr:["Retour à l'entrée",'Table des matières','Télécharger le PDF','Chargement…','Le fichier ne peut pas être affiché ici.','Ouvrir le fichier directement','Page'],
+de:['Zurück zum Eintrag','Inhaltsverzeichnis','PDF herunterladen','Wird geladen…','Die Datei kann hier nicht angezeigt werden.','Datei direkt öffnen','Seite'],
+ru:['Назад к статье','Содержание','Скачать PDF','Загрузка…','Файл не удаётся показать здесь.','Открыть файл напрямую','Страница'],
+ja:['項目に戻る','目次','PDFをダウンロード','読み込み中…','ここではファイルを表示できません。','ファイルを直接開く','ページ'],
+zh:['返回条目','目录','下载 PDF','正在加载…','无法在此显示该文件。','直接打开文件','页'],
+ko:['항목으로 돌아가기','목차','PDF 내려받기','불러오는 중…','여기에서 파일을 표시할 수 없습니다.','파일 직접 열기','쪽'],
+hi:['प्रविष्टि पर लौटें','विषय-सूची','PDF डाउनलोड करें','लोड हो रहा है…','फ़ाइल यहाँ नहीं दिखाई जा सकती।','फ़ाइल सीधे खोलें','पृष्ठ']};
+const TOC={he:'encyclopedia-toc-he.html',en:'encyclopedia-toc-en.html',es:'encyclopedia-toc-es.html',ru:'encyclopedia-toc-ru.html',ja:'encyclopedia-toc-ja.html',zh:'encyclopedia-toc-zh.html',hi:'encyclopedia-toc-hi.html',de:'encyclopedia-de.html',fr:'encyclopedia-fr.html',ko:'encyclopedia-ko.html'};
+const q=new URLSearchParams(location.search);
+const f=q.get('f')||'';
+const m=f.match(/^LEF_(enc|paper|story)_?([a-z0-9]*?)_([A-Z]{2})\.pdf$/);
+const msg=document.getElementById('msg');
+if(!m){msg.textContent='—';throw new Error('bad file');}
+const kind=m[1], slug=m[2], L=m[3].toLowerCase();
+const t=T[L]||T.en;
+document.documentElement.lang=L; document.documentElement.dir=(L==='he')?'rtl':'ltr';
+let back;
+if(kind==='enc') back = slug==='foreword' ? `encyclopedia-foreword-${L}.html` : `enc_${slug}_${L}.html`;
+else back = document.referrer && new URL(document.referrer).origin===location.origin ? document.referrer : (TOC[L]||TOC.en);
+document.getElementById('home').href = L==='en' ? 'index.html' : `index-${L}.html`;
+const b=document.getElementById('back'); b.href=back; b.textContent=(L==='he'?'→ ':'← ')+t[0];
+const tc=document.getElementById('toc'); tc.href=TOC[L]||TOC.en; tc.textContent=t[1];
+const dl=document.getElementById('dl'); dl.href=f; dl.textContent=t[2];
+msg.textContent=t[3];
+const fail=()=>{msg.innerHTML='';msg.append(t[4]+' ');const a=document.createElement('a');a.href=f;a.textContent=t[5];msg.append(a);};
+try{
+  const pdfjs=await import('./pdfjs/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.mjs';
+  const doc=await pdfjs.getDocument({url:f,cMapUrl:'./pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./pdfjs/standard_fonts/'}).promise;
+  msg.remove();
+  try{const md=await doc.getMetadata(); const ti=(md&&md.info&&md.info.Title)||''; if(ti){document.title=ti+' — PDF';}}catch(e){}
+  const box=document.getElementById('pages');
+  const first=await doc.getPage(1); const v1=first.getViewport({scale:1}); const ratio=v1.height/v1.width;
+  const holders=[];
+  for(let i=1;i<=doc.numPages;i++){const d=document.createElement('div');d.className='ph';d.dataset.n=i;d.style.aspectRatio=(1/ratio).toFixed(4);d.setAttribute('aria-label',t[6]+' '+i);box.append(d);holders.push(d);}
+  const done=new Set();
+  async function draw(d){
+    const n=+d.dataset.n; if(done.has(n))return; done.add(n);
+    const page=await doc.getPage(n);
+    const w=d.clientWidth||box.clientWidth; const base=page.getViewport({scale:1});
+    const dpr=Math.min(window.devicePixelRatio||1,2.5);
+    const vp=page.getViewport({scale:(w/base.width)*dpr});
+    const c=document.createElement('canvas'); c.className='pg'; c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    d.replaceWith(c);
+  }
+  const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){io.unobserve(e.target);draw(e.target);}}},{rootMargin:'1200px 0px'});
+  holders.forEach(d=>io.observe(d));
+}catch(e){console.error(e);fail();}
+</script>
+</body>
+</html>
