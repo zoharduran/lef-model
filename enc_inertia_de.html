@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Das Trägheitsmoment — Die Enzyklopädie des LEF-Modells</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-de.html"],.top .in>a[href="index-de.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-de.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-de.html"]::before,.top .in>a[href="index-de.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-de.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-de.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-de.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-de.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="Eintrag B-1.15 der Enzyklopädie des LEF-Modells: das Trägheitsmoment — wie schwer es ist, die Rotation eines Körpers zu ändern, je nach Verteilung seiner Masse. Der Ballerina-Effekt: Masse, die nach innen wandert, beschleunigt die Rotation, Masse, die nach außen wandert, verlangsamt sie. Die Birne verlangsamt, der Kern beschleunigt, und der Versatz zwischen ihnen bestimmt den Tag." name="description"/>
+<link href="https://lef-model.com/enc_inertia_de.html" rel="canonical"/><link href="https://lef-model.com/enc_inertia_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_inertia_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_inertia_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_inertia_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="x-default" rel="alternate"/><meta content="4d551c4ec918443b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-de.html">DAS LEF-MODELL</a><span><a href="encyclopedia-de.html">Die Enzyklopädie</a> · <a href="encyclopedia-toc-de.html">Inhalt</a> · <span dir="ltr">B-1.15</span> · <a href="LEF_enc_inertia_DE.pdf">PDF</a> · <a href="enc_inertia_he.html" hreflang="he">עברית</a> · <a href="enc_inertia_en.html" hreflang="en">English</a> · <a href="enc_inertia_es.html" hreflang="es">Español</a> · <a href="enc_inertia_ru.html" hreflang="ru">Русский</a> · <a href="enc_inertia_zh.html" hreflang="zh">中文</a> · <a href="enc_inertia_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_inertia_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF-ENZYKLOPÄDIE · DER WERKZEUGKASTEN · GRUNDBEGRIFF</p>
+<h1>Das Trägheitsmoment: Der Ballerina-Effekt</h1>
+<p>Begriffseintrag · B-1.15 · Auf Grundlage der Artikel 1, 2 und 11</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_inertia_DE.pdf">Als PDF lesen</a><a href="LEF_enc_inertia_DE.pdf" download>PDF herunterladen</a><a href="encyclopedia-toc-de.html">Inhaltsverzeichnis</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">Position in der Hierarchie</span><p style="margin:0">Das LEF-Modell → Der Werkzeugkasten → 1. Die hebende Kraft → Das Trägheitsmoment · In der Geschichte: <a href="enc_story_de.html#c6">Stufe 0 (A-06)</a></p></div>
+</section>
+<section><span class="lab">01 · WAS ES IST</span><h2>Was es ist</h2>
+<p>Das Trägheitsmoment misst, wie schwer es ist, die Rotation eines Körpers zu ändern. Es hängt nicht nur von der Menge der Masse ab, sondern auch davon, wo sie relativ zur Drehachse liegt: Der Abstand von der Achse geht im Quadrat ein, daher „wiegt“ ein Kilogramm in zwei Metern Abstand für die Rotation viermal so viel wie ein Kilogramm in einem Meter. Wenn kein äußeres Drehmoment wirkt, bleibt der Drehimpuls eines Körpers erhalten — wandert die Masse also nach innen, dreht sich der Körper schneller, wandert sie nach außen, wird er langsamer. Das ist „der Ballerina-Effekt“: Eine Tänzerin oder Eiskunstläuferin dreht sich schneller, wenn sie die Arme anzieht, und langsamer, wenn sie sie ausbreitet.</p>
+<p>Im LEF-Modell ist der Ballerina-Effekt ein zentrales Werkzeug: Die Birne verlagert Masse nach außen und verlangsamt die Erde, und der sich verdichtende Kern verlagert Masse nach innen und beschleunigt sie. Die beiden Bewegungen wirken im selben Körper zur selben Zeit, und das Trägheitsmoment ist die Sprache, in der sie sich zu einer Bilanz verbinden lassen.</p>
+<ul>
+<li><strong>Begriff — das Trägheitsmoment (I):</strong> die Summe aller Massen, jede multipliziert mit dem Quadrat ihres Abstands von der Drehachse. Es beschreibt die Massenverteilung und existiert auch, wenn der Körper ruht.</li>
+<li><strong>Begriff — der Trägheitsmomentfaktor (k):</strong> eine dimensionslose Zahl, I geteilt durch die Masse mal dem Quadrat des Radius. Bei einer gleichförmigen Kugel beträgt er 0,4; weniger, wenn die Masse im Zentrum konzentriert ist, und mehr, wenn sie außen liegt.</li>
+<li><strong>Begriff — Drehimpuls:</strong> die „Menge an Rotation“ eines Körpers: das Trägheitsmoment mal der Drehgeschwindigkeit. Ohne äußeres Drehmoment bleibt er erhalten.</li>
+</ul>
+<p>Dieser Eintrag behandelt die Fragen: was das Trägheitsmoment und der Ballerina-Effekt sind; wie Form, Dichte und Hohlräume es verändern; was es über das Innere von Planeten verrät; und wie es die Länge des Tages der jungen Erde während der Birne und während der Differentiation bestimmt.</p>
+<p>Dieser Eintrag behandelt nicht den Versatz selbst und seine Berechnung (siehe Einträge B-1.19 und B-1.20), die Rotationsgeschwindigkeit und ihre Verlangsamung (siehe Eintrag <a href="enc_spinrate_de.html">B-1.11</a>), die Differentiation (siehe Eintrag <a href="enc_sorting_de.html">B-1.10</a>) oder die Korotationslinie (siehe Eintrag <a href="enc_corotation_en.html">B-2.02</a>).</p>
+</section>
+<section><span class="lab">02 · WAS GEMESSEN WIRD</span><h2>Was gemessen wird</h2>
+<ul>
+<li><strong>Der Trägheitsmomentfaktor eines Planeten wird aus der Verbindung zweier Messarten erschlossen:</strong> der Bewegung der Drehachse (Präzession — das langsame Taumeln der Achse, Nutationen und Librationen) und dem Schwerefeld. So prüft man, wie der Körper auf die bekannten Drehmomente reagiert, die Sonne und Mond auf ihn ausüben (Williams, 1994). Die Werte nach Entfernung von der Sonne — in der Tabelle unten.</li>
+<li><strong>Die Erde:</strong> 0,3307. Die Masse ist stark im Zentrum konzentriert, im Eisenkern.</li>
+<li><strong>Merkur:</strong> zwei verschiedene Messungen aus MESSENGER-Daten — 0,333 ± 0,005 aus der Radioverfolgung (Genova et al., 2019) und 0,343 ± 0,006 aus Laser-Höhenmessungen (Bertone et al., 2021). Die Lücke zwischen den Methoden ist noch offen.</li>
+<li><strong>Venus:</strong> 0,337 ± 0,024 — erstmals 2021 gemessen, aus Radarmessungen der Präzession der Drehachse (Margot et al., 2021).</li>
+<li><strong>Der Mond:</strong> 0,3931 — sehr nahe an einer gleichförmigen Kugel; sein Kern ist sehr klein (Williams et al., 2014, GRAIL- und Laserdaten).</li>
+<li><strong>Mars:</strong> etwa 0,364, aus der Radioverfolgung von InSight (Le Maistre et al., 2023).</li>
+<li><strong>Die Riesen:</strong> Jupiter etwa 0,264 und Saturn etwa 0,218 — Werte, die Innenmodelle aus den Schwerefeldern von Juno und Cassini vorhersagen (Militzer und Hubbard, 2023). Für Uranus und Neptun wurde der Faktor noch nicht gemessen, und Modelle ergeben etwa <bdi dir="ltr">0,225–0,229</bdi> und etwa <bdi dir="ltr">0,234–0,239</bdi> (Movshovitz und Fortney, 2022).</li>
+<li><strong>Im Eiskunstlauf ist der Effekt direkt zu sehen:</strong> Eine Läuferin, die die Arme anzieht, beschleunigt ihre Drehung um ein Mehrfaches.</li>
+<li><strong>Der Ballerina-Effekt in der heutigen Erde:</strong> Schmelzende Gletscher und Eiskappen verlagern Wasser aus der Nähe der Achse (den Polen) in die Ozeane nahe dem Äquator. Das Trägheitsmoment wächst, und der Tag wird länger: seit 2000 um etwa 1,33 Millisekunden pro Jahrhundert — mehr als zu irgendeiner Zeit im zwanzigsten Jahrhundert. In einem Szenario mit hohen Emissionen kann dieser Effekt bis 2100 2,62 ± 0,79 Millisekunden pro Jahrhundert erreichen und die durch die Mondgezeiten verursachte Verlangsamung übertreffen (Kiani Shahvandi et al., 2024).</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · ANDERE ERKLÄRUNGEN</span><div class="sci"><h2>Andere Erklärungen</h2>
+<ul>
+<li><strong>Die Definition:</strong> Das Trägheitsmoment ist die Summe der Massen, jede multipliziert mit dem Quadrat ihres senkrechten Abstands von der Achse. Daher kann eine kleine Masse am Rand die Rotation stärker beeinflussen als eine große Masse nahe der Achse. Wird eine kleine Masse von einem Abstand in einen anderen verlagert, ist die Änderung, die sie bewirkt, die Masse mal der Differenz der Abstandsquadrate — daher muss man bei der Berechnung von Material, das aus einem Planeten aufsteigt, wissen, woher es kam und wohin es gelangte (OpenStax, 2016).</li>
+<li><strong>Erhaltung des Drehimpulses:</strong> Der Drehimpuls bleibt erhalten, wenn kein äußeres Drehmoment wirkt — nicht notwendigerweise, wenn keine äußere Kraft wirkt. Eine Kraft, die entlang einer Linie durch das Zentrum wirkt, kann einen Körper bewegen, ohne seinen Drehimpuls zu ändern. Deshalb funktioniert der Ballerina-Effekt auch im All, ohne äußere Schwerkraft.</li>
+<li><strong>Geschwindigkeit und Tag:</strong> Wenn das Trägheitsmoment um 10 % abnimmt und der Drehimpuls erhalten bleibt, verkürzt sich der Tag um genau 10 %, und die Drehgeschwindigkeit steigt um 11,1 % (weil sie der Kehrwert des Tages ist). Spricht man vom Faktor k statt von I selbst, gilt das nur, wenn Masse und Radius gleich bleiben: Eine gleichmäßige Vergrößerung aller Abstände um 10 % vergrößert I um 21 % und verlängert den Tag um 21 %.</li>
+<li><strong>Die Energie:</strong> Wenn die Ballerina die Arme anzieht, wächst ihre Rotationsenergie. Der Zuwachs stammt von der Arbeit, die ihre Muskeln leisten, wenn sie die Arme gegen die Zentrifugalkraft nach innen ziehen. In einem Planeten übernimmt die Schwerkraft diese Rolle: Nach innen sinkendes Eisen setzt Gravitationsenergie frei, die teils zu schnellerer Rotation und teils zu Wärme wird. Daher braucht die Berechnung einer Rotationsänderung zwei Bilanzen: des Drehimpulses und der Energie.</li>
+<li><strong>Was der Faktor verrät:</strong> Die Masse eines Planeten hängt von der Dichte mal dem Quadrat des Radius ab, das Trägheitsmoment — von der Dichte mal der vierten Potenz des Radius. Daher wiegen die äußeren Schichten im Trägheitsmoment viel mehr. In einer gleichförmigen Kugel enthält die innere Hälfte des Radius 12,5 % der Masse, aber nur 3,1 % des Trägheitsmoments; und die äußeren 20 % des Radius enthalten 48,8 % der Masse und 67,2 % des Trägheitsmoments.</li>
+<li><strong>Die Grenze der Information:</strong> Masse und Trägheitsmoment sind nur zwei Zahlen, und mehrere verschiedene innere Strukturen können beide ergeben. Um die Größe des Kerns und seine Zusammensetzung zu kennen, verbindet man sie mit weiteren Messungen — Gezeitenantwort, Seismologie und Nutationen.</li>
+<li><strong>Dichte, Konzentration und Differentiation sind drei verschiedene Dinge:</strong> Die mittlere Dichte ist Masse geteilt durch Volumen; das Trägheitsmoment sagt, wo die Masse liegt; die Differentiation ist eine Trennung zwischen Stoffen. Selbst eine Kugel gleichförmiger Zusammensetzung ist in der Tiefe komprimiert, daher bedeutet „undifferenziert“ nicht genau k = 0,4 — dieser Wert gehört zu einer Kugel völlig gleichförmiger Dichte.</li>
+<li><strong>Die Geschichte:</strong> Schon 1963 schlug Wise vor, dass die Kernbildung die Erde bis zur Spaltung beschleunigte. Die Größe des Effekts hängt vom Anfangszustand und vom Tempo ab, daher hat er keine einzelne, im Voraus bekannte Zahl (siehe Eintrag <a href="enc_centrifugal_de.html">B-1.12</a>).</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · FORM · DICHTE · LÖCHER</span><h2>Form, Dichte und Hohlräume</h2>
+<ul>
+<li><strong>Dieselbe Masse, derselbe äußere Radius — verschiedene Formen:</strong> eine volle, gleichförmige Kugel 0,400; eine dünne, gleichförmige Scheibe (um die zu ihr senkrechte Achse) 0,500; eine dünne Kugelschale 0,667; ein dünner Ring 1. Je weiter die Masse von der Achse entfernt liegt, desto größer der Faktor (OpenStax, 2016).</li>
+<li><strong>Die Scheibe und die Ballerina:</strong> Wie stark die Ballerina beschleunigt, hängt vom Verhältnis zwischen dem Trägheitsmoment vor und nach der Änderung ab — nicht von der Form selbst. Schrumpfen alle Abstände von der Achse im selben Verhältnis, nimmt sowohl bei der Kugel als auch bei der Scheibe das Trägheitsmoment um das Quadrat dieses Verhältnisses ab, und die Rotation beschleunigt sich um denselben Betrag.</li>
+<li><strong>Abplattung:</strong> Material, das sich parallel zur Achse bewegt (vom Pol nach unten), ändert seinen Beitrag zum Trägheitsmoment nicht; Material, das sich seitlich zum Äquator ausbreitet, vergrößert ihn. Bei einer gleichförmigen abgeplatteten Kugel hängt das Trägheitsmoment um die Achse nur vom Äquatorradius ab: Bleibt das Volumen erhalten und weitet sich der Äquator — wächst das Trägheitsmoment.</li>
+<li><strong>Das Brett mit Löchern:</strong> Löcher bohren entfernt Masse, verringert also das Trägheitsmoment — und dieselbe Kraft wird das Brett schneller drehen. Ein Loch fern der Achse verringert es stärker als ein Loch nahe an ihr. Doch hier gibt es mehrere verschiedene Experimente, und in jedem ist das Ergebnis ein anderes — siehe die Tabelle unten.</li>
+<li><strong>Der Faktor k und das Trägheitsmoment sind nicht dasselbe:</strong> Löcher verringern I immer, aber k — die Massenverteilung relativ zur Größe — ändert sich mit der Lage der Löcher. Löcher im Zentrum lassen die Masse fern der Achse, und k wächst (der Körper ähnelt mehr einer Schale oder einem Ring); Löcher am Rand konzentrieren die verbleibende Masse, und k schrumpft; gleichmäßig verteilte Löcher ändern k nicht.</li>
+<li>Material, das einen rotierenden Körper verlässt, nimmt seinen Drehimpuls mit. Eine saubere Ablösung eines Teils, der sich mit dem Körper drehte, lässt die Rotation des Rests fast unverändert.</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · DIE ERKLÄRUNG VON LEF</span><div class="lefm"><h2>Die Erklärung von LEF</h2>
+<ul>
+<li><strong>Der Ballerina-Effekt ist von Anfang an Teil des Modells:</strong> In jeder Stufe muss man die Drehgeschwindigkeit und die Änderung des Trägheitsmoments prüfen und ob sie für diese Stufe von Bedeutung sind.</li>
+<li><strong>Eine Schleife in beide Richtungen:</strong> In einem schnell rotierenden Körper breitet die Rotation selbst Material nach außen aus, und Material, das sich ausbreitet, verlangsamt die Rotation. In der jungen Erde: Die schnelle Rotation hilft, die Birne zu bauen; die sich verlängernde Birne vergrößert das Trägheitsmoment; und die Verlangsamung bremst weitere Verlängerung.</li>
+<li><strong>Wer bewirkt wen:</strong> Auch bei der Ballerina lässt sich nicht sagen, wer wen bewirkt — breitet sie die Arme aus, oder breitet die Rotation sie aus. Das ist eine Frage der Wahrnehmung. Und auch ohne Schwerkraft beschleunigt das Anziehen der Arme die Rotation.</li>
+<li><strong>Rotation vor allem anderen:</strong> Wie bei der Ballerina, so bei der Erde, die noch nicht zusammengefunden hatte und ganz in Stücken war — die Rotation festigte sie schon vor der Differentiation und bevor sich eine konzentrierte Schwerkraft bildete. Das heißt, der Drehimpuls existiert bereits, wenn das Material noch verstreut ist, bevor sich ein Kern bildete und bevor der Körper seine Gestalt annahm, und die Rotation nimmt vom ersten Augenblick an an der Ordnung teil.</li>
+<li><strong>Form und Dichte entscheiden:</strong> Eine Ballerina, flach wie eine Scheibe statt kugelförmig, verlangsamt sich weniger. Und ein weniger dichter, hohlerer Körper ist „weniger Ballerina“ — wie ein Brett mit Löchern. Was am Ende entscheidet, ist das Verhältnis des Trägheitsmoments nach der Änderung zu dem davor: Masse aus der Nähe der Achse zu entfernen wirkt anders, als sie vom Rand zu entfernen.</li>
+<li><strong>Der Versatz:</strong> Die sich verlängernde Birne verlagert Masse nach außen und verlangsamt; der sich ordnende Kern verlagert Masse nach innen und beschleunigt. Die Birne allein hätte die Korotationslinie nach außen verschoben; wird die Differentiation berücksichtigt, ist die Ballerina ausgeglichen. Der Kern ordnet sich zur selben Zeit, daher sollte der Tag bei etwa 5,7 Stunden liegen — weil es hier sowohl Verlängerung als auch Zusammenziehen gab (siehe Eintrag <a href="enc_offset_en.html">B-1.19</a>).</li>
+<li><strong>Die Linie wandert mit der Ballerina:</strong> Die Korotationslinie ist eine Trennlinie, kann sich aber mit den Umständen verschieben — der Ballerina oder der Differentiation. Sie ist ein aktiver Akteur, nicht nur eine passive Linie. Als die Birne die Linie erreichte, löste sich der Teil jenseits davon, und es blieb keine Masse, die die Birne weiter zog und verlängerte — und die Birne kehrte zurück.</li>
+<li><strong>Was geschehen wäre, wenn die Linie weiter entfernt gewesen wäre:</strong> Wäre die Linie etwas weiter entfernt gewesen, wäre der Mond — wegen Austrocknung, Differentiation und Verlangsamung der Rotation — mit seiner ganzen Masse zur Erde zurückgekehrt. Das hätte riesige Kontinente hinzugefügt und das Gesicht der Erde verändert.</li>
+<li>Das Schwingen der Birne war schnell, weil die Birne zurückkehrte und die Wirkung der Ballerina ausgeglichen wurde.</li>
+<li><strong>Das Zurückbleiben der Spitze:</strong> Möglicherweise blieb die Spitze der Birne wegen der Ballerina hinter der Rotation der Erde zurück — und daher liegt der Abgangspunkt des Mondes näher am Osten und sehr weit vom Feuerring im Westen. Material, das sich von der Achse entfernt und seinen Drehimpuls behält, dreht sich langsamer als der Körper — daher kann die Spitze zurückbleiben, und das angesammelte Zurückbleiben kann den Ursprungsort auf der Karte verschieben.</li>
+<li>Die Differentiation beschleunigt die Rotation und ist keine Ursache der Verlangsamung (siehe Eintrag <a href="enc_spinrate_de.html">B-1.11</a>).</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · DER MECHANISMUS</span><h2>Der Mechanismus in Worten</h2>
+<h3>1. Eine fast gleichförmige Kugel</h3>
+<p>Anfangs ist die Erde gemischt und undifferenziert: Die Masse ist fast gleichmäßig verteilt, und k liegt nahe 0,4. Sie dreht sich alle 5,5 Stunden einmal und hat bereits ihren ganzen Drehimpuls.</p>
+<h3>2. Die Birne — die Arme öffnen sich</h3>
+<p>Die Rotation und die asymmetrische Masse bauen eine einzige Aufwölbung, der innere Druck speist sie, und sie verlängert sich von 22° Breite nach außen. Masse, die nach außen wandert, vergrößert das Trägheitsmoment. Der Drehimpuls bleibt erhalten, also verlangsamt sich die Erde. Allein hätte die Birne den Tag von 5,50 auf 6,44 Stunden verlängert (Artikel 2).</p>
+<h3>3. Der Kern — die Arme schließen sich</h3>
+<p>Zur selben Zeit sinkt das Eisen zum Zentrum, und der Kern ordnet sich. Masse, die nach innen wandert, verringert das Trägheitsmoment, und die freigesetzte Gravitationsenergie wird teilweise zu schnellerer Rotation. Wenn die Konzentration des Kerns (eine innere Schicht, doppelt so dicht wie die äußere) zur Birne hinzukommt, ist der Tag im Moment der Ablösung um 0,67 Stunden kürzer als mit der Birne allein.</p>
+<h3>4. Der Versatz</h3>
+<p>Die beiden Vorgänge wirken zusammen und heben sich fast auf. Im Moment der Ablösung beträgt der Tag 5,77 Stunden — eine Verlängerung um nur etwa eine Viertelstunde gegenüber 5,5. Deshalb verschiebt sich die Korotationslinie kaum und bleibt etwa 16.300 km vom Zentrum entfernt (siehe Einträge B-1.19 und B-2.02).</p>
+<h3>5. Die Ablösung</h3>
+<p>Das Material an der Spitze der Birne trug schon Drehimpuls, als es angeheftet war. Im Moment der Ablösung wird der Drehimpuls nicht erzeugt — er wird nur neu verteilt: die Eigenrotation der Erde, die Eigenrotation des Mondes und die Bewegung der beiden umeinander.</p>
+<h3>6. Nach der Ablösung</h3>
+<p>Der Mond geht, und sein Drehimpuls geht in die Bahn über. Die Erde differenziert sich langsam weiter, und ihr Trägheitsmomentfaktor nimmt weiter ab, zum heutigen Wert 0,3307 hin.</p>
+<h3>Tabelle: der Trägheitsmomentfaktor im Sonnensystem</h3>
+<div class="tw"><table class="lab"><tr><th>Körper</th><th>Trägheitsmomentfaktor</th><th>Was hinter der Zahl steht</th><th>Was es bedeutet</th></tr><tr><td>Gleichförmige Kugel (Referenz)</td><td>0.400</td><td>mathematische Rechnung</td><td>die Masse ist gleichmäßig verteilt</td></tr><tr><td>Merkur</td><td>0.333 ± 0.005 / 0.343 ± 0.006</td><td>MESSENGER: Radio / Laser</td><td>ein im Verhältnis zur Größe sehr großer Kern; eine Lücke zwischen den Methoden</td></tr><tr><td>Venus</td><td>0.337 ± 0.024</td><td>Radarpräzession, 2021</td><td>ein Kern; große Unsicherheit</td></tr><tr><td>Die Erde heute</td><td>0.3307</td><td>Präzession und Schwerefeld</td><td>stark differenziert</td></tr><tr><td>Der Mond</td><td>0.3931</td><td>GRAIL und Laser</td><td>fast gleichförmig; kleiner Kern</td></tr><tr><td>Mars</td><td>etwa 0,364</td><td>InSight</td><td>ein großer, aber weniger dichter Kern</td></tr><tr><td>Jupiter</td><td>etwa 0,264</td><td>Modelle aus Juno</td><td>stark zum Zentrum konzentriert</td></tr><tr><td>Saturn</td><td>etwa 0,218</td><td>Modelle aus Cassini</td><td>am stärksten konzentriert</td></tr><tr><td>Uranus</td><td>etwa <bdi dir="ltr">0,225–0,229</bdi></td><td>Modelle; nicht gemessen</td><td>stark konzentriert</td></tr><tr><td>Neptun</td><td>etwa <bdi dir="ltr">0,234–0,239</bdi></td><td>Modelle; nicht gemessen</td><td>etwas weniger konzentriert als Uranus</td></tr></table></div>
+<h3>Tabelle: dieselbe Masse, derselbe äußere Radius — verschiedene Formen</h3>
+<div class="tw"><table class="lab"><tr><th>Form</th><th>Trägheitsmomentfaktor</th><th>Wo die Masse liegt</th></tr><tr><td>Volle, gleichförmige Kugel</td><td>0.400</td><td>füllt das ganze Volumen</td></tr><tr><td>Dünne, gleichförmige Scheibe</td><td>0.500</td><td>in einer Ebene verteilt</td></tr><tr><td>Dünne Kugelschale</td><td>0.667</td><td>auf der Schale</td></tr><tr><td>Dünner Ring</td><td>1.000</td><td>ganz im Radius von der Achse</td></tr></table></div>
+<h3>Tabelle: das Brett mit Löchern — vier verschiedene Experimente</h3>
+<div class="tw"><table class="lab"><tr><th>Was verändert wird</th><th>Was mit dem Trägheitsmoment geschieht</th></tr><tr><td>Die Dichte wird überall im gleichen Verhältnis gesenkt, ohne die Form zu ändern</td><td>I und die Masse nehmen gemeinsam ab; der Faktor k ändert sich nicht</td></tr><tr><td>Material wird vom Zentrum zum Rand verlagert, bei gleicher Masse</td><td>I wächst — der Körper dreht sich langsamer (der Ballerina-Effekt)</td></tr><tr><td>Löcher werden gebohrt — Masse wird entfernt</td><td>I nimmt ab, stärker, wenn das Loch fern der Achse liegt</td></tr><tr><td>Die Masse bleibt erhalten, und der Körper wird aufgebläht (Schaum)</td><td>I wächst mit dem Quadrat der Größe</td></tr></table></div>
+<h3>Tabelle: die junge Erde im LEF-Modell nach Grad der Differentiation (innere Schicht bis 55 % des Radius)</h3>
+<div class="tw"><table class="lab"><tr><th>Innere Schicht dichter um den Faktor</th><th>Trägheitsmomentfaktor</th><th>Tag im Moment der Ablösung</th><th>Die Korotationslinie</th></tr><tr><td>1 (undifferenziert)</td><td>0.400</td><td>6,44 Stunden</td><td>17.569 km</td></tr><tr><td>1.5</td><td>0.379</td><td>6,08 Stunden</td><td>16.907 km</td></tr><tr><td>2 (der übernommene Zustand)</td><td>0.360</td><td>5,77 Stunden</td><td>16.331 km</td></tr><tr><td>2.5</td><td>0.344</td><td>5,51 Stunden</td><td>15.827 km</td></tr><tr><td>3</td><td>0.330</td><td>5,27 Stunden</td><td>15.382 km</td></tr></table></div>
+<p>Die erste Tabelle ist nach Entfernung von der Sonne geordnet. Die Werte sind nicht genau gleich definiert: Beim Mond ist das Trägheitsmoment des festen Teils auf den mittleren Radius normiert, bei Jupiter und Saturn auf den Äquatorradius, und bei den Riesen handelt es sich um Modellvorhersagen; der Vergleich zwischen ihnen ist ein Vergleich des Konzepts, nicht der letzten Stelle.</p>
+<p>Die letzte Tabelle liest sich von oben nach unten: Je dichter der Kern, desto kleiner das Trägheitsmoment, desto kürzer der Tag im Moment der Ablösung und desto näher die Korotationslinie. Die Spalte des Faktors ist nach der Zweischichtenformel berechnet (wir haben sie nachgeprüft); der Tag und die Linie sind in Artikel 2 zusammen mit der Birne berechnet und werden in Eintrag B-1.19 ausgeführt. Die erste Zeile ist die Birne allein, ohne Differentiation; die dritte Zeile ist der Zustand, den das Modell übernimmt.</p>
+</section>
+<section><span class="lab">07 · ERWOGEN UND VERWORFEN</span><h2>Was wir erwogen und verworfen haben — und warum</h2>
+<ul>
+<li><strong>„Die Differentiation verlangsamt die Rotation“ — verworfen:</strong> Sie verlagert Masse nach innen und beschleunigt sie.</li>
+<li><strong>„Der Tag lässt sich aus der Birne allein berechnen“ — verworfen:</strong> Die Birne allein ergibt einen zu langen Tag, 6,44 Stunden; ohne den Versatz mit dem Kern ist das Bild falsch (Artikel 2).</li>
+<li><strong>„Bei der Ballerina ist klar, wer wen bewirkt“ — verworfen:</strong> Ob sie ausbreitet oder die Rotation sie ausbreitet — das ist eine Frage der Wahrnehmung. Die Erhaltungsgleichung verbindet Form und Rotation, sagt aber nicht, wer begann; das bestimmen die Kräfte und die Anfangsbedingungen.</li>
+<li><strong>„Der Drehimpuls bleibt nur erhalten, wenn überhaupt keine äußere Kraft wirkt“ — korrigiert:</strong> Die Bedingung ist, dass kein äußeres Drehmoment wirkt. Deshalb funktioniert die Ballerina auch im All und auch dann, wenn die Schwerkraft den ganzen Körper zu seinem Zentrum zieht.</li>
+<li><strong>„Ein weniger dichter oder flacher Körper reagiert immer schwächer“ — korrigiert:</strong> Die Antwort hängt davon ab, welches Experiment man macht. Ein mit Löchern durchbohrtes Brett verliert Masse und Trägheitsmoment; ein Körper aber, der sich bei gleicher Masse aufbläht, erhält ein größeres Trägheitsmoment. Was die Stärke des Effekts bestimmt, ist das Verhältnis zwischen vorher und nachher.</li>
+<li><strong>„Wenn der Drehimpuls erhalten bleibt, bleibt auch die Rotationsenergie erhalten“ — verworfen:</strong> Wenn das Trägheitsmoment um 10 % abnimmt, wächst die Rotationsenergie um 11 %. Der Zuwachs stammt aus innerer Arbeit — Muskeln bei der Ballerina, Schwerkraft bei sinkendem Eisen.</li>
+<li><strong>„Die Messung von k verrät allein die Größe des Kerns“ — verworfen:</strong> k ist eine einzige Zahl; ein kleiner, sehr dichter Kern und ein großer, weniger dichter Kern können denselben Wert ergeben.</li>
+<li><strong>„Der heutige Faktor eines Planeten sagt, wann er sich differenzierte“ — verworfen:</strong> Er beschreibt den heutigen Aufbau; um die Geschichte zu rekonstruieren, braucht man mehr Information und eine Beschreibung der Entwicklung.</li>
+<li><strong>„Der Drehimpuls des Mondes entstand im Moment der Ablösung“ — verworfen:</strong> Das Material an der Spitze der Birne trug schon Drehimpuls, als es angeheftet war; die Ablösung verteilt ihn nur neu.</li>
+</ul>
+</section>
+<section><span class="lab">08 · VORHERSAGEN · OFFEN</span><h2>Was das Modell vorhersagt und was offen ist</h2>
+<ul>
+<li>Der Trägheitsmomentfaktor der Erde betrug im Moment der Ablösung etwa 0,355 bis 0,360 — zwischen einer gleichförmigen Kugel und der heutigen Erde. Der Wert 0,360 gehört zum Zweischichtenmodell; der Faktor des ganzen Systems einschließlich der Birne wird in Eintrag B-1.19 berechnet.</li>
+<li><strong>Die Korotationslinie verschiebt sich mit jeder Änderung der Massenverteilung ein wenig:</strong> nach außen mit der Birne, nach innen mit dem Kern.</li>
+<li><strong>Breite 22:</strong> Material auf 22° Breite liegt näher an der Achse als in derselben Tiefe am Äquator und trägt daher etwa 86 % des Beitrags bei, den es am Äquator hätte. Die Berechnung der Birne muss das berücksichtigen.</li>
+<li><strong>Offen:</strong> ob die Spitze der Birne hinter der Rotation zurückblieb, und um wie viele Grad. Zur Prüfung muss der Geschwindigkeitsunterschied entlang des ganzen Weges nach außen und zurück berechnet und mit der Karte verbunden werden. Anforderung: Die Karte der Kontinente und Ozeane hat sich seitdem durch Plattenbewegung verändert, daher muss der Vergleich mit dem Feuerring über eine Rekonstruktion der Lage des Quellgebiets zur Zeit der Ablösung gehen.</li>
+<li><strong>Offen:</strong> wie die Form (Abplattung, Birne) und Löcher im Material (Schaum) den Ballerina-Effekt quantitativ verändern — eine vollständige Rechnung erfordert, Form, Schichten und Rotation gemeinsam zu lösen (Artikel 14, Thema 2).</li>
+<li><strong>Offen:</strong> das Schwingen der Birne. Das Trägheitsmoment ist nur ein Teil; das Tempo des Schwingens hängt auch von der Kraft ab, die die Birne zurückstellt, und vom Tempo, mit dem die Bewegung gedämpft wird.</li>
+<li><strong>Was noch berechnet werden muss:</strong> Die Faktoren des Zweischichtenmodells sind nachvollziehbar; die Tage in der Tabelle — 6,44 Stunden für die Birne ohne Versatz und 5,77 bei der Ablösung — brauchen eine vollständige Berechnung der Massenverteilung in der Birne und des Drehimpulses, mit definiertem Zentrum und Radius.</li>
+<li><strong>Was Wärme nicht kann:</strong> Wärme im Kern kann Bewegung antreiben und Drehimpuls zwischen Teilen des Planeten übertragen, aber in einem isolierten Planeten keinen neuen Drehimpuls erzeugen. Daher ist Abkühlung allein kein allgemeines Gesetz der Verlangsamung.</li>
+<li><strong>Die Ablösung und der Rest:</strong> Eine saubere Ablösung beschleunigt den Rest nicht von selbst, weil das abgehende Material seinen Drehimpuls mitnimmt. Was die Erde beschleunigt, ist der sich ordnende Kern, der Masse nach innen verlagert.</li>
+<li><strong>Was es widerlegen würde:</strong> eine Rechnung, die zeigt, dass der Tag, der sich aus der vollen Verbindung von Verlängerung der Birne und Ordnung des Kerns ergibt, der Lage der Korotationslinie widerspricht, die der Mond braucht, um abzugehen.</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">ROH · DIE WORTE DES AUTORS</span><h2>Die rohen Notizen des Autors</h2><p>Die ursprünglichen Notizen des Autors zu diesem Eintrag werden auf Hebräisch unbearbeitet aufbewahrt. <a href="enc_inertia_he.html#raw">Auf der hebräischen Seite lesen</a>.</p></section>
+<section><span class="lab">10 · VERWEISE</span><h2>Verweise</h2>
+<ul>
+<li><strong>Verwandte Begriffe:</strong> <a href="enc_spinrate_de.html">B-1.11 · Die Rotationsgeschwindigkeit der jungen Erde und ihre Verlangsamung</a> · <a href="enc_sorting_de.html">B-1.10 · Differentiation</a> · <a href="enc_centrifugal_de.html">B-1.12 · Die Zentrifugalkraft</a> · B-1.19 · Der Versatz · <a href="enc_corotation_en.html">B-2.02 · Die Korotationslinie</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">QUELLEN</span><h2>Quellen</h2>
+<h3>Artikel des LEF-Modells</h3>
+<ul><li><a href="paper01_de.html">Artikel 1 · Das Modell</a></li><li><a href="paper02_de.html">Artikel 2 · Der LEF-Mechanismus im Prinzip</a></li><li><a href="paper11_de.html">Artikel 11 · Mondgeburten</a></li><li><a href="paper14_de.html">Artikel 14 · Forschungsthemen</a></li></ul>
+<h3>Externe Literatur und Daten</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ling, S. J., Sanny, J., &amp; Moebs, W. (2016). University Physics, Volume 1, chapters 10–11 (rotation; angular momentum). OpenStax, Rice University. <a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum" rel="noopener">openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Genova, A., Goossens, S., Mazarico, E., Lemoine, F. G., Neumann, G. A., Kuang, W., et al. (2019). Geodetic evidence that Mercury has a solid inner core. Geophysical Research Letters, 46(7), 3625–3633. <a href="https://doi.org/10.1029/2018GL081135" rel="noopener">doi.org/10.1029/2018GL081135</a></li><li>Bertone, S., Mazarico, E., Barker, M. K., Goossens, S., Sabaka, T. J., Neumann, G. A., &amp; Smith, D. E. (2021). Deriving Mercury geodetic parameters with altimetric crossovers from the Mercury Laser Altimeter (MLA). Journal of Geophysical Research: Planets, 126, e2020JE006683. <a href="https://doi.org/10.1029/2020JE006683" rel="noopener">doi.org/10.1029/2020JE006683</a></li><li>Margot, J.-L., Campbell, D. B., Giorgini, J. D., Jao, J. S., Snedeker, L. G., Ghigo, F. D., &amp; Bonsall, A. (2021). Spin state and moment of inertia of Venus. Nature Astronomy, 5, 676–683. <a href="https://doi.org/10.1038/s41550-021-01339-7" rel="noopener">doi.org/10.1038/s41550-021-01339-7</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Militzer, B., &amp; Hubbard, W. B. (2023). Relation of gravity, winds, and the moment of inertia of Jupiter and Saturn. The Planetary Science Journal, 4, 95. <a href="https://doi.org/10.3847/PSJ/acd2cd" rel="noopener">doi.org/10.3847/PSJ/acd2cd</a></li><li>Movshovitz, N., &amp; Fortney, J. J. (2022). The promise and limitations of precision gravity: application to the interior structure of Uranus and Neptune. The Planetary Science Journal, 3, 88. <a href="https://doi.org/10.3847/PSJ/ac60ff" rel="noopener">doi.org/10.3847/PSJ/ac60ff</a></li><li>Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S., &amp; Soja, B. (2024). The increasingly dominant role of climate change on length of day variations. Proceedings of the National Academy of Sciences, 121(30), e2406930121. <a href="https://doi.org/10.1073/pnas.2406930121" rel="noopener">doi.org/10.1073/pnas.2406930121</a></li></ol>
+<p style="font-size:14px;color:#5b6676">Mit „Berechnung“ und Datum gekennzeichnete Rechnungen wurden für diesen Eintrag auf Grundlage der obigen Daten und Quellen angestellt.</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
