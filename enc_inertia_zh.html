@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>转动惯量 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目B-1.15：转动惯量——按照质量的分布，改变一个天体的自转有多难。芭蕾舞者效应：向内移动的质量使自转加快，向外移动的质量使自转减慢。梨形体使地球减慢，核使它加快，两者之间的抵消决定了一天的长度。" name="description"/>
+<link href="https://lef-model.com/enc_inertia_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_inertia_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_inertia_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_inertia_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_inertia_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_inertia_en.html" hreflang="x-default" rel="alternate"/><meta content="4d551c4ec918443b" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">B-1.15</span> · <a href="LEF_enc_inertia_ZH.pdf">PDF</a> · <a href="enc_inertia_he.html" hreflang="he">עברית</a> · <a href="enc_inertia_en.html" hreflang="en">English</a> · <a href="enc_inertia_es.html" hreflang="es">Español</a> · <a href="enc_inertia_ru.html" hreflang="ru">Русский</a> · <a href="enc_inertia_ja.html" hreflang="ja">日本語</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 工具箱 · 基本概念</p>
+<h1>转动惯量：芭蕾舞者效应</h1>
+<p>基本概念条目 · B-1.15 · 依据论文1、2和11</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span><p style="margin:0">LEF模型 → 工具箱 → 1. 抬升的力 → 转动惯量 · 在故事中：<a href="enc_story_zh.html#c6">第0阶段（A-06）</a></p></div>
+</section>
+<section><span class="lab">01 · 是什么</span><h2>是什么</h2>
+<p>转动惯量衡量改变一个天体的自转有多难。它不仅取决于质量的多少，还取决于质量相对于自转轴所处的位置：到轴的距离以平方的形式进入，因此离轴两米的一千克，对自转来说"重"于离轴一米的一千克四倍。当没有外力矩时，天体的角动量守恒——因此如果质量向内移动，天体就转得更快；如果向外移动，它就减慢。这就是"芭蕾舞者效应"：舞者或滑冰运动员收拢双臂时转得更快，张开双臂时就慢下来。</p>
+<p>在LEF模型中，芭蕾舞者效应是一个核心工具：梨形体把质量向外移，使地球减慢；正在聚集的核把质量向内移，使它加快。这两种运动同时在同一个天体中起作用，而转动惯量就是使它们能够合并进同一个收支的语言。</p>
+<ul>
+<li><strong>术语——转动惯量（I）：</strong>所有质量之和，每一份质量都乘以它到自转轴距离的平方。它描述质量的分布，即使天体静止时也存在。</li>
+<li><strong>术语——转动惯量因子（k）：</strong>一个无量纲数，等于I除以质量乘以半径的平方。在均匀球体中它是0.4；质量集中在中心时小于这个值，质量位于外部时大于这个值。</li>
+<li><strong>术语——角动量：</strong>天体的"自转量"：转动惯量乘以自转速度。没有外力矩时它守恒。</li>
+</ul>
+<p>本条目讨论的问题是：转动惯量和芭蕾舞者效应是什么；形状、密度和空隙如何改变它；它揭示了行星内部的什么；以及它如何在梨形体期间和分异期间决定年轻地球一天的长度。</p>
+<p>本条目不讨论抵消本身及其计算（见条目B-1.19和B-1.20）、自转速度及其减慢（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）、分异（见条目<a href="enc_sorting_zh.html">B-1.10</a>），也不讨论共转线（见条目<a href="enc_corotation_en.html">B-2.02</a>）。</p>
+</section>
+<section><span class="lab">02 · 测量到了什么</span><h2>测量到了什么</h2>
+<ul>
+<li><strong>一颗行星的转动惯量因子是由两类测量结合推断出来的：</strong>自转轴的运动（进动——轴的缓慢摆动、章动和天平动）和重力场。这样就可以检验天体如何响应太阳和月球施加在它上面的已知力矩（Williams, 1994）。按离太阳距离排列的数值——见下表。</li>
+<li><strong>地球：</strong>0.3307。质量高度集中在中心，在铁核中。</li>
+<li><strong>水星：</strong>根据信使号数据有两个不同的测量值——由无线电跟踪得出0.333 ± 0.005（Genova et al., 2019），由激光测高得出0.343 ± 0.006（Bertone et al., 2021）。两种方法之间的差距仍悬而未决。</li>
+<li><strong>金星：</strong>0.337 ± 0.024——2021年首次测得，来自对自转轴进动的雷达测量（Margot et al., 2021）。</li>
+<li><strong>月球：</strong>0.3931——非常接近均匀球体；它的核非常小（Williams et al., 2014，GRAIL和激光数据）。</li>
+<li><strong>火星：</strong>约0.364，来自洞察号的无线电跟踪（Le Maistre et al., 2023）。</li>
+<li><strong>巨行星：</strong>木星约0.264，土星约0.218——这是内部模型根据朱诺号和卡西尼号的重力场预测的数值（Militzer and Hubbard, 2023）。天王星和海王星的因子尚未测得，模型给出约<bdi dir="ltr">0.225–0.229</bdi>和约<bdi dir="ltr">0.234–0.239</bdi>（Movshovitz and Fortney, 2022）。</li>
+<li><strong>在花样滑冰中可以直接看到这一效应：</strong>一个收拢双臂的滑冰运动员会使自己的旋转加快好几倍。</li>
+<li><strong>今天地球中的芭蕾舞者效应：</strong>融化的冰川和冰盖把水从靠近轴的地方（两极）移到靠近赤道的海洋中。转动惯量增大，一天变长：自2000年以来每世纪约1.33毫秒——超过二十世纪的任何时候。在高排放情景下，到2100年这一效应可能达到每世纪2.62 ± 0.79毫秒，超过月球潮汐造成的减慢（Kiani Shahvandi et al., 2024）。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 其他解释</span><div class="sci"><h2>其他解释</h2>
+<ul>
+<li><strong>定义：</strong>转动惯量是各质量之和，每一份质量都乘以它到轴的垂直距离的平方。因此，边缘处的一小份质量对自转的影响可以超过靠近轴的一大份质量。如果把一小份质量从一个距离移到另一个距离，它引起的变化是质量乘以两个距离平方之差——因此在计算从行星中升起的物质时，既需要知道它从哪里来，也需要知道它到了哪里（OpenStax, 2016）。</li>
+<li><strong>角动量守恒：</strong>当没有外力矩时角动量守恒——而不一定是没有外力时。一个沿着通过中心的直线作用的力可以移动天体而不改变其角动量。这就是为什么芭蕾舞者效应即使在太空中、没有外部引力也同样有效。</li>
+<li><strong>速度与一天：</strong>如果转动惯量减少10%而角动量守恒，一天恰好缩短10%，而自转速度增加11.1%（因为它是一天长度的倒数）。当谈论因子k而不是I本身时，只有在质量和半径保持不变时这才成立：所有距离均匀增加10%，会使I增加21%，使一天延长21%。</li>
+<li><strong>能量：</strong>当芭蕾舞者收拢双臂时，她的转动能增加。增加的部分来自她的肌肉在对抗离心力把双臂向内拉时所做的功。在行星中，引力扮演这一角色：向内下沉的铁释放引力能，其中一部分变成更快的自转，一部分变成热。因此，计算自转的变化需要两个收支：角动量的和能量的。</li>
+<li><strong>因子揭示了什么：</strong>行星的质量取决于密度乘以半径的平方，而转动惯量——取决于密度乘以半径的四次方。因此外层在转动惯量中的分量要大得多。在一个均匀球体中，半径的内半部分包含12.5%的质量，却只有3.1%的转动惯量；而半径的外20%包含48.8%的质量和67.2%的转动惯量。</li>
+<li><strong>信息的局限：</strong>质量和转动惯量只是两个数，几种不同的内部结构都能同时给出这两个数。要知道核的大小及其成分，需要把它们与进一步的测量——潮汐响应、地震学和章动——结合起来。</li>
+<li><strong>密度、集中度和分异是三件不同的事：</strong>平均密度是质量除以体积；转动惯量说明质量在哪里；分异是物质之间的分离。即使一个成分均匀的球体在深处也会被压缩，因此"未分异"并不恰好意味着k = 0.4——这个值属于一个密度完全均匀的球体。</li>
+<li><strong>历史：</strong>早在1963年，Wise就提出核的形成使地球加速到分裂。这一效应的大小取决于初始状态和速率，因此它没有一个事先已知的单一数值（见条目<a href="enc_centrifugal_zh.html">B-1.12</a>）。</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 形状 · 密度 · 孔洞</span><h2>形状、密度与空隙</h2>
+<ul>
+<li><strong>同样的质量，同样的外半径——不同的形状：</strong>实心均匀球体0.400；薄的均匀圆盘（绕垂直于它的轴）0.500；薄的球壳0.667；细圆环1。质量离轴越远，因子越大（OpenStax, 2016）。</li>
+<li><strong>圆盘与芭蕾舞者：</strong>芭蕾舞者加速多少，取决于变化前后转动惯量之比——而不取决于形状本身。如果所有到轴的距离都按同一比例缩小，那么无论球体还是圆盘，转动惯量都按该比例的平方减小，自转也加快同样的倍数。</li>
+<li><strong>扁率：</strong>平行于轴移动（从极向下）的物质不改变它对转动惯量的贡献；向侧面、朝赤道铺开的物质则使它增加。在一个均匀的扁球体中，绕轴的转动惯量只取决于赤道半径：如果体积守恒而赤道变宽——转动惯量就增大。</li>
+<li><strong>打了孔的木板：</strong>钻孔移除了质量，因此减小了转动惯量——同样的力会使木板转得更快。离轴远的孔比靠近轴的孔减小得更多。但这里有几种不同的实验，每一种的结果都不同——见下表。</li>
+<li><strong>因子k和转动惯量不是一回事：</strong>孔总是减小I，但k——质量相对于大小的分布——随孔的位置而变化。位于中心的孔使质量留在远离轴的地方，k增大（天体更像一个壳或环）；位于边缘的孔使剩余的质量集中，k减小；各处均匀分布的孔不改变k。</li>
+<li>离开一个自转天体的物质带走了它的角动量。一个随天体一同旋转的部分干净地脱离后，剩余部分的自转几乎保持原样。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">04 · LEF的解释</span><div class="lefm"><h2>LEF的解释</h2>
+<ul>
+<li><strong>芭蕾舞者效应从一开始就是模型的一部分：</strong>在每个阶段都必须检查自转速度和转动惯量的变化，以及它们是否与该阶段相关。</li>
+<li><strong>一个双向的循环：</strong>在一个快速自转的天体中，自转本身把物质向外铺开，而铺开的物质又使自转减慢。在年轻的地球中：快速自转帮助建成梨形体；伸长的梨形体增大转动惯量；而减慢又抑制了进一步的伸长。</li>
+<li><strong>谁导致谁：</strong>芭蕾舞者也是一样，无法说清谁导致谁——是她张开双臂，还是旋转把双臂张开。这是一个观察角度的问题。而且即使没有引力，收拢双臂也会使自转加快。</li>
+<li><strong>自转先于一切：</strong>就像芭蕾舞者那样，对于尚未聚集、完全处于碎块状态的地球也是如此——在分异之前、在集中的引力形成之前，自转就已使它凝聚。也就是说，当物质仍然分散时，在核形成之前、在天体成形之前，角动量就已经存在，自转从第一刻起就参与了组织。</li>
+<li><strong>形状和密度起决定作用：</strong>一个像圆盘一样扁、而不是球形的芭蕾舞者，减慢得较少。而一个密度较低、更中空的天体"不那么像芭蕾舞者"——就像一块打了孔的木板。最终起决定作用的，是变化后与变化前转动惯量之比：从靠近轴的地方移除质量，与从边缘移除质量，效果不同。</li>
+<li><strong>抵消：</strong>伸长的梨形体把质量向外移并使地球减慢；正在组织的核把质量向内移并使它加快。单靠梨形体会把共转线向外移；当把分异考虑进去时，芭蕾舞者效应就被抵消了。核同时在自行组织，因此一天应该在5.7小时左右——因为这里既有伸长，也有收缩（见条目<a href="enc_offset_en.html">B-1.19</a>）。</li>
+<li><strong>共转线随芭蕾舞者移动：</strong>共转线是一条分界线，但它可以随情况——芭蕾舞者效应或分异——而移动。它是一个积极的角色，而不仅仅是一条被动的线。当梨形体到达共转线时，超出它的部分脱离了，不再有质量继续拉着并延长梨形体——于是梨形体回归。</li>
+<li><strong>如果共转线更远会发生什么：</strong>如果共转线稍远一些，月球——由于干涸、分异和自转的减慢——就会带着它的全部质量回到地球。这会增加巨大的大陆，改变地球的面貌。</li>
+<li>梨形体的摆动很快，因为梨形体回归了，芭蕾舞者效应被抵消了。</li>
+<li><strong>顶端的滞后：</strong>梨形体的顶端可能因为芭蕾舞者效应而落后于地球的自转——因此月球的出发点更靠东，离西边的火环非常远。远离轴而保持其角动量的物质比天体转得慢——因此顶端可能滞后，累积的滞后可以使起源地在地图上发生偏移。</li>
+<li>分异使自转加快，而不是减慢的原因（见条目<a href="enc_spinrate_zh.html">B-1.11</a>）。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 机制</span><h2>用文字说明机制</h2>
+<h3>1. 一个几乎均匀的球体</h3>
+<p>起初地球是混合的、未分异的：质量几乎均匀分布，k接近0.4。它每5.5小时自转一周，已经拥有了它全部的角动量。</p>
+<h3>2. 梨形体——双臂张开</h3>
+<p>自转和不对称的质量建成一个隆起，内部压力供给它，它从纬度22度向外伸长。向外移动的质量增大了转动惯量。角动量守恒，因此地球减慢。单靠梨形体，一天会从5.50小时延长到6.44小时（论文2）。</p>
+<h3>3. 核——双臂收拢</h3>
+<p>与此同时，铁沉向中心，核自行组织。向内移动的质量减小了转动惯量，释放的引力能部分转化为更快的自转。当把核的集中（一个密度为外层两倍的内层）加到梨形体上时，释放时刻的一天比单有梨形体时短0.67小时。</p>
+<h3>4. 抵消</h3>
+<p>两个过程共同起作用，几乎相互抵消。在释放的那一刻，一天为5.77小时——与5.5相比只延长了约一刻钟。因此共转线几乎没有移动，保持在距中心约16,300千米处（见条目B-1.19和B-2.02）。</p>
+<h3>5. 释放</h3>
+<p>梨形体顶端的物质在附着时就已经带有角动量。在脱离的那一刻，角动量并没有被创造——它只是被重新分配：地球自身的自转、月球自身的自转，以及两者相互绕转的运动。</p>
+<h3>6. 释放之后</h3>
+<p>月球离开，它的角动量转入轨道。地球继续缓慢地分异，它的转动惯量因子持续减小，趋向今天的值0.3307。</p>
+<h3>表：太阳系中的转动惯量因子</h3>
+<div class="tw"><table class="lab"><tr><th>天体</th><th>转动惯量因子</th><th>数字背后是什么</th><th>它意味着什么</th></tr><tr><td>均匀球体（参照）</td><td>0.400</td><td>数学计算</td><td>质量均匀分布</td></tr><tr><td>水星</td><td>0.333 ± 0.005 / 0.343 ± 0.006</td><td>信使号：无线电 / 激光</td><td>相对于其大小非常大的核；两种方法之间有差距</td></tr><tr><td>金星</td><td>0.337 ± 0.024</td><td>雷达进动，2021年</td><td>有核；不确定性大</td></tr><tr><td>今天的地球</td><td>0.3307</td><td>进动和重力场</td><td>高度分异</td></tr><tr><td>月球</td><td>0.3931</td><td>GRAIL和激光</td><td>几乎均匀；小核</td></tr><tr><td>火星</td><td>约0.364</td><td>洞察号</td><td>一个大但密度较低的核</td></tr><tr><td>木星</td><td>约0.264</td><td>基于朱诺号的模型</td><td>高度向中心集中</td></tr><tr><td>土星</td><td>约0.218</td><td>基于卡西尼号的模型</td><td>最为集中</td></tr><tr><td>天王星</td><td>约<bdi dir="ltr">0.225–0.229</bdi></td><td>模型；未测量</td><td>高度集中</td></tr><tr><td>海王星</td><td>约<bdi dir="ltr">0.234–0.239</bdi></td><td>模型；未测量</td><td>集中程度略低于天王星</td></tr></table></div>
+<h3>表：同样的质量，同样的外半径——不同的形状</h3>
+<div class="tw"><table class="lab"><tr><th>形状</th><th>转动惯量因子</th><th>质量在哪里</th></tr><tr><td>实心均匀球体</td><td>0.400</td><td>充满整个体积</td></tr><tr><td>薄的均匀圆盘</td><td>0.500</td><td>铺展在一个平面上</td></tr><tr><td>薄的球壳</td><td>0.667</td><td>在壳上</td></tr><tr><td>细圆环</td><td>1.000</td><td>全部位于离轴的半径处</td></tr></table></div>
+<h3>表：打了孔的木板——四种不同的实验</h3>
+<div class="tw"><table class="lab"><tr><th>改变了什么</th><th>转动惯量会怎样</th></tr><tr><td>在不改变形状的情况下，各处密度按同一比例降低</td><td>I和质量一同减小；因子k不变</td></tr><tr><td>物质从中心移到边缘，质量不变</td><td>I增大——天体转得更慢（芭蕾舞者效应）</td></tr><tr><td>钻孔——移除质量</td><td>I减小，孔离轴越远减小得越多</td></tr><tr><td>质量保持不变，天体膨胀（泡沫）</td><td>I随大小的平方增大</td></tr></table></div>
+<h3>表：LEF模型中的年轻地球，按分异程度（内层到半径的55%）</h3>
+<div class="tw"><table class="lab"><tr><th>内层密度是外层的倍数</th><th>转动惯量因子</th><th>释放时刻的一天</th><th>共转线</th></tr><tr><td>1（未分异）</td><td>0.400</td><td>6.44小时</td><td>17,569千米</td></tr><tr><td>1.5</td><td>0.379</td><td>6.08小时</td><td>16,907千米</td></tr><tr><td>2（采用的状态）</td><td>0.360</td><td>5.77小时</td><td>16,331千米</td></tr><tr><td>2.5</td><td>0.344</td><td>5.51小时</td><td>15,827千米</td></tr><tr><td>3</td><td>0.330</td><td>5.27小时</td><td>15,382千米</td></tr></table></div>
+<p>第一张表按离太阳的距离排列。这些数值的定义并不完全相同：对月球，固体部分的转动惯量以平均半径归一化，对木星和土星以赤道半径归一化，而对巨行星这些是模型预测；它们之间的比较是概念上的比较，而不是最后一位数字的比较。</p>
+<p>最后一张表从上往下读：核越致密，转动惯量越小，释放时刻的一天越短，共转线越近。因子一列由双层公式计算（我们复核过）；一天的长度和共转线在论文2中与梨形体一起计算，详见条目B-1.19。第一行是单有梨形体、没有分异的情况；第三行是模型采用的状态。</p>
+</section>
+<section><span class="lab">07 · 考虑过并被否定的</span><h2>我们考虑过并否定了什么——以及为什么</h2>
+<ul>
+<li><strong>"分异使自转减慢"——被否定：</strong>它把质量向内移，使自转加快。</li>
+<li><strong>"一天的长度可以单从梨形体计算出来"——被否定：</strong>单有梨形体会给出过长的一天，6.44小时；没有与核的抵消，图景就是错的（论文2）。</li>
+<li><strong>"对芭蕾舞者来说，谁导致谁是清楚的"——被否定：</strong>是她张开，还是旋转使她张开——这是一个观察角度的问题。守恒方程把形状与自转联系起来，但并不说明是谁开始的；这由力和初始条件决定。</li>
+<li><strong>"只有在完全没有外力时角动量才守恒"——更正：</strong>条件是没有外力矩。这就是为什么芭蕾舞者效应在太空中也有效，即使引力把整个天体拉向其中心时也是如此。</li>
+<li><strong>"一个密度较低或扁平的天体总是响应得较少"——更正：</strong>答案取决于做的是哪一种实验。一块钻了孔的木板失去质量和转动惯量；但一个质量不变而膨胀的天体，转动惯量反而更大。决定效应强弱的是前后之比。</li>
+<li><strong>"如果角动量守恒，转动能也守恒"——被否定：</strong>当转动惯量减少10%时，转动能增加11%。增加的部分来自内部做功——芭蕾舞者的肌肉，下沉铁的引力。</li>
+<li><strong>"测量k本身就能揭示核的大小"——被否定：</strong>k只是一个数；一个小而非常致密的核和一个大而密度较低的核可以给出同样的值。</li>
+<li><strong>"一颗行星今天的因子能说明它是何时分异的"——被否定：</strong>它描述的是今天的结构；要重建历史，需要更多信息和对演化的描述。</li>
+<li><strong>"月球的角动量是在脱离的那一刻创造的"——被否定：</strong>梨形体顶端的物质在附着时就已带有角动量；脱离只是重新分配它。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 预测 · 悬而未决</span><h2>模型预测什么，什么仍悬而未决</h2>
+<ul>
+<li>地球在释放时刻的转动惯量因子约为0.355到0.360——介于均匀球体和今天的地球之间。0.360这个值属于双层模型；包括梨形体在内的整个系统的因子在条目B-1.19中计算。</li>
+<li><strong>共转线随质量分布的每一次变化而稍有移动：</strong>随梨形体向外，随核向内。</li>
+<li><strong>纬度22度：</strong>纬度22度处的物质比赤道同一深度处的物质更靠近轴，因此其贡献约为它在赤道时的86%。梨形体的计算必须考虑到这一点。</li>
+<li><strong>悬而未决：</strong>梨形体的顶端是否落后于自转，落后了多少度。要检验，必须沿着整个向外和返回的路径计算速度差，并把它与地图联系起来。要求：从那时以来，大陆和海洋的地图已因板块运动而改变，因此与火环的比较必须通过重建释放时源区的位置来进行。</li>
+<li><strong>悬而未决：</strong>形状（扁率、梨形体）和物质中的孔洞（泡沫）如何定量地改变芭蕾舞者效应——一个完整的计算需要同时求解形状、分层和自转（论文14，课题2）。</li>
+<li><strong>悬而未决：</strong>梨形体的摆动。转动惯量只是其中一部分；摆动的速率还取决于使梨形体复位的力以及运动衰减的速率。</li>
+<li><strong>仍需计算的：</strong>双层模型的因子是可以重现的；表中的一天长度——无抵消的梨形体6.44小时和释放时的5.77小时——需要对梨形体中的质量分布和角动量做一个完整的计算，并给出确定的中心和半径。</li>
+<li><strong>热量做不到的事：</strong>核中的热量可以驱动运动，并在行星的各部分之间转移角动量，但不能在一颗孤立的行星中创造新的角动量。因此，单靠冷却并不是一条普遍的减慢定律。</li>
+<li><strong>脱离与剩余部分：</strong>一次干净的脱离本身并不会使剩余部分加速，因为离开的物质带走了它的角动量。使地球加速的是正在组织的核，它把质量向内移。</li>
+<li><strong>什么会推翻它：</strong>一个计算表明，由梨形体伸长与核组织的完整组合所得到的一天长度，与月球离开所需的共转线位置相矛盾。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原始材料 · 作者原话</span><h2>作者的原始笔记</h2><p>本条目所依据的作者原始笔记以希伯来文保存，未经编辑。<a href="enc_inertia_he.html#raw">请在希伯来文页面上阅读</a>。</p></section>
+<section><span class="lab">10 · 链接</span><h2>链接</h2>
+<ul>
+<li><strong>相关概念：</strong><a href="enc_spinrate_zh.html">B-1.11 · 年轻地球的自转速度及其减慢</a> · <a href="enc_sorting_zh.html">B-1.10 · 分异</a> · <a href="enc_centrifugal_zh.html">B-1.12 · 离心力</a> · B-1.19 · 抵消 · <a href="enc_corotation_en.html">B-2.02 · 共转线</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">参考文献</span><h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper01_zh.html">论文1 · 模型</a></li><li><a href="paper02_zh.html">论文2 · LEF机制原理</a></li><li><a href="paper11_zh.html">论文11 · 卫星的诞生</a></li><li><a href="paper14_zh.html">论文14 · 研究课题</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Ling, S. J., Sanny, J., &amp; Moebs, W. (2016). University Physics, Volume 1, chapters 10–11 (rotation; angular momentum). OpenStax, Rice University. <a href="https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum" rel="noopener">openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum</a></li><li>Wise, D. U. (1963). An origin of the Moon by rotational fission during formation of the Earth's core. Journal of Geophysical Research, 68(5), 1547–1554. <a href="https://doi.org/10.1029/JZ068i005p01547" rel="noopener">doi.org/10.1029/JZ068i005p01547</a></li><li>Williams, J. G. (1994). Contributions to the Earth's obliquity rate, precession, and nutation. The Astronomical Journal, 108, 711–724. <a href="https://doi.org/10.1086/117108" rel="noopener">doi.org/10.1086/117108</a></li><li>Genova, A., Goossens, S., Mazarico, E., Lemoine, F. G., Neumann, G. A., Kuang, W., et al. (2019). Geodetic evidence that Mercury has a solid inner core. Geophysical Research Letters, 46(7), 3625–3633. <a href="https://doi.org/10.1029/2018GL081135" rel="noopener">doi.org/10.1029/2018GL081135</a></li><li>Bertone, S., Mazarico, E., Barker, M. K., Goossens, S., Sabaka, T. J., Neumann, G. A., &amp; Smith, D. E. (2021). Deriving Mercury geodetic parameters with altimetric crossovers from the Mercury Laser Altimeter (MLA). Journal of Geophysical Research: Planets, 126, e2020JE006683. <a href="https://doi.org/10.1029/2020JE006683" rel="noopener">doi.org/10.1029/2020JE006683</a></li><li>Margot, J.-L., Campbell, D. B., Giorgini, J. D., Jao, J. S., Snedeker, L. G., Ghigo, F. D., &amp; Bonsall, A. (2021). Spin state and moment of inertia of Venus. Nature Astronomy, 5, 676–683. <a href="https://doi.org/10.1038/s41550-021-01339-7" rel="noopener">doi.org/10.1038/s41550-021-01339-7</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., Park, R. S., Yuan, D.-N., Lemoine, F. G., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Le Maistre, S., Rivoldini, A., Caldiero, A., Yseboodt, M., Baland, R.-M., Beuthe, M., et al. (2023). Spin state and deep interior structure of Mars from InSight radio tracking. Nature, 619, 733–737. <a href="https://doi.org/10.1038/s41586-023-06150-0" rel="noopener">doi.org/10.1038/s41586-023-06150-0</a></li><li>Militzer, B., &amp; Hubbard, W. B. (2023). Relation of gravity, winds, and the moment of inertia of Jupiter and Saturn. The Planetary Science Journal, 4, 95. <a href="https://doi.org/10.3847/PSJ/acd2cd" rel="noopener">doi.org/10.3847/PSJ/acd2cd</a></li><li>Movshovitz, N., &amp; Fortney, J. J. (2022). The promise and limitations of precision gravity: application to the interior structure of Uranus and Neptune. The Planetary Science Journal, 3, 88. <a href="https://doi.org/10.3847/PSJ/ac60ff" rel="noopener">doi.org/10.3847/PSJ/ac60ff</a></li><li>Kiani Shahvandi, M., Adhikari, S., Dumberry, M., Mishra, S., &amp; Soja, B. (2024). The increasingly dominant role of climate change on length of day variations. Proceedings of the National Academy of Sciences, 121(30), e2406930121. <a href="https://doi.org/10.1073/pnas.2406930121" rel="noopener">doi.org/10.1073/pnas.2406930121</a></li></ol>
+<p style="font-size:14px;color:#5b6676">标注为"计算"并附有日期的计算是为本条目所做的，依据上述数据和来源。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
