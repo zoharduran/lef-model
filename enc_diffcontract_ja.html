@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>表面の差異収縮 — LEFモデル百科事典</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ja.html"],.top .in>a[href="index-ja.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ja.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ja.html"]::before,.top .in>a[href="index-ja.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ja.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ja.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ja.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ja.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEFモデル百科事典の項目C-1.3.47：扁平で引き伸ばされた天体が丸まるとき、その表面のすべてが同じ程度に収縮するのではない。より多く引き伸ばされた部分、すなわち扁平化の間の極はより多く収縮し、その上のクレーターは混み合う。全体の収縮は比で打ち消される。形の変化だけが効く。" name="description"/>
+<link href="https://lef-model.com/enc_diffcontract_ja.html" rel="canonical"/><link href="https://lef-model.com/enc_diffcontract_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_diffcontract_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_diffcontract_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_diffcontract_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_diffcontract_en.html" hreflang="x-default" rel="alternate"/><meta content="465c2aeb3b0b160a" name="lef-source-hash"/><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.tw table,.tw table.lab{width:100%!important;display:table!important}.chk{background:repeating-linear-gradient(135deg,transparent 0 7px,rgba(190,60,40,.16) 7px 9px)!important;outline:1px dashed rgba(190,60,40,.45);outline-offset:3px;-webkit-print-color-adjust:exact;print-color-adjust:exact}</style><style>details.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}details.rawq[open] summary{margin-bottom:8px}p.rawlink{display:none}@media print{details.rawq>*:not(summary){display:none!important}details.rawq summary{text-decoration:none}p.rawlink{display:block;font-size:11px}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Noto+Serif+JP:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ja">body{font-family:"Noto Sans JP","Noto Sans CJK JP",Heebo,"Hiragino Sans","Yu Gothic","Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif JP","Noto Serif CJK JP","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ja.html">LEFモデル</a><span><a href="encyclopedia-ja.html">百科事典</a> · <a href="encyclopedia-toc-ja.html">目次</a> · <span dir="ltr">C-1.3.47</span> · <a href="LEF_enc_diffcontract_JA.pdf">PDF</a> · <a href="enc_diffcontract_he.html" hreflang="he">עברית</a> · <a href="enc_diffcontract_en.html" hreflang="en">English</a> · <a href="enc_diffcontract_es.html" hreflang="es">Español</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科事典 · 謎の樹 · 月 · クレーター · 極</p>
+<h1>表面の差異収縮：なぜ極は赤道より多く混み合うのか</h1>
+<p>項目 · C-1.3.47 · 論文3、7、13に基づく</p>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">階層上の位置</span><p style="margin:0">LEFモデル → 謎の樹 → 1. 月 → 1.3 クレーター → 表面の差異収縮 · 物語の中では：<a href="enc_story_ja.html#c9">A-09</a></p></div>
+</section>
+<section><span class="lab">01 · 何であるか</span><h2>何であるか</h2>
+<p>月の極は赤道よりクレーターで混み合っている。論文7はこれを形の変化で説明する。付着の間、天体は扁平で引き伸ばされていた。地球への線に沿って引き伸ばされ、自転によって扁平にされた。クレーターはその上に均等に着地した。それが解放されて丸まったとき、その表面は変わった。しかしどこでも同じ程度にではない。扁平化の間に大きな直径をもっていた極では面積は縮み、赤道ではわずかに広がりさえした。クレーターは地面と共に動き、その形と大きさを保った。面積が縮んだ所で、それらは互いに近づいた。これが「表面の差異収縮」である。</p>
+<ul>
+<li><strong>用語 — 差異の：</strong>一様でない。場所から場所へ異なる。</li>
+<li><strong>用語 — 等価の球：</strong>扁平な天体と同じ体積の球。天体はそれへ向かって丸まる。</li>
+<li><strong>用語 — 面積の係数：</strong>天体が形を変えるとき、小さな面積の要素がどれだけ大きくなるか縮むか。クレーターの密度はそれに反比例して変わる。</li>
+</ul>
+<p>この項目は次の問いを扱う。形の変化はどうやってクレーターを混み合わせるか。なぜ全体の収縮は比を変えないか。そしてこれは何を予測するか。</p>
+<p>この項目は、丸まりの原動力（項目<a href="enc_gravengine_en.html">C-1.3.48</a>を参照）、集計そのもの（項目<a href="enc_bipolar_en.html">C-1.3.50</a>を参照）、外殻の痕跡（項目<a href="enc_poleshell_en.html">C-1.3.51</a>を参照）、扁平化（項目<a href="enc_flatshape_ja.html">B-1.09</a>を参照）は扱わない。</p>
+</section>
+<section><span class="lab">02 · 測定されていること</span><h2>測定されていること</h2>
+<ul>
+<li>Robbinsのカタログでのきれいな集計で、すなわち両方の側で海とSPAなしで、各極のまわりの30°の帽子の20 km以上のクレーターの密度は、赤道の帯の1.20 ± 0.05倍である（論文7。項目C-1.3.50を参照）。</li>
+<li>天体の三つの軸の六つの端のまわりの集計は、1.37 : 1.15 : 1の形を再構成する（論文7）。</li>
+<li><strong>クレーターそのものは収縮しなかった：</strong>形と大きさの四つの検証は直径が保存されたことを示し、楕円率はすべての緯度で一様である（論文7。項目C-1.3.46を参照）。</li>
+<li>今日の月はほとんど球で、「化石の形」、すなわちその今日の自転と距離が生むより少し扁平で細長い形をもつ。</li>
+</ul>
+</section>
+<section class="slbox"><span class="lab">03 · 他の説明</span><div class="sci"><h2>他の説明</h2>
+<ul>
+<li><strong>クレーターの密度は年代と衝突の流束で説明される：</strong>より古い地域ほど多くのクレーター。</li>
+<li>緯度ごとの衝突の分布には二つの像がある。より古い計算は、極が赤道より約10%少ない衝突を受けることを見出した（Le Feuvre and Wieczorek 2008。Ito and Malhotra 2010）。今日知られている地球近傍小惑星の集団に基づく新しい計算は、極の近くでの衝突の過剰を見出した（Lagain et al. 2024）。</li>
+<li>現在有力な説明では、違いは衝突の時に生じる。LEFモデルでは、それはその後に、面積の変化で生じる。</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">04 · LEFによる説明</span><div class="lefm"><h2>LEFによる説明</h2>
+<ul>
+<li><strong>それらは均等に着地した：</strong>クレーターは扁平化の頂点で、扁平な天体の上に均等に着地した。扁平化が消えたとき、扁平化の間に大きな直径をもっていた極は小さな直径をもつようになり、その上のクレーターは収束した。裏側はそのクレーターをほとんど変わらずに保った。</li>
+<li><strong>幾何：</strong>扁平な回転楕円体（赤道の半径a、極の半径c）が同じ体積の球へ丸まるとき、極の面積の要素は係数(c/a)の2/3乗で縮み、赤道の面積の要素は係数(a/c)の1/3乗で大きくなる。極と赤道の密度の比は係数a/cで上がる（計算、2026年12月7日）。</li>
+<li><strong>全体の収縮は打ち消される：</strong>月は全体としても収縮した。論文7のシナリオでは体積で約1.5倍。そのような収縮はどの面積の要素も同じ係数で縮めるので、比で打ち消される。形の変化だけが効く（論文7）。</li>
+<li><strong>外殻と天体：</strong>天体の収縮と外殻の収縮の違いは、実は仕組みを強める。両方が共に収縮していたなら、極の同じ混雑は見られなかったかもしれない。</li>
+<li><strong>薄い層：</strong>扁平化の間、極の外殻は引き伸ばされて薄くなった。緩和の瞬間、薄い層は厚いものより多く混み合う。</li>
+<li><strong>両方の極が共に：</strong>混雑は両方の極に現れる。外からの衝突の仕組みは、両方の極で共に、そのような方向づけられた対称な混雑を容易には生まない。</li>
+<li><strong>扁平化なしでも：</strong>クレーターで満ちた平らな表面でさえ、球に丸まるとき、クレーターを極に集める。球の形をつくること自体で十分である。</li>
+</ul></div>
+</section>
+<section><span class="lab">05 · 仕組み</span><h2>仕組みを言葉で</h2>
+<h3>1. 扁平で引き伸ばされた天体</h3>
+<p>付着の間、天体は地球への線に沿って引き伸ばされ、自転によって扁平にされる。極では外殻が引き伸ばされて薄くなった。</p>
+<h3>2. クレーターが着地する</h3>
+<p>戻ってくる物質は表面全体に均等に着地し、一様な密度でクレーターをつくる。</p>
+<h3>3. 丸まり</h3>
+<p>解放の後、天体は球に丸まる。それぞれの面積の要素はその場所に従って変化の係数を得る。極では面積は縮み、赤道ではわずかに大きくなりさえする。</p>
+<h3>4. 混雑</h3>
+<p>クレーターは地面と共に動き、その大きさを保つ。極ではそれらは互いに近づき、クレーターの密度は上がる。</p>
+<h3>5. 全体の収縮</h3>
+<p>月は全体としても収縮した。しかしこれはどの要素も同じ割合で縮める。相対的な混雑は変わらない。</p>
+</section>
+<section><span class="lab">06 · 表</span><h2>表：扁平化ごとの極と赤道での面積の係数</h2>
+<div class="tw"><table class="lab"><tr><th>軸比a/c</th><th>極での面積の係数</th><th>赤道での面積の係数</th><th>極 / 赤道の密度の比</th></tr><tr><td>1.10</td><td>0.938</td><td>1.032</td><td>1.10</td></tr><tr><td>1.20</td><td>0.886</td><td>1.063</td><td>1.20</td></tr><tr><td>1.37</td><td>0.811</td><td>1.111</td><td>1.37</td></tr></table></div>
+<p>表は上から下へ読む。天体が扁平であるほど、極の面積はより多く縮み、密度の比はより大きい。論文7が再構成する三軸の形（1.37 : 1.15 : 1）について、30°の帽子と赤道の帯にわたる平均は約1.21を与える。測られた比1.20に近い（計算、2026年12月7日。論文7）。</p>
+</section>
+<section><span class="lab">07 · 検討して退けたもの</span><h2>考えて退けたもの、そしてその理由</h2>
+<ul>
+<li><strong>「全体の収縮が混雑をつくる」 — 退けた：</strong>それは比で打ち消される。形の変化だけが効く（論文7）。</li>
+<li><strong>「厚い点が集める」（風船） — 更新した：</strong>極は薄い層の上にあり、薄い層は緩和でより多く混み合う。</li>
+<li><strong>「遅くなる自転だけでクレーターを寄せ集める」 — 退けた：</strong>それは極の中心の方へだけでなく、線全体に沿ってクレーターを寄せ集めるであろう。</li>
+<li><strong>「クレーターそのものが収縮した」 — 退けた：</strong>その直径と形は保存された（論文7）。</li>
+<li><strong>「現在有力な説明には極の過剰についてまったく説明がない」 — 修正した：</strong>極の近くで過剰を見出す衝突の流束の新しい計算がある（Lagain et al. 2024）。</li>
+</ul>
+</section>
+<section><span class="lab">08 · 予測 · 未解決</span><h2>モデルが予測すること、未解決のこと</h2>
+<ul>
+<li>クレーターが扁平化の頂点に対していつ形成されたかによって、1.20と1.50の間の極と赤道の比。集団全体で約1.21（論文7）。</li>
+<li>扁平化の頂点で形成されたクレーターは、後のクレーターより混み合っている。</li>
+<li><strong>要件：</strong>衝突の時に形成された過剰と面積の変化で形成された過剰を区別すること。たとえば丸まりの後に形成された若いクレーターは混雑を示すと予想されない。</li>
+<li><strong>要件：</strong>クレーターの間の面積が収縮し、クレーターそのものは収縮しないよう、外殻の動きを力学的に、すなわちブロックと継ぎ目として、あるいは平均的な変形として記述すること。</li>
+<li><strong>未解決：</strong>今日の化石の形が付着の段階が残した形に合うかどうか（論文4）。</li>
+</ul>
+</section>
+<section id="raw"><span class="lab">原資料 · 著者の言葉</span><h2>著者の原資料</h2><p>この項目の背後にある著者の原メモは、ヘブライ語のまま編集せずに保管されている。<a href="enc_diffcontract_he.html#raw">ヘブライ語のページで読む</a>。</p></section>
+<section><span class="lab">予測 · 検証</span><h2>予測、検証、そして何が反証となるか</h2>
+<ul>
+<li><strong>検証：</strong>帰無仮説としての受け入れられた衝突の流束の予測と共に、異なる年代のクレーターの集団に対する較正された三次元の変形モデル。</li>
+<li><strong>反証となるもの：</strong>受け入れられた衝突の流束だけで、若いクレーターと古いクレーターの両方で1.20の比を再現するなら。</li>
+</ul>
+</section>
+<section><span class="lab">10 · リンク</span><h2>リンク</h2>
+<ul>
+<li><strong>項目：</strong><a href="enc_gravengine_en.html">C-1.3.48 · 原動力としての重力：斜面の断面とエネルギーの釣り合い</a> · <a href="enc_bipolar_en.html">C-1.3.50 · 両極の密度比</a> · <a href="enc_poleshell_en.html">C-1.3.51 · 極の下の外殻に残る痕跡</a></li>
+<li><strong>関連する概念：</strong><a href="enc_flatshape_ja.html">B-1.09 · 扁平化と若い地球の形</a></li>
+</ul>
+</section>
+<section id="sources"><span class="lab">出典</span><h2>出典</h2>
+<h3>LEFモデルの論文</h3>
+<ul><li><a href="paper03_ja.html">論文3 · LEF機構：実際</a></li><li><a href="paper07_ja.html">論文7 · 極</a></li></ul>
+<h3>外部の文献とデータ</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Robbins, S. J. (2019). A new global database of lunar impact craters &gt;1-2 km: 1. Crater locations and sizes, comparisons with published databases, and global analysis. Journal of Geophysical Research: Planets, 124, 871-892. <a href="https://doi.org/10.1029/2018JE005592" rel="noopener">doi.org/10.1029/2018JE005592</a></li><li>Le Feuvre, M., &amp; Wieczorek, M. A. (2008). Nonuniform cratering of the terrestrial planets. Icarus, 197, 291–306. <a href="https://doi.org/10.1016/j.icarus.2008.04.011" rel="noopener">doi.org/10.1016/j.icarus.2008.04.011</a></li><li>Ito, T., &amp; Malhotra, R. (2010). Asymmetric impacts of near-Earth asteroids on the Moon. Astronomy &amp; Astrophysics, 519, A63. <a href="https://arxiv.org/abs/0907.3010" rel="noopener">arxiv.org/abs/0907.3010</a></li><li>Lagain, A., Devillepoix, H. A. R., Vernazza, P., et al. (2024). Recalibration of the lunar chronology due to spatial cratering-rate variability. Icarus. <a href="https://espace.curtin.edu.au/handle/20.500.11937/94366" rel="noopener">espace.curtin.edu.au/handle/20.500.11937/94366</a></li></ol>
+<p style="font-size:14px;color:#5b6676">日付つきで「計算」と記した計算は、上記のデータと出典に基づいてこの項目のために行われたものである。</p>
+</section>
+</main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+</body>
+</html>
