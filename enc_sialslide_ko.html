@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="ko">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>시알이 시마 위로 미끄러진다 — LEF 모델 백과사전</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-ko.html"],.top .in>a[href="index-ko.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-ko.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-ko.html"]::before,.top .in>a[href="index-ko.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-ko.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-ko.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-ko.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-ko.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF 모델 백과사전 항목 B-3.04: 시알이 시마 위로 미끄러진다 — 자전은 시알층을 배 모양체 위로 밀었고, 갇힌 물은 압력, 연화, 열을 통해 경계를 매끄럽게 했으며, 끝 천체의 중력이 그것을 붙들었다. 달 뒷면의 지각은 이렇게 지어졌다." name="description"/>
+<link href="https://lef-model.com/enc_sialslide_ko.html" rel="canonical"/><link href="https://lef-model.com/enc_sialslide_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_ko.html" hreflang="ko" rel="alternate"/><link href="https://lef-model.com/enc_sialslide_en.html" hreflang="x-default" rel="alternate"/><meta content="3384809a4a087f94" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Serif+KR:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="ko">body{font-family:"Noto Sans KR","Noto Sans CJK KR",Heebo,"Segoe UI",Arial,sans-serif;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif KR","Noto Serif CJK KR","Noto Sans KR",serif}h1,h2{text-wrap:balance}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-ko.html">LEF 모델</a><span><a href="encyclopedia-ko.html">백과사전</a> · <a href="encyclopedia-toc-ko.html">목차</a> · <span dir="ltr">B-3.04</span> · <a href="LEF_enc_sialslide_KO.pdf">PDF</a> · <a href="enc_sialslide_he.html" hreflang="he">עברית</a> · <a href="enc_sialslide_en.html" hreflang="en">English</a> · <a href="enc_sialslide_es.html" hreflang="es">Español</a> · <a href="enc_sialslide_ru.html" hreflang="ru">Русский</a> · <a href="enc_sialslide_ja.html" hreflang="ja">日本語</a> · <a href="enc_sialslide_zh.html" hreflang="zh">中文</a> · <a href="enc_sialslide_hi.html" hreflang="hi">हिन्दी</a> · <a href="enc_sialslide_fr.html" hreflang="fr">Français</a> · <a href="enc_sialslide_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF 백과사전 · 도구 상자 · 배 모양체와 그 끝의 천체</p>
+<h1>시알이 시마 위로 미끄러진다: 도는 탁자와 젖은 식탁보</h1>
+<p>개념 항목 · B-3.04 · 논문 1, 3, 8, 13에 근거</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_sialslide_KO.pdf">PDF로 읽기</a><a href="LEF_enc_sialslide_KO.pdf" download>PDF 내려받기</a><a href="encyclopedia-toc-ko.html">목차</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">위계 속 위치</span><p style="margin:0">LEF 모델 → 도구 상자 → 3. 배 모양체와 그 끝의 천체 → 시알이 시마 위로 미끄러진다 · 이야기 속에서: <a href="enc_story_ko.html#c8">A-08</a> ~ <a href="enc_story_ko.html#c12">A-12</a></p></div>
+</section>
+<section><span class="lab">01 · 이것은 무엇인가</span><h2>이것은 무엇인가</h2>
+<p>젊은 지구의 지각은 서로 다른 두 층으로 지어졌다. 위에는 시알층이 놓여 있었다. 규소(Si)와 알루미늄(Al)이 풍부한 가벼운 물질. 그 아래에는 시마층이 놓여 있었다. 규소(Si)와 마그네슘(Mg)이 풍부한 더 무거운 물질. 배 모양체가 바깥으로 길어지면서 시알층은 그것과 함께 솟았고, 그 아래의 시마에서 점차 분리되어 배 모양체를 타고 그 끝 — 그곳에서 지어지는 천체 — 으로 미끄러졌다. 시마도 그것과 함께 올라갔으며, 둘 다 작은 위성에 모였다. 그 뒤 되돌아오는 물질 — 회장암 — 이 그것들을 덮었다. 시알과 시마 사이의 경계는 "매끄러웠고", 그래서 미끄러짐은 쉬웠다.</p>
+</section>
+<section><span class="lab">02 · 비유</span><h2>비유: 도는 탁자</h2>
+<p>식탁보로 덮인 둥근 탁자가 축 둘레로 돌기 시작한다고 떠올려 보자. 탁자가 천천히 도는 동안 식탁보는 제자리에 머문다. 자전이 빨라지면 식탁보는 가장자리 쪽, 바깥으로 미끄러지기 시작한다. 그리고 찢어지지 않고 한 장 전체로 미끄러진다. 식탁보와 탁자 면 사이에 얇은 물층이 있다면 식탁보는 더욱 쉽게 미끄러진다. 시알은 정확히 이렇게 시마 위로 미끄러졌다. 자전은 그것을 배 모양체 위로 바깥으로 밀었고, 그 사이에 갇힌 물이 길을 매끄럽게 했다.</p>
+</section>
+<section><span class="lab">03 · 측정된 것</span><h2>측정된 것</h2>
+<p>지각이 훨씬 건조한 오늘도 암석의 온전한 판이 얇은 미끄럼면 위로 미끄러진다.</p>
+<ul>
+<li><strong>로키 산맥의 치프 산(몬태나):</strong> 약 15억 년 된 오래된 암석이 약 1억 년 된 젊은 암석 위에 놓여 있다. 오래된 판은 하나의 미끄럼면 — 루이스 충상 단층 — 을 따라 약 80 km의 거리를 한 장으로 미끄러져 지금의 자리에 왔다.</li>
+<li><strong>스위스 알프스의 글라루스 충상 단층:</strong> <bdi dir="ltr">2억 5,000만~3억</bdi> 년 된 암석이 <bdi dir="ltr">3,500만~5,000만</bdi> 년 된 암석 위에 놓여 있으며, 그것들을 가르는 면은 산비탈에서 하나의 날카로운 선으로 보인다. 이 현상 때문에 그곳은 세계 유산으로 지정되었다.</li>
+<li><strong>히말라야:</strong> 인도 아대륙은 하나의 거대한 미끄럼면을 따라 티베트 아래로 미끄러진다. 2015년 네팔 지진은 이 면을 따른 갑작스러운 미끄러짐이었다.</li>
+</ul>
+<p>이 현상의 물리학은 알려져 있고 잘 확립되어 있다. 미끄럼면 안의 유체 압력은 마찰을 너무 줄여서 거대한 판이 그 위로 쉽게 미끄러질 수 있게 한다(Hubbert &amp; Rubey 1959).</p>
+</section>
+<section class="slbox"><span class="lab">04 · 다른 설명들</span><div class="sci"><h2>다른 설명들</h2>
+<ul>
+<li>온전한 지각 판은 얇은 면 위로 미끄러질 수 있다. 물과 유체 압력은 미끄러짐을 쉽게 한다. 물은 물질의 구조를 약하게 하고 녹는 온도를 낮춘다.</li>
+<li>통용되는 연구에서 이 미끄러짐은 지구 자체 안에서, 수십에서 수백 킬로미터에 걸쳐 일어난다.</li>
+<li>매끄러운 면 위로의 미끄러짐 메커니즘은 지질학 문헌에서 가져온 것이다.</li>
+</ul></div>
+</section>
+<section class="slbox"><span class="lab">05 · LEF 설명</span><div class="lefm"><h2>LEF 설명</h2>
+<ul>
+<li>LEF 모델에서 시알은 배 모양체를 타고 지구에서 그 끝에서 지어지는 천체까지 수천 킬로미터를 미끄러졌다.</li>
+<li>LEF가 더하는 것: 자전이 시알을 배 모양체 위로 몰았고, 그것이 작은 위성에 — 되돌아오는 물질인 회장암 아래에 — 모였다는 주장.</li>
+</ul></div>
+</section>
+<section><span class="lab">06 · 메커니즘</span><h2>말로 풀어 쓴 메커니즘</h2>
+<h3>1. 두 층, 그리고 약한 경계</h3>
+<p>시알은 시마에서 형성되었다. 그 일부가 녹아 가벼운 액체로 솟아 그 위에서 굳었다. 그래서 두 층 사이의 경계는 본래 약한 면이다.</p>
+<h3>2. 물은 안에 있었다</h3>
+<p>그 이른 때에는 아직 표면에 대양이 없었다. 오늘의 물 대부분은 물질에 섞여 있었다. 시알층 아래에서 그 대부분은 빠져나갈 수 없었다. 그것은 기체와 함께 깊은 곳에서 솟아 시알의 바닥에서 멈추었다. 냄비의 닫힌 뚜껑 아래 쌓이는 증기 거품처럼.</p>
+<h3>3. 세 종류의 윤활</h3>
+<ul>
+<li><strong>압력:</strong> 갇힌 물과 기체는 아래에서 시알층을 밀어, 그것을 시마에 누르던 힘을 줄였다.</li>
+<li><strong>연화:</strong> 물은 결정을 약하게 하고 녹는 온도를 수백 도 낮추어, 시알의 바닥에 얇고 부분적으로 녹은 층이 생겼다.</li>
+<li><strong>열:</strong> 시알은 위에서 식어 단단하게 남았고, 시마는 아래에서 데워져 무르게 남았다. 단단함과 무름 사이의 전환이 정확히 두 층 사이의 경계를 따라 지나갔다.</li>
+</ul>
+<h3>4. 무엇이 미끄러짐을 몰았는가</h3>
+<p>자전의 힘들이 시알을 배 모양체 위로, 바깥으로 — 분화의 방향으로 — 밀었다. 배 모양체가 계속 길어지는 동안 시알은 그것과 함께 솟았고, 동시에 점차 그것에서 분리되어 끝 쪽으로 미끄러졌다.</p>
+<figure class="fig"><svg role="img" style="direction:ltr" viewbox="0 0 680 320"><line stroke="#ece7da" x1="80" x2="640" y1="270.0" y2="270.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="274.0">0</text><line stroke="#ece7da" x1="80" x2="640" y1="210.0" y2="210.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="214.0">0.25</text><line stroke="#ece7da" x1="80" x2="640" y1="150.0" y2="150.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="154.0">0.5</text><line stroke="#ece7da" x1="80" x2="640" y1="90.0" y2="90.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="94.0">0.75</text><line stroke="#ece7da" x1="80" x2="640" y1="30.0" y2="30.0"></line><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="end" x="72.0" y="34.0">1</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="80.0" y="288.0">0</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="220.0" y="288.0">0.25</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="360.0" y="288.0">0.5</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="500.0" y="288.0">0.75</text><text fill="#5b6676" font-family="Heebo" font-size="10.5" font-weight="400" text-anchor="middle" x="640.0" y="288.0">1</text><line stroke="#5b6676" x1="80" x2="640" y1="270" y2="270"></line><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="400" text-anchor="middle" x="360.0" y="310.0">층들을 함께 누르는 압력에 대한 면 속 물의 압력 (P/σ)</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" text-anchor="middle" transform="rotate(-90 20 150.0)" x="20" y="150.0">마른 마찰에 대한 마찰</text><polyline fill="none" points="80.0,30.0 640.0,270.0" stroke="#2a5d8f" stroke-width="2.6"></polyline><circle cx="584.0" cy="246.0" fill="#b5562e" r="5"></circle><text direction="ltr" fill="#b5562e" font-family="Heebo" font-size="12" font-weight="700" text-anchor="end" x="427.2" y="250.0">높은 물 압력: 마찰이 거의 사라진다</text><text direction="ltr" fill="#5b6676" font-family="Heebo" font-size="12" font-weight="700" text-anchor="start" x="147.2" y="36.0">마름</text></svg><figcaption>왜 매끄러운 경계가 미끄러짐을 쉽게 하는가: 면 속 물의 압력이 층들을 함께 누르는 압력에 다가갈수록 마찰은 직선으로 떨어진다(τ = μ·(σ − P), Hubbert와 Rubey 1959). 갇힌 물이 위의 무게만큼 거의 세게 밀면 마찰은 거의 사라진다.</figcaption></figure>
+<h3>5. 무엇이 끝에서 그것을 붙들었는가</h3>
+<p>시알이 배 모양체 끝의 천체에 이르자, 천체의 중력이 그것을 붙잡아 그 표면에 눌렀다. 그곳에서 시알은 작은 위성에 모였고, 나중에 마그마 폭풍이 강해지면서 되돌아오는 물질 — 회장암 — 이 그것을 거듭 덮었다. 그래서 측정되는 것은 회장암이며, 그 아래에 많은 양의 시알이 있다.</p>
+<h3>6. 시알, 시마, 그리고 그 위의 회장암</h3>
+<p>뒷면의 지각은 두 근원으로 지어졌다. 배 모양체를 타고 미끄러진 지구의 시알 — 그리고 그것과 함께 시마도 — 그리고 분출구에서 뿜어져 천체의 먼 부분에 거듭 다시 내려온 물질. 되돌아오는 물질이 표면에서 측정되는 회장암이다. 달이 붙어 있는 동안 달의 바다를 통해 지구 안에서 온 물질로, 옛 달의 바다에서 나와 달로 돌아왔다. 시마가 바깥에서 왔는지 안에서 왔는지는 아직 열려 있다(<a href="enc_sialgr_en.html">C-5.13 · 시알 — 화강암</a>).</p>
+<h3>7. 미끄러지기는 쉽고, 떼어 내기는 어렵다</h3>
+<p>얇은 물층을 사이에 가둔 두 유리판을 생각해 보자. 그것들을 옆으로 서로 위로 미끄러뜨리기는 아주 쉽지만, 수직으로 떼어 내기는 어렵다. 매끄러운 경계는 이렇게 작동했다. 그것은 시알이 배 모양체 위로 쉽게 미끄러지게 했다. 천체 자체는 방출의 순간까지 중력과 넓은 접촉 지대 속 물질의 연속성에 의해 배 모양체에 붙들려 있었다. 이 비유는 옆으로 미끄러짐과 수직으로 떨어짐의 차이만 보여 준다.</p>
+<h3>8. 왜 천체는 적도로 미끄러지지 않았는가</h3>
+<p>천체의 바깥 지각은 매우 단단했다. 너무 단단해서 지름 100 km의 충돌구가 1,000만 년 동안 그 안에서 가라앉거나 물러지지 않았다. 이렇게 단단한 지각은 너비 6,000 km의 밑동이 표면 위로 미끄러지게 두지 않으므로, 천체는 방출의 순간까지 제자리, 그 위도에 머물렀다.</p>
+<h3>9. 같은 과정 — 달에서도</h3>
+<p>남극–에이트켄 분지에서 아래에서 온 열은 지역을 돔으로 들어 올렸고, 물러진 지각은 그 꼭대기에서 가장자리로 미끄러져 그곳에 두꺼워진 지각의 고리로 쌓였다(논문 8).</p>
+<h3>10. 논의는 어떻게 발전했는가</h3>
+<p>2026.11.30까지 미끄러짐은 여기서 시알이 뒷면의 지각이 된 방식으로 묘사되었다. 2026.11.30, 물질 장의 작업에서 이렇게 결정되었다. 시알이 먼저 솟아 작은 위성에 모였다. 되돌아오는 물질 — 회장암 — 이 그것을 덮었으며, 그것이 표면에서 측정되는 것이다. 회장암은 옛 분출구(달의 바다)에서 나와 달로 돌아온 지구 안의 물질이다. 그리고 시마도 올라갔다.</p>
+</section>
+<section><span class="lab">07 · 핵심 방정식</span><h2>핵심 공식</h2>
+<div class="eqs">
+<p>유체 압력이 있는 면 위의 마찰 (σ — 층들을 함께 누르는 압력, P — 유체 압력, μ — 마찰 계수):</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>μ</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>σ</mi><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau=\mu\,(\sigma-P)</annotation></semantics></math></span></div></div>
+<p>도는 탁자 위 각 킬로그램에 대한 바깥으로의 밀림 — 축으로부터의 거리와 함께 커진다:</p><div class="eq nolab"><div class="f"><span class="katex"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><msup><mi mathvariant="normal">Ω</mi><mn>2</mn></msup><mtext> </mtext><mi>r</mi></mrow><annotation encoding="application/x-tex">a=\Omega^2\,r</annotation></semantics></math></span></div></div>
+</div>
+</section>
+<section><span class="lab">08 · 실제로는</span><h2>실제에 남은 흔적</h2>
+<ul>
+<li><strong>뒷면의 지각은 두껍다:</strong> 올라간 시알과 시마, 그리고 그 위에 거듭 내려온 되돌아오는 물질 — 회장암.</li>
+<li>남극–에이트켄 분지 둘레의 두꺼워진 지각 고리 — 돔에서 그 가장자리로 미끄러진 지각(논문 8).</li>
+<li>지구 표면에서는 오늘까지 지각 판들이 매끄러운 미끄럼면 위로 계속 미끄러진다.</li>
+</ul>
+</section>
+<section><span class="lab">09 · 이야기 속에서</span><h2>이야기에서 작용하는 곳</h2>
+<p>단계 2 (<a href="enc_story_ko.html#c8">A-08</a>): 돔이 솟으며 두 층을 함께 나른다. 단계 3 (<a href="enc_story_ko.html#c9">A-09</a>): 시알이 배 모양체 위로 미끄러진다. 단계 4 (<a href="enc_story_ko.html#c10">A-10</a>): 시알과 시마가 천체 위에 쌓이고, 되돌아오는 물질이 그것들을 덮는다. 단계 5 (<a href="enc_story_ko.html#c12">A-12</a>): 천체는 시알에 감싸인 채 방출된다.</p>
+</section>
+<section><span class="lab">10 · 해결하는 것</span><h2>어떤 문제를 해결하는가</h2>
+<ul>
+<li><strong>지구의 물질은 어떻게 달 뒷면의 지각에 이르렀는가:</strong> 그것은 배 모양체 위로 미끄러졌다.</li>
+<li><strong>왜 시알은 가는 길에 찢어지지 않았는가:</strong> 그것은 매끄러운 경계 위로 하나의 연속되고 유연한 판으로 미끄러졌다.</li>
+<li><strong>왜 끝의 천체는 적도로 미끄러지지 않았는가:</strong> 그 지각이 너무 단단했다.</li>
+</ul>
+</section>
+<section><span class="lab">예측 · 검증</span><h2>예측, 검증, 그리고 무엇이 반증하는가</h2>
+<ul>
+<li><strong>조성 검증:</strong> 뒷면의 회장암 아래 묻힌 시알은 조성에서 드러나야 한다. 덮개 아래 규소와 알루미늄이 풍부한 지역으로, 깊은 충돌구와 앞으로의 뒷면 지진학에서 드러날 것이다.</li>
+<li><strong>덮개 두께 검증:</strong> 시알 위 회장암의 두께는 뒷면에서 측정된 두꺼운 회장암 지각과 맞아야 한다. 얇은 덮개만으로는 충분하지 않을 것이다.</li>
+<li><strong>미끄러짐 검증:</strong> 넓은 판의 미끄러짐은 약한 바닥층과 배 모양체를 따른 지속적인 힘의 근원을 요구한다. 중력, 자전, 압력이 함께 시알을 끝으로 모는 기울기를 주어야 한다. 지구의 충상 판(글라루스, 루이스)은 큰 거리에 걸친 미끄러짐이 가능하다는 것을 보여 준다. 보통 변형과 함께이지만.</li>
+<li><strong>무엇이 반증하는가:</strong> 뒷면의 깊은 지각에 지구에서 온 물질이 없다는 증명, 또는 배 모양체를 따른 힘들이 제안된 시간과 점성에서 시알을 몰 수 없음을 보여 주는 계산.</li>
+</ul>
+</section>
+<section><span class="lab">11 · 실험 상자</span><h2>실험 상자: 직접 해 보기</h2>
+<div class="callout"><span class="tag">실험 상자 · 도는 접시 위의 냅킨</span><p>종이 냅킨을 도는 접시 위에(또는 도는 사무용 의자의 앉는 면 위에) 놓고, 그 위에 동전 몇 개를 놓는다. 천천히 돌리면 냅킨은 제자리에 머문다. 더 빨리 돌리면 냅킨은 그 위의 동전과 함께 바깥으로 미끄러지기 시작한다. 이제 접시를 조금 적시고 냅킨을 다시 놓는다. 그것은 훨씬 느린 자전에서 미끄러질 것이다. 물이 윤활제다.</p></div>
+</section>
+<section><span class="lab">12 · 역사</span><h2>생각의 짧은 역사</h2>
+<p>이미 19세기에 알프스와 로키 산맥의 지질학자들은 오래된 암석이 더 젊은 암석 위에 놓인 것을 발견했고, 그렇게 큰 판이 어떻게 움직였는지 이해하지 못했다. 1959년 허버트와 루비는 미끄럼면 안의 유체 압력이 그런 움직임을 허용한다는 것을 보였다. LEF 모델에서 같은 원리가 훨씬 큰 규모로 작용한다. 젊은 지구의 시알층은 아직 물질에 갇혀 있던 물로 매끄러워진 채 배 모양체 위로 미끄러졌다.</p>
+</section>
+<section><span class="lab">13 · 한눈에</span><h2>실험 요약</h2>
+<div class="tw"><table class="lab"><tr><th>매개변수</th><th>값</th><th>출처</th></tr><tr><td>시알 / 시마의 조성</td><td>규소와 알루미늄 / 규소와 마그네슘</td><td>논문 3 §C.10</td></tr><tr><td>무엇이 미끄러짐을 모는가</td><td>바깥으로의 분화 방향으로 자전의 힘</td><td>논문 3 §B.3</td></tr><tr><td>물에 의한 녹는 온도의 하락</td><td>수백 도</td><td>변경 목록 #7</td></tr><tr><td>천체 밑동의 너비</td><td>6,000 km</td><td>논문 3 §C.5</td></tr><tr><td>단단한 지각의 점성</td><td>10²³ Pa·s 이상</td><td>논문 3 §B.3</td></tr><tr><td>치프 산: 미끄러짐</td><td>약 80 km</td><td>루이스 충상 단층</td></tr></table></div>
+</section>
+<section><span class="lab">14 · 링크</span><h2>링크</h2>
+<ul>
+<li><strong>이야기 속에서:</strong> <a href="enc_story_ko.html#c8">A-08</a> · 단계 2; <a href="enc_story_ko.html#c9">A-09</a> · 단계 3; <a href="enc_story_ko.html#c10">A-10</a> · 단계 4; <a href="enc_story_ko.html#c12">A-12</a> · 단계 5.</li>
+<li><strong>관련 개념:</strong> <a href="enc_foam_ko.html">B-1.03 · 거품 마그마</a> · <a href="enc_feedrate_ko.html">B-1.05 · 공급률</a> · <a href="enc_viscosity_ko.html">B-1.07 · 온도, 점성, 시간</a> · <a href="enc_bulgepear_ko.html">B-3.02 · 융기에서 배 모양체로</a> · <a href="enc_shelltip_en.html">B-3.06 · 자라나는 달의 지각은 끝에 자리하고, 뜨거운 물질이 그 아래와 그 안으로 흐른다</a> · <a href="enc_peel_en.html">B-4.01 · 벗겨짐</a>.</li>
+</ul>
+</section>
+<section><span class="lab">15 · 다음</span><h2>다음으로 가는 문</h2>
+<p>시알은 끝으로 미끄러졌다. 그러나 배 모양체가 길어지기 전에 돔이 아직 평평하고 시알이 안으로 모이던 단계가 있었다. 그때 무슨 일이 일어났는가 — <a href="enc_flatstage_en.html">B-3.05 · 평평한 단계와 모여드는 시알</a>.</p>
+</section>
+<section id="sources"><span class="lab">출처</span><h2>출처</h2>
+<h3>LEF 모델 논문</h3>
+<ul><li><a href="paper01_ko.html">논문 1 · 모델</a></li><li><a href="paper03_ko.html">논문 3 · LEF 메커니즘의 실제</a></li><li><a href="paper08_ko.html">논문 8 · 남극–에이트켄</a></li><li><a href="paper13_ko.html">논문 13 · 요구 조건</a></li></ul>
+<h3>외부 문헌과 데이터</h3>
+<ol dir="ltr" style="text-align:right;font-size:14.5px;line-height:1.55"><li>Hubbert, M. K., &amp; Rubey, W. W. (1959). Role of fluid pressure in mechanics of overthrust faulting. Geological Society of America Bulletin, 70, 115–166. <a href="https://doi.org/10.1130/0016-7606(1959)70[115:ROFPIM]2.0.CO;2" rel="noopener">doi.org/10.1130/0016-7606(1959)70[115:ROFPIM]2.0.CO;2</a></li></ol>
+<p style="font-size:14px;color:#5b6676">날짜와 함께 "계산"으로 표시된 계산은 위의 데이터와 출처를 바탕으로 이 항목을 위해 수행되었다.</p>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="sialslide" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
