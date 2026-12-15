@@ -27,4 +27,5 @@
 
 ## Podcast play buttons (Zohar, 15.12.2026)
 - Podcast episodes live in `audio/<lang>/epNN.mp3`. In the contents page, a ▶ button sits after the dots of the matching entry: `<button class="pl" data-src="audio/he/ep01.mp3" data-title="...">▶</button>`, and the page loads `<script src="audio.js" defer></script>` (one shared player bar at the bottom).
+- Each entry (or foreword) page with an episode also gets a wide listen button in its `.btns` row: `<button class="btn pl wide" data-src=... data-title=... data-label="האזנה · 0.1">▶ האזנה · 0.1</button>`.
 - Episode order follows the encyclopedia order: 0.1–0.3, then the 16 story chapters, then the entries.
