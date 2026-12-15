@@ -24,3 +24,7 @@
 ## Full-screen figures (Zohar, 15.12.2026)
 - Every picture and figure opens full screen on click (lightbox.js, loaded on every page). Click, Esc or × closes it.
 - `_tools/langlinks_fix.py` adds `<script src="lightbox.js" defer></script>` to new pages; run it after every round.
+
+## Podcast play buttons (Zohar, 15.12.2026)
+- Podcast episodes live in `audio/<lang>/epNN.mp3`. In the contents page, a ▶ button sits after the dots of the matching entry: `<button class="pl" data-src="audio/he/ep01.mp3" data-title="...">▶</button>`, and the page loads `<script src="audio.js" defer></script>` (one shared player bar at the bottom).
+- Episode order follows the encyclopedia order: 0.1–0.3, then the 16 story chapters, then the entries.

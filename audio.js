@@ -1,0 +1,23 @@
+/* Podcast play buttons: <button class="pl" data-src="audio/he/ep01.mp3" data-title="...">. One shared player. */
+(function(){
+  var css=document.createElement('style');
+  css.textContent=".pl{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 6px;border:0;border-radius:50%;background:#1f3a5f;color:#fff;font-size:10px;line-height:1;cursor:pointer;vertical-align:middle;padding:0 0 0 2px}.pl.on{background:#9e2c20;padding:0}.pl:hover{filter:brightness(1.2)}#plbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;background:#fffdf7;border:1px solid #d9cfb8;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:8px 12px;display:none;align-items:center;gap:10px;font:14px system-ui,sans-serif}#plbar.show{display:flex}#plbar .t{flex:0 1 auto;color:#1f3a5f;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}#plbar audio{flex:1 1 auto;height:34px;min-width:120px}#plbar .x{border:0;background:none;font-size:20px;cursor:pointer;color:#666}@media print{.pl,#plbar{display:none!important}}";
+  document.head.appendChild(css);
+  var bar,au,cur;
+  function ensure(){ if(bar) return;
+    bar=document.createElement('div'); bar.id='plbar';
+    bar.innerHTML='<span class="t"></span><audio controls preload="none"></audio><button class="x" aria-label="close">×</button>';
+    document.body.appendChild(bar); au=bar.querySelector('audio');
+    bar.querySelector('.x').onclick=function(){au.pause();bar.classList.remove('show');mark(null);};
+    au.addEventListener('pause',function(){if(cur)cur.classList.remove('on'),cur.textContent='▶';});
+    au.addEventListener('play',function(){if(cur)cur.classList.add('on'),cur.textContent='❚❚';});
+  }
+  function mark(b){document.querySelectorAll('.pl.on').forEach(function(x){x.classList.remove('on');x.textContent='▶';});cur=b;}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.pl'); if(!b) return; e.preventDefault(); e.stopPropagation(); ensure();
+    var src=b.getAttribute('data-src');
+    if(cur===b && !au.paused){au.pause();return;}
+    if(cur!==b){mark(b); au.src=src; bar.querySelector('.t').textContent=b.getAttribute('data-title')||'';}
+    bar.classList.add('show'); au.play();
+  },true);
+})();
