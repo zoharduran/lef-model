@@ -169,3 +169,14 @@ if RAWJS and os.path.exists('raw/key.json'):
                 s=s.replace('</body>',RAWJS+'</body>',1)
         if s!=o: open(f,'w',encoding='utf-8').write(s); rchanged+=1
 print('raw locked',rchanged)
+
+# Full-screen figures (Zohar, 15.12.2026): every page loads lightbox.js, so any picture or figure opens full screen on click.
+LBX='<script src="lightbox.js" defer></script>'
+lchanged=0
+for f in sorted(glob.glob('*.html')):
+    if f in ('pdf.html',): continue
+    s=open(f,encoding='utf-8').read()
+    if LBX in s or '</body>' not in s: continue
+    i=s.rfind('</body>'); s=s[:i]+LBX+s[i:]
+    open(f,'w',encoding='utf-8').write(s); lchanged+=1
+print('lightbox',lchanged)

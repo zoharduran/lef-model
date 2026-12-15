@@ -20,3 +20,7 @@
 ## The author's raw material (Zohar, 14.12.2026)
 - Never publish the "raw · the author's words" section (חומר גולמי של הכותב) in readable form. It is encrypted into `raw/<slug>.json` with the public key in `raw/key.json`; only the author's password opens it, through the tiny ✎ button at the end of each entry.
 - `_tools/langlinks_fix.py` does this automatically: it encrypts the Hebrew raw section, removes raw sections in every language and adds the ✎ button. It needs the Python package `cryptography` (pip install cryptography). Run it after every translation round, before making PDFs.
+
+## Full-screen figures (Zohar, 15.12.2026)
+- Every picture and figure opens full screen on click (lightbox.js, loaded on every page). Click, Esc or × closes it.
+- `_tools/langlinks_fix.py` adds `<script src="lightbox.js" defer></script>` to new pages; run it after every round.
