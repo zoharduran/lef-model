@@ -15,7 +15,9 @@
   function lab(x,on){var l=x.getAttribute('data-label');x.textContent=(on?'❚❚':'▶')+(l?' '+l:'');}
   function mark(b){document.querySelectorAll('.pl.on').forEach(function(x){x.classList.remove('on');lab(x,false);});cur=b;}
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.pl'); if(!b) return; e.preventDefault(); e.stopPropagation(); ensure();
+    var b=e.target.closest&&e.target.closest('.pl'); if(!b) return; e.preventDefault(); e.stopPropagation();
+    var m=(b.getAttribute('data-src')||'').match(/audio\/(\w+)\/ep(\d+)\.mp3/); if(m){location.href='listen-'+m[1]+'-ep'+m[2]+'.html#play';return;}
+    ensure();
     var src=b.getAttribute('data-src');
     if(cur===b && !au.paused){au.pause();return;}
     if(cur!==b){mark(b); au.src=src; bar.querySelector('.t').textContent=b.getAttribute('data-title')||'';}
