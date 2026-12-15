@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>几何观测：地球与月球 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书检验条目D-2.07：模型的132个研究课题中有55个（约42%）今天就可以在公开数据上进行——GRAIL、LOLA、LROC、撞击坑目录、钍分布图和洋底。" name="description"/>
+<link href="https://lef-model.com/enc_geofold_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_geofold_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_geofold_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_geofold_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_geofold_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_geofold_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_geofold_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_geofold_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_geofold_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_geofold_en.html" hreflang="x-default" rel="alternate"/><meta content="5de7a7a61a81cd74" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style></head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">D-2.07</span> · <a href="LEF_enc_geofold_ZH.pdf">PDF</a> · <a href="enc_geofold_he.html" hreflang="he">עברית</a> · <a href="enc_geofold_en.html" hreflang="en">English</a> · <a href="enc_geofold_es.html" hreflang="es">Español</a> · <a href="enc_geofold_ru.html" hreflang="ru">Русский</a> · <a href="enc_geofold_ja.html" hreflang="ja">日本語</a> · <a href="enc_geofold_fr.html" hreflang="fr">Français</a> · <a href="enc_geofold_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 检验场 · 探测任务与数据</p>
+<h1>几何观测：地球与月球</h1>
+<p>检验条目 · D-2.07 · 依据论文3、论文7和论文9以及12月15日的观测</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_geofold_ZH.pdf">以 PDF 阅读</a><a href="LEF_enc_geofold_ZH.pdf" download>下载 PDF</a><a href="encyclopedia-toc-zh.html">目录</a></div>
+</div></header>
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span>
+<p style="margin:0">LEF模型 → 检验场 → 2. 探测任务与数据 → 几何观测</p></div>
+</section>
+<section>
+<span class="lab">01 · 看到什么</span>
+<h2>看到什么</h2>
+<p>两幅图并排摆放。左：WGM2012均衡重力异常图上的北太平洋。右：月球，中央是雨海。两幅图上覆盖同一个网格（A到P，1到8），标记用颜色表示。每种颜色在两个天体上起相同的作用。两者都有一条北方之弧，弧上有三个尖角——弧在此折断的锐角。从中间的尖角向下伸出一条带弯折的链，弧的两侧各向下伸出一条边缘线。在月球上，排列是颠倒的，像镜子一样。</p>
+<figure class="fig"><a href="img/earth_moon_fold.jpg" target="_blank"><img src="img/earth_moon_fold.jpg" alt="地球与月球：标出的尖角、线和圆" style="width:100%;height:auto;display:block"></a><figcaption>带网格和作者标记的地球与月球。左——GPlates Portal虚拟地球仪（EarthByte，悉尼大学）的屏幕截图，国际重力局（BGI；Bonvalot et al. 2012）的WGM2012均衡重力异常图层。右——月球QuickMap（Applied Coherent Technology / LROC，NASA）的屏幕截图。感谢制作这些工具的团队。</figcaption></figure>
+<div class="tw"><table class="lab"><tr><th>标记</th><th>颜色</th><th>地球</th><th>月球</th></tr><tr><td>尖角1</td><td>黄</td><td>C3。阿留申弧与堪察加弧的交汇处，太平洋的西北角。</td><td>L2/M2。在冷海（Mare Frigoris）北侧的带上，雨海上方。</td></tr><tr><td>尖角2</td><td>浅蓝</td><td>E2/F2。阿拉斯加湾顶端，弧与北美海岸相遇处。<b>在右侧。</b></td><td>J3/K3。冷海的西端，与风暴洋西缘相遇处。<b>在左侧。</b></td></tr><tr><td>尖角3</td><td>粉红</td><td>B4。北海道转角，千岛弧在此折断并沿日本向南转。<b>在左侧。</b></td><td>N2。冷海的东端，澄海上方。<b>在右侧。</b></td></tr><tr><td>北方之弧</td><td>承载三个尖角</td><td>海沟弧：阿留申、堪察加和千岛。</td><td>冷海的带。</td></tr><tr><td>链，第一段</td><td>红</td><td>皇帝海山链：从尖角1笔直向南。</td><td>从尖角1斜向右下，沿雨海东北缘；大致为高加索山脉。</td></tr><tr><td>弯折</td><td>红</td><td>从皇帝海山链转为夏威夷海岭。</td><td>雨海的东侧。</td></tr><tr><td>链，第二段</td><td>红</td><td>夏威夷海岭：向东南东，直到夏威夷岛。</td><td>向左下；大致为亚平宁山脉。</td></tr><tr><td>尖角2一侧的边缘</td><td>绿</td><td>阿拉斯加和加拿大海岸。<b>在右侧。</b></td><td>风暴洋的西缘。<b>在左侧。</b></td></tr><tr><td>尖角3一侧的边缘</td><td>蓝</td><td>日本海沟和西侧的弧。<b>在左侧。</b></td><td>澄海以东。<b>在右侧。</b></td></tr><tr><td>角内的盆地</td><td>紫色圆</td><td>皇帝海山链以东、夏威夷海岭以北的深海底，位于弯折的角内。</td><td>雨海，在红色弧内。</td></tr><tr><td>链外的结构</td><td>黄色圆</td><td>日本海沟与皇帝海山链之间，沙茨基海隆一带。<b>在红色左侧。</b></td><td>澄海。<b>在红色右侧。</b></td></tr></table></div>
+<p>圆只标出位置。在地球上，盆地在图中没有可见的边缘，因此不测量其大小。</p>
+</section>
+<section>
+<span class="lab">02 · 测量了什么</span>
+<h2>测量了什么</h2>
+<div class="box"><span class="tag">PRELIMINARY RESULTS — FOR THE AUTHOR'S REVIEW AND APPROVAL</span>
+<p><strong>方法。</strong>对地球，从图像计算出地球仪的视角（透视投影），把每个标记换算为纬度和经度。方法检验：四个未用于计算的地点——阿拉斯加湾顶端、沙茨基海隆、中途岛和推古海山——都落在图中各自的位置上。在月球上，七个点直接在QuickMap中读取；绿线和蓝线的端点由图像计算。距离沿表面测量：地球半径6,371 km，月球1,737 km。</p>
+<div class="tw"><table class="lab"><tr><th>点</th><th>地球</th><th>月球（QuickMap）</th></tr><tr><td>尖角1</td><td>北纬54.9°、东经162.7°</td><td>北纬66.3°、西经24.3°</td></tr><tr><td>尖角2</td><td>北纬59.4°、西经147.3°</td><td>北纬45.0°、西经78.2°</td></tr><tr><td>尖角3</td><td>北纬40.5°、东经142.7°</td><td>北纬54.9°、东经33.4°</td></tr><tr><td>弯折</td><td>北纬33.8°、东经173.7°</td><td>北纬39.9°、东经7.2°</td></tr><tr><td>红线末端</td><td>北纬21.3°、西经155.7°（夏威夷）</td><td>北纬11.2°、西经15.9°</td></tr><tr><td>盆地中心（紫）</td><td>北纬38.4°、西经175.5°</td><td>北纬37.2°、西经18.3°（雨海）</td></tr><tr><td>链外的结构（黄）</td><td>北纬32.1°、东经159.6°（沙茨基）</td><td>北纬26.1°、东经17.6°（澄海）</td></tr></table></div>
+<div class="tw"><table class="lab"><tr><th>测量了什么</th><th>地球，km</th><th>月球，km</th><th>比值 月/地</th><th>地球，度</th><th>月球，度</th></tr><tr><td>尖角1 – 尖角2</td><td>2,984</td><td>1,073</td><td>0.36</td><td>26.8°</td><td>35.4°</td></tr><tr><td>尖角1 – 尖角3</td><td>2,173</td><td>887</td><td>0.41</td><td>19.5°</td><td>29.2°</td></tr><tr><td>尖角2 – 尖角3</td><td>5,141</td><td>1,959</td><td>0.38</td><td>46.2°</td><td>64.6°</td></tr><tr><td>A臂：尖角1 – 弯折</td><td>2,502</td><td>963</td><td>0.38</td><td>22.5°</td><td>31.8°</td></tr><tr><td>B臂：弯折 – 红线末端</td><td>3,300</td><td>1,068</td><td>0.32</td><td>29.7°</td><td>35.2°</td></tr><tr><td><strong>回旋镖长度（A + B）</strong></td><td>5,802</td><td>2,031</td><td><strong>0.35</strong></td><td>52.2°</td><td>67.0°</td></tr><tr><td>绿线，沿线</td><td>4,542</td><td>1,656</td><td>0.36</td><td>40.8°</td><td>54.6°</td></tr><tr><td>蓝线，沿线</td><td>3,012</td><td>1,291</td><td>0.43</td><td>27.1°</td><td>42.6°</td></tr></table></div>
+<p><strong>测量的可靠性。</strong>三个尖角在两个天体上都是真实的结构，因此尖角三角形是最可靠的测量。弯折和红线末端是在画出的线上于QuickMap中读取的。绿线和蓝线的长度取决于线从哪里开始、在哪里停止。</p>
+</div>
+</section>
+<section>
+<span class="lab">03 · 一个意象</span>
+<h2>意象：一本合上的书</h2>
+<p>打开一本书放在桌上：两页并排，右页上的一切相对于左页都是颠倒的。沿书脊合上书——一页上的每个点都落到另一页对面的点上。三明治也是如此：两片面包曾紧压在一起，分开之后，每一片都带着另一片的印记，而且是颠倒的。</p>
+</section>
+<section class="slbox">
+<span class="lab">04 · 其他解释</span>
+<div class="sci"><h2>其他解释</h2>
+<ul><li>在公认的研究中，北太平洋的海沟弧是太平洋板块俯冲到周围板块之下形成的，皇帝–夏威夷海山链是在热点之上形成的。</li><li>在月球上，雨海和澄海是被熔岩填充的撞击盆地，冷海是雨海盆地边缘的一条熔岩带。</li><li>在这一框架中，两个天体之间没有联系，几何上的相似是巧合。</li></ul></div>
+</section>
+<section class="slbox">
+<span class="lab">05 · LEF的解释</span>
+<div class="lefm"><h2>LEF的解释</h2>
+<p><strong>两个曾面对面的表面。</strong>月球在梨形体的顶端形成，并从地球中出来。分离那一刻朝向地球的月面，正对着它所出自的区域——太平洋。因此比较二者不是并排摆放，而是像合上一本书或一个三明治那样，沿I线对折：两边叠在一起。</p>
+<div class="tw"><table class="lab"><tr><th>对折之前</th><th>对折之后</th></tr><tr><td>尖角2：地球上在右，月球上在左</td><td>两个尖角叠在一起</td></tr><tr><td>尖角3：地球上在左，月球上在右</td><td>两个尖角叠在一起</td></tr><tr><td>绿色：地球上在右，月球上在左</td><td>两条绿线叠在一起</td></tr><tr><td>蓝色：地球上在左，月球上在右</td><td>两条蓝线叠在一起</td></tr><tr><td>黄色圆：地球上在红色左侧，月球上在右侧</td><td>两个黄色圆叠在一起</td></tr><tr><td>弯折在地球上转向东，在月球上转向西</td><td>两个弯折转向同一方向</td></tr><tr><td>尖角1、红色和紫色在中间</td><td>留在中间并叠在一起</td></tr></table></div>
+<p><strong>为什么刮刀在西边：自转方向。</strong>地球自西向东自转，因此梨形基部有一侧朝向自转方向，另一侧不朝向。朝向自转的一侧，硅铝层毫无困难地滑动。不朝向自转的一侧则为了月球向上折起——不是滑动，而是被强力向上拉起。</p>
+<div class="tw"><table class="lab"><tr><th>侧</th><th>地球</th><th>对折后的月球</th></tr><tr><td>朝向自转（地球的东侧）</td><td>硅铝层滑动：平滑的洋底，以及沿自转方向东西向延伸的长断裂带。</td><td>西侧：风暴洋，宽广连续的熔岩平原——平滑。</td></tr><tr><td>不朝向自转（地球的西侧）</td><td>硅铝层被强力向上拉起：刮刀——海岭和海山区（马绍尔、莱恩、中太平洋海山）。</td><td>东侧：较小的月海，其间是高地和撞击坑——略显粗糙。</td></tr></table></div>
+<p><strong>为什么月球上的记录更小。</strong>月球上的记录是地球上记录的缩小副本。三个阶段使它缩小：(1) 聚集——硅铝层从太平洋聚集到一个比它更窄的穹顶中；(2) 月球收缩——释放之后，月球失去挥发物，被压实并变圆；(3) 地球上的拉伸——梨形体回到同一地区，回到它的基部，返回时把周围的一切推向两侧，扩大了基部；随着时间推移，地球向两侧展开，其上的记录被拉伸。基部周围被推得最厉害，而在边缘，推力停止，物质堆积起来。</p>
+</div>
+</section>
+<section>
+<span class="lab">06 · 机制</span>
+<h2>用文字说明机制</h2>
+<div class="box"><span class="tag">PRELIMINARY RESULTS — FOR THE AUTHOR'S REVIEW AND APPROVAL</span>
+<p><strong>1. 缩小而均匀的副本。</strong>表中八个量几乎以相同的比值缩小：在0.32到0.43之间，平均约0.37，离散约9%。尖角三角形几乎没有变形地缩小（0.36、0.41、0.38）。</p>
+<p><strong>2. 缩小的收支。</strong>聚集 × 月球收缩 ÷ 地球拉伸 = 0.37。</p>
+<div class="tw"><table class="lab"><tr><th>阶段</th><th>长度上</th><th>数字的来源</th></tr><tr><td>聚集</td><td>×0.65 至 ×0.85</td><td>太平洋源区面积是穹顶面积的1.4至2.4倍（论文3 §B.1）；其平方根即长度上的比值</td></tr><tr><td>月球收缩</td><td>×0.79</td><td>释放时密度1,700 kg/m³，今天为3,344，质量相同（论文7；B-3.10）</td></tr><tr><td>地球上的拉伸</td><td><strong>1.4至1.8倍</strong></td><td>收支的剩余部分</td></tr></table></div>
+<p><strong>3. 按模型，释放时月球的大小。</strong>1.8 : 1.4 : 1的形状和1,700 kg/m³的密度给出：长半轴（朝向地球）约2,880 km，中半轴（沿轨道）约2,240 km，短半轴（穿过两极）约1,600 km。同体积的球——半径约2,180 km，是今天的1.25倍。这些数值并不新，它们由模型中已有的数字推出。</p>
+<p><strong>4. 靠近基部的部分拉伸得更多。</strong></p>
+<div class="tw"><table class="lab"><tr><th>记录的部分</th><th>距梨形基部（基里蒂马蒂）的距离</th><th>比值 月/地</th></tr><tr><td>B臂：弯折 – 夏威夷</td><td>29°</td><td>0.32</td></tr><tr><td>A臂：尖角1 – 弯折</td><td>52°</td><td>0.38</td></tr><tr><td>绿线</td><td>54°</td><td>0.37</td></tr><tr><td>尖角1 – 尖角2</td><td>59°</td><td>0.36</td></tr><tr><td>尖角2 – 尖角3</td><td>60°</td><td>0.38</td></tr><tr><td>尖角1 – 尖角3</td><td>64°</td><td>0.41</td></tr><tr><td>蓝线</td><td>66°</td><td>0.43</td></tr></table></div>
+<p>距离与比值的相关系数：0.87（7次测量，部分共享端点）。离基部最近的夏威夷臂拉伸最多；最远的蓝线拉伸最少。</p>
+<p><strong>5. 边缘的压缩。</strong>尖角以及绿线和蓝线位于太平洋的边缘——一条连续的海沟带：阿留申、堪察加、千岛和日本。在西侧，弧向各个方向皱褶（C-2.2.05）。在内部、基部周围，洋底平滑，断裂带笔直。</p>
+</div>
+</section>
+<section>
+<span class="lab">07 · 关键公式</span>
+<h2>关键公式</h2>
+<div class="eqs">
+<p>半径为R的球面上两点之间沿表面的距离（φ为纬度，λ为经度）：</p><p dir="ltr" style="text-align:center">d = R · arccos( sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos(λ₂ − λ₁) )</p>
+<p>记录的比值：</p><p dir="ltr" style="text-align:center">k = d<sub>Moon</sub> / d<sub>Earth</sub> ≈ 0.37</p>
+<p>缩小的收支：</p><p dir="ltr" style="text-align:center">k = (gathering) × (Moon shrinkage) ÷ (Earth stretch)</p>
+<p>质量相同时，月球在长度上的收缩：</p><p dir="ltr" style="text-align:center">L<sub>now</sub> / L<sub>then</sub> = (ρ<sub>then</sub> / ρ<sub>now</sub>)<sup>1/3</sup> = (1,700 / 3,344)<sup>1/3</sup> ≈ 0.79</p>
+</div>
+</section>
+<section>
+<span class="lab">08 · 在现实中</span>
+<h2>现实中的印记</h2>
+<ul><li>一条有三个尖角的北方之弧、一条有弯折的链和两条边缘线——在两个天体上，呈镜像排列。</li><li>沿I线对折后：粗糙叠粗糙，平滑叠平滑。</li><li>月球上的记录以几乎均匀的比值小于地球上的记录，形状得以保持。</li><li>在地球上：内部基部周围拉伸，边缘压缩。</li></ul>
+</section>
+<section>
+<span class="lab">09 · 什么会推翻它</span>
+<h2>什么会推翻这一解读，什么仍悬而未决？</h2>
+<ul><li><strong>会推翻它的：</strong> 加入在两个天体上都能识别的点，得到向各个方向分散的比值而不是均匀的比值；或者距基部的距离与比值呈负相关。</li><li><strong>会削弱它的：</strong> 证明基部周围的太平洋洋底在连接阶段之后根本没有被拉伸。</li><li><strong>悬而未决：</strong> 缩小如何分配给三个阶段——聚集、月球收缩和地球上的拉伸。</li></ul>
+</section>
+<section>
+<span class="lab">预测 · 检验</span>
+<h2>预测、检验以及什么会推翻它</h2>
+<ul><li><strong>更多的点：</strong> 每个在两个天体上都能识别的新点都会给出接近0.37的比值，越靠近梨形基部，比值越低。</li><li><strong>内部拉伸：</strong> 越靠近基里蒂马蒂的基部，洋底的拉伸迹象越强。</li><li><strong>边缘压缩：</strong> 越从基部向边缘远离，压缩迹象越强。</li><li><strong>月球上没有这样的边缘压缩：</strong> 月球没有经历梨形体的返回，因此其上的记录不会显示边缘压缩。</li></ul>
+</section>
+<section>
+<span class="lab">10 · 实验框</span>
+<h2>实验框：自己算一算</h2>
+<div class="callout"><span class="tag">实验框 · 尖角1与尖角3之间的比值</span>
+<p>地球上：尖角1位于北纬54.9°、东经162.7°；尖角3位于北纬40.5°、东经142.7°。代入距离公式，R = 6,371 km：角度约为19.5°，即约2,170 km。月球上：尖角1位于北纬66.3°、西经24.3°；尖角3位于北纬54.9°、东经33.4°。R = 1,737 km：约29.2°，即约890 km。比值：890 / 2,170 ≈ 0.41。现在试试尖角1 – 尖角2——应得到约0.36。</p></div>
+</section>
+<section>
+<span class="lab">11 · 汇总表</span>
+<h2>汇总表</h2>
+<div class="tw"><table class="lab"><tr><th>量</th><th>数值</th><th>来源</th></tr><tr><td>记录的比值 月/地（8个量的平均）</td><td>约0.37（0.32–0.43）</td><td>测量，2026年12月15日</td></tr><tr><td>尖角三角形</td><td>0.36 · 0.41 · 0.38</td><td>测量，2026年12月15日</td></tr><tr><td>回旋镖长度</td><td>5,802 km 对 2,031 km</td><td>测量，2026年12月15日</td></tr><tr><td>距基部的距离与比值的相关</td><td>0.87（7次测量）</td><td>测量，2026年12月15日</td></tr><tr><td>释放时月球的形状和密度</td><td>1.8 : 1.4 : 1，约1,700 kg/m³</td><td>论文7；B-3.10</td></tr><tr><td>硅铝层的集中比</td><td>1.4–2.4</td><td>论文3 §B.1</td></tr><tr><td>地球上所需的拉伸</td><td>长度上1.4至1.8倍</td><td>缩小的收支</td></tr></table></div>
+</section>
+<section>
+<span class="lab">12 · 链接与下一步</span>
+<h2>链接与通往下文之门</h2>
+<ul>
+<li><strong>相关概念：</strong> <a href="enc_peel_zh.html">B-4.01 · 剥离</a> · <a href="enc_pearfate_zh.html">B-4.04 · 梨形体的命运</a> · <a href="enc_rounding_zh.html">B-3.10 · 变圆</a>.</li>
+<li><strong>相近的谜题：</strong> <a href="enc_trailing_zh.html">C-2.2.05 · 后随侧</a> · <a href="enc_spatula_zh.html">C-2.2.08 · 刮刀脊</a> · <a href="enc_hawaii_zh.html">C-2.2.11 · 夏威夷</a>.</li>
+<li><strong>检验：</strong> <a href="enc_grail_zh.html">D-2.03 · GRAIL</a> · <a href="enc_pubdata_zh.html">D-2.06 · 公开数据</a> · <a href="enc_keyobs_zh.html">D-3.01 · 两项关键观测</a>.</li>
+<li><strong>通往下文之门：</strong> 如果记录在两个天体上都保存着，就可以在其中寻找更多的点——每个新的点都是一次检验。</li>
+</ul>
+</section>
+
+<section id="sources">
+<span class="lab">参考文献</span>
+<h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li>LEF系列的论文3、7和9——<a href="papers-zh.html">论文列表</a>。</li></ul>
+<h3>数据与工具</h3>
+<ul>
+<li>Bonvalot, S. et al. (2012). <i>World Gravity Map (WGM2012)</i>. Bureau Gravimétrique International (BGI). <a href="https://doi.org/10.18168/bgi.23">doi:10.18168/bgi.23</a></li>
+<li>Müller, R.D. et al. (2016). GPlates Portal: Cloud-based interactive 3D visualization of global geophysical and geological data in a web browser. <i>PLoS ONE</i> 11(3): e0150883. <a href="https://portal.gplates.org/cesium/?view=WGM2012">portal.gplates.org</a></li>
+<li>Lunar QuickMap — Applied Coherent Technology / LROC, NASA. <a href="https://quickmap.lroc.asu.edu">quickmap.lroc.asu.edu</a></li>
+<li>Amante, C. &amp; Eakins, B.W. (2009). ETOPO1 1 Arc-Minute Global Relief Model. NOAA National Geophysical Data Center.</li>
+</ul>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="geofold" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
