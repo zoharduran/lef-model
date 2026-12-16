@@ -91,9 +91,12 @@ for f in sorted(glob.glob('enc_*_*.html'))+sorted(glob.glob('encyclopedia-forewo
         _toc=storyidx(L)
     else: _toc=tocof(L)
     if '<header class="hero">' in s:
+        # keep podcast listen buttons (Zohar, 15.12.2026) when rebuilding the row
+        _old=re.search(r'<div class="pdfbtns">(.*?)</div>',s,flags=re.S)
+        _listen=''.join(re.findall(r'<button class="btn pl[^"]*"[^>]*>.*?</button>',_old.group(1),flags=re.S)) if _old else ''
         s=re.sub(r'<div class="pdfbtns">.*?</div>','',s,flags=re.S)
         if CSS not in s: s=re.sub(r'<style id="pdfbtns-css">.*?</style>','',s,flags=re.S)
-        row=f'<div class="pdfbtns"><a class="rd" href="pdf.html?f={pdf}">{rd}</a><a href="{pdf}" download>{dl}</a><a href="{_toc}">{tc}</a></div>'
+        row=f'<div class="pdfbtns">{_listen}<a class="rd" href="pdf.html?f={pdf}">{rd}</a><a href="{pdf}" download>{dl}</a><a href="{_toc}">{tc}</a></div>'
         s2,k=re.subn(r'(<header class="hero"><div class="in">.*?)(\s*</div></header>)',lambda mm:mm.group(1)+row+mm.group(2),s,count=1,flags=re.S)
         if k==1:
             s=s2 if CSS in s2 else s2.replace('</head>',CSS+'</head>',1)
