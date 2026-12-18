@@ -49,6 +49,8 @@
       var p=a.play(); if(p&&p.catch) p.catch(function(){location.href=h+'#play';});
     }).catch(function(){location.href=h+'#play';});
   }
+  function markHeard(){try{var m=(a.getAttribute('src')||'').match(/audio\/(\w+)\/ep(\d+)\.mp3/);if(!m)return;var k=m[1]+'/ep'+m[2];var h=JSON.parse(localStorage.getItem('lef_heard')||'[]');if(h.indexOf(k)<0){h.push(k);localStorage.setItem('lef_heard',JSON.stringify(h));}}catch(e){}}
+  a.addEventListener('play',markHeard);
   a.addEventListener('timeupdate',upd);
   a.addEventListener('ended',function(){goNext(false);});
   bind(); meta();
