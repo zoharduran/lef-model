@@ -25,6 +25,11 @@
 - Every picture and figure opens full screen on click (lightbox.js, loaded on every page). Click, Esc or × closes it.
 - `_tools/langlinks_fix.py` adds `<script src="lightbox.js" defer></script>` to new pages; run it after every round.
 
+## Structured data (Zohar approved, 19.12.2026)
+- Every public page carries schema.org JSON-LD in `<script type="application/ld+json" id="ldjson">` in the head: entries = Article (part of the encyclopedia), papers = ScholarlyArticle, story chapters = Chapter, home pages = WebSite + author, contents pages = CollectionPage (Hebrew contents also PodcastSeries with the feed).
+- **After every translation round run `python3 _tools/jsonld_fix.py`** (after langlinks_fix.py). It is idempotent and builds the block from the page's own title, description, canonical and citation tags — so every new entry needs its own meta description (never copied from another entry).
+- The Hebrew podcast feed is `podcast-he.xml` (Spotify + YouTube read it). Its URL must never change. Hebrew texts in it are wrapped in U+202B…U+202C so Spotify shows them right to left.
+
 ## Podcast play buttons (Zohar, 15.12.2026)
 - Podcast episodes live in `audio/<lang>/epNN.mp3`. In the contents page, a ▶ button sits after the dots of the matching entry: `<button class="pl" data-src="audio/he/ep01.mp3" data-title="...">▶</button>`, and the page loads `<script src="audio.js" defer></script>` (one shared player bar at the bottom).
 - Each entry (or foreword) page with an episode also gets a wide listen button in its `.btns` row: `<button class="btn pl wide" data-src=... data-title=... data-label="האזנה · 0.1">▶ האזנה · 0.1</button>`.
