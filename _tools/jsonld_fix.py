@@ -65,7 +65,7 @@ def build(fname, t):
     if fname.startswith('enc_'):
         d = {'@context': 'https://schema.org', '@type': 'Article', 'headline': headline(ttl),
              'inLanguage': lang, 'url': url, 'mainEntityOfPage': url, 'author': AUTHOR, 'publisher': AUTHOR,
-             'isPartOf': {'@type': 'CreativeWork', 'name': ENC_NAME.get(lang, ENC_NAME['en']), 'url': toc(lang)}}
+             'isPartOf': {'@type': 'CreativeWork', 'name': ENC_NAME.get(lang, ENC_NAME['en']), 'alternateName': 'Moonclopedia', 'url': toc(lang)}}
         if desc: d['description'] = desc
         if img: d['image'] = img
         return d
@@ -95,13 +95,13 @@ def build(fname, t):
         return d
     if fname == 'encyclopedia-toc-he.html':
         return {'@context': 'https://schema.org', '@graph': [
-            {'@type': 'CollectionPage', 'name': ttl, 'url': url, 'inLanguage': 'he', 'author': AUTHOR},
+            {'@type': 'CollectionPage', 'name': ttl, 'alternateName': 'Moonclopedia', 'url': url, 'inLanguage': 'he', 'author': AUTHOR, 'sameAs': ['https://moonclopedia.com/'], 'isPartOf': SITE},
             {'@type': 'PodcastSeries', 'name': 'האנציקלופדיה של מודל LEF', 'inLanguage': 'he',
              'url': url, 'webFeed': BASE + 'podcast-he.xml', 'author': AUTHOR,
              'image': BASE + 'podcast/cover_he.jpg'}]}
-    if re.match(r'encyclopedia-toc-[a-z]{2}\.html$', fname):
-        return {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': ttl, 'url': url,
-                'inLanguage': lang, 'author': AUTHOR}
+    if re.match(r'encyclopedia(-toc)?-[a-z]{2}\.html$', fname):
+        return {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': ttl, 'alternateName': 'Moonclopedia', 'url': url,
+                'inLanguage': lang, 'author': AUTHOR, 'sameAs': ['https://moonclopedia.com/'], 'isPartOf': SITE}
     return None
 
 
