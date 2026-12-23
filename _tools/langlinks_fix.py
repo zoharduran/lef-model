@@ -2,15 +2,15 @@ import re,glob,os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 LANGS=['en','he','ru','de','ja','zh','ko','hi','es','fr']
 files=set(glob.glob('*.html'))
-STEMS='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword'
+STEMS='index|papers|story|about|researchers|encyclopedia|encyclopedia-toc|encyclopedia-foreword'
 def lang_of(f):
     m=re.match(rf'({STEMS})-([a-z]{{2}})\.html$',f)
     if m: return m.group(2)
-    if f in('index.html','papers.html','story.html','about.html'): return 'en'
+    if f in('index.html','papers.html','story.html','about.html','researchers.html'): return 'en'
     m=re.match(r'.*_([a-z]{2})\.html$',f)
     return m.group(1) if m and m.group(1) in LANGS else None
 def equiv(t,L):
-    base={'index.html':'index','papers.html':'papers','story.html':'story','about.html':'about'}
+    base={'index.html':'index','papers.html':'papers','story.html':'story','about.html':'about','researchers.html':'researchers'}
     if t in base: stem=base[t]
     else:
         m=re.match(rf'({STEMS})-([a-z]{{2}})\.html$',t)
@@ -18,14 +18,14 @@ def equiv(t,L):
         else:
             m=re.match(r'(.*)_([a-z]{2})\.html$',t)
             return f'{m.group(1)}_{L}.html' if m else None
-    if L=='en' and stem in('index','papers','story','about'): return stem+'.html'
+    if L=='en' and stem in('index','papers','story','about','researchers'): return stem+'.html'
     return f'{stem}-{L}.html'
 JS=r'''<script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
 
-var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
-function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
-function eq(f,L){var m=f.match(/^(index|papers|story|about)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
-if(L==='en'&&/^(index|papers|story|about)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|researchers|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about|researchers)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about|researchers)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about|researchers)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
 P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
 if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
