@@ -35,3 +35,6 @@
 - Each entry (or foreword) page with an episode also gets a wide listen button in its `.btns` row: `<button class="btn pl wide" data-src=... data-title=... data-label="האזנה · 0.1">▶ האזנה · 0.1</button>`.
 - Episode order follows the encyclopedia order: 0.1–0.3, then the 16 story chapters, then the entries.
 - Clicking a ▶ button opens `listen-<lang>-epNN.html` (Zohar, 15.12.2026): the episode's audio with its script shown below, the current sentence highlighted as it plays (click a sentence to jump), and buttons "לפרק הבא ←", "לקריאת הערך" and "חזרה לתוכן העניינים". Build these pages with `/home/claude/podcast/make_listen.py` after adding an episode.
+
+## SEO and navigation (Zohar approved, 25.12.2026)
+- **After every translation round, after langlinks_fix.py and jsonld_fix.py, run `python3 _tools/seo_fix.py`** (idempotent). It adds hreflang links (+ x-default) to every page that exists in more than one language, alt text from figure captions, spaces between top-menu links, the live search box on the contents pages, previous/next entry links in contents order, links from key terms to the glossary (first occurrence, up to 6 per page), and the "three mysteries" cards on the home pages.
