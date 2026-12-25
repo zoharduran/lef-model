@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>锁定的卫星与自转的卫星：是什么让卫星始终面向母星 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="LEF模型百科全书条目C-4.2.04：一条预先设定的计分规则决定哪些卫星是被捕获的——逆行轨道计2分，其他每个标志计1分；3分或以上——被捕获。海卫二和木卫六得2分，作为其母体的卫星接受检验。" name="description"/>
+<link href="https://lef-model.com/enc_lockspin_zh.html" rel="canonical"/><link href="https://lef-model.com/enc_lockspin_he.html" hreflang="he" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_en.html" hreflang="en" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_es.html" hreflang="es" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_ja.html" hreflang="ja" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_zh.html" hreflang="zh" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_ru.html" hreflang="ru" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_fr.html" hreflang="fr" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_de.html" hreflang="de" rel="alternate"/><link href="https://lef-model.com/enc_lockspin_en.html" hreflang="x-default" rel="alternate"/><meta content="ea90615a1be4313b" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style id="sciLef">.sci,.lefm{border-radius:0 8px 8px 0;padding:8px 18px 4px;margin:6px 0 4px}.sci{background:#eef1f5;border-left:5px solid #4a6a8f}.lefm{background:#e8f2ec;border-left:5px solid #2f7d57}.sci h2,.lefm h2{margin-top:4px;break-after:avoid;page-break-after:avoid}.sci h2{color:#34557a}.lefm h2{color:#24653f}.sci li:first-child,.lefm li:first-child{break-before:avoid}.sci ul,.lefm ul{break-before:avoid}section.slbox{break-inside:avoid;page-break-inside:avoid}@media print{.sci li,.lefm li{break-inside:avoid}}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style>
+<script type="application/ld+json" id="ldjson">{"@context":"https://schema.org","@type":"Article","headline":"锁定的卫星与自转的卫星：是什么让卫星始终面向母星","inLanguage":"zh","url":"https://lef-model.com/enc_lockspin_zh.html","mainEntityOfPage":"https://lef-model.com/enc_lockspin_zh.html","author":{"@type":"Person","name":"Zohar Duran","url":"https://lef-model.com/about.html","sameAs":["https://orcid.org/0009-0005-3194-9387"]},"publisher":{"@type":"Person","name":"Zohar Duran","url":"https://lef-model.com/about.html","sameAs":["https://orcid.org/0009-0005-3194-9387"]},"isPartOf":{"@type":"CreativeWork","name":"The LEF Model Encyclopedia","alternateName":"Moonclopedia","url":"https://lef-model.com/encyclopedia-toc-zh.html"},"description":"LEF模型百科全书条目C-4.2.04：一条预先设定的计分规则决定哪些卫星是被捕获的——逆行轨道计2分，其他每个标志计1分；3分或以上——被捕获。海卫二和木卫六得2分，作为其母体的卫星接受检验。"}</script>
+</head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-toc-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-4.2.04</span> · <a href="LEF_enc_lockspin_ZH.pdf">PDF</a> · <a href="enc_lockspin_he.html" hreflang="he">עברית</a> · <a href="enc_lockspin_en.html" hreflang="en">English</a> · <a href="enc_lockspin_es.html" hreflang="es">Español</a> · <a href="enc_lockspin_ru.html" hreflang="ru">Русский</a> · <a href="enc_lockspin_ja.html" hreflang="ja">日本語</a> · <a href="enc_lockspin_fr.html" hreflang="fr">Français</a> · <a href="enc_lockspin_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 太阳系 · 分裂与来客</p>
+<h1>锁定的卫星与自转的卫星：是什么让卫星始终面向母星</h1>
+<p>谜题词条 · C-4.2.05 · 基于论文10与论文11以及2026年12月的讨论<div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_lockspin_ZH.pdf">以 PDF 阅读</a><a href="LEF_enc_lockspin_ZH.pdf" download>下载 PDF</a><a href="encyclopedia-toc-zh.html">目录</a></div>
+</div></header>
+
+<main>
+<section>
+<div class="box"><span class="tag">在层级中的位置</span>
+<p style="margin:0">LEF模型 → 谜题之树 → 4. 太阳系 → 4.2 分裂与来客 → 锁定的卫星与自转的卫星</p></div>
+</section>
+<section>
+<span class="lab">01 · THE MYSTERY</span>
+<h2>谜题</h2>
+<p>火星的卫星火卫一每7小时39分钟绕自身轴转一圈。木星的卫星木卫六每7小时47分钟转一圈。两者相差不到八分钟，然而火卫一是锁定的，木卫六却自由自转。火卫一每绕火星一周自转一圈；木卫六每绕木星一周自转约771圈。</p>
+<p>在土星周围，对比同样鲜明。土卫八直径约1,470公里，79天自转一圈，保持锁定。土卫九直径略大于200公里，每九小时一刻钟自转一圈。</p>
+<p>锁定的卫星与自转的卫星区别何在？有没有从未自由自转过的卫星？如果一颗锁定的卫星不断远离母星，会不会有一天开始让母星看到它的另一面？</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS MEASURED</span>
+<h2>测量结果</h2>
+<p><strong>"锁定"是什么意思。</strong> 锁定的卫星绕自身轴转一圈的时间恰好等于它绕行星公转一周的时间，因此始终以同一面朝向行星。我们的月球约27.32天完成一次自转和一次公转。在这种状态附近有小幅摆动，即天平动。</p>
+<p><strong>锁定的卫星：</strong></p>
+<div class="tblwrap"><table><thead><tr><th>母星</th><th>锁定的卫星</th></tr></thead><tbody><tr><td>地球</td><td>月球</td></tr><tr><td>火星</td><td>火卫一与火卫二</td></tr><tr><td>木星</td><td>木卫一、木卫二、木卫三与木卫四</td></tr><tr><td>土星</td><td>土卫一、土卫二、土卫三、土卫四、土卫五、土卫六、土卫八及其他内侧卫星</td></tr><tr><td>天王星</td><td>天卫五、天卫一、天卫二、天卫三与天卫四</td></tr><tr><td>海王星</td><td>海卫一</td></tr><tr><td>冥王星</td><td>冥卫一，与冥王星相互锁定</td></tr></tbody></table></div>
+<p><strong>自转的卫星。</strong> 轨道高度倾斜、高度偏心或逆行的卫星（大多被认为是俘获的）在一次公转中完成数百乃至数千圈自转：</p>
+<div class="tblwrap"><table><thead><tr><th>卫星</th><th>母星</th><th>自转一圈</th><th>公转一周</th><th>每周公转的自转圈数</th></tr></thead><tbody><tr><td>火卫一</td><td>火星</td><td>7.654小时</td><td>7.654小时</td><td>1</td></tr><tr><td>火卫二</td><td>火星</td><td>30.30小时</td><td>30.30小时</td><td>1</td></tr><tr><td>海卫一</td><td>海王星</td><td>5.877天</td><td>5.877天</td><td>1</td></tr><tr><td>木卫六</td><td>木星</td><td>7.7819小时</td><td>249.9天</td><td>约771</td></tr><tr><td>海卫二</td><td>海王星</td><td>11.594小时</td><td>360.1天</td><td>约745</td></tr><tr><td>土卫九</td><td>土星</td><td>9.274小时</td><td>550.3天</td><td>约1,424</td></tr><tr><td>天卫十七</td><td>天王星</td><td>6.916小时</td><td>约1,286天</td><td>约4,460</td></tr></tbody></table></div>
+<p>来源：Pilcher、Mottola与Denk 2012（木卫六）；Gomes-Júnior等 2020（土卫九）；Kiss等 2016（海卫二）；Farkas-Takács等 2017（天卫十七）；NASA数据表。海卫二测得的亮度周期为5.797小时，首选的自转周期是其两倍。</p>
+<ul><li><strong>土星的25颗不规则卫星</strong>由卡西尼号探测器测得，自转周期在约5.5小时（土卫四十三）到约76小时（土卫五十二）之间（Denk与Mottola 2019）。</li><li><strong>土卫七</strong>以复杂方式翻滚，总体速率约为公转速率的4.2倍；其自转轴在变化（Thomas等 1995；Harbison等 2011）。其密度为544 ± 50千克/立方米，孔隙率约42%（Thomas等 2007）。</li><li><strong>冥卫二与冥卫三</strong>，冥王星的小卫星：冥卫二每43.9小时自转一圈，冥卫三每10.31小时一圈，自转轴高度倾斜（Weaver等 2016）。最早的研究认为它们处于混沌自转（Showalter与Hamilton 2015）；后来的分析用一种自转轴缓慢进动的快速自转更好地解释了观测（Showalter等 2019）。</li><li><strong>我们的月球：</strong> 质心相对形心偏移1.935公里，其中约1.78公里朝向地球（Smith等 2017）。月核约占月球质量的1.6%至1.8%。它今天没有全球磁场，但岩石中保存着古老的磁化。它每年远离38.08 ± 0.19毫米（Williams等 2014）。</li></ul>
+<p>并非每颗已发现的小卫星都测得了自转。已测量的两组之间差别明显；完整的统计尚不存在。</p>
+</section>
+<section>
+<span class="lab">03 · AN IMAGE</span>
+<h2>一个意象：红与蓝</h2>
+<p>取一颗细长的卫星，把一端涂成红色、另一端涂成蓝色。让它红端朝向母星放置，再稍微推偏。如果它回来并重新把红端转向母星——就有一种机制在把它拉回。但如果把它转半圈，长轴仍然指向母星，这时朝向母星的是蓝端。</p>
+<p>由此产生三个不同的问题：是什么使卫星达到每公转一周自转一圈的节奏；它偏离时是什么把它拉回；又是什么决定了偏偏是红端朝向母星。第三个问题是关于卫星诞生的问题，正是LEF模型想要回答的。对我们的月球来说，它是这样的：为什么我们看到的恰恰是暗色月海居多的一面，而不是布满陨石坑的一面？</p>
+</section>
+<section class="slbox">
+<span class="lab">04 · OTHER EXPLANATIONS</span>
+<h2>其他解释</h2>
+<ul><li><strong>潮汐制动。</strong> 按目前主流的解释，卫星诞生时的自转速率可以与公转无关。母星的引力在近侧较强、在远侧较弱，把卫星向自己拉伸。物质的响应有延迟，对滞后隆起的拉力使自转减慢，直到与公转相等。影响是相互的：月球也在地球上引起潮汐，使地球的一天变长并逐渐远离（见词条<a href="enc_tide_zh.html">B-1.16</a>）。</li><li><strong>距离决定制动持续多久。</strong> 在简单近似下，制动力矩随距离的六次方下降：距离加倍时减小64倍，距离十倍时减小一百万倍。因此近处的卫星很快锁定，而远处的卫星可以自转数十亿年。速率还取决于大小、温度和黏度。</li><li><strong>永久形状维持锁定。</strong> 一旦自转与公转相等，细长的形状和不均匀的质量分布就产生恢复力矩。细长形状有两个稳定状态，相差半圈，质量分布中更细微的差异在两者之间作出选择。Aharonson、Goldreich与Sari（2012）恰恰为我们的月球研究了这个问题：根据今天的引力场，如果背面朝向我们，系统能量会低约2.4×10¹⁷焦耳，然而两种状态在局部都是稳定的。选择了哪一种，取决于锁定时的条件。</li><li><strong>土卫七、冥卫二与冥卫三。</strong> 土卫七非常细长，轨道偏心，并与土卫六处于4:3共振。其运动的混沌程度仍在研究中（Goldberg与Batygin 2025；Jaroszewicz等 2026）。冥卫二与冥卫三位于冥王星–冥卫一双星不断变化的引力场中。</li><li><strong>自转方向。</strong> 按目前主流的解释，行星从早期气体尘埃盘继承了自转，后来碰撞和潮汐又改变了它。八大行星中有六颗沿公转方向自转；金星和天王星是例外。</li></ul>
+</section>
+<section class="slbox">
+<span class="lab">05 · THE LEF EXPLANATION</span>
+<h2>LEF的解释</h2>
+<p>我们提出，决定卫星锁定还是自转的是<strong>它诞生时的质量平衡</strong>：存在一个阈值，低于它卫星自转，高于它卫星锁定。</p>
+<ul><li><strong>诞生时严重失衡的卫星被锁定。</strong> 在母星上建造的天体从开始建造起就有一面朝向母星、一面朝向太空。喂养它的物质经由朝向母星的一面进入，那里的引力沿固定方向作用。这一面更重，母星的引力把它拉向自己。锁定是诞生过程的遗产，维持锁定的是诞生时建立的质量分布，而不只是潮汐。</li><li><strong>足够平衡的卫星会自转。</strong> 每个天体都想自转；如果质量平衡，就没有什么能阻止它。俘获的卫星从外部到来时就已在自转并且平衡，所以继续自转。由母星诞生的卫星也可能足够平衡，但从统计上看，这样形成的机会很低：大多数由母星诞生的卫星面向母星建造，诞生时失衡，因而被锁定。在卫星诞生时平衡的少数情况下，它开始自转，而自转使它更加平衡。</li></ul>
+<p>大多数由母星诞生的卫星面向母星建造，失衡大，因而被锁定；大多数自转的卫星是俘获的。新意在于：把自转状态作为诞生时质量平衡的证据，并由此作为来源的证据，与公转方向、倾角和成分并列（见词条<a href="enc_irregulars_zh.html">C-4.2.04</a>）。</p>
+</section>
+<section>
+<span class="lab">06 · THE MECHANISM</span>
+<h2>用文字说明机制</h2>
+<h3>1. 我们的月球：生来锁定</h3>
+<p>月球是在与梨尖相连时建造的。在相连阶段，梨与月球随地球一起转动，近侧是接触侧。释放时，月球面向地球对准并沿轨道继续运行，此后其自转与公转相匹配：即使地球每公转一周自转两圈、三圈，月球也只转一圈，同一面始终朝向我们（见词条<a href="enc_syncrot_zh.html">C-1.6.06</a>）。富含铁的重质量位于近侧，质心也向那里偏移。在模型中，这三个特征——接触侧、致密物质和偏移的质心——属于同一侧，都来自建造过程（见词条<a href="enc_comoffset_zh.html">C-1.1.05</a>）。</p>
+<h3>2. 火卫一与火卫二：没有铁核的锁定</h3>
+<p>火星的两颗卫星小、轻且不规则，经由隆起上的火山由火星诞生。同样的结果也可以通过另一种方式得到：在一个小而多孔的天体中，两端在体积、厚度和空隙量上的差异会造成质量分布的巨大差异。模型提出，饱满而沉重的部分朝向火星，尖而轻的一端朝外。即使侵蚀使重量从一侧移到另一侧，转向火星的也是较重的一侧。对火卫一，模型有一个数值预测：质心向火星和钝端偏移300–500米（<a href="paper10_zh.html">论文10</a> N.6；见词条<a href="enc_phcom_zh.html">D-2.02</a>）。</p>
+<h3>3. 配重</h3>
+<p>如果卫星稍微偏离指向母星的方向，母星的引力会把重侧拉回，就像配重一样。即使卫星远离、公转变长，同样的拉力也会减慢其自转，使之与公转相符。拉力之所以起作用，是因为母星的引力在卫星上并不均匀：近侧受到的拉力略强于远侧。在物理术语中，对重侧的拉力有时也称为潮汐力矩。在模型中，它并不制造锁定，而是保持锁定。</p>
+<h3>4. 俘获的卫星</h3>
+<p>在快速自转的卫星上，每一面轮流经过母星前方。即使它有重侧，作用在其上的拉力也一次又一次改变方向——时而拉向这边，时而拉向那边——并相互抵消。因此俘获的卫星保持它带来的自转状态。这符合遥远、倾斜和逆行的卫星：它们的公转方式是由母星诞生的卫星无法做到的，而且它们自转很快。在<a href="paper11_zh.html">论文11</a>（L.3）的评分表中——该表按轨道和成分对卫星分类，不使用自转——土卫九（4分）和天卫十七（5分）被归为俘获，而两者都自转很快。</p>
+<div class="tblwrap"><table><thead><tr><th>卫星</th><th><a href="paper11_zh.html">论文11</a>中的俘获分数</th><th>分类</th><th>自转状态</th></tr></thead><tbody><tr><td>我们的月球</td><td>0</td><td>诞生</td><td>锁定</td></tr><tr><td>土卫八</td><td>0</td><td>诞生</td><td>锁定</td></tr><tr><td>木卫六</td><td>2</td><td>待定</td><td>快速自转</td></tr><tr><td>海卫二</td><td>2</td><td>待定</td><td>快速自转</td></tr><tr><td>海卫一</td><td>3</td><td>俘获</td><td>锁定</td></tr><tr><td>土卫九</td><td>4</td><td>俘获</td><td>快速自转</td></tr><tr><td>天卫十七</td><td>5</td><td>俘获</td><td>快速自转</td></tr></tbody></table></div>
+<h3>5. 两种自我强化的状态</h3>
+<p>不存在绝对的凝固：每个天体都有一定黏度，即使固体岩石也会在数百万年中蠕变。因此卫星的自转状态在两个方向上自我维持。</p>
+<ul><li><strong>锁定的保持锁定。</strong> 由母星诞生的卫星和所有天体一样想自转，却做不到：重侧把它拉住。正因为它不自转，它的每个质点在每次公转中都在同一方向上找到母星，质量继续向母星移动。质量分布保持锁定，锁定又保持质量分布。</li><li><strong>自转的继续自转。</strong> 在自转的卫星上，母星掠过它的所有部分，自转轴保持稳定。可移动的物质围绕轴排列，核居中，绕轴的差异减小。自转赋予它形状和质量分布的完整性，转得越多，就越平衡。</li></ul>
+<p>为了检验这一点，需要区分三种平衡：</p>
+<div class="tblwrap"><table><thead><tr><th>平衡类型</th><th>检验什么</th></tr></thead><tbody><tr><td>形状平衡</td><td>外形有多对称</td></tr><tr><td>质量平衡</td><td>内部物质如何分布，密度在各区域之间变化多大</td></tr><tr><td>自转平衡</td><td>天体是否围绕其主惯性轴之一稳定自转</td></tr></tbody></table></div>
+<p>一个土豆即使不是球形也能稳定自转，而一个近乎球形的天体也可能在一侧含有很大的质量集中。这一区分使我们即使在外形仍不规则的卫星中也能寻找内部平衡。</p>
+<h3>6. 特殊的卫星</h3>
+<p><strong>土卫七——一颗未锁定的卫星。</strong> 土卫七绕自身轴的自转与公转无关——大约每五天转一圈，公转周期21天——其自转轴在摇摆。摇摆是它今天质量失衡的证据：完全平衡的天体会平稳自转。我们提出两种解读，两者都源于模型：</p>
+<ul><li><strong>生来湿润而平衡——罕见情形之一。</strong> 土卫七作为一团富含水的物质从土星释放。水在表面均匀分布并平衡了质量，因此它诞生时足够平衡，得以开始自转。后来它干涸了：水和挥发物逸出，留下空隙，天体不均匀地向内塌陷——像葡萄干一样——直到变得海绵状、锯齿状（约42%为空隙）。它原有的平衡失去了，因此出现摇摆；但已经开始的自转并未停止，因为自转的天体会继续自转。</li><li><strong>正处于释放之中。</strong> 土卫七原本是锁定的，现在正处于第7节所预测的过渡阶段。它距离土星很远，约150万公里，所以土星握住其重侧的手又长又弱。太阳的手也又长又弱，因为它的核很小。直到不久前，太阳的手才变得比土星的手稍强一点，所以我们离它锁定的时刻、离它释放的时刻都不远。所谓不远，是以卫星一生的尺度而言：可能是几百万年，不到它年龄的千分之一。它在我们这个时代开始运动，并以振荡方式运动，就像一台不平衡的马达：锁定时期遗留下来的重侧尚未平衡。随着时间推移，振荡会逐渐减小，直到它的自转变得规则。我们从旅行者号起观测它，仅仅几十年：这只是一个可能持续数百万年的过程中的一张快照。</li></ul>
+<p><strong>土卫七有核吗？</strong> 它的密度约为544千克/立方米，因此大型铁核几乎不可能。小核则完全可能：像我们的月球一样，质量的百分之一为铁，就是半径约12公里的核；百分之五则约20公里。这样的团块很容易藏在半径约135公里的天体中，空隙抵消了它的密度。在如此轻的天体中，即使是小核也给了太阳不可忽略的抓握（为本词条所作的计算，2026年12月25日）。</p>
+<p><strong>冥卫二与冥卫三——母星改变了的卫星。</strong> 在模型中，冥卫二与冥卫三是在冥王星与冥卫一之间的分裂完成之前，从形成两者的早期天体释放出来的（见词条<a href="enc_plutocharon_zh.html">C-4.2.01</a>）。面向一个母星诞生的卫星可能保持朝向它。但在这里，母星本身变成了相互绕转的两个天体，原先朝向早期天体的一面突然面对两个移动的引力中心。我们提出检验这一变化是否使它们脱离了锁定。</p>
+<p><strong>海卫一与海卫二——两种相反的转变。</strong> 海卫一逆向绕海王星公转，倾角约157°，是锁定的。海卫二沿正常方向公转，轨道非常偏心（约0.75），自转很快。按目前主流的解释，海卫一是被俘获的，其中一种主要解释认为它曾是柯伊伯带天体双星的成员（Agnor与Hamilton 2006）。2026年一项基于詹姆斯·韦布空间望远镜观测的研究提出，海卫二原本是海王星的原生卫星，在海卫一被俘获时被抛到遥远轨道上（Belyakov等 2026）。如果是这样，这两颗卫星代表方向相反的两种转变：海卫一从外部到来，靠近海王星并被锁定；海卫二在系统内诞生，一次大扰动把它送到遥远的轨道上，在那里自由自转。在这里，自转状态还携带着关于诞生后改变卫星命运的事件的信息。</p>
+<h3>7. 预测：两只手的赛跑</h3>
+<p>每个天体都有一只握住卫星的手，而手的长度很重要：短手握得紧，长手握得弱。母星如此，太阳也如此。母星的手握住重侧，随着卫星远离而变长变弱。太阳的手握住核；它天生就长，因为太阳很远，而且即使距离不变，衰弱干涸的核也会使它变长变弱。起决定作用的是两只手之间的差距：只要母星的手更强，卫星就被锁定；当太阳的手更强，哪怕只强一点，卫星就开始自转。</p>
+<p>必须把各对天体分开来看。在母星与卫星之间，手握住的是质量：诞生时建立的重侧。卫星通常只有很小或可以忽略的核，所以这里完全是质量分布的问题。在太阳与天体之间，手握住的是活跃的核。对于拥有巨大而活跃的核的行星，这只手又短又强。对于核很小的卫星，它从一开始就又长又弱，只有当母星的手大大减弱时才能获胜。用抓握来表述：</p>
+<ul><li><strong>母星对重侧的抓握</strong>随距离减弱。</li><li><strong>太阳的抓握</strong>——太阳通过天体的核和磁性使其自转（见词条<a href="enc_spinrate_zh.html">B-1.11</a>）——随时间减弱，即随着核干涸而减弱。与母星的距离几乎不改变它，因为卫星与太阳的距离保持不变。</li></ul>
+<div class="tblwrap"><table><thead><tr><th>先发生什么</th><th>LEF给出的结果</th></tr></thead><tbody><tr><td>母星的抓握在核仍活跃时减弱</td><td>卫星从锁定中释放并开始自转</td></tr><tr><td>核在母星抓握充分减弱之前干涸</td><td>卫星永远保持锁定</td></tr></tbody></table></div>
+<p><strong>在诞生之时。</strong> 刚释放之后，卫星的核还很热，太阳作用在它上面的手比以后更短。如果母星很小、抓握较弱，而这对天体又靠近太阳，太阳的手可能在那时就已获胜，卫星从一开始就会自转。远离太阳时，这只手太长了：冥王星与冥卫一由分裂诞生，位置比地球远离太阳近40倍，它们彼此保持锁定。</p>
+<p><strong>自转将如何开始。</strong> 卫星仍带着锁定时期的质量分布。起初重侧会稍稍偏离、返回、再偏离，在某一时刻越过它此前一直折返的方向。最初的几圈不会均匀——时快时慢，几乎停顿——像一台重量不平衡的马达。随着时间推移，可移动的物质会围绕轴排列，核会居中，自转会变得规则。自转方向将是太阳赋予天体的方向。</p>
+<p><strong>早期迹象，在锁定期间就会出现。</strong> 如果太阳施加一个持续的力矩试图使卫星转动，它首先会表现为相对指向母星方向的一个小而持续的偏离，早在释放之前：</p>
+<div class="tblwrap"><table><thead><tr><th>附加力矩与最大恢复力矩之比</th><th>偏离</th></tr></thead><tbody><tr><td>1%</td><td>0.29°</td></tr><tr><td>5%</td><td>1.43°</td></tr><tr><td>10%</td><td>2.87°</td></tr><tr><td>25%</td><td>7.24°</td></tr><tr><td>50%</td><td>15°</td></tr></tbody></table></div>
+<p>（由公式 sin 2θ₀ = Γ_ext / Γ_max 所作的示意计算；并不声称已测得这样的力矩。）随着母星抓握减弱，偏离会增大。这样就可以在卫星仍被锁定时寻找正走向释放的卫星。</p>
+<p><strong>土卫七——活生生的例子。</strong> 如果"正处于释放之中"的解读是正确的，土卫七就是太阳的手不久前才胜过土星的手的卫星，我们看到它处在释放的时刻附近，刚刚开始自转（见上文"特殊的卫星"）。预测：随着时间推移，它的摇摆会减小，自转会变得更规则，方向与所有天体的自转方向一致。</p>
+<p><strong>我们的月球将会怎样。</strong> 它的核很小，今天没有全球磁场，每年只远离约3.8厘米。因此，太阳对它的抓握很可能在地球的抓握充分减弱之前就已衰退，它将保持锁定。寻找已释放卫星的地方，是那些由母星诞生、拥有强核、并已远离母星的卫星。</p>
+</section>
+<section>
+<span class="lab">07 · KEY EQUATIONS</span>
+<h2>关键方程</h2>
+<p>锁定——自转速率等于公转速率：</p>
+<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>ω</mi><mtext>spin</mtext></msub><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\omega_{\text{spin}} = n</annotation></semantics></math></span></span></div></div></div>
+<p>母星引力作用于重侧的力矩（圆轨道，垂直轴）：</p>
+<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Γ</mi><mo>=</mo><mo>−</mo><mfrac><mrow><mn>3</mn><mi>G</mi><mi>M</mi></mrow><mrow><mn>2</mn><msup><mi>r</mi><mn>3</mn></msup></mrow></mfrac><mtext> </mtext><mo stretchy="false">(</mo><mi>B</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>sin</mi><mo>⁡</mo><mn>2</mn><mi>θ</mi></mrow><annotation encoding="application/x-tex">\Gamma = -\frac{3GM}{2r^{3}}\,(B-A)\,\sin 2\theta</annotation></semantics></math></span></span></div></div></div>
+<p>（M为母星质量；r为距离；A与B为卫星赤道面内的转动惯量；θ为长轴相对指向母星方向的偏离）</p>
+<p>各效应如何随距离减弱（假设天体结构不变）：</p>
+<div class="tblwrap"><table><thead><tr><th>效应</th><th>距离依赖</th><th>距离加倍时</th></tr></thead><tbody><tr><td>使长轴对准的力矩</td><td>r⁻³</td><td>减小8倍</td></tr><tr><td>两种相反朝向之间的差别（三阶项）</td><td>r⁻⁴</td><td>减小16倍</td></tr><tr><td>潮汐制动</td><td>r⁻⁶</td><td>减小64倍</td></tr></tbody></table></div>
+<p>由此得出一个研究方向：维持轴向的力矩、对特定一面的偏好以及制动，以不同的速率减弱。</p>
+<p><strong>两只手公式——初步形式。</strong> 以下公式是为本词条（2026年12月25日）由配重公式和词条<a href="enc_spinrate_zh.html">B-1.11</a>中的太阳抓握构建的。它是一个初步方向，有待完善。</p>
+<ol><li><strong>手的长度。</strong> 母星的手随卫星远离而变长：<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>P</mi></msub><mo>=</mo><mfrac><mn>3</mn><mn>2</mn></mfrac><mtext> </mtext><mfrac><mrow><mi>G</mi><mi>M</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>B</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><msup><mi>r</mi><mn>3</mn></msup></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>L</mi><mi>P</mi></msub><mo>=</mo><mfrac><mi>r</mi><mroot><mrow><mi>M</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>B</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mn>3</mn></mroot></mfrac></mrow><annotation encoding="application/x-tex">\Gamma_P=\frac{3}{2}\,\frac{GM\,(B-A)}{r^{3}},\qquad L_P=\frac{r}{\sqrt[3]{M\,(B-A)}}</annotation></semantics></math></span></span></div></div></div>太阳的手（m_core为活跃核的质量，d为到太阳的距离，k为尚未标定的常数）；即使距离不变，干涸的核也会使它变长：<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub><mo>=</mo><mi>k</mi><mtext> </mtext><mfrac><msub><mi>m</mi><mtext>core</mtext></msub><msup><mi>d</mi><mn>2</mn></msup></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>L</mi><mi>S</mi></msub><mo>=</mo><mfrac><mi>d</mi><msqrt><msub><mi>m</mi><mtext>core</mtext></msub></msqrt></mfrac></mrow><annotation encoding="application/x-tex">\Gamma_S=k\,\frac{m_{\text{core}}}{d^{2}},\qquad L_S=\frac{d}{\sqrt{m_{\text{core}}}}</annotation></semantics></math></span></span></div></div></div></li><li><strong>两手之间的差距。</strong> 当R &lt; 1时卫星锁定，并有持续偏离；当R = 1时为释放时刻；当R &gt; 1时卫星自转：<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>R</mi><mo>=</mo><mfrac><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub><msub><mi mathvariant="normal">Γ</mi><mi>P</mi></msub></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>sin</mi><mo>⁡</mo><mn>2</mn><msub><mi>θ</mi><mn>0</mn></msub><mo>=</mo><mi>R</mi><mspace width="1em"/><mo stretchy="false">(</mo><mi>R</mi><mo>&lt;</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R=\frac{\Gamma_S}{\Gamma_P},\qquad \sin 2\theta_0 = R\quad (R&lt;1)</annotation></semantics></math></span></span></div></div></div></li><li><strong>赛跑。</strong> 差距的变化率：<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>ln</mi><mo>⁡</mo><mi>R</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mn>3</mn><mtext> </mtext><mfrac><mover accent="true"><mi>r</mi><mo>˙</mo></mover><mi>r</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><msub><mi>τ</mi><mtext>core</mtext></msub></mfrac><mo>−</mo><mfrac><mrow><mi>d</mi><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>B</mi><mo>−</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{d\ln R}{dt}=3\,\frac{\dot r}{r}-\frac{1}{\tau_{\text{core}}}-\frac{d\ln(B-A)}{dt}</annotation></semantics></math></span></span></div></div></div>3ṙ/r是母星的手变长的速率，1/τ_core是核干涸的速率；最后一项在重侧趋于平衡时使差距增大。如果母星的手变长得更快，差距缩小，卫星走向释放；如果核干涸得更快，它保持锁定。对我们的月球，3ṙ/r约为每34亿年1。</li><li><strong>不平衡的马达。</strong> 释放之后，在内摩擦D的作用下——方程、平均自转速率，以及一圈之内最高速度与最低速度之比：<div class="eqs"><div class="eq nolab"><div class="f"><span class="katex"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mtext> </mtext><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mo>=</mo><msub><mi mathvariant="normal">Γ</mi><mi>S</mi></msub><mo>−</mo><msub><mi mathvariant="normal">Γ</mi><mi>P</mi></msub><mi>sin</mi><mo>⁡</mo><mn>2</mn><mi>θ</mi><mo separator="true">,</mo><mspace width="2em"/><mo stretchy="false">⟨</mo><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mo stretchy="false">⟩</mo><mo>=</mo><mfrac><msqrt><mrow><msubsup><mi mathvariant="normal">Γ</mi><mi>S</mi><mn>2</mn></msubsup><mo>−</mo><msubsup><mi mathvariant="normal">Γ</mi><mi>P</mi><mn>2</mn></msubsup></mrow></msqrt><mi>D</mi></mfrac><mo separator="true">,</mo><mspace width="2em"/><mfrac><msub><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mi>max</mi><mo>⁡</mo></msub><msub><mover accent="true"><mi>θ</mi><mo>˙</mo></mover><mi>min</mi><mo>⁡</mo></msub></mfrac><mo>=</mo><mfrac><mrow><mi>R</mi><mo>+</mo><mn>1</mn></mrow><mrow><mi>R</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">D\,\dot\theta=\Gamma_S-\Gamma_P\sin 2\theta,\qquad \langle\dot\theta\rangle=\frac{\sqrt{\Gamma_S^{2}-\Gamma_P^{2}}}{D},\qquad \frac{\dot\theta_{\max}}{\dot\theta_{\min}}=\frac{R+1}{R-1}</annotation></semantics></math></span></span></div></div></div></li></ol>
+<div class="tblwrap"><table><thead><tr><th>差距R</th><th>最高速度与最低速度之比</th></tr></thead><tbody><tr><td>1.01</td><td>201——刚释放后：几乎停顿，然后猛跳</td></tr><tr><td>1.1</td><td>21</td></tr><tr><td>1.5</td><td>5</td></tr><tr><td>2</td><td>3</td></tr><tr><td>10</td><td>1.22：几乎规则</td></tr></tbody></table></div>
+<p>自转使质量趋于平衡：(B − A)减小，Γ_P减小，R增大——振荡随之减小，直到自转变得规则。</p>
+<p><strong>局限：</strong> 把太阳抓握换算为力矩的常数k尚未标定，因此土卫七或我们月球的R还没有具体数值；公式确定的是过程的形态，而非其数值。土卫七处于偏心轨道并与土卫六共振，其运动比这一简单形式更复杂。</p>
+</section>
+<section>
+<span class="lab">08 · IN REALITY</span>
+<h2>现实中的特征</h2>
+<div class="tblwrap"><table><thead><tr><th>特征</th><th>由母星诞生的卫星</th><th>俘获的卫星</th></tr></thead><tbody><tr><td>与母星联系的开端</td><td>面向母星建造并从母星释放</td><td>从外部到来</td></tr><tr><td>初始自转</td><td>锁定</td><td>独立自转</td></tr><tr><td>朝向母星的一面</td><td>诞生时确定</td><td>每转一圈都在变化</td></tr><tr><td>质量分布</td><td>重侧朝向母星</td><td>绕轴平衡</td></tr><tr><td>随时间推移</td><td>锁定强化重侧</td><td>自转强化平衡</td></tr><tr><td>可能的变化</td><td>母星抓握减弱时释放</td><td>条件发生巨变后锁定</td></tr></tbody></table></div>
+</section>
+<section>
+<span class="lab">09 · PREDICTIONS</span>
+<h2>模型的预测</h2>
+<ul><li>诞生时严重失衡的卫星被锁定，其重侧朝向母星；足够平衡的卫星会自转——通常是俘获的卫星；由母星诞生且诞生时平衡的卫星，是统计上机会很低的形成。</li><li>土卫七：如果它正处于释放之中，其摇摆会减小，自转会随时间趋于稳定。</li><li>火卫一的质心向火星和钝端偏移300–500米。</li><li>由母星诞生、拥有强核并已远离母星的卫星可能被释放，并沿所有天体的自转方向自转；释放之前它会显示出相对指向母星方向的持续且不断增大的偏离，释放之后则是逐渐稳定的不规则自转。</li></ul>
+</section>
+<section>
+<span class="lab">10 · WHAT WOULD REFUTE IT</span>
+<h2>什么会推翻它，什么仍未解决</h2>
+<p><strong>检验方法：</strong> 先根据不包括自转的特征（轨道、倾角、成分——<a href="paper11_zh.html">论文11</a>的评分）确定卫星的来源，然后才与测得的自转比较。</p>
+<ul><li><strong>会推翻：</strong> 一颗自转的卫星被发现有重侧且严重失衡，又没有其他原因使它保持自转；或一颗锁定的卫星被发现完全平衡、没有重侧。一颗由母星诞生而自转的卫星并不构成推翻——如果证明它诞生时是平衡的。</li><li><strong>火卫一（MMX）：</strong> 向火星和钝端偏移300–500米——吻合；方向正确但偏移较小——方向吻合，大小需修正；质心位于形心，或偏离火星、偏向尖端——推翻。必须把斯蒂克尼陨石坑下被压实物质的贡献（据2026年一项研究，它可使质心移动数百米；Haser与Andert 2026）与古老的质量分布区分开来。火卫二需要单独检验。</li><li><strong>我们的月球——哪一面：</strong> 二阶方程对180°翻转给出相同结果。因此LEF的检验是从接触侧已经朝向地球的状态重建月球的演化，并证明同一面始终朝向地球。在Aharonson等（2012）的语境下，检验在于月球保持了它诞生时进入的稳定状态，即使翻转会给出更低的能量。过去发生翻转的证据会推翻这一说法。</li><li><strong>土豆形状的小卫星：</strong> 在小而冷的天体中，自引力很弱，强度可使不规则形状保持数十亿年。检验：为每颗卫星建立两个模型——均匀密度下的实测形状，以及由引力和自转推导出内部密度的同一形状——检查其内部是否比均匀密度所给出的更平衡。</li><li><strong>土卫七——检验：</strong> (1) 比较旅行者2号（1981年）、卡西尼号（2005–2016年）和未来观测的自转测量：如果它正处于释放之中，自转会朝一个方向变化——趋于稳定或加快。(2) 探测器携带磁强计和精密引力测量进行近距离飞掠：其中是否有致密团块，它位于中心还是偏向一侧？(3) 它的轨道看起来是规则的——沿土星自转方向、倾角小、与土卫六处于4:3共振——这与由土星诞生相符；它来自外部的可能性仍然存在，但需要解释它如何进入这样的轨道。</li><li><strong>土卫七与土卫十一对比：</strong> 土卫十一也是海绵状的（约625千克/立方米，空隙至少30%）——却是锁定的，并有振荡（Tiscareno等 2009）。但它离土星比土卫七近十倍（约151,400公里对约1,501,000公里）。必须区分空隙、质量集中、距离以及与土卫六共振的贡献，并检查土卫七是否有较重的一半。</li><li><strong>冥卫二与冥卫三：</strong> 按<a href="paper11_zh.html">论文11</a>重建释放过程以及冥王星–冥卫一双星的形成，检查轨道、快速自转和大的轴倾角是否一并出现。</li><li><strong>海卫一：</strong> 如果它是被俘获的，模型必须解释一个带着独立自转到来的天体如何获得锁定。检验：查明俘获后是否在它身上形成了朝向海王星的重侧。文献中的另一种可能是，海卫一原本是海王星的规则卫星，其轨道发生了翻转（Gomes与Morbidelli 2024）。</li><li><strong>太阳的抓握：</strong> 要把它与母星的抓握比较，必须把它换算为力矩，并计算两种抓握如何随远离和冷却而变化。</li></ul>
+</section>
+<section>
+<span class="lab">11 · SUMMARY TABLE</span>
+<h2>汇总表</h2>
+<div class="tblwrap"><table><thead><tr><th>卫星</th><th>类型</th><th>自转状态</th><th>来源</th></tr></thead><tbody><tr><td>我们的月球</td><td>由母星诞生</td><td>锁定</td><td>—</td></tr><tr><td>火卫一、火卫二</td><td>由母星诞生</td><td>锁定</td><td>NASA</td></tr><tr><td>木卫一、木卫二、木卫三、木卫四</td><td>规则</td><td>锁定</td><td>NASA</td></tr><tr><td>土卫六、土卫八及土星大多数大卫星</td><td>规则</td><td>锁定</td><td>NASA</td></tr><tr><td>土卫十一</td><td>规则、海绵状、近</td><td>锁定并有振荡</td><td>Tiscareno等 2009</td></tr><tr><td>冥卫一</td><td>双星</td><td>相互锁定</td><td>—</td></tr><tr><td>木卫六</td><td>不规则</td><td>7.78小时</td><td>Pilcher等 2012</td></tr><tr><td>土卫九</td><td>不规则、逆行</td><td>9.27小时</td><td>Gomes-Júnior等 2020</td></tr><tr><td>天卫十七</td><td>不规则、逆行</td><td>6.92小时</td><td>Farkas-Takács等 2017</td></tr><tr><td>土星的25颗不规则卫星</td><td>不规则</td><td>5.5–76小时</td><td>Denk与Mottola 2019</td></tr><tr><td>海卫二</td><td>高度偏心</td><td>11.59小时</td><td>Kiss等 2016</td></tr><tr><td>土卫七</td><td>海绵状、遥远；生来平衡或正处于释放之中</td><td>自转，轴摇摆</td><td>Thomas等 1995, 2007</td></tr><tr><td>冥卫二、冥卫三</td><td>绕双星</td><td>43.9与10.3小时，轴倾斜</td><td>Weaver等 2016</td></tr><tr><td>海卫一</td><td>逆行、俘获</td><td>锁定</td><td>Agnor与Hamilton 2006</td></tr></tbody></table></div>
+</section>
+<section>
+<span class="lab">12 · LINKS AND NEXT</span>
+<h2>链接与后续</h2>
+<ul><li>相关概念：<a href="enc_syncrot_zh.html">C-1.6.06</a> · 同步自转；<a href="enc_comoffset_zh.html">C-1.1.05</a> · 质心偏移；<a href="enc_tide_zh.html">B-1.16</a> · 潮汐；<a href="enc_spinrate_zh.html">B-1.11</a> · 自转速率（太阳的抓握）。</li><li>相近的谜题：<a href="enc_irregulars_zh.html">C-4.2.04</a> · 被捕获的卫星：海卫二与木卫六；<a href="enc_plutocharon_zh.html">C-4.2.01</a> · 冥王星与冥卫一；<a href="enc_iapetus_zh.html">C-4.3.05</a> · 土卫八；<a href="enc_phgrooves_zh.html">C-3.3.01</a> · 火卫一上的沟槽与凹坑。</li><li>检验：<a href="enc_phcom_zh.html">D-2.02</a> · 火卫一的质心。</li><li>后续：当我们望向月球，几乎总是看到同一张脸。在模型中，这张脸在月球踏上旅程之前就已经在那里了。而仍未解决的问题是：谁会先松开对它的抓握——握住其重侧的母星，还是握住其核的太阳。</li></ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li><a href="paper10_zh.html">论文10 · 火星</a></li><li><a href="paper11_zh.html">论文11 · 卫星的诞生</a></li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:left;font-size:14.5px;line-height:1.55"><li>Agnor, C. B., & Hamilton, D. P. (2006). Neptune’s capture of its moon Triton in a binary–planet gravitational encounter. Nature, 441, 192–194. <a href="https://doi.org/10.1038/nature04792" rel="noopener">doi.org/10.1038/nature04792</a></li><li>Aharonson, O., Goldreich, P., & Sari, R. (2012). Why do we see the man in the Moon? Icarus, 219, 241–243. <a href="https://doi.org/10.1016/j.icarus.2012.02.019" rel="noopener">doi.org/10.1016/j.icarus.2012.02.019</a></li><li>Belyakov, M., Davis, M. R., Wong, I., Batygin, K., & Brown, M. E. (2026). Nereid as a regular satellite of Neptune. Science Advances. <a href="https://doi.org/10.1126/sciadv.aeb1429" rel="noopener">doi.org/10.1126/sciadv.aeb1429</a></li><li>Denk, T., & Mottola, S. (2019). Studies of irregular satellites: I. Lightcurves and rotation periods of 25 Saturnian moons from Cassini observations. Icarus, 322, 80–103. <a href="https://doi.org/10.1016/j.icarus.2018.12.040" rel="noopener">doi.org/10.1016/j.icarus.2018.12.040</a></li><li>Farkas-Takács, A., Kiss, Cs., Pál, A., et al. (2017). Properties of the irregular satellite system around Uranus inferred from K2, Herschel, and Spitzer observations. The Astronomical Journal, 154, 119. <a href="https://doi.org/10.3847/1538-3881/aa8365" rel="noopener">doi.org/10.3847/1538-3881/aa8365</a></li><li>Goldberg, M., & Batygin, K. (2025). The chaotic spin-orbit dynamics of a migrating Hyperion. EPSC-DPS Joint Meeting 2025 (abstract). <a href="https://doi.org/10.5194/epsc-dps2025-1800" rel="noopener">doi.org/10.5194/epsc-dps2025-1800</a></li><li>Gomes, R., & Morbidelli, A. (2024). Was Triton originally a regular satellite of Neptune? Icarus, 116142. <a href="https://doi.org/10.1016/j.icarus.2024.116142" rel="noopener">doi.org/10.1016/j.icarus.2024.116142</a></li><li>Gomes-Júnior, A. R., et al. (2020). The first observed stellar occultations by the irregular satellite Phoebe (Saturn IX) and improved rotational period. Monthly Notices of the Royal Astronomical Society, 492, 770–781. <a href="https://doi.org/10.1093/mnras/stz3463" rel="noopener">doi.org/10.1093/mnras/stz3463</a></li><li>Harbison, R. A., Thomas, P. C., & Nicholson, P. D. (2011). Rotational modeling of Hyperion. Celestial Mechanics and Dynamical Astronomy, 110, 1–16. <a href="https://doi.org/10.1007/s10569-011-9337-3" rel="noopener">doi.org/10.1007/s10569-011-9337-3</a></li><li>Haser, I., & Andert, T. (2026). How the mass beneath Stickney affects Phobos geophysical properties. EGU General Assembly 2026 (abstract). <a href="https://doi.org/10.5194/egusphere-egu26-1864" rel="noopener">doi.org/10.5194/egusphere-egu26-1864</a></li><li>Kiss, Cs., Pál, A., Farkas-Takács, A. I., et al. (2016). Nereid from space: rotation, size and shape analysis from K2, Herschel and Spitzer observations. Monthly Notices of the Royal Astronomical Society, 457, 2908–2917. <a href="https://doi.org/10.1093/mnras/stw081" rel="noopener">doi.org/10.1093/mnras/stw081</a></li><li>Pilcher, F., Mottola, S., & Denk, T. (2012). Photometric lightcurve and rotation period of Himalia (Jupiter VI). Icarus, 219, 741–742. <a href="https://doi.org/10.1016/j.icarus.2012.03.021" rel="noopener">doi.org/10.1016/j.icarus.2012.03.021</a></li><li>Showalter, M. R., & Hamilton, D. P. (2015). Resonant interactions and chaotic rotation of Pluto’s small moons. Nature, 522, 45–49. <a href="https://doi.org/10.1038/nature14469" rel="noopener">doi.org/10.1038/nature14469</a></li><li>Smith, D. E., Zuber, M. T., Neumann, G. A., et al. (2017). Summary of the results from the lunar orbiter laser altimeter after seven years in lunar orbit. Icarus, 283, 70–91. <a href="https://doi.org/10.1016/j.icarus.2016.06.006" rel="noopener">doi.org/10.1016/j.icarus.2016.06.006</a></li><li>Thomas, P. C., Black, G. J., & Nicholson, P. D. (1995). Hyperion: rotation, shape, and geology from Voyager images. Icarus, 117, 128–148. <a href="https://doi.org/10.1006/icar.1995.1147" rel="noopener">doi.org/10.1006/icar.1995.1147</a></li><li>Thomas, P. C., Armstrong, J. W., Asmar, S. W., et al. (2007). Hyperion’s sponge-like appearance. Nature, 448, 50–53. <a href="https://doi.org/10.1038/nature05779" rel="noopener">doi.org/10.1038/nature05779</a></li><li>Tiscareno, M. S., Thomas, P. C., & Burns, J. A. (2009). The rotation of Janus and Epimetheus. Icarus, 204, 254–261. <a href="https://doi.org/10.1016/j.icarus.2009.06.023" rel="noopener">doi.org/10.1016/j.icarus.2009.06.023</a></li><li>Weaver, H. A., Buie, M. W., Buratti, B. J., et al. (2016). The small satellites of Pluto as observed by New Horizons. Science, 351, aae0030. <a href="https://doi.org/10.1126/science.aae0030" rel="noopener">doi.org/10.1126/science.aae0030</a></li><li>Williams, J. G., Konopliv, A. S., Boggs, D. H., et al. (2014). Lunar interior properties from the GRAIL mission. Journal of Geophysical Research: Planets, 119, 1546–1578. <a href="https://doi.org/10.1002/2013JE004559" rel="noopener">doi.org/10.1002/2013JE004559</a></li><li>Williams, J. G., & Boggs, D. H. (2016). Secular tidal changes in lunar orbit and Earth rotation. Celestial Mechanics and Dynamical Astronomy, 126, 89–129. <a href="https://doi.org/10.1007/s10569-016-9702-3" rel="noopener">doi.org/10.1007/s10569-016-9702-3</a></li><li>Showalter, M. R., et al. (2019) and Jaroszewicz et al. (2026) — cited from the research round of this entry; publication records not yet verified.</li></ol>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="lockspin" rel="nofollow">✎ עריכה</a></p></main>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script src="lightbox.js" defer></script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|researchers|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about|researchers)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about|researchers)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about|researchers)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
