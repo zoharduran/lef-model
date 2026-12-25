@@ -11,6 +11,17 @@
     ps=[].slice.call(document.querySelectorAll('#lst span'));cur=-1;
     ps.forEach(function(p){p.onclick=function(){a.currentTime=+p.dataset.t;a.play();};});
   }
+  /* keep the highlighted sentence in the middle of the free area below the sticky player
+     (computed by hand: some TV browsers ignore scrollIntoView options and align to the top, under the player) */
+  var smooth='scrollBehavior' in document.documentElement.style;
+  function show(el){
+    var r=el.getBoundingClientRect(), vh=window.innerHeight||document.documentElement.clientHeight;
+    var pl=document.querySelector('.ls-player'), top=pl?pl.getBoundingClientRect().bottom:0; if(top<0) top=0;
+    var free=vh-top, y=(window.pageYOffset||document.documentElement.scrollTop)+r.top-top-Math.max(0,(free-r.height)/2);
+    if(r.top>=top+free*0.2 && r.bottom<=vh-free*0.2) return;
+    y=Math.max(0,y);
+    if(smooth) window.scrollTo({top:y,behavior:'smooth'}); else window.scrollTo(0,y);
+  }
   function upd(){
     if(!ps.length) return;
     var t=a.currentTime,i=0;
@@ -18,7 +29,7 @@
     if(t<+ps[0].dataset.t) i=-1;
     if(i===cur) return; cur=i;
     ps.forEach(function(p,k){p.classList.toggle('cur',k===i);p.classList.toggle('done',k<i);});
-    if(i>=0) ps[i].scrollIntoView({behavior:'smooth',block:'center'});
+    if(i>=0) show(ps[i]);
   }
   function meta(){
     try{
