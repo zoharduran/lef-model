@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="light" name="color-scheme"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>撕裂带：火环 — LEF模型百科全书</title>
+<meta content="Zohar Duran" name="author"/><link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&amp;family=Heebo:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1f3a5f;--navy2:#2a4d7a;--ink:#1d2430;--mute:#5b6676;--cream:#fbf6ea;--cream2:#f4ecd8;--line:#e3dccb;--red:#b23a2e;--bg:#fdfcf8;
+--meas:#eef1f5;--imp:#fbeceb;--impb:#c86a5e;--lef:#e8f2ec;--lefb:#2f7d57}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Heebo,"Segoe UI",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.hero{background:linear-gradient(160deg,#16294a 0%,#1f3a5f 55%,#2a4d7a 100%);color:#fff;padding:64px 20px 56px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;position:relative}
+.hero .kick{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;color:#f2c9a0;margin:0 0 14px;direction:ltr;text-align:left}
+.hero h1{font-family:"Frank Ruhl Libre",serif;font-weight:700;font-size:clamp(34px,6vw,54px);line-height:1.15;margin:0 0 14px}
+.hero p{margin:0;color:#d6dfeb;font-size:19px;max-width:620px}
+.moon{position:absolute;inset-inline-end:-40px;top:-30px;width:300px;height:300px;opacity:.9}
+@media(max-width:640px){.moon{width:190px;height:190px;inset-inline-end:-70px;top:-40px;opacity:.5}}
+section{margin-top:56px}
+.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.12em;color:var(--red);margin-bottom:6px}
+h2{font-family:"Frank Ruhl Libre",serif;font-size:clamp(25px,4vw,32px);line-height:1.3;color:var(--navy);margin:0 0 18px}
+h3{font-family:"Frank Ruhl Libre",serif;font-size:22px;color:var(--navy);margin:0 0 10px}
+p{margin:0 0 14px}
+strong{color:var(--navy)}
+.lead{font-size:19px}
+.q{border-inline-start:4px solid var(--red);background:var(--cream);padding:18px 22px;margin:22px 0;font-family:"Frank Ruhl Libre",serif;font-size:21px;color:var(--navy);border-radius:6px 0 0 6px}
+.box{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:6px;padding:20px 22px;margin:20px 0}
+.tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;padding:2px 9px;border-radius:3px;margin-bottom:10px}
+.top{background:#12223d;color:#cfd8e6;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.1em}
+.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;gap:12px}
+.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}
+.callout{background:#fff8e6;border:1px solid #f0dca8;border-inline-start:5px solid #c47f2c;border-radius:6px;padding:16px 20px;margin:20px 0}
+.callout .tag{background:#c47f2c}
+.twoq{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.twoq{grid-template-columns:1fr}}
+.twoq div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:8px;padding:14px 16px}
+.twoq b{display:block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--red);margin-bottom:4px}
+.twoq h4{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.twoq p{margin:0;font-size:15.5px}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+@media(max-width:640px){.spec{grid-template-columns:1fr 1fr}}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.spec b{display:block;font:700 22px "Frank Ruhl Libre",serif;color:var(--navy)}
+.spec span{font-size:13.5px;color:var(--mute)}
+.pts{list-style:none;padding:0;margin:16px 0}
+.pts li{border-inline-start:4px solid #c3ccd8;padding:6px 16px;margin-bottom:12px}
+.pts li.a{border-color:var(--red)}.pts li.c{border-color:var(--lefb);background:var(--lef);border-radius:6px 0 0 6px}
+.carousel{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:18px;align-items:center;margin:18px 0}
+@media(max-width:700px){.carousel{grid-template-columns:1fr}}
+.carousel svg{width:100%;height:auto}
+.lt td:first-child{font-family:inherit;text-align:left;width:auto;color:var(--navy)}
+.lt td:nth-child(2){font-weight:400;color:var(--ink)}.lt td:nth-child(3){background:var(--lef)}.lt td:nth-child(4){background:#fff}.lt td:nth-child(5){background:#fff}
+.lt tr.hl td{font-weight:700}.lt tr.hl td:nth-child(2){background:var(--imp);color:#9a3f33}.lt tr.hl td:nth-child(3){color:var(--lefb)}
+table.lab td:first-child{font-family:inherit;width:auto;text-align:left;color:var(--navy)}
+table.lab td,table.lab td:nth-child(n){background:#fff;font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:400;color:var(--ink);text-align:left;width:auto}table.lab td:first-child{font-weight:700;color:var(--navy)}
+table.lab tr.hl td:nth-child(n){background:var(--lef)!important;font-weight:700;color:#1d4d36}
+table.lab tr.bad td:nth-child(n){background:var(--imp)!important;color:#7a3329}
+table.lab tr.mid td:nth-child(n){background:#fff4dc!important}
+.eq .f{overflow-x:auto;overflow-y:hidden}
+.eq.nolab{grid-template-columns:1fr}
+.zones{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.zones{grid-template-columns:1fr}}
+/* vault */
+.vault{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+@media(max-width:640px){.vault{grid-template-columns:1fr}}
+.vault .side{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:#fff}
+.vault .side.a{border-top:4px solid var(--impb)}
+.vault .side.b{border-top:4px solid var(--lefb)}
+.vault svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.vault h4{margin:0 0 6px;font-size:16px}
+.vault p{font-size:15.5px;color:var(--mute);margin:0}
+/* cards */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 18px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.legend .m::before{background:#c3ccd8}.legend .i::before{background:var(--impb)}.legend .l::before{background:var(--lefb)}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.card header{display:flex;align-items:baseline;gap:12px;padding:14px 18px 10px;border-bottom:1px solid var(--line);background:var(--cream)}
+.card .n{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#fff;background:var(--navy);border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.card h3{margin:0;font-size:21px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 18px;border-top:1px solid #f0ece2;font-size:16px}
+.row:first-of-type{border-top:0}
+.row .k{font-weight:700;font-size:14px;padding-top:2px}
+.row.m{background:var(--meas)}.row.m .k{color:#3d4a5c}
+.row.i{background:var(--imp)}.row.i .k{color:#9a3f33}
+.row.l{background:var(--lef)}.row.l .k{color:#226044}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:2px}}
+.num{font-weight:700;color:var(--ink);white-space:nowrap}
+/* darwin */
+.steps{counter-reset:s;margin:18px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-inline-start:46px;margin-bottom:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:500 14px "IBM Plex Mono",monospace;display:flex;align-items:center;justify-content:center}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 12px 8px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block;direction:ltr}
+.fig figcaption{font-size:14px;color:var(--mute);padding:6px 6px 4px}
+.gr{stroke:#ece7da;stroke-width:1}.ax{stroke:#9aa3af;stroke-width:1.2}
+.tk{font:12px Heebo,sans-serif;fill:#6b7480}
+.rot{fill:none;stroke:var(--red);stroke-width:3}.orb{fill:none;stroke:var(--navy);stroke-width:3}
+.gap{stroke:#9aa3af;stroke-width:2;stroke-dasharray:4 4}.dash{stroke:var(--lefb);stroke-width:1.5;stroke-dasharray:5 4}
+.pt{fill:var(--lefb);stroke:#fff;stroke-width:2.5}
+.lb{font:13px Heebo,sans-serif;fill:var(--ink)}.lb.strong{font-weight:700;fill:var(--lefb)}.rott{fill:var(--red);font-weight:500}.orbt{fill:var(--navy);font-weight:500}.gapt{fill:#5b6676}
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+.vs div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;text-align:center}
+.vs b{display:block;font:700 26px "Frank Ruhl Libre",serif;color:var(--navy);direction:ltr}
+.vs span{font-size:14px;color:var(--mute)}
+.vs .hit{border-color:var(--lefb);background:var(--lef)}.vs .hit b{color:var(--lefb)}
+/* formulas */
+.eqs{display:grid;gap:10px;margin:16px 0}
+.eq{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.eq .k{font-size:15px;color:var(--mute)}
+.eq .f{direction:ltr;text-align:center;font-size:20px}
+.eq.key{border:2px solid var(--navy);background:var(--cream)}
+@media(max-width:640px){.eq{grid-template-columns:1fr}}
+math{font-size:1.05em}
+/* roadmap */
+.road{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;align-items:center}
+.road span{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px}
+.road i{color:var(--red);font-style:normal}
+.road span.end{background:var(--navy);color:#fff;border-color:var(--navy)}
+/* table */
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:15px;background:#fff}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:10px 12px}
+td{padding:10px 12px;border-top:1px solid #eee7d8;vertical-align:top}
+td:first-child{font-family:"IBM Plex Mono",monospace;color:var(--navy);font-weight:500;text-align:center;width:36px}
+td:nth-child(2){font-weight:700;color:var(--navy)}
+td:nth-child(3){background:var(--meas)}
+td:nth-child(4){background:var(--imp)}
+td:nth-child(5){background:var(--lef)}
+table.am{min-width:640px}
+table.am td{background:#fff!important;font-family:inherit!important;color:var(--ink)!important;font-weight:400!important;text-align:left!important;width:auto!important}
+table.am td.no{color:#9a3f33!important;background:var(--imp)!important}
+table.am tr.hl td{background:var(--lef)!important;font-weight:500!important}
+table.am tr.hl td strong{color:var(--lefb)}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{max-width:860px;margin:0 auto;padding:22px 20px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.box,.fig,.eq{break-inside:avoid}}
+table.lab{letter-spacing:normal}
+</style>
+<style id="homebtn">
+a.brand[href="index-zh.html"],.top .in>a[href="index-zh.html"]{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;text-decoration:none!important;background:rgba(178,58,46,.08);cursor:pointer;transition:background .15s,color .15s;line-height:1.2;white-space:nowrap;flex-shrink:0}
+.top .in{align-items:center}
+.top .in>a[href="index-zh.html"]{background:rgba(255,255,255,.12)}
+a.brand[href="index-zh.html"]::before,.top .in>a[href="index-zh.html"]::before{content:"\2302";font-size:1.3em;line-height:1}
+a.brand[href="index-zh.html"]:hover{background:var(--red,#b23a2e);color:#fff}
+.top .in>a[href="index-zh.html"]:hover{background:#fff;color:#12223d}
+@media (max-width:560px){a.brand[href="index-zh.html"]{display:inline-block;white-space:normal;max-width:100%;box-sizing:border-box}a.brand[href="index-zh.html"]::before{margin-inline-end:6px;vertical-align:-1px}}
+</style>
+<style>.ff,.fw{margin:22px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
+.ff img,.fw img{width:100%;display:block;border-radius:6px}.ff figcaption,.fw figcaption{font-size:14px;color:var(--mute);padding:8px 4px 2px}
+@media(min-width:760px){.ff{float:right;width:46%;margin:6px 0 14px 22px}}
+section{clear:both}.twoq b{margin-bottom:6px}</style><style>.blk{border:1px solid var(--line);border-radius:8px;padding:14px 18px 6px;margin:16px 0;break-inside:auto}.blk h3{margin-top:0}.blk.m{background:var(--meas)}.blk.i{background:var(--imp)}.blk.i h3{color:#9a3f33}.blk.l{background:var(--lef)}.blk.l h3{color:#226044}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.pair{grid-template-columns:1fr}}</style><style id="topnav">.top{background:#12223d;color:#cfd8e6;font:500 12.5px "IBM Plex Mono",monospace}.top .in{max-width:860px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.top a{color:#fff;text-decoration:none}.top a:hover{text-decoration:underline}.top .in>a.home{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 10px;border:1.5px solid currentColor;border-radius:8px;background:rgba(255,255,255,.12);white-space:nowrap}.top .in>a.home::before{content:"\2302";font-size:1.3em;line-height:1}.top .in>a.home:hover{background:#fff;color:#12223d;text-decoration:none}</style>
+<meta content="两幅图并排摆放。左：WGM2012均衡重力异常图上的北太平洋。右：月球，中央是雨海。两幅图上覆盖同一个网格（A到P，1到8），标记用颜色表示。每种颜色在两个天体上起相同的作用。两者…" name="description"/>
+<link href="https://lef-model.com/enc_tearzone_zh.html" rel="canonical"/><meta content="5de7a7a61a81cd74" name="lef-source-hash"/><style>.tw table,.tw table.lab{width:100%!important;display:table!important}</style><style>.rawq summary{cursor:pointer;color:#1f3a5f;font-weight:bold;padding:6px 0;text-decoration:underline}.rawq[open] summary{margin-bottom:8px}.rawq li{margin:4px 0}</style><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@500;700&amp;display=swap" rel="stylesheet"/><style id="zh">body{font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Heebo,"Segoe UI",Arial,sans-serif;line-break:strict;word-break:normal;overflow-wrap:anywhere}h1,h2,h3,.q,.hero h1{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","Frank Ruhl Libre",serif}h1,h2{text-wrap:balance}.lab,.kick,.tag{letter-spacing:.06em}</style><style id="pdfbtns-css">.pdfbtns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.pdfbtns a{display:inline-block;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;text-decoration:none;font-family:Arial,Helvetica,sans-serif}.pdfbtns a.rd{background:#f2c9a0;border-color:#f2c9a0;color:#16294a;font-weight:700}.pdfbtns a:hover{background:#fff;color:#16294a}@media print{.pdfbtns{display:none}}</style><style id="printflow">@media print{@page{size:A4;margin:14mm 12mm}
+h1,h2,h3,h4,h5,h6,.lab,.kick,summary{break-after:avoid;page-break-after:avoid;break-inside:avoid;page-break-inside:avoid}
+p,li,blockquote,figure,figcaption,table,thead,tr,pre,dl,.box,.card,.fig,.eq,.eqs,.tw,.chk{break-inside:avoid;page-break-inside:avoid}
+p,li{orphans:4;widows:4}
+p:has(+ .eq),p:has(+ .fig),p:has(+ figure),p:has(+ table),p:has(+ .tw),p:has(+ .box),p:has(+ ul),p:has(+ ol){break-after:avoid;page-break-after:avoid}
+section{break-before:auto}
+.tw,.tw *{overflow:visible!important}
+table{width:100%!important;max-width:100%!important;min-width:0!important;table-layout:auto!important}
+td,th{overflow-wrap:anywhere;white-space:normal!important}
+img,svg{max-width:100%!important;height:auto}
+.pdfbtns,.lbar{display:none!important}}</style><style id="rawedit-css">.rawedit{margin:36px 0 0;font-size:13px}.rawedit a{display:inline-block;color:#5b6b82;border:1px solid #c9d1dc;border-radius:999px;padding:4px 12px;text-decoration:none;font-family:Arial,Helvetica,sans-serif;background:#fff}.rawedit a:hover{color:#16294a;border-color:#16294a}@media print{.rawedit,.rawopen{display:none!important}}</style>
+<style id="glcss">a.gl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}</style>
+<!--hreflang--><link rel="alternate" hreflang="en" href="https://lef-model.com/enc_tearzone_en.html"><link rel="alternate" hreflang="he" href="https://lef-model.com/enc_tearzone_he.html"><link rel="alternate" hreflang="es" href="https://lef-model.com/enc_tearzone_es.html"><link rel="alternate" hreflang="ru" href="https://lef-model.com/enc_tearzone_ru.html"><link rel="alternate" hreflang="zh" href="https://lef-model.com/enc_tearzone_zh.html"><link rel="alternate" hreflang="ja" href="https://lef-model.com/enc_tearzone_ja.html"><link rel="alternate" hreflang="fr" href="https://lef-model.com/enc_tearzone_fr.html"><link rel="alternate" hreflang="de" href="https://lef-model.com/enc_tearzone_de.html"><link rel="alternate" hreflang="ko" href="https://lef-model.com/enc_tearzone_ko.html"><link rel="alternate" hreflang="hi" href="https://lef-model.com/enc_tearzone_hi.html"><link rel="alternate" hreflang="x-default" href="https://lef-model.com/enc_tearzone_en.html"><!--/hreflang-->
+<style id="ffmath">.im math{font-size:1.12em}.im{white-space:nowrap}</style>
+<script type="application/ld+json" id="ldjson">{"@context":"https://schema.org","@type":"Article","headline":"撕裂带：火环","inLanguage":"zh","url":"https://lef-model.com/enc_tearzone_zh.html","mainEntityOfPage":"https://lef-model.com/enc_tearzone_zh.html","author":{"@type":"Person","name":"Zohar Duran","url":"https://lef-model.com/about.html","sameAs":["https://orcid.org/0009-0005-3194-9387"]},"publisher":{"@type":"Person","name":"Zohar Duran","url":"https://lef-model.com/about.html","sameAs":["https://orcid.org/0009-0005-3194-9387"]},"isPartOf":{"@type":"CreativeWork","name":"The LEF Model Encyclopedia","alternateName":"Moonclopedia","url":"https://lef-model.com/encyclopedia-toc-zh.html"},"description":"两幅图并排摆放。左：WGM2012均衡重力异常图上的北太平洋。右：月球，中央是雨海。两幅图上覆盖同一个网格（A到P，1到8），标记用颜色表示。每种颜色在两个天体上起相同的作用。两者…","image":"https://lef-model.com/img/tear/tear_four_sides.jpg"}</script>
+</head>
+<body><nav class="top" dir="ltr"><div class="in"><a class="home" href="index-zh.html">LEF模型</a><span><a href="encyclopedia-toc-zh.html">百科全书</a> · <a href="encyclopedia-toc-zh.html">目录</a> · <span dir="ltr">C-2.2.17</span> · <a href="LEF_enc_tearzone_ZH.pdf">PDF</a> · <a href="enc_tearzone_he.html" hreflang="he">עברית</a> · <a href="enc_tearzone_en.html" hreflang="en">English</a> · <a href="enc_tearzone_es.html" hreflang="es">Español</a> · <a href="enc_tearzone_ru.html" hreflang="ru">Русский</a> · <a href="enc_tearzone_ja.html" hreflang="ja">日本語</a> · <a href="enc_tearzone_fr.html" hreflang="fr">Français</a> · <a href="enc_tearzone_de.html" hreflang="de">Deutsch</a></span></div></nav>
+<header class="hero"><div class="in">
+<p class="kick">LEF百科全书 · 谜题之树 · 地球 · 条纹</p>
+<h1>撕裂带：火环</h1>
+<p>谜题条目 · C-2.2.17 · 依据12月23日的决定和论文20</p>
+<p style="margin:0">LEF模型 → 谜题之树 → 2. 地球 → 2.2 太平洋的条纹 → 一个梨 → 撕裂带</p><div class="pdfbtns"><a class="rd" href="pdf.html?f=LEF_enc_tearzone_ZH.pdf">以 PDF 阅读</a><a href="LEF_enc_tearzone_ZH.pdf" download>下载 PDF</a><a href="encyclopedia-toc-zh.html">目录</a></div></div></header>
+<main>
+<section>
+<span class="lab">01 · THE MYSTERY</span>
+<h2>谜题</h2>
+<p class="lead">太平洋被火环环绕：一条长约40,000千米的带，由深海沟、岛弧、火山和地震构成。在重力图上，它是一条几乎环绕整个大洋的清晰线条，沿着这条线，磁性也在变化。</p>
+<p>为什么恰恰在那里？为什么它在北方由弧构成，在西方杂乱并堆叠成几条线，而在东方是一条笔直、干净的线？</p>
+</section>
+<section>
+<span class="lab">02 · WHAT IS SEEN</span>
+<h2>看到什么</h2>
+<figure class="fig"><img src="img/tear/tear_four_sides.jpg" alt="重力图上的火环，标出撕裂的四个侧面" loading="lazy" style="width:100%;height:auto;display:block"><figcaption>以太平洋为中心的平面世界地图：垂直重力梯度图层中的WGM2012均衡重力异常（GPlates Portal）。火环是环绕大洋的一条清晰线条。标记：撕裂的四个侧面——北面和西面靠近手指尖端，东面和南面位于手指下方。图片：作者；标记：为本条目所加。</figcaption></figure>
+<ul>
+<li><strong>北方：</strong>阿留申–堪察加–千岛弧，以及其外侧的弧（<a href="enc_accordion_zh.html">C-2.2.15</a>）。</li>
+<li><strong>西方：</strong>日本、伊豆–小笠原–马里亚纳弧、菲律宾和印度尼西亚。不是一条线，而是几条并列的线，之间是杂乱堆叠的地带。</li>
+<li><strong>东方：</strong>沿着南北美洲海岸，一条长而连续、干净的线。</li>
+<li><strong>南方：</strong>这条线绕过南美洲南端，弯向南极半岛和斯科舍弧。</li>
+<li>沿整条线的两侧，一条蓝带和一条红带紧挨着：一侧质量亏缺，另一侧质量过剩。</li>
+</ul>
+</section>
+<section>
+<span class="lab">03 · WHAT IS MEASURED</span>
+<h2>测量什么</h2>
+<ul>
+<li>国际重力局的WGM2012地图沿火环显示一对条带：海沟上方质量亏缺，岛弧及其外侧山脉上方质量过剩。</li>
+<li>太平洋海底的磁条带在海沟处中断，海沟外侧的磁性图案不同。</li>
+<li>沿这个环分布着世界上约75%的活火山，大多数强烈地震也发生在那里（论文20）。</li>
+</ul>
+</section>
+<section>
+<span class="lab">04 · AN IMAGE</span>
+<h2>意象</h2>
+<p><strong>带拖尾的婚纱。</strong>想象一位新娘站在梨上，面向北方。前面，在北方，裙子很短，几乎到膝盖。身后，在南方，拖着长长的裙尾。她的右边，在东方，美洲一侧，裙子中等长度；左边，在西方，日本一侧，裙子很短。当裙子从身上被撕下时，撕口并不在各处都处于同一高度。前面和左边，撕口高，靠近裙边。后面和右边，撕口低，在更下方。裙子就是升到月球上的边缘，裙尾就是南侧，从那里升上去的物质最多。</p>
+<p><strong>两个连通的容器。</strong>当一堵墙的一边物质很多、另一边不足时，墙本身在每一种测量中都会凸显出来：在重量上，以及在区分两种物质的每一种性质上。撕裂线也是如此：它之所以凸显，是因为两侧的质量不同。</p>
+</section>
+<section class="slbox">
+<span class="lab">05 · THE LEF EXPLANATION</span>
+<h2>LEF的解释</h2>
+<ol class="steps">
+<li><strong>撕裂带是什么。</strong>火环是撕裂线：沿着它，升到月球上的物质——边缘（<a href="enc_risenmargins_zh.html">C-2.2.16</a>）——与返回地球的物质——手风琴（<a href="enc_accordion_zh.html">C-2.2.15</a>）——彼此撕开。环内留下了带条纹的裸露手指；环外是手风琴（<a href="enc_onepear_zh.html">C-2.2.13</a>）。论文20称之为"撕裂的伤疤"。</li>
+<li><strong>每一侧在哪里撕开。</strong>在北方和西方，边缘很短，所以撕裂非常靠近手指尖端，靠近与月球的接触处。在南方边缘很长，在东方中等，所以撕裂位于手指下方，就像那条裙子。</li>
+<li><strong>今天的环是梨底部的轮廓。</strong>撕裂发生在梨的高处，那里梨比它的底部窄。返回地球的边缘没有停留在那个高度：它们下降到底部的宽度，而底部更宽。因此今天的环比当时的撕裂线大，大致标出了底部的轮廓。当时：环是梨在撕裂高度的横截面。今天：环是底部的边缘。</li>
+<li><strong>梨从美洲向日本倾斜。</strong>底部位于美洲一侧，整个梨在其上方向西、向日本倾斜。因此火环不是围绕一个中心的一个圆：<strong>在东方，美洲一侧，</strong>环就是底部的边缘本身。边缘以弯折的方式落到那里，所以线条笔直有序。<strong>在北方、西方和西南方，</strong>梨在上方倾斜，边缘垂直落下并堆积起来。因此这里的弧位于同一个圆上，围绕梨倾斜部分下方的那个点。</li>
+<li><strong>测量了什么（12月28日）。</strong>把太平洋周围深于6,500米的海沟最深点拟合到球面上的一个圆。四条弧位于同一个圆上，每条的误差约在2°以内（约200千米）：日本–千岛–堪察加、阿留申–阿拉斯加、伊豆–小笠原–马里亚纳和汤加–克马德克。圆心位于北纬12.8°、西经178.6°，几乎在国际日期变更线上，半径约4,450千米（直径约8,900千米）。美洲一侧离这个圆远得多，这正是作为底部边缘的一侧所应有的。</li>
+<li><strong>倾斜的方向。</strong>从梨原来的深部底部基里蒂马蒂到圆心，方向约为298°，西北偏西，距离约2,600千米。这正是从美洲到日本的方向。向西移动后的底部（<a href="enc_onepear_zh.html">C-2.2.13</a>），位于北纬6.6°、西经174.5°，处在两点之间的路上，距圆心约820千米。</li>
+<li><strong>北方：弧。</strong>在北方，撕裂造就了弧。由于撕裂经过离接触处如此之近，同样的形状以镜像的形式也保留在月球上，即沿Mare Frigoris的弧（<a href="enc_geofold_zh.html">D-2.07</a>）。</li>
+<li><strong>西方：垂直落下并堆积，所以杂乱。</strong>西方也有撕裂带，几条线并列。西方的物质垂直落在环外并堆积起来，所以整个地带杂乱而堆叠：岛弧、岛弧后面的边缘海，以及彼此交叉的线条。</li>
+<li><strong>东方：弯折落下，所以笔直。</strong>在东方，物质以弯折的方式落下，所以落得笔直整齐：沿南北美洲一条长而连续的线。</li>
+<li><strong>向外扩展。</strong>扩展的第一个原因是下降到底部的宽度（见上文）。此外，撕裂带还向外扩展，超出环的范围，向各个方向，包括东方。最大的扩展在西方，朝向日本。原因是：梨的质量回到地球内部，为了给它腾出空间，它把环向外、向各个方向推开。因此东方也向外扩展了，尽管它没有向西移动。</li>
+<li><strong>太平洋盆地为什么这么大。</strong>整个梨回到了地球，而它的轻物质早已升到月球上。返回的硅铝层堆积在火环之外，这就是手风琴。环内的部分进入内部，进入地球。这种向内的抽吸造就了整个大洋盆地，也正是它把环向外推开。所以盆地这么大。</li>
+<li><strong>下沉也带走了周围的部分。</strong>梨沉入地球时，也把它的外部带了下去：火环地带随它一起下沉，手风琴也是如此。原因在于质量：被向内抽吸的物质由重物质构成，它把一切都拉向内部。因此这整个质量，从盆地到环外的手风琴，今天都处于更低的位置，好像进入了地球内部。</li>
+<li><strong>为什么火环的一部分在水下。</strong>火环部分位于水下，环外的一部分地面也是如此。原因有两个。第一：水量很大，也淹没了火环以外的地区。第二：在整个太平洋的尺度上，包括火环以外的地区，由于梨的缘故，那里发生的是物质下沉而不是抬升。留在水面以上的是质量的隆起：今天的大陆，即凸出的部分。如果水少一些，隆起会更突出，火环与大陆之间的落差会清楚可见。</li>
+<li><strong>重力为什么沿这条线变化。</strong>线的两侧质量不同。外侧有巨大的质量：返回并堆积的物质，即手风琴。内侧质量亏缺：物质从那里升到月球上。重力图测量的正是这一点——哪里质量过剩、哪里亏缺——因此这条线在图上很突出：亏缺带紧挨着过剩带。凡是深处质量存在差异的地方，都能看到这条线。</li>
+<li><strong>为什么磁性也变化。</strong>在撕裂带，浅色而轻的地壳硅铝层与其下沉重的硅镁层之间差别很大。两种物质的含铁量也不同，富含铁的物质磁化更强。因此，造成质量落差的同一物质差异，也在同一地点造成磁性落差。磁性线和重力线是同一差异的两个侧面。</li>
+<li><strong>当时与今天。</strong>当时：撕裂、手风琴落在线外，以及向外扩展。今天：这条线仍在重力和磁性上留有标记，沿线的火山活动和地震是残留在其中的薄弱处的回响（论文20）。</li>
+</ol>
+<p><strong>在月球上。</strong>撕裂的另一侧，呈镜像——内部质量过剩、外部为轻的<a class="gl" href="enc_glossary_zh.html#g-硅铝">硅铝</a>层，只在重力图上可见——在条目<a href="enc_moonring_zh.html">C-1.1.09 · 月球的火环</a>中解释。</p>
+</section>
+<section>
+<span class="lab">06 · THE NUMBERS</span>
+<h2>撕裂的四个侧面</h2>
+<div class="tw"><table class="lab"><tr><th>侧面</th><th>位置</th><th>在哪里撕开</th><th>如何落下</th><th>今天看到什么</th><th>裙子</th></tr>
+<tr class="bad"><td>北</td><td>阿留申、堪察加、千岛</td><td>紧靠手指尖端</td><td>—</td><td>弧；月球上的镜像</td><td>前面，很短</td></tr>
+<tr class="mid"><td>西</td><td>日本、伊豆–小笠原–马里亚纳、菲律宾、印度尼西亚</td><td>紧靠手指尖端</td><td>垂直落下并堆积</td><td>几条撕裂线，杂乱堆叠的地带；扩展最大</td><td>左侧，短</td></tr>
+<tr class="hl"><td>东</td><td>南北美洲海岸</td><td>手指下方</td><td>弯折落下</td><td>一条笔直连续的线</td><td>右侧，中等</td></tr>
+<tr class="hl"><td>南</td><td>南美洲南端、南极半岛、斯科舍弧</td><td>手指下方</td><td>—</td><td>线条绕过南端弯曲</td><td>后面，裙尾，长</td></tr>
+</table></div>
+</section>
+<section>
+<span class="lab">07 · OTHER EXPLANATIONS</span>
+<h2>其他解释</h2>
+<p>按照当今主流的解释，火环是一串俯冲带：沉重的大洋板块沉入相邻板块之下。海沟形成于板块弯曲下行之处，因此那里质量亏缺；其上方的岛弧由从俯冲板块上升的火山岩构成，因此质量过剩。西方的边缘海用岛弧后方的扩张来解释。</p>
+</section>
+<section>
+<span class="lab">08 · TESTS</span>
+<h2>检验</h2>
+<ul>
+<li>重力线和磁性线应沿整个环经过同一位置，因为两者都来自同一种物质差异。</li>
+<li>在任何其他深处质量差异很大的地方，都应出现类似的线。</li>
+<li>西方应有几条并列的撕裂线，东方只有一条；向外扩展应在西方最大。</li>
+<li>线的外侧应富含硅铝层，内侧富含硅镁层。</li>
+<li>梨倾斜一侧——北方、西方和西南方——的弧应位于同一个圆上，圆心应从梨的底部向日本方向偏移。在美洲一侧，环应离这个圆心更远。</li>
+</ul>
+</section>
+<section>
+<span class="lab">09 · SUMMARY TABLE</span>
+<h2>总结表</h2>
+<div class="tw"><table class="lab"><tr><th>主题</th><th>模型中</th></tr>
+<tr><td>是什么</td><td>升到月球上的边缘与返回的手风琴之间的撕裂线</td></tr>
+<tr><td>北方和西方</td><td>在手指尖端附近撕开</td></tr>
+<tr><td>东方和南方</td><td>在手指下方撕开</td></tr>
+<tr><td>西方</td><td>垂直落下并堆积——杂乱，几条线</td></tr>
+<tr><td>东方</td><td>弯折落下——笔直干净</td></tr>
+<tr><td>扩展</td><td>向外，向各个方向；西方最多。进入地球的质量把环向外推开</td></tr>
+<tr><td>盆地的大小</td><td>返回的硅铝层堆积在环外；环内部分被吸入地球，这种抽吸造就了整个盆地</td></tr>
+<tr><td>什么下沉了</td><td>梨，以及随之下沉的火环地带和手风琴——重物质把一切拉向内部</td></tr>
+<tr><td>为什么一部分在水下</td><td>两个原因：水多，也淹没了环外；整个太平洋地区的下沉；大陆是留在水面以上的隆起</td></tr>
+<tr><td>重力与磁性</td><td>质量差：外侧过剩，内侧亏缺；硅铝层与硅镁层之间的落差</td></tr>
+<tr><td>今天的环</td><td>梨底部的轮廓：边缘从撕裂的高度下降到底部的宽度</td></tr>
+<tr><td>梨的倾斜</td><td>从美洲向日本；北方和西方的弧位于同一个圆上，圆心约在北纬12.8°、西经178.6°</td></tr>
+</table></div>
+</section>
+<section>
+<span class="lab">10 · LINKS AND NEXT</span>
+<h2>链接与延伸</h2>
+<ul>
+<li><strong>主条目：</strong><a href="enc_onepear_zh.html">C-2.2.13 · 一个梨</a>。</li>
+<li><strong>撕裂的两侧：</strong><a href="enc_risenmargins_zh.html">C-2.2.16 · 升到月球上的边缘</a> · <a href="enc_accordion_zh.html">C-2.2.15 · 手风琴</a>。</li>
+<li><strong>检验：</strong><a href="enc_geofold_zh.html">D-2.07 · 几何观测：地球与月球</a> · <a href="enc_tworings_zh.html">D-2.08 · 两个火环</a>：那里把环北侧的三个交汇点——堪察加–阿留申、亚库塔特和房总——与月球框架的三个交汇点进行比较。</li>
+</ul>
+</section>
+<section id="sources">
+<span class="lab">SOURCES</span>
+<h2>参考文献</h2>
+<h3>LEF模型论文</h3>
+<ul><li>论文20 · 法证观测目录</li></ul>
+<h3>外部文献与数据</h3>
+<ol dir="ltr" style="text-align:left;font-size:14.5px;line-height:1.55">
+<li>Bonvalot, S., et al. (2012). World Gravity Map. BGI-CGMW-CNES-IRD, Paris.</li>
+<li>Andrews-Hanna, J. C., et al. (2014). Structure and evolution of the lunar Procellarum region as revealed by GRAIL gravity data. Nature, 514, 68–71. DOI: <a href="https://doi.org/10.1038/nature13697" rel="noopener">10.1038/nature13697</a></li><li>Müller, R. D., et al. GPlates Portal. EarthByte Group, University of Sydney. <a href="https://portal.gplates.org" rel="noopener">portal.gplates.org</a></li>
+</ol>
+</section>
+<p class="rawedit" dir="rtl"><a href="#" data-raw="tearzone" rel="nofollow">✎ עריכה</a></p><nav id="prevnext" style="display:flex;gap:12px;flex-wrap:wrap;margin:34px 0 10px"><a class="btn" rel="prev" href="enc_onepear_zh.html" style="flex:1 1 260px">← 上一词条: <span dir="ltr">C-2.2.13</span> · 一个梨：回落成山脉的三分之一，与成为月球的那一部分</a> <a class="btn" rel="next" href="enc_noringearth_zh.html" style="flex:1 1 260px">下一词条: <span dir="ltr">C-2.3.01</span> · 年轻地球周围没有环 →</a></nav>
+</main>
+
+
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://lef-model.goatcounter.com/count');document.body.appendChild(s)});</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"],a[href*=".pdf?"]');if(a&&window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'pdf:'+a.getAttribute('href'),title:'PDF download',event:true})}});</script>
+<script defer="" src="lefpeek.js"></script>
+<script id="rawedit">(function(){var b=document.querySelector('.rawedit a');if(!b)return;
+function u8(s){var x=atob(s),a=new Uint8Array(x.length);for(var i=0;i<x.length;i++)a[i]=x.charCodeAt(i);return a}
+async function open(pw){var K=await (await fetch('raw/key.json',{cache:'no-store'})).json();
+var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+var ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u8(K.salt),iterations:K.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+var pk8=await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(K.iv)},ak,u8(K.priv));
+var priv=await crypto.subtle.importKey('pkcs8',pk8,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+var r=await fetch('raw/'+b.dataset.raw+'.json',{cache:'no-store'});if(!r.ok)throw new Error('none');var D=await r.json();
+var ck=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,u8(D.k));
+var key=await crypto.subtle.importKey('raw',ck,{name:'AES-GCM'},false,['decrypt']);
+var h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(D.iv)},key,u8(D.c)));
+var w=document.createElement('div');w.dir='rtl';w.lang='he';w.className='rawopen';w.innerHTML=h;b.parentNode.after(w);
+var d=w.querySelector('details');if(d)d.open=true;w.scrollIntoView({behavior:'smooth'});b.parentNode.style.display='none'}
+b.addEventListener('click',async function(e){e.preventDefault();var pw=null;try{pw=localStorage.getItem('lef_raw_pw')}catch(_){}
+for(var t=0;t<2;t++){if(!pw)pw=prompt('סיסמה');if(!pw)return;
+try{await open(pw);try{localStorage.setItem('lef_raw_pw',pw)}catch(_){}return}catch(err){if(String(err&&err.message)==='none'){alert('אין חומר גולמי לערך הזה');return}try{localStorage.removeItem('lef_raw_pw')}catch(_){}pw=null}}
+alert('סיסמה שגויה')})})();</script><script src="lightbox.js" defer></script><script id="langlinks">(function(){try{var P0=(location.pathname.split('/').pop()||'index.html'),P,T;
+
+var LS='en|he|ru|de|ja|zh|ko|hi|es|fr',S='index|papers|story|about|researchers|encyclopedia|encyclopedia-toc|encyclopedia-foreword';
+function lang(f){var m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)return m[2];if(/^(index|papers|story|about|researchers)\.html$/.test(f))return 'en';m=f.match(new RegExp('_('+LS+')\\.html$'));return m?m[1]:null}
+function eq(f,L){var m=f.match(/^(index|papers|story|about|researchers)\.html$/),s;if(m)s=m[1];else{m=f.match(new RegExp('^('+S+')-([a-z]{2})\\.html$'));if(m)s=m[1];else{m=f.match(/^(.*)_([a-z]{2})\.html$/);return m?m[1]+'_'+L+'.html':null}}
+if(L==='en'&&/^(index|papers|story|about|researchers)$/.test(s))return s+'.html';return s+'-'+L+'.html'}
+P=lang(P0)||document.documentElement.lang||'en';T=P;if(document.getElementById('backlang')){try{T=sessionStorage.getItem('lef_enc_from')||P}catch(e){}}
+if(T==='he')return;document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.hasAttribute('hreflang')||a.hasAttribute('download')||a.closest('.lbar'))return;
+var h=a.getAttribute('href');if(/^[a-z]+:|^\/\//i.test(h))return;var i=h.search(/[?#]/),f=i<0?h:h.slice(0,i),tail=i<0?'':h.slice(i);
+if(/#raw/.test(tail)||!/\.html$/.test(f))return;var tl=lang(f);if(!tl||tl===T)return;var g=eq(f,T);if(!g||g===f)return;
+e.preventDefault();fetch(g,{method:'HEAD'}).then(function(r){location.href=r.ok?g+tail:h}).catch(function(){location.href=h})},true)}catch(e){}})();</script></body>
+</html>
